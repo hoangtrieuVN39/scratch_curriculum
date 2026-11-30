@@ -1,0 +1,12 @@
+/* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+.k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+.k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+.k-emoji { font-size: 2rem; line-height: 1; }
+.k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+.k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+.btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+.btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+.k-reveal { display: none; flex-direction: column; gap: 4px; }
+.k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+.k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+.k-reveal .block.event, .k-reveal .block.control { color: #402300; }

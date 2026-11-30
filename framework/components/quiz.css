@@ -1,0 +1,23 @@
+/* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+.quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+.quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+.quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+.quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+.quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+.quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+.quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+.quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+.quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+.quiz-explain.show { display: block; }
+.quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+.btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+.btn-quiz-next.show { display: inline-flex; }
+.btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+.trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+.quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+.quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+.quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+.quiz-finale .quiz-restart { margin-top: 10px; }

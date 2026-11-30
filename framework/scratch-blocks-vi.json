@@ -1,0 +1,961 @@
+{
+ "generatedBy": "tools/gen-blocks.mjs",
+ "source": "framework/l10n/vi.json + vi-ext.json (Scratch 3 chính thức)",
+ "menus": {
+  "stop": [
+   "tất cả",
+   "kịch bản này",
+   "các đoạn lệnh khác của nhân vật"
+  ],
+  "keys": [
+   "phím trắng",
+   "mũi tên trái",
+   "mũi tên phải",
+   "mũi tên lên",
+   "mũi tên xuống",
+   "bất kỳ"
+  ],
+  "cloneSelf": "bản thân tôi",
+  "touching": [
+   "con trỏ chuột",
+   "cạnh"
+  ]
+ },
+ "templates": {
+  "liên tục": {
+   "id": "CONTROL_FOREVER",
+   "text": "liên tục",
+   "category": "control"
+  },
+  "lặp lại %": {
+   "id": "CONTROL_REPEAT",
+   "text": "lặp lại %1",
+   "category": "control"
+  },
+  "nếu % thì": {
+   "id": "CONTROL_IF",
+   "text": "nếu %1 thì",
+   "category": "control"
+  },
+  "nếu không thì": {
+   "id": "CONTROL_ELSE",
+   "text": "nếu không thì",
+   "category": "control"
+  },
+  "dừng lại": {
+   "id": "CONTROL_STOP",
+   "text": "dừng lại",
+   "category": "control"
+  },
+  "đợi % giây": {
+   "id": "CONTROL_WAIT",
+   "text": "đợi %1 giây",
+   "category": "control"
+  },
+  "đợi đến khi %": {
+   "id": "CONTROL_WAITUNTIL",
+   "text": "đợi đến khi %1",
+   "category": "control"
+  },
+  "lặp lại cho đến khi %": {
+   "id": "CONTROL_REPEATUNTIL",
+   "text": "lặp lại cho đến khi %1",
+   "category": "control"
+  },
+  "trong khi %": {
+   "id": "CONTROL_WHILE",
+   "text": "trong khi %1",
+   "category": "control"
+  },
+  "với mỗi % trong %": {
+   "id": "CONTROL_FOREACH",
+   "text": "với mỗi %1 trong %2",
+   "category": "control"
+  },
+  "khi tôi bắt đầu là một bản sao": {
+   "id": "CONTROL_STARTASCLONE",
+   "text": "khi tôi bắt đầu là một bản sao",
+   "category": "control"
+  },
+  "tạo bản sao của %": {
+   "id": "CONTROL_CREATECLONEOF",
+   "text": "tạo bản sao của %1",
+   "category": "control"
+  },
+  "xóa bản sao này": {
+   "id": "CONTROL_DELETETHISCLONE",
+   "text": "xóa bản sao này",
+   "category": "control"
+  },
+  "bộ đếm": {
+   "id": "CONTROL_COUNTER",
+   "text": "bộ đếm",
+   "category": "control"
+  },
+  "bộ đếm tăng dần": {
+   "id": "CONTROL_INCRCOUNTER",
+   "text": "bộ đếm tăng dần",
+   "category": "control"
+  },
+  "xóa bộ đếm": {
+   "id": "CONTROL_CLEARCOUNTER",
+   "text": "xóa bộ đếm",
+   "category": "control"
+  },
+  "tất cả cùng một lúc": {
+   "id": "CONTROL_ALLATONCE",
+   "text": "tất cả cùng một lúc",
+   "category": "control"
+  },
+  "đặt % thành %": {
+   "id": "DATA_SETVARIABLETO",
+   "text": "đặt %1 thành %2",
+   "category": "variable"
+  },
+  "thay đổi % một lượng %": {
+   "id": "DATA_CHANGEVARIABLEBY",
+   "text": "thay đổi %1 một lượng %2",
+   "category": "variable"
+  },
+  "hiện biến số %": {
+   "id": "DATA_SHOWVARIABLE",
+   "text": "hiện biến số %1",
+   "category": "variable"
+  },
+  "ẩn biến số %": {
+   "id": "DATA_HIDEVARIABLE",
+   "text": "ẩn biến số %1",
+   "category": "variable"
+  },
+  "thêm phần tử % vào trong %": {
+   "id": "DATA_ADDTOLIST",
+   "text": "thêm phần tử %1 vào trong %2",
+   "category": "list"
+  },
+  "xóa phần tử thứ % của %": {
+   "id": "DATA_DELETEOFLIST",
+   "text": "xóa phần tử thứ %1 của %2",
+   "category": "list"
+  },
+  "xóa hết tất cả trong liệt kê %": {
+   "id": "DATA_DELETEALLOFLIST",
+   "text": "Xóa hết tất cả trong liệt kê %1",
+   "category": "list"
+  },
+  "thêm phần tử % tại vị trí % của %": {
+   "id": "DATA_INSERTATLIST",
+   "text": "thêm phần tử %1 tại vị trí %2 của %3",
+   "category": "list"
+  },
+  "thay thế phần tử thứ % của danh sách % bằng %": {
+   "id": "DATA_REPLACEITEMOFLIST",
+   "text": "thay thế phần tử thứ %1 của danh sách %2 bằng %3",
+   "category": "list"
+  },
+  "phần tử thứ % của %": {
+   "id": "DATA_ITEMOFLIST",
+   "text": "phần tử thứ %1 của %2",
+   "category": "list"
+  },
+  "số thứ tự của % trong %": {
+   "id": "DATA_ITEMNUMOFLIST",
+   "text": "số thứ tự của %1 trong %2",
+   "category": "list"
+  },
+  "kích thước của %": {
+   "id": "DATA_LENGTHOFLIST",
+   "text": "kích thước của %1",
+   "category": "list"
+  },
+  "% chứa phần tử %?": {
+   "id": "DATA_LISTCONTAINSITEM",
+   "text": "%1 chứa phần tử %2?",
+   "category": "list"
+  },
+  "hiện danh sách %": {
+   "id": "DATA_SHOWLIST",
+   "text": "hiện danh sách %1",
+   "category": "list"
+  },
+  "ẩn danh sách %": {
+   "id": "DATA_HIDELIST",
+   "text": "ẩn danh sách %1",
+   "category": "list"
+  },
+  "cuối cùng": {
+   "id": "DATA_INDEX_LAST",
+   "text": "cuối cùng",
+   "category": "variable"
+  },
+  "ngẫu nhiên": {
+   "id": "DATA_INDEX_RANDOM",
+   "text": "ngẫu nhiên",
+   "category": "variable"
+  },
+  "khi bấm vào %": {
+   "id": "EVENT_WHENFLAGCLICKED",
+   "text": "Khi bấm vào %1",
+   "category": "event"
+  },
+  "khi bấm vào nhân vật này": {
+   "id": "EVENT_WHENTHISSPRITECLICKED",
+   "text": "Khi bấm vào nhân vật này",
+   "category": "event"
+  },
+  "khi bấm vào phông nền": {
+   "id": "EVENT_WHENSTAGECLICKED",
+   "text": "khi bấm vào phông nền",
+   "category": "event"
+  },
+  "khi nhân vật này chạm vào %": {
+   "id": "EVENT_WHENTOUCHINGOBJECT",
+   "text": "Khi nhân vật này chạm vào %1",
+   "category": "event"
+  },
+  "khi nhận %": {
+   "id": "EVENT_WHENBROADCASTRECEIVED",
+   "text": "khi nhận %1",
+   "category": "event"
+  },
+  "khi phông nền chuyển thành %": {
+   "id": "EVENT_WHENBACKDROPSWITCHESTO",
+   "text": "khi phông nền chuyển thành %1",
+   "category": "event"
+  },
+  "khi % > %": {
+   "id": "EVENT_WHENGREATERTHAN",
+   "text": "khi %1 > %2",
+   "category": "event"
+  },
+  "phát tin %": {
+   "id": "EVENT_BROADCAST",
+   "text": "phát tin %1",
+   "category": "event"
+  },
+  "phát tin % và đợi": {
+   "id": "EVENT_BROADCASTANDWAIT",
+   "text": "phát tin %1 và đợi",
+   "category": "event"
+  },
+  "khi bấm phím %": {
+   "id": "EVENT_WHENKEYPRESSED",
+   "text": "khi bấm phím %1",
+   "category": "event"
+  },
+  "nói % trong % giây": {
+   "id": "LOOKS_SAYFORSECS",
+   "text": "nói %1 trong %2 giây",
+   "category": "looks"
+  },
+  "nói %": {
+   "id": "LOOKS_SAY",
+   "text": "nói %1",
+   "category": "looks"
+  },
+  "xin chào!": {
+   "id": "LOOKS_HELLO",
+   "text": "Xin chào!",
+   "category": "looks"
+  },
+  "nghĩ % trong % giây": {
+   "id": "LOOKS_THINKFORSECS",
+   "text": "nghĩ %1 trong %2 giây",
+   "category": "looks"
+  },
+  "nghĩ %": {
+   "id": "LOOKS_THINK",
+   "text": "nghĩ %1",
+   "category": "looks"
+  },
+  "hmm...": {
+   "id": "LOOKS_HMM",
+   "text": "Hmm...",
+   "category": "looks"
+  },
+  "hiện": {
+   "id": "LOOKS_SHOW",
+   "text": "hiện",
+   "category": "looks"
+  },
+  "ẩn": {
+   "id": "LOOKS_HIDE",
+   "text": "ẩn",
+   "category": "looks"
+  },
+  "ẩn tất cả nhân vật": {
+   "id": "LOOKS_HIDEALLSPRITES",
+   "text": "ẩn tất cả nhân vật",
+   "category": "looks"
+  },
+  "thay đổi hiệu ứng % một lượng %": {
+   "id": "LOOKS_CHANGEEFFECTBY",
+   "text": "thay đổi hiệu ứng %1 một lượng %2",
+   "category": "looks"
+  },
+  "đặt hiệu ứng % bằng %": {
+   "id": "LOOKS_SETEFFECTTO",
+   "text": "đặt hiệu ứng %1 bằng %2",
+   "category": "looks"
+  },
+  "bỏ các hiệu ứng đồ họa": {
+   "id": "LOOKS_CLEARGRAPHICEFFECTS",
+   "text": "bỏ các hiệu ứng đồ họa",
+   "category": "looks"
+  },
+  "đổi kích thước một lượng %": {
+   "id": "LOOKS_CHANGESIZEBY",
+   "text": "đổi kích thước một lượng %1",
+   "category": "looks"
+  },
+  "đặt kích thước thành %": {
+   "id": "LOOKS_SETSIZETO",
+   "text": "đặt kích thước thành %1 %",
+   "category": "looks"
+  },
+  "kích thước": {
+   "id": "LOOKS_SIZE",
+   "text": "kích thước",
+   "category": "looks"
+  },
+  "đổi kéo căng một lượng %": {
+   "id": "LOOKS_CHANGESTRETCHBY",
+   "text": "đổi kéo căng một lượng %1",
+   "category": "looks"
+  },
+  "đặt kéo căng thành %": {
+   "id": "LOOKS_SETSTRETCHTO",
+   "text": "đặt kéo căng thành %1 %",
+   "category": "looks"
+  },
+  "chuyển sang trang phục %": {
+   "id": "LOOKS_SWITCHCOSTUMETO",
+   "text": "chuyển sang trang phục %1",
+   "category": "looks"
+  },
+  "trang phục kế tiếp": {
+   "id": "LOOKS_NEXTCOSTUME",
+   "text": "trang phục kế tiếp",
+   "category": "looks"
+  },
+  "đổi phông nền thành %": {
+   "id": "LOOKS_SWITCHBACKDROPTO",
+   "text": "đổi phông nền thành %1",
+   "category": "looks"
+  },
+  "đi tới lớp %": {
+   "id": "LOOKS_GOTOFRONTBACK",
+   "text": "đi tới lớp %1",
+   "category": "looks"
+  },
+  "đi % lớp": {
+   "id": "LOOKS_GOFORWARDBACKWARDLAYERS",
+   "text": "đi %1 %2 lớp",
+   "category": "looks"
+  },
+  "phông nền %": {
+   "id": "LOOKS_BACKDROPNUMBERNAME",
+   "text": "phông nền %1",
+   "category": "looks"
+  },
+  "trang phục %": {
+   "id": "LOOKS_COSTUMENUMBERNAME",
+   "text": "trang phục %1",
+   "category": "looks"
+  },
+  "đổi phông nền thành % và đợi": {
+   "id": "LOOKS_SWITCHBACKDROPTOANDWAIT",
+   "text": "đổi phông nền thành %1 và đợi",
+   "category": "looks"
+  },
+  "phông nền tiếp theo": {
+   "id": "LOOKS_NEXTBACKDROP_BLOCK",
+   "text": "phông nền tiếp theo",
+   "category": "looks"
+  },
+  "phông nền trước": {
+   "id": "LOOKS_PREVIOUSBACKDROP",
+   "text": "phông nền trước",
+   "category": "looks"
+  },
+  "phông nền ngẫu nhiên": {
+   "id": "LOOKS_RANDOMBACKDROP",
+   "text": "phông nền ngẫu nhiên",
+   "category": "looks"
+  },
+  "di chuyển % bước": {
+   "id": "MOTION_MOVESTEPS",
+   "text": "di chuyển %1 bước",
+   "category": "motion"
+  },
+  "xoay % độ": {
+   "id": "MOTION_TURNLEFT",
+   "text": "xoay %1 %2 độ",
+   "category": "motion"
+  },
+  "đặt hướng bằng %": {
+   "id": "MOTION_POINTINDIRECTION",
+   "text": "đặt hướng bằng %1",
+   "category": "motion"
+  },
+  "hướng về phía đối tượng %": {
+   "id": "MOTION_POINTTOWARDS",
+   "text": "hướng về phía đối tượng %1",
+   "category": "motion"
+  },
+  "hướng ngẫu nhiên": {
+   "id": "MOTION_POINTTOWARDS_RANDOM",
+   "text": "hướng ngẫu nhiên",
+   "category": "motion"
+  },
+  "đi tới %": {
+   "id": "MOTION_GOTO",
+   "text": "đi tới %1",
+   "category": "motion"
+  },
+  "vị trí ngẫu nhiên": {
+   "id": "MOTION_GOTO_RANDOM",
+   "text": "vị trí ngẫu nhiên",
+   "category": "motion"
+  },
+  "đi tới điểm x: % y: %": {
+   "id": "MOTION_GOTOXY",
+   "text": "đi tới điểm x: %1 y: %2",
+   "category": "motion"
+  },
+  "lướt trong % giây tới điểm x: % y: %": {
+   "id": "MOTION_GLIDESECSTOXY",
+   "text": "lướt trong %1 giây tới điểm x: %2 y: %3",
+   "category": "motion"
+  },
+  "lướt trong % giây tới %": {
+   "id": "MOTION_GLIDETO",
+   "text": "lướt trong %1 giây tới %2",
+   "category": "motion"
+  },
+  "thay đổi x một lượng %": {
+   "id": "MOTION_CHANGEXBY",
+   "text": "thay đổi x một lượng %1",
+   "category": "motion"
+  },
+  "đặt x bằng %": {
+   "id": "MOTION_SETX",
+   "text": "đặt x bằng %1",
+   "category": "motion"
+  },
+  "thay đổi y một lượng %": {
+   "id": "MOTION_CHANGEYBY",
+   "text": "thay đổi y một lượng%1",
+   "category": "motion"
+  },
+  "đặt y bằng %": {
+   "id": "MOTION_SETY",
+   "text": "đặt y bằng %1",
+   "category": "motion"
+  },
+  "bật lại nếu chạm cạnh": {
+   "id": "MOTION_IFONEDGEBOUNCE",
+   "text": "bật lại nếu chạm cạnh",
+   "category": "motion"
+  },
+  "đặt kiểu xoay %": {
+   "id": "MOTION_SETROTATIONSTYLE",
+   "text": "đặt kiểu xoay %1",
+   "category": "motion"
+  },
+  "tọa độ x": {
+   "id": "MOTION_XPOSITION",
+   "text": "tọa độ x",
+   "category": "motion"
+  },
+  "tọa độ y": {
+   "id": "MOTION_YPOSITION",
+   "text": "tọa độ y",
+   "category": "motion"
+  },
+  "hướng": {
+   "id": "MOTION_DIRECTION",
+   "text": "hướng",
+   "category": "motion"
+  },
+  "cuộn phải %": {
+   "id": "MOTION_SCROLLRIGHT",
+   "text": "cuộn phải %1",
+   "category": "motion"
+  },
+  "cuộn lên %": {
+   "id": "MOTION_SCROLLUP",
+   "text": "cuộn lên %1",
+   "category": "motion"
+  },
+  "căn chỉnh phân cảnh %": {
+   "id": "MOTION_ALIGNSCENE",
+   "text": "căn chỉnh phân cảnh %1",
+   "category": "motion"
+  },
+  "góc trái dưới": {
+   "id": "MOTION_ALIGNSCENE_BOTTOMLEFT",
+   "text": "góc trái dưới",
+   "category": "motion"
+  },
+  "góc phải dưới": {
+   "id": "MOTION_ALIGNSCENE_BOTTOMRIGHT",
+   "text": "góc phải dưới",
+   "category": "motion"
+  },
+  "giữa": {
+   "id": "MOTION_ALIGNSCENE_MIDDLE",
+   "text": "giữa",
+   "category": "motion"
+  },
+  "góc trái trên": {
+   "id": "MOTION_ALIGNSCENE_TOPLEFT",
+   "text": "góc trái trên",
+   "category": "motion"
+  },
+  "góc phải trên": {
+   "id": "MOTION_ALIGNSCENE_TOPRIGHT",
+   "text": "góc phải trên",
+   "category": "motion"
+  },
+  "cuộn x": {
+   "id": "MOTION_XSCROLL",
+   "text": "cuộn x",
+   "category": "motion"
+  },
+  "cuộn y": {
+   "id": "MOTION_YSCROLL",
+   "text": "cuộn y",
+   "category": "motion"
+  },
+  "đã chọn nền: không có khối lập trình chuyển động": {
+   "id": "MOTION_STAGE_SELECTED",
+   "text": "Đã chọn nền: không có khối lập trình chuyển động",
+   "category": "motion"
+  },
+  "% - %": {
+   "id": "OPERATORS_SUBTRACT",
+   "text": "%1 - %2",
+   "category": "operator"
+  },
+  "% * %": {
+   "id": "OPERATORS_MULTIPLY",
+   "text": "%1 * %2",
+   "category": "operator"
+  },
+  "% / %": {
+   "id": "OPERATORS_DIVIDE",
+   "text": "%1 / %2",
+   "category": "operator"
+  },
+  "lấy ngẫu nhiên từ % đến %": {
+   "id": "OPERATORS_RANDOM",
+   "text": "lấy ngẫu nhiên từ %1 đến %2",
+   "category": "operator"
+  },
+  "% > %": {
+   "id": "OPERATORS_GT",
+   "text": "%1 > %2",
+   "category": "operator"
+  },
+  "% < %": {
+   "id": "OPERATORS_LT",
+   "text": "%1 < %2",
+   "category": "operator"
+  },
+  "% = %": {
+   "id": "OPERATORS_EQUALS",
+   "text": "%1 = %2",
+   "category": "operator"
+  },
+  "% và %": {
+   "id": "OPERATORS_AND",
+   "text": "%1 và %2",
+   "category": "operator"
+  },
+  "% hoặc %": {
+   "id": "OPERATORS_OR",
+   "text": "%1 hoặc %2",
+   "category": "operator"
+  },
+  "không phải %": {
+   "id": "OPERATORS_NOT",
+   "text": "không phải %1",
+   "category": "operator"
+  },
+  "kết hợp %": {
+   "id": "OPERATORS_JOIN",
+   "text": "kết hợp %1 %2",
+   "category": "operator"
+  },
+  "táo": {
+   "id": "OPERATORS_JOIN_APPLE",
+   "text": "táo",
+   "category": "operator"
+  },
+  "chuối": {
+   "id": "OPERATORS_JOIN_BANANA",
+   "text": "chuối",
+   "category": "operator"
+  },
+  "ký tự thứ % của chuỗi %": {
+   "id": "OPERATORS_LETTEROF",
+   "text": "ký tự thứ %1 của chuỗi %2",
+   "category": "operator"
+  },
+  "t": {
+   "id": "OPERATORS_LETTEROF_APPLE",
+   "text": "t",
+   "category": "operator"
+  },
+  "độ dài của %": {
+   "id": "OPERATORS_LENGTH",
+   "text": "độ dài của %1",
+   "category": "operator"
+  },
+  "% chứa ký tự %?": {
+   "id": "OPERATORS_CONTAINS",
+   "text": "%1 chứa ký tự %2?",
+   "category": "operator"
+  },
+  "% chia lấy dư %": {
+   "id": "OPERATORS_MOD",
+   "text": "%1 chia lấy dư %2",
+   "category": "operator"
+  },
+  "làm tròn %": {
+   "id": "OPERATORS_ROUND",
+   "text": "làm tròn %1",
+   "category": "operator"
+  },
+  "% của %": {
+   "id": "OPERATORS_MATHOP",
+   "text": "%1 của %2",
+   "category": "operator"
+  },
+  "giá trị tuyệt đối": {
+   "id": "OPERATORS_MATHOP_ABS",
+   "text": "giá trị tuyệt đối",
+   "category": "operator"
+  },
+  "làm tròn xuống": {
+   "id": "OPERATORS_MATHOP_FLOOR",
+   "text": "làm tròn xuống",
+   "category": "operator"
+  },
+  "trần": {
+   "id": "OPERATORS_MATHOP_CEILING",
+   "text": "trần",
+   "category": "operator"
+  },
+  "căn bậc hai": {
+   "id": "OPERATORS_MATHOP_SQRT",
+   "text": "căn bậc hai",
+   "category": "operator"
+  },
+  "sin": {
+   "id": "OPERATORS_MATHOP_SIN",
+   "text": "sin",
+   "category": "operator"
+  },
+  "cos": {
+   "id": "OPERATORS_MATHOP_COS",
+   "text": "cos",
+   "category": "operator"
+  },
+  "tan": {
+   "id": "OPERATORS_MATHOP_TAN",
+   "text": "tan",
+   "category": "operator"
+  },
+  "asin": {
+   "id": "OPERATORS_MATHOP_ASIN",
+   "text": "asin",
+   "category": "operator"
+  },
+  "acos": {
+   "id": "OPERATORS_MATHOP_ACOS",
+   "text": "acos",
+   "category": "operator"
+  },
+  "atan": {
+   "id": "OPERATORS_MATHOP_ATAN",
+   "text": "atan",
+   "category": "operator"
+  },
+  "trong": {
+   "id": "OPERATORS_MATHOP_LN",
+   "text": "trong",
+   "category": "operator"
+  },
+  "log": {
+   "id": "OPERATORS_MATHOP_LOG",
+   "text": "log",
+   "category": "operator"
+  },
+  "e ^": {
+   "id": "OPERATORS_MATHOP_EEXP",
+   "text": "e ^",
+   "category": "operator"
+  },
+  "% ^": {
+   "id": "OPERATORS_MATHOP_10EXP",
+   "text": "10 ^",
+   "category": "operator"
+  },
+  "định nghĩa %": {
+   "id": "PROCEDURES_DEFINITION",
+   "text": "định nghĩa %1",
+   "category": "define"
+  },
+  "đang chạm %?": {
+   "id": "SENSING_TOUCHINGOBJECT",
+   "text": "đang chạm %1?",
+   "category": "sensing"
+  },
+  "đang chạm màu %?": {
+   "id": "SENSING_TOUCHINGCOLOR",
+   "text": "đang chạm màu %1?",
+   "category": "sensing"
+  },
+  "màu % đang chạm %?": {
+   "id": "SENSING_COLORISTOUCHINGCOLOR",
+   "text": "màu %1 đang chạm %2?",
+   "category": "sensing"
+  },
+  "khoảng cách đến %": {
+   "id": "SENSING_DISTANCETO",
+   "text": "khoảng cách đến %1",
+   "category": "sensing"
+  },
+  "hỏi % và đợi": {
+   "id": "SENSING_ASKANDWAIT",
+   "text": "hỏi %1 và đợi",
+   "category": "sensing"
+  },
+  "tên của bạn là gì?": {
+   "id": "SENSING_ASK_TEXT",
+   "text": "Tên của bạn là gì?",
+   "category": "sensing"
+  },
+  "trả lời": {
+   "id": "SENSING_ANSWER",
+   "text": "trả lời",
+   "category": "sensing"
+  },
+  "phím % được bấm?": {
+   "id": "SENSING_KEYPRESSED",
+   "text": "phím %1 được bấm?",
+   "category": "sensing"
+  },
+  "chuột được nhấn?": {
+   "id": "SENSING_MOUSEDOWN",
+   "text": "chuột được nhấn?",
+   "category": "sensing"
+  },
+  "tọa độ x con trỏ chuột": {
+   "id": "SENSING_MOUSEX",
+   "text": "tọa độ x con trỏ chuột",
+   "category": "sensing"
+  },
+  "tọa độ y con trỏ chuột": {
+   "id": "SENSING_MOUSEY",
+   "text": "tọa độ y con trỏ chuột",
+   "category": "sensing"
+  },
+  "đặt chế độ kéo %": {
+   "id": "SENSING_SETDRAGMODE",
+   "text": "đặt chế độ kéo %1",
+   "category": "sensing"
+  },
+  "tiếng to?": {
+   "id": "SENSING_LOUD",
+   "text": "tiếng to?",
+   "category": "sensing"
+  },
+  "đặt lại đống hồ bấm giờ": {
+   "id": "SENSING_RESETTIMER",
+   "text": "đặt lại đống hồ bấm giờ",
+   "category": "sensing"
+  },
+  "trang phục #": {
+   "id": "SENSING_OF_COSTUMENUMBER",
+   "text": "trang phục #",
+   "category": "sensing"
+  },
+  "tên trang phục": {
+   "id": "SENSING_OF_COSTUMENAME",
+   "text": "tên trang phục",
+   "category": "sensing"
+  },
+  "âm lượng": {
+   "id": "SENSING_OF_VOLUME",
+   "text": "âm lượng",
+   "category": "sensing"
+  },
+  "phông nền #": {
+   "id": "SENSING_OF_BACKDROPNUMBER",
+   "text": "phông nền #",
+   "category": "sensing"
+  },
+  "tên phông nền": {
+   "id": "SENSING_OF_BACKDROPNAME",
+   "text": "tên phông nền",
+   "category": "sensing"
+  },
+  "% hiện tại": {
+   "id": "SENSING_CURRENT",
+   "text": "%1 hiện tại",
+   "category": "sensing"
+  },
+  "số ngày từ năm %": {
+   "id": "SENSING_DAYSSINCE2000",
+   "text": "số ngày từ năm 2000",
+   "category": "sensing"
+  },
+  "đang trực tuyến?": {
+   "id": "SENSING_ONLINE",
+   "text": "đang trực tuyến?",
+   "category": "sensing"
+  },
+  "tên đăng nhập": {
+   "id": "SENSING_USERNAME",
+   "text": "tên đăng nhập",
+   "category": "sensing"
+  },
+  "id người dùng": {
+   "id": "SENSING_USERID",
+   "text": "id người dùng",
+   "category": "sensing"
+  },
+  "bắt đầu âm thanh %": {
+   "id": "SOUND_PLAY",
+   "text": "bắt đầu âm thanh %1",
+   "category": "sound"
+  },
+  "phát âm thanh % đến hết": {
+   "id": "SOUND_PLAYUNTILDONE",
+   "text": "phát âm thanh %1 đến hết",
+   "category": "sound"
+  },
+  "ngừng mọi âm thanh": {
+   "id": "SOUND_STOPALLSOUNDS",
+   "text": "ngừng mọi âm thanh",
+   "category": "sound"
+  },
+  "xóa hiệu ứng âm thanh": {
+   "id": "SOUND_CLEAREFFECTS",
+   "text": "xóa hiệu ứng âm thanh",
+   "category": "sound"
+  },
+  "thay đổi âm lượng một lượng %": {
+   "id": "SOUND_CHANGEVOLUMEBY",
+   "text": "thay đổi âm lượng một lượng %1",
+   "category": "sound"
+  },
+  "đặt âm lượng %": {
+   "id": "SOUND_SETVOLUMETO",
+   "text": "đặt âm lượng %1%",
+   "category": "sound"
+  },
+  "lưu lại...": {
+   "id": "SOUND_RECORD",
+   "text": "lưu lại...",
+   "category": "sound"
+  },
+  "thay đổi nhịp độ một lượng %": {
+   "id": "music.changeTempo",
+   "text": "thay đổi nhịp độ một lượng %1",
+   "category": "music"
+  },
+  "chơi trống % trong % nhịp": {
+   "id": "music.midiPlayDrumForBeats",
+   "text": "chơi trống %1 trong %1 nhịp",
+   "category": "music"
+  },
+  "đặt nhạc cụ là %": {
+   "id": "music.midiSetInstrument",
+   "text": "đặt nhạc cụ là %1",
+   "category": "music"
+  },
+  "chơi nốt nhạc % trong % nhịp": {
+   "id": "music.playNoteForBeats",
+   "text": "chơi nốt nhạc %1 trong %1 nhịp",
+   "category": "music"
+  },
+  "nghỉ trong % nhịp": {
+   "id": "music.restForBeats",
+   "text": "nghỉ trong %1 nhịp",
+   "category": "music"
+  },
+  "thay đổi nhịp độ thành %": {
+   "id": "music.setTempo",
+   "text": "thay đổi nhịp độ thành %1",
+   "category": "music"
+  },
+  "thay đổi % bút một lượng %": {
+   "id": "pen.changeColorParam",
+   "text": "thay đổi %1 bút một lượng %1",
+   "category": "pen"
+  },
+  "thay đổi màu bút vẽ bằng %": {
+   "id": "pen.changeHue",
+   "text": "thay đổi màu bút vẽ bằng %1",
+   "category": "pen"
+  },
+  "đổi độ đậm bút vẽ bằng %": {
+   "id": "pen.changeShade",
+   "text": "đổi độ đậm bút vẽ bằng %1",
+   "category": "pen"
+  },
+  "thay đổi độ dày của nét bút %": {
+   "id": "pen.changeSize",
+   "text": "thay đổi độ dày của nét bút %1",
+   "category": "pen"
+  },
+  "xóa tất cả": {
+   "id": "pen.clear",
+   "text": "Xóa tất cả",
+   "category": "pen"
+  },
+  "đặt bút": {
+   "id": "pen.penDown",
+   "text": "đặt bút",
+   "category": "pen"
+  },
+  "nhấc bút": {
+   "id": "pen.penUp",
+   "text": "nhấc bút",
+   "category": "pen"
+  },
+  "chọn bút màu %": {
+   "id": "pen.setColor",
+   "text": "chọn bút màu %1",
+   "category": "pen"
+  },
+  "đặt % bút bằng %": {
+   "id": "pen.setColorParam",
+   "text": "đặt %1 bút bằng %1",
+   "category": "pen"
+  },
+  "đặt độ đậm của bút vẽ thành %": {
+   "id": "pen.setShade",
+   "text": "đặt độ đậm của bút vẽ thành %1",
+   "category": "pen"
+  },
+  "đặt kích thước bút vẽ bằng %": {
+   "id": "pen.setSize",
+   "text": "đặt kích thước bút vẽ bằng %1",
+   "category": "pen"
+  },
+  "in hình": {
+   "id": "pen.stamp",
+   "text": "in hình",
+   "category": "pen"
+  },
+  "dừng lại %": {
+   "id": "CONTROL_STOP",
+   "text": "dừng lại %1",
+   "category": "control"
+  }
+ }
+}

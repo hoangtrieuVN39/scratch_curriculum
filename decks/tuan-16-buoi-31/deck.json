@@ -1,0 +1,166 @@
+{
+  "file": "tuan-16-buoi-31.html",
+  "title": "Tuần 16 — Buổi 31: Nút Bắt đầu, Âm thanh &amp; Bác sĩ Debug",
+  "week": 16,
+  "session": 31,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "items": [
+        {
+          "emoji": "▶️",
+          "text": "Sprite NutBatDau có kịch bản: Khi bấm vào nhân vật này → phát tin [BatDau] → ẩn.",
+          "sub": "Cách làm nút Bắt đầu này đúng hay sai?",
+          "answer": true,
+          "explain": "Bấm nút thì phát tin cho cả game biết, rồi nút tự ẩn đi cho gọn màn hình."
+        },
+        {
+          "emoji": "⭐",
+          "text": "Sprite Sao vẫn dùng \"khi bấm vào 🏳️\" để tạo bản sao rơi, dù em đã làm nút Bắt đầu.",
+          "sub": "Game có chờ người chơi bấm nút không?",
+          "answer": false,
+          "explain": "Phải đổi thành \"khi nhận [BatDau]\", nếu không sao vẫn rơi khi chưa bấm nút."
+        },
+        {
+          "emoji": "✏️",
+          "text": "Khối phát tin viết [BatDau] còn khối khi nhận viết [Batdau] — vẫn chạy bình thường.",
+          "sub": "Hai tên tin khác nhau 1 chữ, có sao không?",
+          "answer": false,
+          "explain": "Tên tin phải giống hệt nhau từng chữ, sai 1 chữ hoa/thường là sprite không nhận được tin."
+        },
+        {
+          "emoji": "🎵",
+          "text": "Nhạc nền đặt trong Sân khấu: khi nhận [BatDau] → liên tục → phát âm thanh [NhacNen] đến hết.",
+          "sub": "Cách bật nhạc nền này có hợp lý không?",
+          "answer": true,
+          "explain": "Nhạc phát xong thì lặp lại, nên nhạc chạy suốt lúc em chơi."
+        },
+        {
+          "emoji": "🔔",
+          "text": "Khi nhặt đồ, em dùng \"phát âm thanh [Collect] đến hết\" ngay trong kịch bản của vật.",
+          "sub": "Điểm có được cộng ngay không?",
+          "answer": false,
+          "explain": "Khối này bắt kịch bản đứng chờ. Tiếng ngắn nên dùng \"bắt đầu âm thanh\"."
+        },
+        {
+          "emoji": "👻",
+          "text": "Chữ Game Over phải có lệnh \"ẩn\" ngay khi bấm cờ xanh, chỉ hiện khi nhận tin [Thua].",
+          "sub": "Thiết kế này đúng hay sai?",
+          "answer": true,
+          "explain": "Nếu không ẩn từ đầu, chữ Game Over sẽ lù lù xuất hiện ngay khi vừa mở game."
+        },
+        {
+          "emoji": "🔁",
+          "text": "Trong vòng lặp \"liên tục\", sau \"phát tin [Thua]\" em không cần thêm \"dừng lại [kịch bản này]\".",
+          "sub": "Tiếng thua sẽ kêu mấy lần?",
+          "answer": false,
+          "explain": "Vòng lặp sẽ phát tin liên tục mỗi khung hình nên tiếng thua kêu rè rè. Phải dừng kịch bản lại!"
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 31",
+      "questions": [
+        {
+          "q": "Sprite NutBatDau cần dùng khối nào để báo cho cả game biết \"trò chơi bắt đầu\"?",
+          "opts": [
+            "đi tới điểm x: 0 y: 0",
+            "phát tin [BatDau]",
+            "đợi 1 giây",
+            "dừng lại [tất cả]"
+          ],
+          "ans": 1,
+          "explain": "\"phát tin [BatDau]\" giống chiếc loa báo cho mọi sprite cùng biết để bắt đầu làm việc."
+        },
+        {
+          "q": "Sprite Sao muốn chỉ bắt đầu rơi SAU KHI người chơi bấm nút Bắt đầu thì mở kịch bản bằng khối nào?",
+          "opts": [
+            "khi bấm vào 🏳️",
+            "khi bấm phím [phím trắng]",
+            "khi nhận [BatDau]",
+            "khi tôi bắt đầu là một bản sao"
+          ],
+          "ans": 2,
+          "explain": "\"khi nhận [BatDau]\" chỉ chạy khi có tin BatDau được phát ra."
+        },
+        {
+          "q": "Vì sao tiếng ting khi nhặt đồ nên dùng \"bắt đầu âm thanh\" thay vì \"phát âm thanh ... đến hết\"?",
+          "opts": [
+            "Để kịch bản làm tiếp việc khác ngay, không đứng chờ tiếng ting",
+            "Để tiếng ting to hơn",
+            "Vì hai khối này giống hệt nhau",
+            "Để đổi màu nhân vật"
+          ],
+          "ans": 0,
+          "explain": "\"cho đến hết\" bắt kịch bản đứng chờ. \"bắt đầu âm thanh\" vừa phát vừa làm tiếp việc khác nên game mượt hơn."
+        },
+        {
+          "q": "Vì sao sau \"phát tin [Thua]\" trong vòng lặp \"liên tục\" cần thêm \"dừng lại [kịch bản này]\"?",
+          "opts": [
+            "Để nhân vật chính biến mất",
+            "Để đổi nhạc nền",
+            "Để tăng điểm thêm 1",
+            "Để tin Thua chỉ phát 1 lần, tiếng thua không kêu lặp lại"
+          ],
+          "ans": 3,
+          "explain": "Không dừng thì vòng lặp phát tin Thua liên tục mỗi khung hình khiến tiếng thua kêu rè rè."
+        },
+        {
+          "q": "Vừa bấm cờ xanh đã thấy chữ Game Over hiện lên. Cách sửa nào đúng?",
+          "opts": [
+            "Xóa sprite GameOver",
+            "Thêm khối \"ẩn\" cho GameOver ngay sau \"khi bấm vào 🏳️\"",
+            "Tăng âm lượng lên",
+            "Đổi tên tin Thua thành Thang"
+          ],
+          "ans": 1,
+          "explain": "Màn hình kết thúc phải ẩn từ đầu và chỉ hiện khi nhận tin Thua hoặc Thang."
+        }
+      ],
+      "titles": {
+        "high": "KỸ SƯ NÚT BẮT ĐẦU & ÂM THANH!",
+        "mid": "THỢ SỬA GAME CHĂM CHỈ!",
+        "low": "NHÀ THÁM HIỂM DŨNG CẢM!"
+      },
+      "trophy": "🏆🎮",
+      "finale": "Em đã nắm được Phát tin, âm thanh và màn hình Thắng / Thua. Game của em sẵn sàng cho buổi Playtest rồi!"
+    }
+  },
+  "slots": {
+    "ui": {
+      "title": "🎲 Bí ý tưởng giao diện? Quay thử!",
+      "button": "🎰 QUAY GIAO DIỆN MỚI!",
+      "labels": [
+        "Nút Bắt đầu",
+        "Màn Thắng",
+        "Màn Thua"
+      ],
+      "reels": [
+        [
+          "▶️ Nút Play xanh",
+          "🚀 Nút Cất cánh",
+          "🍭 Nút Kẹo ngọt",
+          "⚔️ Nút Vào trận",
+          "🪄 Nút Phép thuật"
+        ],
+        [
+          "🏆 Cúp vàng",
+          "🎆 Pháo hoa",
+          "🌟 Ngôi sao khổng lồ",
+          "🎉 Mưa confetti",
+          "👑 Vương miện"
+        ],
+        [
+          "💥 Game Over đỏ",
+          "😴 Nhân vật ngủ gục",
+          "🤖 Rô-bốt hết pin",
+          "👻 Bóng ma cười",
+          "🌧️ Cơn mưa buồn"
+        ]
+      ],
+      "banner": "<strong>Nút Bắt đầu:</strong> {0}.<br><strong>Khi Thắng:</strong> {1}.<br><strong>Khi Thua:</strong> {2}."
+    }
+  }
+}

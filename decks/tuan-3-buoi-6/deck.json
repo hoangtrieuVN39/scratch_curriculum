@@ -1,0 +1,163 @@
+{
+  "file": "tuan-3-buoi-6.html",
+  "title": "Tuần 3 — Buổi 6: Luyện Hiển thị &amp; Âm nhạc",
+  "week": 3,
+  "session": 6,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "rule": "Đọc to câu hỏi → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>",
+      "items": [
+        {
+          "emoji": "🔽",
+          "text": "Scratch chạy các khối lệnh từ DƯỚI lên TRÊN.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "❌ SAI! Scratch chạy từ TRÊN xuống DƯỚI, từng khối một."
+        },
+        {
+          "emoji": "⏸️",
+          "text": "Khối \"đợi (1) giây\" dùng để tạm dừng chương trình một lúc.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "✅ ĐÚNG! Khối đợi giúp mắt em kịp nhìn thấy từng dáng của nhân vật."
+        },
+        {
+          "emoji": "💬",
+          "text": "Khối \"nói\" và khối \"nghĩ\" là cùng một khối.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "❌ SAI! \"nói\" hiện bong bóng thoại thường, còn \"nghĩ\" hiện bong bóng hình đám mây 💭."
+        },
+        {
+          "emoji": "👻",
+          "text": "Khối \"ẩn\" làm nhân vật biến mất khỏi Sân khấu.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "✅ ĐÚNG! Muốn nhân vật xuất hiện lại thì dùng khối \"hiện\"."
+        },
+        {
+          "emoji": "👕",
+          "text": "Trang phục là cảnh nền phía sau Sân khấu.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "❌ SAI! Trang phục là \"quần áo, dáng\" của nhân vật. Cảnh nền phía sau gọi là PHÔNG NỀN."
+        },
+        {
+          "emoji": "🥁",
+          "text": "Muốn có khối \"chơi trống\", em phải thêm tiện ích Âm nhạc trước.",
+          "sub": "Đúng hay sai? (Câu hỏi bật mí bài mới!)",
+          "answer": true,
+          "explain": "✅ ĐÚNG! Bấm nút ➕ ở góc dưới bên trái → chọn Âm nhạc. Hôm nay mình sẽ học ngay!"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "story": {
+      "title": "🎲 Bí ý tưởng? Quay thử!",
+      "button": "🎰 QUAY CÂU CHUYỆN MỚI!",
+      "labels": [
+        "Nhân vật",
+        "Ở đâu?",
+        "Chuyện bất ngờ"
+      ],
+      "reels": [
+        [
+          "🐱 Mèo con",
+          "🐶 Cún con",
+          "🦖 Khủng long nhỏ",
+          "🧙 Phù thủy tí hon",
+          "🤖 Rô-bốt",
+          "🐧 Chim cánh cụt"
+        ],
+        [
+          "🌳 Khu rừng",
+          "🏖️ Bãi biển",
+          "🏰 Lâu đài",
+          "🚀 Vũ trụ",
+          "🏫 Trường học",
+          "🍭 Xứ sở kẹo ngọt"
+        ],
+        [
+          "🎁 hộp quà biết nói",
+          "🎂 chiếc bánh khổng lồ",
+          "👻 con ma vui tính",
+          "🐉 rồng con đi lạc",
+          "⭐ ngôi sao rơi xuống",
+          "🌈 cầu vồng biết trượt"
+        ]
+      ],
+      "banner": "<strong>Cảnh 1:</strong> {0} đang dạo chơi ở {1}.<br><strong>Cảnh 2:</strong> Bỗng nhiên gặp {2}!<br><strong>Cảnh 3:</strong> Em tự nghĩ một kết thúc thật vui! 😄"
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 6",
+      "questions": [
+        {
+          "q": "Muốn nhân vật nhảy mượt, giữa hai lần \"trang phục kế tiếp\" em nên thêm khối nào?",
+          "opts": [
+            "ẩn",
+            "đợi (0.3) giây",
+            "nói [Nhảy!]",
+            "đổi phông nền thành"
+          ],
+          "ans": 1,
+          "explain": "Khối \"đợi (0.3) giây\" cho mắt kịp nhìn từng dáng. Thiếu nó thì hoạt hình bị \"nhảy cóc\"!"
+        },
+        {
+          "q": "Kịch bản kết thúc bằng khối \"ẩn\". Bấm cờ xanh lần 2, nhân vật không hiện nữa. Em sửa thế nào?",
+          "opts": [
+            "Thêm \"hiện\" ngay dưới \"khi bấm vào 🏳️\"",
+            "Xóa nhân vật rồi tạo lại",
+            "Thêm \"đợi (5) giây\" ở cuối",
+            "Bấm cờ xanh thật nhiều lần"
+          ],
+          "ans": 0,
+          "explain": "Đặt \"hiện\" ở đầu kịch bản để mỗi lần bấm cờ, nhân vật luôn xuất hiện trở lại!"
+        },
+        {
+          "q": "Em muốn thêm tiện ích Âm nhạc. Em bấm vào đâu?",
+          "opts": [
+            "Thẻ Trang phục",
+            "Nút ➕ ở góc dưới bên trái",
+            "Nút cờ xanh 🏳️",
+            "Nút dừng 🛑"
+          ],
+          "ans": 1,
+          "explain": "Nút ➕ (Thêm tiện ích) nằm ở góc dưới bên trái. Chọn Âm nhạc là có ngay khối trống và nốt nhạc!"
+        },
+        {
+          "q": "Khối nào tạo ra khoảng IM LẶNG đúng số nhịp?",
+          "opts": [
+            "chơi trống (1) trong (0.25) nhịp",
+            "chơi nốt nhạc (60) trong (0.5) nhịp",
+            "nghỉ trong (0.25) nhịp",
+            "thay đổi nhịp độ thành (60)"
+          ],
+          "ans": 2,
+          "explain": "Khối \"nghỉ trong ... nhịp\" giúp bản nhạc có khoảng lặng — như khi ca sĩ lấy hơi!"
+        },
+        {
+          "q": "Kể chuyện nhiều cảnh, em muốn đổi CẢNH NỀN phía sau từ khu rừng sang lâu đài. Em dùng khối nào?",
+          "opts": [
+            "trang phục kế tiếp",
+            "đổi phông nền thành [Lâu đài]",
+            "nghĩ [Lâu đài]",
+            "hiện"
+          ],
+          "ans": 1,
+          "explain": "Phông nền là cảnh phía sau Sân khấu. Trang phục chỉ đổi dáng của nhân vật thôi!"
+        }
+      ],
+      "titles": {
+        "high": "ĐẠO DIỄN HOẠT HÌNH TÀI BA!",
+        "mid": "NHÀ LÀM PHIM TẬP SỰ!",
+        "low": "NHÀ THÁM HIỂM DŨNG CẢM!"
+      },
+      "trophy": "🏆🎭",
+      "finale": "Em đã nắm được trang phục, đợi, nói/nghĩ, ẩn/hiện và tiện ích Âm nhạc. Sẵn sàng điều khiển nhân vật bằng bàn phím ở Buổi 7!"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+/* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+.anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+.anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+.anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+.btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+.btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+.btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+.btn-anim:disabled { opacity: 0.45; cursor: default; }
+.btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+.anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }

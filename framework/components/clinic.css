@@ -1,0 +1,13 @@
+/* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+.clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+.clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+.clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+.clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+.clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+.clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+.clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+.btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+.btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+.clinic-card.cured .btn-cure { display: none; }

@@ -1,14 +1,16 @@
 <!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-16-buoi-31/ — KHÔNG sửa trực tiếp file này. hash:d490866a34 -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1a2744">
-  <title>Tuần 16 — Buổi 31: Nút Bắt đầu, Âm thanh &amp; Bác sĩ Debug</title>
+  <title>Tuần 16 — Buổi 31: Nút Bắt đầu, Âm thanh &amp;amp; Bác sĩ Debug</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     :root {
       --scratch-orange: #ff8c1a;
       --scratch-blue: #4c97ff;
@@ -129,8 +131,35 @@
     .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
     .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
     .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
 
-    /* Khối lệnh Scratch */
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* Điều hướng & toàn màn hình */
+    .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
+    .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
+    .nav button:disabled { opacity: 0.28; cursor: default; }
+    .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
+    .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
+    html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
+    html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
+    html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
+    html:fullscreen .slide, html:-webkit-full-screen .slide { border-radius: 0; box-shadow: none; }
+    html:fullscreen .global-topbar, html:-webkit-full-screen .global-topbar { display: none; }
+    html:fullscreen .hint, html:-webkit-full-screen .hint { display: none; }
+    html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
+    html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
+    html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
+    .fs-exit:hover { background: rgba(0,0,0,0.75); }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
+
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
     .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
     .blocks-container + .blocks-container { margin-top: 8px; }
@@ -150,8 +179,19 @@
     .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
     .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
     .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.myblock, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
 
-    /* Thẻ kiến thức bấm để xem khối lệnh */
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
     .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
     .k-emoji { font-size: 2rem; line-height: 1; }
@@ -164,7 +204,7 @@
     .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
     .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
 
-    /* Phòng thí nghiệm dùng chung */
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
     .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
     .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -176,71 +216,7 @@
     .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
     .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
 
-    /* Khởi động: Game Lab — lắp "áo mới" */
-    .game-lab { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
-    .game-stage { position: relative; height: 270px; border-radius: 14px; border: 2px solid #cbd5e1; overflow: hidden; background: linear-gradient(180deg, #1e3a8a 0%, #312e81 60%, #0f172a 100%); }
-    .gs-title { position: absolute; top: 8px; left: 12px; color: #fde68a; font-weight: 900; font-size: 0.86rem; }
-    .gs-player { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; }
-    .gs-apple { position: absolute; top: -30px; left: 54%; font-size: 1.9rem; opacity: 0; }
-    .game-stage.running .gs-apple { animation: gsFall 2s linear infinite; }
-    @keyframes gsFall { 0% { top: -30px; opacity: 1; } 78% { top: 186px; opacity: 1; } 79%, 100% { top: 186px; opacity: 0; } }
-    .gs-ting { position: absolute; left: 47%; bottom: 76px; opacity: 0; background: #ffbf00; color: #5c3b00; font-size: 0.78rem; font-weight: 900; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
-    .game-stage.running.has-ting .gs-ting { animation: gsTing 2s linear infinite; }
-    @keyframes gsTing { 0%, 76% { opacity: 0; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
-    .gs-notes span { position: absolute; bottom: 10px; opacity: 0; font-size: 1.3rem; }
-    .gs-notes span:nth-child(1) { left: 12%; } .gs-notes span:nth-child(2) { left: 26%; animation-delay: 0.8s !important; } .gs-notes span:nth-child(3) { right: 12%; animation-delay: 1.6s !important; }
-    .game-stage.running.has-music .gs-notes span { animation: gsNote 2.6s ease-in infinite; }
-    @keyframes gsNote { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px); } }
-    .gs-play { position: absolute; inset: 0; margin: auto; width: 180px; height: 58px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: 3px solid #fff; border-radius: 16px; font-family: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); display: none; animation: pulse 1.6s ease-in-out infinite; }
-    .game-stage.wait-play .gs-play { display: block; }
-    .game-controls { display: flex; flex-direction: column; gap: 8px; }
-    .sw { display: flex; align-items: center; gap: 9px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 11px; font-family: inherit; font-size: 0.86rem; font-weight: 800; color: #334155; cursor: pointer; text-align: left; transition: all 0.16s; }
-    .sw:hover { border-color: var(--scratch-orange); transform: translateX(3px); }
-    .sw-knob { width: 34px; height: 20px; border-radius: 12px; background: #cbd5e1; position: relative; flex-shrink: 0; transition: background 0.2s; }
-    .sw-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-    .sw.on { border-color: #22c55e; background: #f0fdf4; color: #166534; }
-    .sw.on .sw-knob { background: #22c55e; }
-    .sw.on .sw-knob::after { transform: translateX(14px); }
-    .meter { background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden; }
-    .meter-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #94a3b8, var(--scratch-orange), var(--scratch-yellow)); transition: width 0.4s ease; }
-    .meter-label { font-size: 0.84rem; font-weight: 900; color: #0f172a; display: flex; justify-content: space-between; }
-
-    /* Phòng thí nghiệm Phát tin */
-    .bc-stage { background: linear-gradient(180deg, #f0f9ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .bc-sender { background: #fff7ed; border: 2px solid var(--scratch-orange); border-radius: 12px; padding: 6px 14px; font-size: 0.82rem; font-weight: 900; color: #9a3412; }
-    .bc-wave { min-height: 26px; background: #ffbf00; color: #5c3b00; border-radius: 10px; padding: 3px 12px; font-weight: 900; font-size: 0.78rem; box-shadow: 0 2px 0 rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.2s; }
-    .bc-wave.show { opacity: 1; animation: bounce 0.45s ease; }
-    .bc-receivers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
-    .bc-node { background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800; color: #475569; line-height: 1.3; }
-    .bc-node b { display: block; font-size: 1.3rem; }
-    .bc-node.awake { border-color: #22c55e; background: #f0fdf4; color: #15803d; animation: bounce 0.45s ease; }
-    .bc-node.deaf  { border-color: #ef4444; background: #fef2f2; color: #b91c1c; animation: shake 0.4s ease; }
-
-    /* Phòng thí nghiệm Âm thanh */
-    .snd-track { position: relative; height: 176px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
-    .snd-apple { position: absolute; left: 44%; top: 4px; font-size: 2rem; line-height: 1; transition: top 0.25s linear, opacity 0.2s; }
-    .snd-apple.frozen { filter: grayscale(1); }
-    .snd-apple.gone { opacity: 0; }
-    .snd-player { position: absolute; left: 44%; top: 98px; font-size: 2rem; line-height: 1; }
-    .snd-score { position: absolute; top: 8px; left: 10px; background: #1e293b; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; }
-    .snd-score.bump { animation: bounce 0.45s ease; background: #16a34a; }
-    .snd-badge { position: absolute; top: 8px; right: 10px; background: #d65cd6; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; opacity: 0; transition: opacity 0.2s; }
-    .snd-badge.show { opacity: 1; }
-    .snd-note { position: absolute; bottom: 8px; left: 10px; right: 10px; text-align: center; font-size: 0.74rem; font-weight: 800; color: #475569; }
-
-    /* Phòng thí nghiệm Thắng / Thua */
-    .end-stage { position: relative; background: linear-gradient(180deg, #eff6ff, #f8fafc); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
-    .end-stats { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 900; color: #0f172a; }
-    .end-stats span.bump { display: inline-block; animation: bounce 0.4s ease; }
-    .end-screen { display: none; align-items: center; justify-content: center; text-align: center; border-radius: 12px; padding: 10px; font-size: 1rem; font-weight: 900; min-height: 64px; }
-    .end-screen.show { display: flex; animation: popIn 0.3s ease; }
-    .end-screen.win  { background: #fef9c3; border: 3px solid #eab308; color: #854d0e; }
-    .end-screen.lose { background: #fee2e2; border: 3px solid #ef4444; color: #991b1b; }
-    .end-screen.shake { animation: shake 0.4s ease 3; }
-    .end-idle { text-align: center; font-size: 0.82rem; font-weight: 700; color: #64748b; min-height: 64px; display: flex; align-items: center; justify-content: center; }
-    .end-log { background: #fff; border-left: 4px solid var(--scratch-yellow); border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; color: #713f12; line-height: 1.4; }
-
-    /* Bác sĩ Scratch */
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
     .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
@@ -254,7 +230,7 @@
     .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
     .clinic-card.cured .btn-cure { display: none; }
 
-    /* Đấu trường Đúng / Sai */
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
     .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
     .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
@@ -263,9 +239,6 @@
     .arena-scenario.pop { animation: popIn 0.3s ease; }
     .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
     .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
-    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
-    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
     .arena-scenario-emoji { font-size: 2.4rem; }
     .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
     .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
@@ -281,21 +254,7 @@
     .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
     .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    /* Máy gợi ý giao diện game */
-    .story-gen { background: linear-gradient(135deg, #fff7ed, #fdf2f8); border: 2px solid #fed7aa; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .story-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .story-reel { background: #fff; border: 2px solid #fdba74; border-radius: 12px; padding: 6px 6px 8px; text-align: center; min-height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 3px; overflow: hidden; }
-    .story-reel-label { font-size: 0.64rem; font-weight: 900; text-transform: uppercase; color: #9a3412; letter-spacing: 0.04em; }
-    .story-reel-val { font-size: 0.8rem; font-weight: 900; color: #0f172a; line-height: 1.3; }
-    .story-reel.spinning .story-reel-val { animation: slotSpin 0.12s linear infinite; }
-    .story-reel.landed { animation: popIn 0.3s ease; border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.25); }
-    @keyframes slotSpin { 0% { transform: translateY(-40%); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(40%); opacity: 0.2; } }
-    .btn-spin { background: linear-gradient(135deg, #ff8c1a, #ff6680); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(255,102,128,0.35); transition: transform 0.15s; }
-    .btn-spin:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn-spin:disabled { opacity: 0.6; cursor: default; }
-    .story-banner { background: #fff; border-radius: 10px; border-left: 4px solid var(--scratch-orange); padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: #7c2d12; line-height: 1.5; }
-
-    /* Quiz */
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
     .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
     .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
@@ -314,8 +273,26 @@
     .btn-quiz-next.show { display: inline-flex; }
     .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
     .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
 
-    /* Checklist */
+    /* story-gen.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .story-gen { background: linear-gradient(135deg, #fff7ed, #fdf2f8); border: 2px solid #fed7aa; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .story-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .story-reel { background: #fff; border: 2px solid #fdba74; border-radius: 12px; padding: 6px 6px 8px; text-align: center; min-height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 3px; overflow: hidden; }
+    .story-reel-label { font-size: 0.64rem; font-weight: 900; text-transform: uppercase; color: #9a3412; letter-spacing: 0.04em; }
+    .story-reel-val { font-size: 0.8rem; font-weight: 900; color: #0f172a; line-height: 1.3; }
+    .story-reel.spinning .story-reel-val { animation: slotSpin 0.12s linear infinite; }
+    .story-reel.landed { animation: popIn 0.3s ease; border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.25); }
+    @keyframes slotSpin { 0% { transform: translateY(-40%); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(40%); opacity: 0.2; } }
+    .btn-spin { background: linear-gradient(135deg, #ff8c1a, #ff6680); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(255,102,128,0.35); transition: transform 0.15s; }
+    .btn-spin:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-spin:disabled { opacity: 0.6; cursor: default; }
+    .story-banner { background: #fff; border-radius: 10px; border-left: 4px solid var(--scratch-orange); padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: #7c2d12; line-height: 1.5; }
+
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
     .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
     .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
@@ -327,9 +304,8 @@
     .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
     .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
     .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
-    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
 
-    /* Huy hiệu */
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
     .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
     .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
@@ -338,26 +314,67 @@
     .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
     .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
 
-    /* Nav */
-    .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
-    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
-    .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
-    .nav button:disabled { opacity: 0.28; cursor: default; }
-    .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
-    .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
-    html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
-    html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
-    html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
-    html:fullscreen .slide, html:-webkit-full-screen .slide { border-radius: 0; box-shadow: none; }
-    html:fullscreen .global-topbar, html:-webkit-full-screen .global-topbar { display: none; }
-    html:fullscreen .hint, html:-webkit-full-screen .hint { display: none; }
-    html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
-    html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
-    html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
-    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
-    .fs-exit:hover { background: rgba(0,0,0,0.75); }
-    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
-  </style>
+    /* deck.css */
+    .game-lab { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+    .game-stage { position: relative; height: 270px; border-radius: 14px; border: 2px solid #cbd5e1; overflow: hidden; background: linear-gradient(180deg, #1e3a8a 0%, #312e81 60%, #0f172a 100%); }
+    .gs-title { position: absolute; top: 8px; left: 12px; color: #fde68a; font-weight: 900; font-size: 0.86rem; }
+    .gs-player { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; }
+    .gs-apple { position: absolute; top: -30px; left: 54%; font-size: 1.9rem; opacity: 0; }
+    .game-stage.running .gs-apple { animation: gsFall 2s linear infinite; }
+    @keyframes gsFall { 0% { top: -30px; opacity: 1; } 78% { top: 186px; opacity: 1; } 79%, 100% { top: 186px; opacity: 0; } }
+    .gs-ting { position: absolute; left: 47%; bottom: 76px; opacity: 0; background: #ffbf00; color: #5c3b00; font-size: 0.78rem; font-weight: 900; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
+    .game-stage.running.has-ting .gs-ting { animation: gsTing 2s linear infinite; }
+    @keyframes gsTing { 0%, 76% { opacity: 0; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+    .gs-notes span { position: absolute; bottom: 10px; opacity: 0; font-size: 1.3rem; }
+    .gs-notes span:nth-child(1) { left: 12%; }
+    .gs-notes span:nth-child(2) { left: 26%; animation-delay: 0.8s !important; }
+    .gs-notes span:nth-child(3) { right: 12%; animation-delay: 1.6s !important; }
+    .game-stage.running.has-music .gs-notes span { animation: gsNote 2.6s ease-in infinite; }
+    @keyframes gsNote { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px); } }
+    .gs-play { position: absolute; inset: 0; margin: auto; width: 180px; height: 58px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: 3px solid #fff; border-radius: 16px; font-family: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); display: none; animation: pulse 1.6s ease-in-out infinite; }
+    .game-stage.wait-play .gs-play { display: block; }
+    .game-controls { display: flex; flex-direction: column; gap: 8px; }
+    .sw { display: flex; align-items: center; gap: 9px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 11px; font-family: inherit; font-size: 0.86rem; font-weight: 800; color: #334155; cursor: pointer; text-align: left; transition: all 0.16s; }
+    .sw:hover { border-color: var(--scratch-orange); transform: translateX(3px); }
+    .sw-knob { width: 34px; height: 20px; border-radius: 12px; background: #cbd5e1; position: relative; flex-shrink: 0; transition: background 0.2s; }
+    .sw-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+    .sw.on { border-color: #22c55e; background: #f0fdf4; color: #166534; }
+    .sw.on .sw-knob { background: #22c55e; }
+    .sw.on .sw-knob::after { transform: translateX(14px); }
+    .meter { background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #94a3b8, var(--scratch-orange), var(--scratch-yellow)); transition: width 0.4s ease; }
+    .meter-label { font-size: 0.84rem; font-weight: 900; color: #0f172a; display: flex; justify-content: space-between; }
+    .bc-stage { background: linear-gradient(180deg, #f0f9ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bc-sender { background: #fff7ed; border: 2px solid var(--scratch-orange); border-radius: 12px; padding: 6px 14px; font-size: 0.82rem; font-weight: 900; color: #9a3412; }
+    .bc-wave { min-height: 26px; background: #ffbf00; color: #5c3b00; border-radius: 10px; padding: 3px 12px; font-weight: 900; font-size: 0.78rem; box-shadow: 0 2px 0 rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.2s; }
+    .bc-wave.show { opacity: 1; animation: bounce 0.45s ease; }
+    .bc-receivers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .bc-node { background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800; color: #475569; line-height: 1.3; }
+    .bc-node b { display: block; font-size: 1.3rem; }
+    .bc-node.awake { border-color: #22c55e; background: #f0fdf4; color: #15803d; animation: bounce 0.45s ease; }
+    .bc-node.deaf  { border-color: #ef4444; background: #fef2f2; color: #b91c1c; animation: shake 0.4s ease; }
+    .snd-track { position: relative; height: 176px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+    .snd-apple { position: absolute; left: 44%; top: 4px; font-size: 2rem; line-height: 1; transition: top 0.25s linear, opacity 0.2s; }
+    .snd-apple.frozen { filter: grayscale(1); }
+    .snd-apple.gone { opacity: 0; }
+    .snd-player { position: absolute; left: 44%; top: 98px; font-size: 2rem; line-height: 1; }
+    .snd-score { position: absolute; top: 8px; left: 10px; background: #1e293b; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; }
+    .snd-score.bump { animation: bounce 0.45s ease; background: #16a34a; }
+    .snd-badge { position: absolute; top: 8px; right: 10px; background: #d65cd6; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; opacity: 0; transition: opacity 0.2s; }
+    .snd-badge.show { opacity: 1; }
+    .snd-note { position: absolute; bottom: 8px; left: 10px; right: 10px; text-align: center; font-size: 0.74rem; font-weight: 800; color: #475569; }
+    .end-stage { position: relative; background: linear-gradient(180deg, #eff6ff, #f8fafc); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
+    .end-stats { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 900; color: #0f172a; }
+    .end-stats span.bump { display: inline-block; animation: bounce 0.4s ease; }
+    .end-screen { display: none; align-items: center; justify-content: center; text-align: center; border-radius: 12px; padding: 10px; font-size: 1rem; font-weight: 900; min-height: 64px; }
+    .end-screen.show { display: flex; animation: popIn 0.3s ease; }
+    .end-screen.win  { background: #fef9c3; border: 3px solid #eab308; color: #854d0e; }
+    .end-screen.lose { background: #fee2e2; border: 3px solid #ef4444; color: #991b1b; }
+    .end-screen.shake { animation: shake 0.4s ease 3; }
+    .end-idle { text-align: center; font-size: 0.82rem; font-weight: 700; color: #64748b; min-height: 64px; display: flex; align-items: center; justify-content: center; }
+    .end-log { background: #fff; border-left: 4px solid var(--scratch-yellow); border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; color: #713f12; line-height: 1.4; }
+
+</style>
 </head>
 <body>
 
@@ -375,7 +392,6 @@
 </header>
 
 <div class="deck" id="deck">
-
   <!-- Slide 1: Tiêu đề -->
   <section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
     <div class="slide-main">
@@ -482,7 +498,7 @@
             <button class="btn-reveal">👀 Xem khối lệnh</button>
             <div class="k-reveal">
               <span class="block sound">bắt đầu âm thanh <span class="block-arg">Collect v</span></span>
-              <span class="block sound">phát âm thanh <span class="block-arg">NhacNen v</span> cho đến hết</span>
+              <span class="block sound">phát âm thanh <span class="block-arg">NhacNen v</span> đến hết</span>
             </div>
           </div>
           <div class="k-card">
@@ -523,14 +539,14 @@
             </div>
             <p class="block-label">Sprite NutBatDau — khi người chơi bấm</p>
             <div class="blocks-container compact">
-              <div class="block event">khi bấm vào sprite này</div>
+              <div class="block event">Khi bấm vào nhân vật này</div>
               <div class="block event">phát tin <span class="block-arg">BatDau v</span></div>
               <div class="block looks">ẩn</div>
             </div>
             <p class="block-label">Các sprite khác (NhanVat, Sao, ...) — chờ tin</p>
             <div class="blocks-container compact">
               <div class="block event">khi nhận <span class="block-arg">BatDau v</span></div>
-              <div class="block control">(kịch bản di chuyển / tạo bản sao của em đặt ở đây)</div>
+              <div class="block control note">(kịch bản di chuyển, tạo bản sao của em đặt ở đây)</div>
             </div>
             <div class="tip">
               <span class="tip-icon">🔁</span>
@@ -574,7 +590,7 @@
               <div class="block control c-block">
                 <span class="block-head">liên tục</span>
                 <div class="c-body">
-                  <div class="block sound">phát âm thanh <span class="block-arg">NhacNen v</span> cho đến hết</div>
+                  <div class="block sound">phát âm thanh <span class="block-arg">NhacNen v</span> đến hết</div>
                 </div>
               </div>
             </div>
@@ -592,9 +608,9 @@
             <p class="block-label">Sân khấu — tiếng thua</p>
             <div class="blocks-container compact">
               <div class="block event">khi nhận <span class="block-arg">Thua v</span></div>
-              <div class="block control">dừng lại <span class="block-arg">các tập lệnh khác trong sân khấu v</span></div>
-              <div class="block sound">dừng tất cả âm thanh</div>
-              <div class="block sound">phát âm thanh <span class="block-arg">Lose v</span> cho đến hết</div>
+              <div class="block control">dừng lại <span class="block-arg">các đoạn lệnh khác của nhân vật v</span></div>
+              <div class="block sound">ngừng mọi âm thanh</div>
+              <div class="block sound">phát âm thanh <span class="block-arg">Lose v</span> đến hết</div>
               <div class="block control">dừng lại <span class="block-arg">tất cả v</span></div>
             </div>
           </div>
@@ -636,14 +652,14 @@
                     <span class="block-head">nếu &lt;<span class="block-arg">Điểm</span> = <span class="block-arg">10</span>&gt; thì</span>
                     <div class="c-body">
                       <div class="block event">phát tin <span class="block-arg">Thang v</span></div>
-                      <div class="block control">dừng lại <span class="block-arg">tập lệnh này v</span></div>
+                      <div class="block control">dừng lại <span class="block-arg">kịch bản này v</span></div>
                     </div>
                   </div>
                   <div class="block control c-block">
                     <span class="block-head">nếu &lt;<span class="block-arg">Mạng</span> = <span class="block-arg">0</span>&gt; thì</span>
                     <div class="c-body">
                       <div class="block event">phát tin <span class="block-arg">Thua v</span></div>
-                      <div class="block control">dừng lại <span class="block-arg">tập lệnh này v</span></div>
+                      <div class="block control">dừng lại <span class="block-arg">kịch bản này v</span></div>
                     </div>
                   </div>
                 </div>
@@ -673,7 +689,7 @@
               <button class="btn-anim" id="btnEndAdd1">⭐ Nhặt sao (+1)</button>
               <button class="btn-anim" id="btnEndAdd5">⭐×5 Nhặt 5 sao (+5)</button>
               <button class="btn-anim danger" id="btnEndHit">☄️ Chạm thiên thạch (−1 mạng)</button>
-              <button class="btn-anim" id="btnEndBug">🐞 Quên "dừng lại [tập lệnh này]"</button>
+              <button class="btn-anim" id="btnEndBug">🐞 Quên "dừng lại [kịch bản này]"</button>
             </div>
             <button class="btn-anim" id="btnEndReset">🔄 Chơi lại</button>
             <div class="anim-feedback" id="endFeedback">Thử thắng, thử thua. Rồi bật 🐞 và thua thêm lần nữa để xem điều gì xảy ra!</div>
@@ -727,7 +743,7 @@
               <span class="clinic-badge sick">Bệnh 2: Tiếng thua rè rè 🔁</span>
               <span class="clinic-symptom">Thua rồi mà tiếng thua kêu lặp đi lặp lại, game không dừng hẳn.</span>
               <button class="btn-cure">💊 Xem phương thuốc</button>
-              <div class="clinic-cure">Sau <code>phát tin [Thua]</code> thêm <code>dừng lại [tập lệnh này]</code>; cuối màn kết thúc thêm <code>dừng lại [tất cả]</code>.</div>
+              <div class="clinic-cure">Sau <code>phát tin [Thua]</code> thêm <code>dừng lại [kịch bản này]</code>; cuối màn kết thúc thêm <code>dừng lại [tất cả]</code>.</div>
             </div>
             <div class="clinic-card">
               <span class="clinic-badge sick">Bệnh 3: Ẩn hiện sai lúc 👻</span>
@@ -753,23 +769,7 @@
       <span class="slide-tag green">⚡ Minigame tương tác</span>
       <h2>Đúng Hay Sai? Thử Tài Phản Xạ Của Kỹ Sư Nhí! 🧠</h2>
       <div class="slide-body">
-        <div class="arena-wrap">
-          <div class="arena-rule-bar">
-            <span>Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong></span>
-            <span class="arena-streak-badge" id="arenaStreak">🔥 Chuỗi đúng: 0</span>
-          </div>
-          <div class="arena-scenario" id="arenaScenario">
-            <div class="arena-scenario-emoji" id="arenaEmoji">🎮</div>
-            <div class="arena-scenario-text" id="arenaText">Đang tải tình huống...</div>
-            <div class="arena-scenario-sub" id="arenaSub"></div>
-          </div>
-          <div class="arena-btns">
-            <button class="btn-arena win" id="btnArenaTrue">✅ ĐÚNG!</button>
-            <button class="btn-arena lose" id="btnArenaFalse">❌ SAI!</button>
-          </div>
-          <div class="arena-feedback-msg" id="arenaFeedback">Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!</div>
-          <button class="btn-arena-next" id="btnArenaNext" style="display:none;">Câu tiếp theo ➡️</button>
-        </div>
+        <div class="arena-wrap" data-arena="main"></div>
       </div>
     </div>
   </section>
@@ -784,10 +784,10 @@
           <div>
             <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
             <ol style="font-size:0.88rem; line-height:1.55;">
-              <li>Thêm sprite <code>NutBatDau</code>: <code>khi bấm vào sprite này</code> ➡️ <code>phát tin [BatDau]</code> ➡️ <code>ẩn</code>.</li>
+              <li>Thêm sprite <code>NutBatDau</code>: <code>Khi bấm vào nhân vật này</code> ➡️ <code>phát tin [BatDau]</code> ➡️ <code>ẩn</code>.</li>
               <li>Đổi kịch bản chạy game (di chuyển, tạo bản sao) từ <code>khi bấm vào 🏳️</code> thành <code>khi nhận [BatDau]</code>.</li>
               <li>Thêm sprite <code>ChucMung</code> và <code>GameOver</code>: cờ xanh thì <code>ẩn</code>, nhận tin <code>Thang</code> / <code>Thua</code> thì <code>hiện</code>.</li>
-              <li>Ở nhân vật chính: <code>Điểm = 10</code> ➡️ <code>phát tin [Thang]</code>; <code>Mạng = 0</code> ➡️ <code>phát tin [Thua]</code>; mỗi nhánh có <code>dừng lại [tập lệnh này]</code>.</li>
+              <li>Ở nhân vật chính: <code>Điểm = 10</code> ➡️ <code>phát tin [Thang]</code>; <code>Mạng = 0</code> ➡️ <code>phát tin [Thua]</code>; mỗi nhánh có <code>dừng lại [kịch bản này]</code>.</li>
             </ol>
             <p class="section-label">Checklist tự kiểm TH1</p>
             <ul class="checklist">
@@ -796,19 +796,7 @@
               <li><span class="check-icon">✓</span> Thắng hiện chúc mừng, Thua hiện Game Over</li>
             </ul>
           </div>
-          <div class="story-gen" id="uiGen">
-            <div class="anim-lab-title" style="color:#9a3412;">🎲 Bí ý tưởng giao diện? Quay thử!</div>
-            <div class="story-reels">
-              <div class="story-reel" id="uiReel0"><span class="story-reel-label">Nút Bắt đầu</span><span class="story-reel-val">▶️ Nút Play xanh</span></div>
-              <div class="story-reel" id="uiReel1"><span class="story-reel-label">Màn Thắng</span><span class="story-reel-val">🏆 Cúp vàng</span></div>
-              <div class="story-reel" id="uiReel2"><span class="story-reel-label">Màn Thua</span><span class="story-reel-val">💥 Game Over đỏ</span></div>
-            </div>
-            <button class="btn-spin" id="btnUiSpin">🎰 QUAY GIAO DIỆN MỚI!</button>
-            <div class="story-banner" id="uiBanner">
-              <strong>Nút Bắt đầu:</strong> ▶️ Nút Play xanh.<br>
-              <strong>Khi Thắng:</strong> 🏆 Cúp vàng.<br>
-              <strong>Khi Thua:</strong> 💥 Game Over đỏ.
-            </div>
+          <div class="story-gen" data-slot="ui">
             <div class="tip" style="margin-top:0; font-size:0.8rem;">
               <span class="tip-icon">⏱️</span>
               <div>Hết 30 phút: dừng lại để chuyển sang chèn âm thanh và gỡ lỗi!</div>
@@ -830,8 +818,8 @@
             <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
             <ol>
               <li>Vào tab <strong>Âm thanh</strong> ➡️ chọn 2–3 âm thanh từ thư viện: <code>NhacNen</code>, <code>Collect</code>, <code>Lose</code> (thêm <code>Win</code> nếu muốn).</li>
-              <li>Sân khấu: <code>khi nhận [BatDau]</code> ➡️ <code>liên tục</code> ➡️ <code>phát âm thanh [NhacNen] cho đến hết</code>.</li>
-              <li>Khi chạm vật tốt: <code>bắt đầu âm thanh [Collect]</code>. Ở Sân khấu, khi nhận <code>Thua</code>: <code>dừng lại [các tập lệnh khác trong sân khấu]</code> ➡️ <code>dừng tất cả âm thanh</code> ➡️ <code>phát âm thanh [Lose]</code> ➡️ <code>dừng lại [tất cả]</code>.</li>
+              <li>Sân khấu: <code>khi nhận [BatDau]</code> ➡️ <code>liên tục</code> ➡️ <code>phát âm thanh [NhacNen] đến hết</code>.</li>
+              <li>Khi chạm vật tốt: <code>bắt đầu âm thanh [Collect]</code>. Ở Sân khấu, khi nhận <code>Thua</code>: <code>dừng lại [các đoạn lệnh khác của nhân vật]</code> ➡️ <code>ngừng mọi âm thanh</code> ➡️ <code>phát âm thanh [Lose] đến hết</code> ➡️ <code>dừng lại [tất cả]</code>.</li>
               <li><strong>Gỡ lỗi:</strong> Điểm có tăng quá nhanh không? Thua có dừng hẳn không? Các sprite có ẩn / hiện đúng lúc không?</li>
             </ol>
           </div>
@@ -861,18 +849,7 @@
       <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
       <h2>Thử Tài Kỹ Sư Nút Bắt Đầu &amp; Âm Thanh! 🧠</h2>
       <div class="slide-body">
-        <div class="quiz-arena">
-          <div class="quiz-header">
-            <span id="quizProgressText">Câu hỏi 1 / 5</span>
-            <span id="quizScoreText" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span>
-          </div>
-          <div class="quiz-question-box" id="quizQuestion">1. Đang tải câu hỏi...</div>
-          <div class="quiz-options" id="quizOptions"></div>
-          <div class="quiz-explain" id="quizExplain"></div>
-          <div class="quiz-nav-row">
-            <button class="btn-quiz-next" id="btnQuizNext">Câu tiếp theo ➡️</button>
-          </div>
-        </div>
+        <div class="quiz-arena" data-quiz="main"></div>
       </div>
     </div>
   </section>
@@ -886,7 +863,7 @@
         <div class="cols-60-40" style="margin-top:0;">
           <div>
             <p class="section-label" style="margin-top:0;">Bấm vào từng mục khi em đã kiểm tra xong</p>
-            <ul class="checklist interactive" id="finalChecklist">
+            <ul class="checklist interactive" id="finalChecklist" data-checklist data-done="🎉 Tuyệt vời! Game của em đã sẵn sàng!">
               <li><span class="check-icon">✓</span> Bấm cờ xanh: chỉ thấy nút Bắt đầu, game chưa chạy</li>
               <li><span class="check-icon">✓</span> Bấm nút Bắt đầu: nút biến mất, nhạc nền vang lên</li>
               <li><span class="check-icon">✓</span> Nhặt vật tốt: có tiếng ting và Điểm tăng đúng 1</li>
@@ -897,8 +874,8 @@
             </ul>
           </div>
           <div>
-            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
-            <div class="check-status" id="checkStatus">0 / 7 mục hoàn thành</div>
+            <div class="check-progress"><div class="check-progress-fill" data-check-fill="finalChecklist"></div></div>
+            <div class="check-status" data-check-status="finalChecklist">0 / 7 mục hoàn thành</div>
             <div class="tip" style="margin-top:12px;">
               <span class="tip-icon">🧪</span>
               <div>Buổi sau lớp mình thành <strong>Phòng Thử Nghiệm Game</strong>: bạn bè sẽ chơi game của em và bắt lỗi. Hôm nay em tự bắt lỗi trước nhé!</div>
@@ -958,7 +935,7 @@
             <h3>🩺 Trọng điểm gỡ lỗi (Debugging)</h3>
             <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
               <li>Tên tin ở <code>phát tin</code> và <code>khi nhận</code> viết khác nhau (BatDau / Batdau) nên sprite không chạy.</li>
-              <li>Phát tin trong <code>liên tục</code> mà quên <code>dừng lại [tập lệnh này]</code> khiến tiếng thua lặp lại.</li>
+              <li>Phát tin trong <code>liên tục</code> mà quên <code>dừng lại [kịch bản này]</code> khiến tiếng thua lặp lại.</li>
               <li>Quên đổi <code>khi bấm vào 🏳️</code> thành <code>khi nhận [BatDau]</code> nên game tự chạy khi chưa bấm nút.</li>
             </ul>
           </div>
@@ -983,7 +960,6 @@
       </div>
     </div>
   </section>
-
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
@@ -994,55 +970,96 @@
 <p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
+<script type="application/json" id="deckData">{"file":"tuan-16-buoi-31.html","title":"Tuần 16 — Buổi 31: Nút Bắt đầu, Âm thanh &amp; Bác sĩ Debug","week":16,"session":31,"type":"hoc","arenas":{"main":{"items":[{"emoji":"▶️","text":"Sprite NutBatDau có kịch bản: Khi bấm vào nhân vật này → phát tin [BatDau] → ẩn.","sub":"Cách làm nút Bắt đầu này đúng hay sai?","answer":true,"explain":"Bấm nút thì phát tin cho cả game biết, rồi nút tự ẩn đi cho gọn màn hình."},{"emoji":"⭐","text":"Sprite Sao vẫn dùng \"khi bấm vào 🏳️\" để tạo bản sao rơi, dù em đã làm nút Bắt đầu.","sub":"Game có chờ người chơi bấm nút không?","answer":false,"explain":"Phải đổi thành \"khi nhận [BatDau]\", nếu không sao vẫn rơi khi chưa bấm nút."},{"emoji":"✏️","text":"Khối phát tin viết [BatDau] còn khối khi nhận viết [Batdau] — vẫn chạy bình thường.","sub":"Hai tên tin khác nhau 1 chữ, có sao không?","answer":false,"explain":"Tên tin phải giống hệt nhau từng chữ, sai 1 chữ hoa/thường là sprite không nhận được tin."},{"emoji":"🎵","text":"Nhạc nền đặt trong Sân khấu: khi nhận [BatDau] → liên tục → phát âm thanh [NhacNen] đến hết.","sub":"Cách bật nhạc nền này có hợp lý không?","answer":true,"explain":"Nhạc phát xong thì lặp lại, nên nhạc chạy suốt lúc em chơi."},{"emoji":"🔔","text":"Khi nhặt đồ, em dùng \"phát âm thanh [Collect] đến hết\" ngay trong kịch bản của vật.","sub":"Điểm có được cộng ngay không?","answer":false,"explain":"Khối này bắt kịch bản đứng chờ. Tiếng ngắn nên dùng \"bắt đầu âm thanh\"."},{"emoji":"👻","text":"Chữ Game Over phải có lệnh \"ẩn\" ngay khi bấm cờ xanh, chỉ hiện khi nhận tin [Thua].","sub":"Thiết kế này đúng hay sai?","answer":true,"explain":"Nếu không ẩn từ đầu, chữ Game Over sẽ lù lù xuất hiện ngay khi vừa mở game."},{"emoji":"🔁","text":"Trong vòng lặp \"liên tục\", sau \"phát tin [Thua]\" em không cần thêm \"dừng lại [kịch bản này]\".","sub":"Tiếng thua sẽ kêu mấy lần?","answer":false,"explain":"Vòng lặp sẽ phát tin liên tục mỗi khung hình nên tiếng thua kêu rè rè. Phải dừng kịch bản lại!"}]}},"quizzes":{"main":{"name":"Buổi 31","questions":[{"q":"Sprite NutBatDau cần dùng khối nào để báo cho cả game biết \"trò chơi bắt đầu\"?","opts":["đi tới điểm x: 0 y: 0","phát tin [BatDau]","đợi 1 giây","dừng lại [tất cả]"],"ans":1,"explain":"\"phát tin [BatDau]\" giống chiếc loa báo cho mọi sprite cùng biết để bắt đầu làm việc."},{"q":"Sprite Sao muốn chỉ bắt đầu rơi SAU KHI người chơi bấm nút Bắt đầu thì mở kịch bản bằng khối nào?","opts":["khi bấm vào 🏳️","khi bấm phím [phím trắng]","khi nhận [BatDau]","khi tôi bắt đầu là một bản sao"],"ans":2,"explain":"\"khi nhận [BatDau]\" chỉ chạy khi có tin BatDau được phát ra."},{"q":"Vì sao tiếng ting khi nhặt đồ nên dùng \"bắt đầu âm thanh\" thay vì \"phát âm thanh ... đến hết\"?","opts":["Để kịch bản làm tiếp việc khác ngay, không đứng chờ tiếng ting","Để tiếng ting to hơn","Vì hai khối này giống hệt nhau","Để đổi màu nhân vật"],"ans":0,"explain":"\"cho đến hết\" bắt kịch bản đứng chờ. \"bắt đầu âm thanh\" vừa phát vừa làm tiếp việc khác nên game mượt hơn."},{"q":"Vì sao sau \"phát tin [Thua]\" trong vòng lặp \"liên tục\" cần thêm \"dừng lại [kịch bản này]\"?","opts":["Để nhân vật chính biến mất","Để đổi nhạc nền","Để tăng điểm thêm 1","Để tin Thua chỉ phát 1 lần, tiếng thua không kêu lặp lại"],"ans":3,"explain":"Không dừng thì vòng lặp phát tin Thua liên tục mỗi khung hình khiến tiếng thua kêu rè rè."},{"q":"Vừa bấm cờ xanh đã thấy chữ Game Over hiện lên. Cách sửa nào đúng?","opts":["Xóa sprite GameOver","Thêm khối \"ẩn\" cho GameOver ngay sau \"khi bấm vào 🏳️\"","Tăng âm lượng lên","Đổi tên tin Thua thành Thang"],"ans":1,"explain":"Màn hình kết thúc phải ẩn từ đầu và chỉ hiện khi nhận tin Thua hoặc Thang."}],"titles":{"high":"KỸ SƯ NÚT BẮT ĐẦU & ÂM THANH!","mid":"THỢ SỬA GAME CHĂM CHỈ!","low":"NHÀ THÁM HIỂM DŨNG CẢM!"},"trophy":"🏆🎮","finale":"Em đã nắm được Phát tin, âm thanh và màn hình Thắng / Thua. Game của em sẵn sàng cho buổi Playtest rồi!"}},"slots":{"ui":{"title":"🎲 Bí ý tưởng giao diện? Quay thử!","button":"🎰 QUAY GIAO DIỆN MỚI!","labels":["Nút Bắt đầu","Màn Thắng","Màn Thua"],"reels":[["▶️ Nút Play xanh","🚀 Nút Cất cánh","🍭 Nút Kẹo ngọt","⚔️ Nút Vào trận","🪄 Nút Phép thuật"],["🏆 Cúp vàng","🎆 Pháo hoa","🌟 Ngôi sao khổng lồ","🎉 Mưa confetti","👑 Vương miện"],["💥 Game Over đỏ","😴 Nhân vật ngủ gục","🤖 Rô-bốt hết pin","👻 Bóng ma cười","🌧️ Cơn mưa buồn"]],"banner":"<strong>Nút Bắt đầu:<\/strong> {0}.<br><strong>Khi Thắng:<\/strong> {1}.<br><strong>Khi Thua:<\/strong> {2}."}},"brandSub":"· Tuần 16 · Buổi 31"}</script>
 <script>
-  const slides = document.querySelectorAll('.slide');
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
-  let current = 0, hasNavigated = false;
   const progressBar = document.getElementById('progressBar');
   const counter = document.getElementById('counter');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
 
-  function buildDots() {
-    document.getElementById('dots').innerHTML = Array.from({ length: total }, (_, i) =>
-      `<button class="dot${i === 0 ? ' active' : ''}" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`
-    ).join('');
-  }
-  function updateDots() {
-    document.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
-  }
-  function goTo(index) {
-    if (index < 0 || index >= total || index === current) return;
-    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
-    current = index;
+  function render() {
     slides.forEach((s, i) => {
       s.classList.remove('active', 'prev', 'next');
-      s.setAttribute('aria-hidden', i !== current);
-      if (i === current) s.classList.add('active');
-      else if (i < current) s.classList.add('prev');
-      else s.classList.add('next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
     });
-    const pct = ((current + 1) / total) * 100;
-    progressBar.style.width = pct + '%';
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
     progressBar.setAttribute('aria-valuenow', current + 1);
     counter.textContent = (current + 1) + ' / ' + total;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
-    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : '· Tuần 16 Buổi 31';
-    updateDots();
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
   }
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
+
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
   btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
   btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
   document.addEventListener('click', e => {
-    const dot = e.target.closest('.dot');
-    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); return; }
-    if (e.target.closest('button, code, .global-topbar, .nav, .quiz-arena, .arena-wrap, .anim-lab, .game-lab, .story-gen, .clinic-card, .k-card, .award-grid, .checklist.interactive')) return;
-    const x = e.clientX;
-    if (x < window.innerWidth * 0.2) prev();
-    else if (x > window.innerWidth * 0.8) next();
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
@@ -1052,415 +1069,458 @@
     else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
-  function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
   function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
   function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
-  function onFullscreenChange() { document.body.classList.toggle('is-fullscreen', isFullscreen()); }
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
   document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
   document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
+
   let touchStartX = 0;
   document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  document.addEventListener('touchend', e => { const diff = e.changedTouches[0].screenX - touchStartX; if (Math.abs(diff) > 50) goTo(current + (diff < 0 ? 1 : -1)); }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
+  }, { passive: true });
 
-  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
-  function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
-  function bumpEl(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
 
-  /* KHỞI ĐỘNG — GAME LAB */
-  const GAME_BASE_APPEAL = 10;
-  const GAME_FEATURE_APPEAL = 30;
-  const GAME_FEEDBACKS = [
-    'Game A đang "trần trụi": không nút, không nhạc, không tiếng. Bật thử từng công tắc nhé!',
-    'Có thêm 1 lớp áo rồi! Game bắt đầu thú vị hơn một chút.',
-    'Hai lớp áo — trông ra dáng một trò chơi thật sự rồi đấy!',
-    '🎉 Đủ 3 lớp áo! Đây chính là Game B — cuốn hút hết cỡ. Hôm nay em làm được y hệt!'
-  ];
-  const gameStage = document.getElementById('gameStage');
-  const gsPlay = document.getElementById('gsPlay');
-  const meterFill = document.getElementById('meterFill');
-  const meterValue = document.getElementById('meterValue');
-  const gameFeedback = document.getElementById('gameFeedback');
-  const gameFeatures = { play: false, music: false, ting: false };
-  let gameStarted = false;
-  function renderGameLab() {
-    const count = Object.values(gameFeatures).filter(Boolean).length;
-    const appeal = GAME_BASE_APPEAL + count * GAME_FEATURE_APPEAL;
-    gameStage.classList.toggle('wait-play', gameFeatures.play && !gameStarted);
-    gameStage.classList.toggle('running', !gameFeatures.play || gameStarted);
-    gameStage.classList.toggle('has-music', gameFeatures.music);
-    gameStage.classList.toggle('has-ting', gameFeatures.ting);
-    meterFill.style.width = appeal + '%';
-    meterValue.textContent = appeal + '%';
-    gameFeedback.textContent = GAME_FEEDBACKS[count];
-    document.querySelectorAll('.sw').forEach(sw => sw.classList.toggle('on', gameFeatures[sw.dataset.feature]));
-  }
-  document.querySelectorAll('.sw').forEach(sw => {
-    sw.addEventListener('click', e => {
-      e.stopPropagation();
-      const key = sw.dataset.feature;
-      gameFeatures[key] = !gameFeatures[key];
-      if (key === 'play') gameStarted = false;
-      renderGameLab();
-    });
-  });
-  gsPlay.addEventListener('click', e => { e.stopPropagation(); gameStarted = true; renderGameLab(); });
-  renderGameLab();
-
-  /* KIẾN THỨC — THẺ BẤM ĐỂ XEM KHỐI LỆNH */
-  document.querySelectorAll('.btn-reveal').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
       const isOpen = btn.closest('.k-card').classList.toggle('open');
-      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : '👀 Xem khối lệnh';
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
     });
   });
+})();
 
-  /* PHÒNG THÍ NGHIỆM PHÁT TIN */
-  const BC_STAGGER_MS = 350;
-  const BC_AWAKE_TEXT = ['🏃 nhận tin → chạy!', '⭐ nhận tin → rơi!', '🎵 nhận tin → bật nhạc!'];
-  const bcWave = document.getElementById('bcWave');
-  const bcNodes = [0, 1, 2].map(i => document.getElementById('bcNode' + i));
-  const bcFeedback = document.getElementById('bcFeedback');
-  let bcRunId = 0;
-  function resetBc() {
-    bcRunId++;
-    bcWave.classList.remove('show');
-    bcNodes.forEach(node => {
-      node.classList.remove('awake', 'deaf');
-      node.querySelector('.bc-status').textContent = '😴 đang chờ';
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
+  });
+})();
+
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
+    }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
     });
-    bcFeedback.textContent = 'Bấm thử 2 nút đầu để so sánh: tên tin đúng và tên tin gõ sai chữ hoa!';
-  }
-  async function runBroadcast(isCorrect) {
-    resetBc();
-    const runId = bcRunId;
-    bcWave.textContent = isCorrect ? '📢 phát tin BatDau' : '📢 phát tin Batdau';
-    bcWave.classList.add('show');
-    for (let i = 0; i < bcNodes.length; i++) {
-      await sleep(BC_STAGGER_MS);
-      if (runId !== bcRunId) return;
-      const node = bcNodes[i];
-      node.classList.add(isCorrect ? 'awake' : 'deaf');
-      node.querySelector('.bc-status').textContent = isCorrect ? BC_AWAKE_TEXT[i] : '🙉 không nghe thấy';
-    }
-    bcFeedback.innerHTML = isCorrect
-      ? '<span style="color:#15803d;">🎉 Cả 3 sprite nhận được tin <code>BatDau</code> và bắt đầu làm việc!</span>'
-      : '<span style="color:#dc2626;">⚠️ Khối <code>khi nhận [BatDau]</code> không khớp <code>Batdau</code> — không sprite nào nhận được tin. Tên tin phải giống hệt nhau!</span>';
-  }
-  document.getElementById('btnBcOk').addEventListener('click', e => { e.stopPropagation(); runBroadcast(true); });
-  document.getElementById('btnBcBad').addEventListener('click', e => { e.stopPropagation(); runBroadcast(false); });
-  document.getElementById('btnBcReset').addEventListener('click', e => { e.stopPropagation(); resetBc(); });
+    load();
+  });
+})();
 
-  /* PHÒNG THÍ NGHIỆM ÂM THANH */
-  const SND_STEP_MS = 280;
-  const SND_TING_MS = 1300;
-  const SND_APPLE_Y = [4, 28, 52, 76];
-  const sndApple = document.getElementById('sndApple');
-  const sndScore = document.getElementById('sndScore');
-  const sndBadge = document.getElementById('sndBadge');
-  const sndNote = document.getElementById('sndNote');
-  const sndFeedback = document.getElementById('sndFeedback');
-  const sndButtons = [document.getElementById('btnSndStart'), document.getElementById('btnSndWait')];
-  let sndScoreValue = 0;
-  async function runSound(waitUntilDone) {
-    sndButtons.forEach(b => { b.disabled = true; });
-    sndApple.classList.remove('gone', 'frozen');
-    sndBadge.classList.remove('show');
-    sndApple.style.top = SND_APPLE_Y[0] + 'px';
-    sndNote.textContent = 'Sao đang rơi xuống nhân vật…';
-    sndFeedback.textContent = 'Đang chạy kịch bản…';
-    for (const y of SND_APPLE_Y) {
-      await sleep(SND_STEP_MS);
-      sndApple.style.top = y + 'px';
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
     }
-    sndBadge.classList.add('show');
-    if (waitUntilDone) {
-      sndApple.classList.add('frozen');
-      sndNote.textContent = '⏳ Kịch bản đứng chờ tiếng ting phát xong…';
-      await sleep(SND_TING_MS);
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
     }
-    sndApple.classList.add('gone');
-    sndScoreValue++;
-    sndScore.textContent = `⭐ Điểm: ${sndScoreValue}`;
-    bumpEl(sndScore);
-    sndNote.textContent = waitUntilDone ? 'Điểm cộng CHẬM vì phải đợi tiếng ting.' : 'Điểm cộng NGAY — tiếng ting vang lên song song.';
-    sndFeedback.innerHTML = waitUntilDone
-      ? '<span style="color:#b45309;">🐢 "phát âm thanh … đến hết" bắt kịch bản đứng chờ. Dùng cho nhạc nền hoặc tiếng thua thôi!</span>'
-      : '<span style="color:#15803d;">🎉 "bắt đầu âm thanh" vừa phát tiếng vừa làm tiếp việc khác — hợp với tiếng ting ngắn!</span>';
-    await sleep(600);
-    sndBadge.classList.remove('show');
-    sndButtons.forEach(b => { b.disabled = false; });
-  }
-  document.getElementById('btnSndStart').addEventListener('click', e => { e.stopPropagation(); runSound(false); });
-  document.getElementById('btnSndWait').addEventListener('click', e => { e.stopPropagation(); runSound(true); });
-
-  /* PHÒNG THÍ NGHIỆM THẮNG / THUA */
-  const END_WIN_SCORE = 10;
-  const END_START_LIVES = 3;
-  const END_BUG_TICK_MS = 70;
-  const END_BUG_REPEATS = 25;
-  const endScoreEl = document.getElementById('endScore');
-  const endLivesEl = document.getElementById('endLives');
-  const endIdle = document.getElementById('endIdle');
-  const endScreen = document.getElementById('endScreen');
-  const endLog = document.getElementById('endLog');
-  const endFeedback = document.getElementById('endFeedback');
-  const btnEndBug = document.getElementById('btnEndBug');
-  const endActionBtns = ['btnEndAdd1', 'btnEndAdd5', 'btnEndHit'].map(id => document.getElementById(id));
-  let endScore = 0, endLives = END_START_LIVES, endOver = false, endBug = false, endTicker = null;
-  function renderEndStats() {
-    endScoreEl.textContent = endScore;
-    endLivesEl.textContent = endLives;
-  }
-  function setEndButtons(disabled) {
-    endActionBtns.forEach(b => { b.disabled = disabled; });
-    btnEndBug.disabled = disabled;
-  }
-  function finishEnd(kind) {
-    endOver = true;
-    setEndButtons(true);
-    endIdle.style.display = 'none';
-    endScreen.className = `end-screen show ${kind}`;
-    if (kind === 'win') {
-      endScreen.textContent = '🏆 Chúc mừng! Em đã thắng!';
-      endLog.textContent = '📢 phát tin Thang (1 lần) → ChucMung hiện → dừng lại [tất cả].';
-      endFeedback.innerHTML = '<span style="color:#15803d;">🎉 Tin <code>Thang</code> chỉ phát 1 lần, game dừng hẳn.</span>';
-      return;
-    }
-    endScreen.textContent = '💥 GAME OVER';
-    if (!endBug) {
-      endLog.textContent = '📢 phát tin Thua (1 lần) → GameOver hiện → tiếng thua 1 lần → dừng lại [tất cả].';
-      endFeedback.innerHTML = '<span style="color:#15803d;">🎉 Có <code>dừng lại [tập lệnh này]</code> nên tin Thua chỉ phát đúng 1 lần.</span>';
-      return;
-    }
-    let sent = 0;
-    endScreen.classList.add('shake');
-    endTicker = setInterval(() => {
-      sent++;
-      endLog.textContent = `📢 phát tin Thua… lần thứ ${sent}! (tiếng thua kêu rè rè 🔁)`;
-      if (sent >= END_BUG_REPEATS) {
-        clearInterval(endTicker);
-        endTicker = null;
-        endFeedback.innerHTML = '<span style="color:#dc2626;">🐞 Vòng lặp <code>liên tục</code> phát tin Thua mỗi khung hình! Phải thêm <code>dừng lại [tập lệnh này]</code>.</span>';
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+      });
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
+      } else {
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
       }
-    }, END_BUG_TICK_MS);
-  }
-  function endAddScore(amount) {
-    if (endOver) return;
-    endScore = Math.min(END_WIN_SCORE, endScore + amount);
-    renderEndStats(); bumpEl(endScoreEl);
-    endLog.textContent = '📮 Nhặt sao — chưa có tin nhắn nào.';
-    if (endScore >= END_WIN_SCORE) finishEnd('win');
-  }
-  function endHit() {
-    if (endOver) return;
-    endLives--;
-    renderEndStats(); bumpEl(endLivesEl);
-    endLog.textContent = '📮 Chạm thiên thạch — chưa có tin nhắn nào.';
-    if (endLives <= 0) finishEnd('lose');
-  }
-  function resetEnd() {
-    if (endTicker) { clearInterval(endTicker); endTicker = null; }
-    endScore = 0; endLives = END_START_LIVES; endOver = false; endBug = false;
-    btnEndBug.classList.remove('on');
-    setEndButtons(false);
-    renderEndStats();
-    endIdle.style.display = '';
-    endScreen.className = 'end-screen';
-    endLog.textContent = '📮 Chưa có tin nhắn nào được phát.';
-    endFeedback.textContent = 'Thử thắng, thử thua. Rồi bật 🐞 và thua thêm lần nữa để xem điều gì xảy ra!';
-  }
-  document.getElementById('btnEndAdd1').addEventListener('click', e => { e.stopPropagation(); endAddScore(1); });
-  document.getElementById('btnEndAdd5').addEventListener('click', e => { e.stopPropagation(); endAddScore(5); });
-  document.getElementById('btnEndHit').addEventListener('click', e => { e.stopPropagation(); endHit(); });
-  btnEndBug.addEventListener('click', e => { e.stopPropagation(); endBug = !endBug; btnEndBug.classList.toggle('on', endBug); });
-  document.getElementById('btnEndReset').addEventListener('click', e => { e.stopPropagation(); resetEnd(); });
-  renderEndStats();
-
-  /* BÁC SĨ SCRATCH */
-  document.querySelectorAll('.btn-cure').forEach(btn => {
-    btn.addEventListener('click', e => { e.stopPropagation(); btn.closest('.clinic-card').classList.add('cured'); });
-  });
-
-  /* ARENA — ĐÚNG HAY SAI? */
-  const arenaScenarios = [
-    { emoji: '▶️', text: 'Sprite NutBatDau có kịch bản: khi bấm vào sprite này → phát tin [BatDau] → ẩn.', sub: 'Cách làm nút Bắt đầu này đúng hay sai?', answer: true, explain: 'Bấm nút thì phát tin cho cả game biết, rồi nút tự ẩn đi cho gọn màn hình.' },
-    { emoji: '⭐', text: 'Sprite Sao vẫn dùng "khi bấm vào 🏳️" để tạo bản sao rơi, dù em đã làm nút Bắt đầu.', sub: 'Game có chờ người chơi bấm nút không?', answer: false, explain: 'Phải đổi thành "khi nhận [BatDau]", nếu không sao vẫn rơi khi chưa bấm nút.' },
-    { emoji: '✏️', text: 'Khối phát tin viết [BatDau] còn khối khi nhận viết [Batdau] — vẫn chạy bình thường.', sub: 'Hai tên tin khác nhau 1 chữ, có sao không?', answer: false, explain: 'Tên tin phải giống hệt nhau từng chữ, sai 1 chữ hoa/thường là sprite không nhận được tin.' },
-    { emoji: '🎵', text: 'Nhạc nền đặt trong Sân khấu: khi nhận [BatDau] → liên tục → phát âm thanh [NhacNen] cho đến hết.', sub: 'Cách bật nhạc nền này có hợp lý không?', answer: true, explain: 'Nhạc phát xong thì lặp lại, nên nhạc chạy suốt lúc em chơi.' },
-    { emoji: '🔔', text: 'Khi nhặt đồ, em dùng "phát âm thanh [Collect] cho đến hết" ngay trong kịch bản của vật.', sub: 'Điểm có được cộng ngay không?', answer: false, explain: 'Khối này bắt kịch bản đứng chờ. Tiếng ngắn nên dùng "bắt đầu âm thanh".' },
-    { emoji: '👻', text: 'Chữ Game Over phải có lệnh "ẩn" ngay khi bấm cờ xanh, chỉ hiện khi nhận tin [Thua].', sub: 'Thiết kế này đúng hay sai?', answer: true, explain: 'Nếu không ẩn từ đầu, chữ Game Over sẽ lù lù xuất hiện ngay khi vừa mở game.' },
-    { emoji: '🔁', text: 'Trong vòng lặp "liên tục", sau "phát tin [Thua]" em không cần thêm "dừng lại [tập lệnh này]".', sub: 'Tiếng thua sẽ kêu mấy lần?', answer: false, explain: 'Vòng lặp sẽ phát tin liên tục mỗi khung hình nên tiếng thua kêu rè rè. Phải dừng tập lệnh lại!' }
-  ];
-  let arenaIdx = 0, arenaStreak = 0, arenaAnswered = false;
-  const arenaScenarioEl = document.getElementById('arenaScenario');
-  const arenaEmojiEl = document.getElementById('arenaEmoji');
-  const arenaTextEl = document.getElementById('arenaText');
-  const arenaSubEl = document.getElementById('arenaSub');
-  const arenaFeedbackEl = document.getElementById('arenaFeedback');
-  const arenaStreakEl = document.getElementById('arenaStreak');
-  const btnArenaTrue = document.getElementById('btnArenaTrue');
-  const btnArenaFalse = document.getElementById('btnArenaFalse');
-  const btnArenaNext = document.getElementById('btnArenaNext');
-  function loadArenaScenario() {
-    arenaAnswered = false;
-    btnArenaTrue.disabled = false; btnArenaFalse.disabled = false;
-    btnArenaTrue.classList.remove('correct-glow', 'wrong-glow');
-    btnArenaFalse.classList.remove('correct-glow', 'wrong-glow');
-    arenaScenarioEl.classList.remove('right', 'wrongc');
-    const s = arenaScenarios[arenaIdx];
-    arenaEmojiEl.textContent = s.emoji;
-    arenaTextEl.textContent = `Câu ${arenaIdx + 1}/${arenaScenarios.length}: ${s.text}`;
-    arenaSubEl.textContent = s.sub;
-    arenaFeedbackEl.textContent = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
-    btnArenaNext.style.display = 'none';
-    arenaScenarioEl.classList.add('pop'); setTimeout(() => arenaScenarioEl.classList.remove('pop'), 300);
-  }
-  function handleArena(chosen) {
-    if (arenaAnswered) return;
-    arenaAnswered = true;
-    const s = arenaScenarios[arenaIdx];
-    const correct = chosen === s.answer;
-    const chosenBtn = chosen ? btnArenaTrue : btnArenaFalse;
-    btnArenaTrue.disabled = true; btnArenaFalse.disabled = true;
-    if (correct) {
-      arenaStreak++;
-      chosenBtn.classList.add('correct-glow');
-      arenaScenarioEl.classList.add('right');
-      arenaFeedbackEl.innerHTML = `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`;
-    } else {
-      arenaStreak = 0;
-      chosenBtn.classList.add('wrong-glow');
-      arenaScenarioEl.classList.add('wrongc');
-      arenaFeedbackEl.innerHTML = `<span style="color:#dc2626;">💡 Chưa đúng, đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}! ${s.explain}</span>`;
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
     }
-    arenaStreakEl.textContent = `🔥 Chuỗi đúng: ${arenaStreak}`;
-    bumpEl(arenaStreakEl);
-    btnArenaNext.textContent = arenaIdx < arenaScenarios.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
-    btnArenaNext.style.display = 'block';
-  }
-  btnArenaTrue.addEventListener('click', e => { e.stopPropagation(); handleArena(true); });
-  btnArenaFalse.addEventListener('click', e => { e.stopPropagation(); handleArena(false); });
-  btnArenaNext.addEventListener('click', e => {
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
+  });
+})();
+
+/* story-gen.js — Máy gợi ý (Slot Machine) 3 guồng. Markup: <div class="story-gen" data-slot="KEY"></div>
+   Dữ liệu deck.json: "slots": { "KEY": { "title": "🎲 ...", "button": "🎰 QUAY!", "labels": [3 nhãn],
+     "reels": [[...],[...],[...]], "banner": "html có {0} {1} {2}" } } */
+(() => {
+  const SPIN_MS = 900, STAGGER_MS = 350, TICK_MS = 80;
+  const fill = (tpl, vals) => tpl.replace(/\{(\d)\}/g, (_, i) => vals[i]);
+  document.querySelectorAll('[data-slot]').forEach(root => {
+    const cfg = Deck.data.slots?.[root.dataset.slot];
+    if (!cfg) throw new Error('story-gen: thiếu dữ liệu deck.json slots.' + root.dataset.slot);
+    root.classList.add('story-gen');
+    const first = cfg.reels.map(r => r[0]);
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="anim-lab-title" style="color:#9a3412;">${cfg.title}</div>
+      <div class="story-reels">${cfg.labels.map((label, i) =>
+        `<div class="story-reel"><span class="story-reel-label">${label}</span><span class="story-reel-val">${first[i]}</span></div>`).join('')}</div>
+      <button class="btn-spin">${cfg.button || '🎰 QUAY Ý TƯỞNG MỚI!'}</button>
+      <div class="story-banner">${fill(cfg.banner, first)}</div>`);
+    const reels = Array.from(root.querySelectorAll('.story-reel'));
+    const btn = root.querySelector('.btn-spin'), banner = root.querySelector('.story-banner');
+    function spin(i, stopAfter) {
+      const el = reels[i], val = el.querySelector('.story-reel-val');
+      el.classList.remove('landed'); el.classList.add('spinning');
+      const ticker = setInterval(() => { val.textContent = pickRandom(cfg.reels[i]); }, TICK_MS);
+      return new Promise(resolve => setTimeout(() => {
+        clearInterval(ticker);
+        const finalVal = pickRandom(cfg.reels[i]);
+        val.textContent = finalVal;
+        el.classList.remove('spinning'); el.classList.add('landed');
+        resolve(finalVal);
+      }, stopAfter));
+    }
+    onClick(btn, async () => {
+      btn.disabled = true;
+      const vals = await Promise.all(reels.map((_, i) => spin(i, SPIN_MS + i * STAGGER_MS)));
+      banner.innerHTML = fill(cfg.banner, vals);
+      btn.disabled = false;
+    });
+  });
+})();
+
+/* checklist.js — <ul class="checklist interactive" id="X" data-checklist data-done="câu chúc">;
+   thanh tiến độ tùy chọn: [data-check-fill="X"], dòng trạng thái: [data-check-status="X"]. */
+(() => {
+  document.querySelectorAll('.checklist.interactive[data-checklist]').forEach(list => {
+    const items = Array.from(list.querySelectorAll('li'));
+    const fill = list.id ? document.querySelector(`[data-check-fill="${list.id}"]`) : null;
+    const status = list.id ? document.querySelector(`[data-check-status="${list.id}"]`) : null;
+    const doneText = list.dataset.done || '🎉 Tuyệt vời! Em đã hoàn thành tất cả!';
+    function render() {
+      const done = items.filter(li => li.classList.contains('checked')).length;
+      if (fill) fill.style.width = (done / items.length) * 100 + '%';
+      if (status) status.textContent = done === items.length ? doneText : `${done} / ${items.length} mục hoàn thành`;
+    }
+    items.forEach(li => onClick(li, () => { li.classList.toggle('checked'); render(); }));
+    render();
+  });
+})();
+
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
+/* deck.js */
+(() => {
+/* KHỞI ĐỘNG — GAME LAB */
+const GAME_BASE_APPEAL = 10;
+const GAME_FEATURE_APPEAL = 30;
+const GAME_FEEDBACKS = [
+  'Game A đang "trần trụi": không nút, không nhạc, không tiếng. Bật thử từng công tắc nhé!',
+  'Có thêm 1 lớp áo rồi! Game bắt đầu thú vị hơn một chút.',
+  'Hai lớp áo — trông ra dáng một trò chơi thật sự rồi đấy!',
+  '🎉 Đủ 3 lớp áo! Đây chính là Game B — cuốn hút hết cỡ. Hôm nay em làm được y hệt!'
+];
+const gameStage = document.getElementById('gameStage');
+const gsPlay = document.getElementById('gsPlay');
+const meterFill = document.getElementById('meterFill');
+const meterValue = document.getElementById('meterValue');
+const gameFeedback = document.getElementById('gameFeedback');
+const gameFeatures = { play: false, music: false, ting: false };
+let gameStarted = false;
+function renderGameLab() {
+  const count = Object.values(gameFeatures).filter(Boolean).length;
+  const appeal = GAME_BASE_APPEAL + count * GAME_FEATURE_APPEAL;
+  gameStage.classList.toggle('wait-play', gameFeatures.play && !gameStarted);
+  gameStage.classList.toggle('running', !gameFeatures.play || gameStarted);
+  gameStage.classList.toggle('has-music', gameFeatures.music);
+  gameStage.classList.toggle('has-ting', gameFeatures.ting);
+  meterFill.style.width = appeal + '%';
+  meterValue.textContent = appeal + '%';
+  gameFeedback.textContent = GAME_FEEDBACKS[count];
+  document.querySelectorAll('.sw').forEach(sw => sw.classList.toggle('on', gameFeatures[sw.dataset.feature]));
+}
+document.querySelectorAll('.sw').forEach(sw => {
+  sw.addEventListener('click', e => {
     e.stopPropagation();
-    arenaIdx = (arenaIdx + 1) % arenaScenarios.length;
-    if (arenaIdx === 0) { arenaStreak = 0; arenaStreakEl.textContent = '🔥 Chuỗi đúng: 0'; }
-    loadArenaScenario();
+    const key = sw.dataset.feature;
+    gameFeatures[key] = !gameFeatures[key];
+    if (key === 'play') gameStarted = false;
+    renderGameLab();
   });
-  loadArenaScenario();
-
-  /* MÁY GỢI Ý GIAO DIỆN GAME */
-  const uiReels = [
-    ['▶️ Nút Play xanh', '🚀 Nút Cất cánh', '🍭 Nút Kẹo ngọt', '⚔️ Nút Vào trận', '🪄 Nút Phép thuật'],
-    ['🏆 Cúp vàng', '🎆 Pháo hoa', '🌟 Ngôi sao khổng lồ', '🎉 Mưa confetti', '👑 Vương miện'],
-    ['💥 Game Over đỏ', '😴 Nhân vật ngủ gục', '🤖 Rô-bốt hết pin', '👻 Bóng ma cười', '🌧️ Cơn mưa buồn']
-  ];
-  const UI_SPIN_MS = 900, UI_STAGGER_MS = 350, UI_TICK_MS = 80;
-  const btnUiSpin = document.getElementById('btnUiSpin');
-  const uiBanner = document.getElementById('uiBanner');
-  const uiReelEls = [0, 1, 2].map(i => document.getElementById('uiReel' + i));
-  function spinReel(reelIdx, stopAfterMs) {
-    const el = uiReelEls[reelIdx];
-    const valEl = el.querySelector('.story-reel-val');
-    el.classList.remove('landed');
-    el.classList.add('spinning');
-    const ticker = setInterval(() => { valEl.textContent = pickRandom(uiReels[reelIdx]); }, UI_TICK_MS);
-    return new Promise(resolve => setTimeout(() => {
-      clearInterval(ticker);
-      const finalVal = pickRandom(uiReels[reelIdx]);
-      valEl.textContent = finalVal;
-      el.classList.remove('spinning');
-      el.classList.add('landed');
-      resolve(finalVal);
-    }, stopAfterMs));
-  }
-  btnUiSpin.addEventListener('click', async e => {
-    e.stopPropagation();
-    btnUiSpin.disabled = true;
-    const [start, win, lose] = await Promise.all(uiReelEls.map((_, i) => spinReel(i, UI_SPIN_MS + i * UI_STAGGER_MS)));
-    uiBanner.innerHTML = `<strong>Nút Bắt đầu:</strong> ${start}.<br><strong>Khi Thắng:</strong> ${win}.<br><strong>Khi Thua:</strong> ${lose}.`;
-    btnUiSpin.disabled = false;
+});
+gsPlay.addEventListener('click', e => { e.stopPropagation(); gameStarted = true; renderGameLab(); });
+renderGameLab();
+/* PHÒNG THÍ NGHIỆM PHÁT TIN */
+const BC_STAGGER_MS = 350;
+const BC_AWAKE_TEXT = ['🏃 nhận tin → chạy!', '⭐ nhận tin → rơi!', '🎵 nhận tin → bật nhạc!'];
+const bcWave = document.getElementById('bcWave');
+const bcNodes = [0, 1, 2].map(i => document.getElementById('bcNode' + i));
+const bcFeedback = document.getElementById('bcFeedback');
+let bcRunId = 0;
+function resetBc() {
+  bcRunId++;
+  bcWave.classList.remove('show');
+  bcNodes.forEach(node => {
+    node.classList.remove('awake', 'deaf');
+    node.querySelector('.bc-status').textContent = '😴 đang chờ';
   });
-
-  /* QUIZ */
-  const quizQuestions = [
-    { q: '1. Sprite NutBatDau cần dùng khối nào để báo cho cả game biết "trò chơi bắt đầu"?', opts: ['đi tới điểm x: 0 y: 0', 'phát tin [BatDau]', 'đợi 1 giây', 'dừng lại [tất cả]'], ans: 1, explain: '"phát tin [BatDau]" giống chiếc loa báo cho mọi sprite cùng biết để bắt đầu làm việc.' },
-    { q: '2. Sprite Sao muốn chỉ bắt đầu rơi SAU KHI người chơi bấm nút Bắt đầu thì mở kịch bản bằng khối nào?', opts: ['khi bấm vào 🏳️', 'khi bấm phím [cách]', 'khi nhận [BatDau]', 'khi tôi bắt đầu là một bản sao'], ans: 2, explain: '"khi nhận [BatDau]" chỉ chạy khi có tin BatDau được phát ra.' },
-    { q: '3. Vì sao tiếng ting khi nhặt đồ nên dùng "bắt đầu âm thanh" thay vì "phát âm thanh ... cho đến hết"?', opts: ['Để kịch bản làm tiếp việc khác ngay, không đứng chờ tiếng ting', 'Để tiếng ting to hơn', 'Vì hai khối này giống hệt nhau', 'Để đổi màu nhân vật'], ans: 0, explain: '"cho đến hết" bắt kịch bản đứng chờ. "bắt đầu âm thanh" vừa phát vừa làm tiếp việc khác nên game mượt hơn.' },
-    { q: '4. Vì sao sau "phát tin [Thua]" trong vòng lặp "liên tục" cần thêm "dừng lại [tập lệnh này]"?', opts: ['Để nhân vật chính biến mất', 'Để đổi nhạc nền', 'Để tăng điểm thêm 1', 'Để tin Thua chỉ phát 1 lần, tiếng thua không kêu lặp lại'], ans: 3, explain: 'Không dừng thì vòng lặp phát tin Thua liên tục mỗi khung hình khiến tiếng thua kêu rè rè.' },
-    { q: '5. Vừa bấm cờ xanh đã thấy chữ Game Over hiện lên. Cách sửa nào đúng?', opts: ['Xóa sprite GameOver', 'Thêm khối "ẩn" cho GameOver ngay sau "khi bấm vào 🏳️"', 'Tăng âm lượng lên', 'Đổi tên tin Thua thành Thang'], ans: 1, explain: 'Màn hình kết thúc phải ẩn từ đầu và chỉ hiện khi nhận tin Thua hoặc Thang.' }
-  ];
-  let currentQuizIdx = 0, quizScore = 0, quizAnswered = false;
-  const quizProgressText = document.getElementById('quizProgressText');
-  const quizScoreText = document.getElementById('quizScoreText');
-  const quizQuestion = document.getElementById('quizQuestion');
-  const quizOptions = document.getElementById('quizOptions');
-  const quizExplain = document.getElementById('quizExplain');
-  const btnQuizNext = document.getElementById('btnQuizNext');
-  function renderQuizQuestion() {
-    quizAnswered = false;
-    const qData = quizQuestions[currentQuizIdx];
-    quizProgressText.textContent = `Câu hỏi ${currentQuizIdx + 1} / ${quizQuestions.length}`;
-    quizQuestion.textContent = qData.q;
-    quizExplain.className = 'quiz-explain'; quizExplain.textContent = '';
-    btnQuizNext.className = 'btn-quiz-next';
-    const letters = ['A', 'B', 'C', 'D'];
-    quizOptions.innerHTML = qData.opts.map((opt, i) => `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${letters[i]}</span><span>${opt}</span></button>`).join('');
-    quizOptions.querySelectorAll('.quiz-opt-btn').forEach(btn => { btn.addEventListener('click', e => { e.stopPropagation(); if (quizAnswered) return; handleQuizSelect(Number(btn.dataset.opt)); }); });
+  bcFeedback.textContent = 'Bấm thử 2 nút đầu để so sánh: tên tin đúng và tên tin gõ sai chữ hoa!';
+}
+async function runBroadcast(isCorrect) {
+  resetBc();
+  const runId = bcRunId;
+  bcWave.textContent = isCorrect ? '📢 phát tin BatDau' : '📢 phát tin Batdau';
+  bcWave.classList.add('show');
+  for (let i = 0; i < bcNodes.length; i++) {
+    await sleep(BC_STAGGER_MS);
+    if (runId !== bcRunId) return;
+    const node = bcNodes[i];
+    node.classList.add(isCorrect ? 'awake' : 'deaf');
+    node.querySelector('.bc-status').textContent = isCorrect ? BC_AWAKE_TEXT[i] : '🙉 không nghe thấy';
   }
-  function handleQuizSelect(selectedIdx) {
-    quizAnswered = true;
-    const qData = quizQuestions[currentQuizIdx];
-    const isCorrect = selectedIdx === qData.ans;
-    quizOptions.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => { btn.disabled = true; if (i === qData.ans) btn.classList.add('correct'); else if (i === selectedIdx) btn.classList.add('wrong'); });
-    if (isCorrect) { quizScore += 20; quizScoreText.textContent = `⭐ Điểm: ${quizScore}`; quizExplain.innerHTML = `🎉 <strong>Chính xác!</strong> ${qData.explain}`; }
-    else { quizExplain.innerHTML = `💡 <strong>Chưa chính xác!</strong> ${qData.explain}`; }
-    quizExplain.classList.add('show');
-    btnQuizNext.textContent = currentQuizIdx < quizQuestions.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
-    btnQuizNext.classList.add('show');
+  bcFeedback.innerHTML = isCorrect
+    ? '<span style="color:#15803d;">🎉 Cả 3 sprite nhận được tin <code>BatDau</code> và bắt đầu làm việc!</span>'
+    : '<span style="color:#dc2626;">⚠️ Khối <code>khi nhận [BatDau]</code> không khớp <code>Batdau</code> — không sprite nào nhận được tin. Tên tin phải giống hệt nhau!</span>';
+}
+document.getElementById('btnBcOk').addEventListener('click', e => { e.stopPropagation(); runBroadcast(true); });
+document.getElementById('btnBcBad').addEventListener('click', e => { e.stopPropagation(); runBroadcast(false); });
+document.getElementById('btnBcReset').addEventListener('click', e => { e.stopPropagation(); resetBc(); });
+/* PHÒNG THÍ NGHIỆM ÂM THANH */
+const SND_STEP_MS = 280;
+const SND_TING_MS = 1300;
+const SND_APPLE_Y = [4, 28, 52, 76];
+const sndApple = document.getElementById('sndApple');
+const sndScore = document.getElementById('sndScore');
+const sndBadge = document.getElementById('sndBadge');
+const sndNote = document.getElementById('sndNote');
+const sndFeedback = document.getElementById('sndFeedback');
+const sndButtons = [document.getElementById('btnSndStart'), document.getElementById('btnSndWait')];
+let sndScoreValue = 0;
+async function runSound(waitUntilDone) {
+  sndButtons.forEach(b => { b.disabled = true; });
+  sndApple.classList.remove('gone', 'frozen');
+  sndBadge.classList.remove('show');
+  sndApple.style.top = SND_APPLE_Y[0] + 'px';
+  sndNote.textContent = 'Sao đang rơi xuống nhân vật…';
+  sndFeedback.textContent = 'Đang chạy kịch bản…';
+  for (const y of SND_APPLE_Y) {
+    await sleep(SND_STEP_MS);
+    sndApple.style.top = y + 'px';
   }
-  function quizTitleFor(score) {
-    if (score >= 80) return 'KỸ SƯ NÚT BẮT ĐẦU &amp; ÂM THANH!';
-    if (score >= 40) return 'THỢ SỬA GAME CHĂM CHỈ!';
-    return 'NHÀ THÁM HIỂM DŨNG CẢM!';
+  sndBadge.classList.add('show');
+  if (waitUntilDone) {
+    sndApple.classList.add('frozen');
+    sndNote.textContent = '⏳ Kịch bản đứng chờ tiếng ting phát xong…';
+    await sleep(SND_TING_MS);
   }
-  btnQuizNext.addEventListener('click', e => {
-    e.stopPropagation();
-    if (currentQuizIdx < quizQuestions.length - 1) { currentQuizIdx++; renderQuizQuestion(); return; }
-    quizProgressText.textContent = 'Hoàn thành!';
-    quizQuestion.innerHTML = `🎉 Hoàn thành Đấu trường Quiz Buổi 31! Điểm của em: <strong>${quizScore} / 100</strong>`;
-    quizOptions.innerHTML = `<div style="grid-column: span 2; background:#fff7ed; border:2px solid #fb923c; border-radius:14px; padding:18px; text-align:center;"><div class="trophy">🏆🎮</div><h3 style="color:#c2410c; font-size:1.2rem; margin-bottom:6px;">DANH HIỆU: ${quizTitleFor(quizScore)}</h3><p style="font-size:0.95rem; font-weight:700; color:#9a3412;">Em đã nắm được Phát tin, âm thanh và màn hình Thắng / Thua. Game của em sẵn sàng cho buổi Playtest rồi!</p></div>`;
-    quizExplain.className = 'quiz-explain'; btnQuizNext.className = 'btn-quiz-next';
-  });
-  renderQuizQuestion();
-
-  /* CHECKLIST RÀ SOÁT */
-  const finalItems = document.querySelectorAll('#finalChecklist li');
-  const checkFill = document.getElementById('checkFill');
-  const checkStatus = document.getElementById('checkStatus');
-  function renderChecklist() {
-    const done = document.querySelectorAll('#finalChecklist li.checked').length;
-    checkFill.style.width = (done / finalItems.length) * 100 + '%';
-    checkStatus.textContent = done === finalItems.length ? '🎉 Tuyệt vời! Game của em đã sẵn sàng!' : `${done} / ${finalItems.length} mục hoàn thành`;
+  sndApple.classList.add('gone');
+  sndScoreValue++;
+  sndScore.textContent = `⭐ Điểm: ${sndScoreValue}`;
+  bumpEl(sndScore);
+  sndNote.textContent = waitUntilDone ? 'Điểm cộng CHẬM vì phải đợi tiếng ting.' : 'Điểm cộng NGAY — tiếng ting vang lên song song.';
+  sndFeedback.innerHTML = waitUntilDone
+    ? '<span style="color:#b45309;">🐢 "phát âm thanh … đến hết" bắt kịch bản đứng chờ. Dùng cho nhạc nền hoặc tiếng thua thôi!</span>'
+    : '<span style="color:#15803d;">🎉 "bắt đầu âm thanh" vừa phát tiếng vừa làm tiếp việc khác — hợp với tiếng ting ngắn!</span>';
+  await sleep(600);
+  sndBadge.classList.remove('show');
+  sndButtons.forEach(b => { b.disabled = false; });
+}
+document.getElementById('btnSndStart').addEventListener('click', e => { e.stopPropagation(); runSound(false); });
+document.getElementById('btnSndWait').addEventListener('click', e => { e.stopPropagation(); runSound(true); });
+/* PHÒNG THÍ NGHIỆM THẮNG / THUA */
+const END_WIN_SCORE = 10;
+const END_START_LIVES = 3;
+const END_BUG_TICK_MS = 70;
+const END_BUG_REPEATS = 25;
+const endScoreEl = document.getElementById('endScore');
+const endLivesEl = document.getElementById('endLives');
+const endIdle = document.getElementById('endIdle');
+const endScreen = document.getElementById('endScreen');
+const endLog = document.getElementById('endLog');
+const endFeedback = document.getElementById('endFeedback');
+const btnEndBug = document.getElementById('btnEndBug');
+const endActionBtns = ['btnEndAdd1', 'btnEndAdd5', 'btnEndHit'].map(id => document.getElementById(id));
+let endScore = 0, endLives = END_START_LIVES, endOver = false, endBug = false, endTicker = null;
+function renderEndStats() {
+  endScoreEl.textContent = endScore;
+  endLivesEl.textContent = endLives;
+}
+function setEndButtons(disabled) {
+  endActionBtns.forEach(b => { b.disabled = disabled; });
+  btnEndBug.disabled = disabled;
+}
+function finishEnd(kind) {
+  endOver = true;
+  setEndButtons(true);
+  endIdle.style.display = 'none';
+  endScreen.className = `end-screen show ${kind}`;
+  if (kind === 'win') {
+    endScreen.textContent = '🏆 Chúc mừng! Em đã thắng!';
+    endLog.textContent = '📢 phát tin Thang (1 lần) → ChucMung hiện → dừng lại [tất cả].';
+    endFeedback.innerHTML = '<span style="color:#15803d;">🎉 Tin <code>Thang</code> chỉ phát 1 lần, game dừng hẳn.</span>';
+    return;
   }
-  finalItems.forEach(li => {
-    li.addEventListener('click', e => { e.stopPropagation(); li.classList.toggle('checked'); renderChecklist(); });
-  });
-  renderChecklist();
-
-  /* HUY HIỆU TỔNG KẾT */
-  document.querySelectorAll('.award').forEach(btn => {
-    btn.addEventListener('click', e => { e.stopPropagation(); btn.classList.toggle('lit'); });
-  });
-
-  /* INIT */
-  buildDots();
-  slides.forEach((s, i) => { s.setAttribute('aria-hidden', i !== 0); if (i === 0) s.classList.add('active'); else s.classList.add('next'); });
-  progressBar.style.width = (1 / total) * 100 + '%';
-  btnPrev.disabled = true;
+  endScreen.textContent = '💥 GAME OVER';
+  if (!endBug) {
+    endLog.textContent = '📢 phát tin Thua (1 lần) → GameOver hiện → tiếng thua 1 lần → dừng lại [tất cả].';
+    endFeedback.innerHTML = '<span style="color:#15803d;">🎉 Có <code>dừng lại [kịch bản này]</code> nên tin Thua chỉ phát đúng 1 lần.</span>';
+    return;
+  }
+  let sent = 0;
+  endScreen.classList.add('shake');
+  endTicker = setInterval(() => {
+    sent++;
+    endLog.textContent = `📢 phát tin Thua… lần thứ ${sent}! (tiếng thua kêu rè rè 🔁)`;
+    if (sent >= END_BUG_REPEATS) {
+      clearInterval(endTicker);
+      endTicker = null;
+      endFeedback.innerHTML = '<span style="color:#dc2626;">🐞 Vòng lặp <code>liên tục</code> phát tin Thua mỗi khung hình! Phải thêm <code>dừng lại [kịch bản này]</code>.</span>';
+    }
+  }, END_BUG_TICK_MS);
+}
+function endAddScore(amount) {
+  if (endOver) return;
+  endScore = Math.min(END_WIN_SCORE, endScore + amount);
+  renderEndStats(); bumpEl(endScoreEl);
+  endLog.textContent = '📮 Nhặt sao — chưa có tin nhắn nào.';
+  if (endScore >= END_WIN_SCORE) finishEnd('win');
+}
+function endHit() {
+  if (endOver) return;
+  endLives--;
+  renderEndStats(); bumpEl(endLivesEl);
+  endLog.textContent = '📮 Chạm thiên thạch — chưa có tin nhắn nào.';
+  if (endLives <= 0) finishEnd('lose');
+}
+function resetEnd() {
+  if (endTicker) { clearInterval(endTicker); endTicker = null; }
+  endScore = 0; endLives = END_START_LIVES; endOver = false; endBug = false;
+  btnEndBug.classList.remove('on');
+  setEndButtons(false);
+  renderEndStats();
+  endIdle.style.display = '';
+  endScreen.className = 'end-screen';
+  endLog.textContent = '📮 Chưa có tin nhắn nào được phát.';
+  endFeedback.textContent = 'Thử thắng, thử thua. Rồi bật 🐞 và thua thêm lần nữa để xem điều gì xảy ra!';
+}
+document.getElementById('btnEndAdd1').addEventListener('click', e => { e.stopPropagation(); endAddScore(1); });
+document.getElementById('btnEndAdd5').addEventListener('click', e => { e.stopPropagation(); endAddScore(5); });
+document.getElementById('btnEndHit').addEventListener('click', e => { e.stopPropagation(); endHit(); });
+btnEndBug.addEventListener('click', e => { e.stopPropagation(); endBug = !endBug; btnEndBug.classList.toggle('on', endBug); });
+document.getElementById('btnEndReset').addEventListener('click', e => { e.stopPropagation(); resetEnd(); });
+renderEndStats();
+})();
 </script>
 </body>
 </html>
