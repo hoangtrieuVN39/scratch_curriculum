@@ -1,0 +1,132 @@
+{
+  "file": "tuan-21-buoi-41.html",
+  "title": "Tuần 21 — Buổi 41: Ý Tưởng Game Nhiều Màn",
+  "week": 21,
+  "session": 41,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "rule": "Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>",
+      "items": [
+        {
+          "emoji": "🗺️",
+          "text": "Trong game nhiều màn, ta cần biến \"màn hiện tại\" để biết người chơi đang ở màn mấy.",
+          "sub": "Khẳng định này đúng hay sai?",
+          "answer": true,
+          "explain": "Biến \"màn hiện tại\" giúp Sân khấu và mọi sprite biết đang ở màn 1, 2 hay 3 để đổi phông nền và độ khó."
+        },
+        {
+          "emoji": "🏰",
+          "text": "Dự án cuối khóa nên thiết kế luôn 8–10 màn chơi cho thật hoành tráng.",
+          "sub": "Làm càng nhiều màn càng tốt — đúng hay sai?",
+          "answer": false,
+          "explain": "3 màn hoàn chỉnh tốt hơn nhiều so với 8 màn dở dang! Trong 4 tuần, 2–3 màn chỉn chu là vừa sức nhất."
+        },
+        {
+          "emoji": "📢",
+          "text": "Khi chạm Cờ đích để qua màn, nhân vật cần \"đi tới điểm x: -180 y: -80\" (vạch xuất phát) và \"phát tin [QuaMan]\".",
+          "sub": "Kịch bản chuyển màn này đúng hay sai?",
+          "answer": true,
+          "explain": "Đưa nhân vật về vạch xuất phát ngay giúp không chạm cờ lặp lại, đồng thời phát tin cho cả game đổi màn."
+        },
+        {
+          "emoji": "💸",
+          "text": "Mỗi khi nhận tin [QuaMan], ta nên đặt lại biến \"điểm\" thành 0 và \"mạng\" thành 3.",
+          "sub": "Qua màn mới có nên xóa điểm và mạng không?",
+          "answer": false,
+          "explain": "Điểm và 3 mạng dùng chung xuyên suốt cả game! Chỉ đặt lại ở \"khi bấm vào 🏳️\" lúc bắt đầu ván mới."
+        },
+        {
+          "emoji": "📈",
+          "text": "Trong bảng thiết kế, ghi \"Màn 2: khó hơn nhiều\" là đã đủ rõ để lập trình.",
+          "sub": "Ghi chung chung như vậy có ổn không?",
+          "answer": false,
+          "explain": "Phải ghi CON SỐ cụ thể: ví dụ thêm 1 vực sâu, thêm 1 kẻ địch, hoặc tăng tốc độ từ 3 lên 5."
+        },
+        {
+          "emoji": "🛠️",
+          "text": "Game nhiều màn ở Tháng 6 cần dùng ít nhất 1 kỹ thuật nâng cao đã học ở Tháng 5 (Danh sách, Trọng lực/Platformer, hoặc Hiệu ứng/Pen).",
+          "sub": "Yêu cầu này của dự án lớn đúng hay sai?",
+          "answer": true,
+          "explain": "Kết hợp 1 kỹ thuật nâng cao Tháng 5 giúp game cuối khóa thể hiện trọn vẹn hành trình 6 tháng học Scratch!"
+        },
+        {
+          "emoji": "♻️",
+          "text": "Nếu game 1 màn ở Tháng 4 của em đã hay, em có thể phát triển tiếp thành game 2–3 màn cho Tháng 6.",
+          "sub": "Có được phép nâng cấp từ game Tháng 4 không?",
+          "answer": true,
+          "explain": "Hoàn toàn được! Nâng cấp game Tháng 4 thêm màn 2, 3 và kỹ thuật Tháng 5 là cách rất thông minh."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 41",
+      "questions": [
+        {
+          "q": "Game nhiều màn ở Tháng 6 khác game 1 màn ở Tháng 4 ở điểm cốt lõi nào?",
+          "opts": [
+            "Không cần dùng biến số nào cả",
+            "Có 2–3 màn độ khó tăng dần, biến \"màn hiện tại\", chuyển cảnh bằng phát tin và 1 kỹ thuật nâng cao",
+            "Chỉ được phép có 1 nhân vật duy nhất",
+            "Không có luật thắng thua"
+          ],
+          "ans": 1,
+          "explain": "Game nhiều màn có độ khó tăng dần qua 2–3 màn, dùng biến \"màn hiện tại\", chuyển cảnh bằng broadcast và tích hợp 1 kỹ thuật nâng cao Tháng 5."
+        },
+        {
+          "q": "Ba nhóm kỹ thuật nâng cao đã học ở Tháng 5 để em chọn đưa vào game lớn là gì?",
+          "opts": [
+            "Chỉ có đổi màu phông nền",
+            "Tạo tài khoản, đăng nhập và bình luận",
+            "Danh sách (List), Trọng lực & Platformer, hoặc Hiệu ứng & Bút vẽ (Pen)",
+            "Chỉnh âm lượng micro và webcam"
+          ],
+          "ans": 2,
+          "explain": "Đó là 3 vũ khí nâng cao của Tháng 5: Danh sách (List), Trọng lực & Platformer, và Hiệu ứng đồ họa & Bút vẽ."
+        },
+        {
+          "q": "Khi thiết kế độ khó tăng dần từ Màn 1 sang Màn 2, cách làm nào hợp lý nhất?",
+          "opts": [
+            "Giữ luật cốt lõi, chỉ thêm 1–2 thử thách cụ thể (như thêm 1 vực sâu hoặc 1 kẻ địch)",
+            "Tăng ngay 20 kẻ địch chạy siêu nhanh cho thật khó",
+            "Đổi sang một trò chơi hoàn toàn khác ở mỗi màn",
+            "Chỉ ghi chữ \"khó hơn nhiều\" mà không cần con số cụ thể"
+          ],
+          "ans": 0,
+          "explain": "Mỗi màn chỉ nên thay đổi 1–2 yếu tố cụ thể để người chơi hào hứng chinh phục và em cũng dễ lập trình."
+        },
+        {
+          "q": "Vì sao ngay khi nhân vật chạm Cờ đích để tăng \"màn hiện tại\", ta phải đưa nhân vật về vạch xuất phát (x: -180)?",
+          "opts": [
+            "Để xóa hết các biến số",
+            "Để nhân vật đổi màu",
+            "Để tắt âm thanh của game",
+            "Để nhân vật rời khỏi Cờ đích ngay, không bị chạm cờ liên tục làm màn nhảy vọt lên 10"
+          ],
+          "ans": 3,
+          "explain": "Vòng lặp kiểm tra 30 lần/giây; đưa nhân vật về vạch xuất phát ngay giúp chỉ tăng đúng 1 màn."
+        },
+        {
+          "q": "Trong ví dụ mẫu \"Robot vượt chướng ngại vật\", luật thắng chung và luật thua chung là gì?",
+          "opts": [
+            "Qua Màn 1 là thắng luôn, không có luật thua",
+            "Thắng chung: vượt qua cả 3 màn · Thua chung: hết 3 mạng (dùng chung cả game) hoặc hết giờ",
+            "Mỗi màn phát lại 100 mạng mới",
+            "Đứng yên 10 giây là thắng"
+          ],
+          "ans": 1,
+          "explain": "Người chơi phải vượt qua đủ 3 màn để thắng chung cuộc, và dùng chung 3 mạng xuyên suốt cả hành trình!"
+        }
+      ],
+      "titles": {
+        "high": "🏆 Bậc thầy logic",
+        "mid": "🥈 Thám tử logic",
+        "low": "🌱 Người luyện logic"
+      },
+      "trophy": "🏆🧠",
+      "finale": "Em đã luyện tư duy logic bằng các điều kiện và biến trạng thái. Tuyệt vời!"
+    }
+  }
+}

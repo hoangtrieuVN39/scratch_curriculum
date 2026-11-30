@@ -9,25 +9,27 @@ description: >-
 
 # Create Scratch Slide (InnoMind Standard) 🚀
 
-Tạo file HTML **một file tự chứa 100%** (CSS + JS inline), phong cách Scratch, 100% tiếng Việt, lứa tuổi 7–10.
+Tạo deck nguồn trong `decks/tuan-{tuần}-buoi-{buổi}/`, build ra **một file HTML tự chứa 100%** (CSS + JS inline), phong cách Scratch, 100% tiếng Việt, lứa tuổi 7–10.
 
-> Quy chuẩn gốc nằm ở `AGENTS.md` (mục 4 = Interactive Lab). File này là **cách làm cụ thể**: copy component từ đâu, cấu trúc HTML/JS ra sao, kiểm thử thế nào. Nếu hai nơi mâu thuẫn, `AGENTS.md` thắng.
+> Quy chuẩn gốc nằm ở `AGENTS.md` (mục 1 = quy trình build, mục 4 = Interactive Lab). Contract dữ liệu component và helper: `tools/README.md`. File này là **cách làm cụ thể**. Nếu mâu thuẫn, `AGENTS.md` thắng.
 
 ---
 
-## 1. Nguồn để copy (không viết lại từ đầu)
+## 1. Bắt đầu từ đâu (không viết lại từ đầu)
 
-| Cần gì | Copy từ |
-|--------|---------|
-| Khung slide, topbar, dots, progress, fullscreen, swipe, phím tắt | `tuan-13-buoi-25.html` |
-| Phong cách tương tác mới nhất, **buổi Học** (15 slide, 4 lab mô phỏng) | `tuan-16-buoi-31.html` |
-| Phong cách tương tác mới nhất, **buổi Bài tập** (15 slide, lab hoạt hình, máy gợi ý, huy hiệu) | `tuan-3-buoi-6.html` |
+| Cần gì | Lấy từ |
+|--------|--------|
+| Khung slide, topbar, dots, progress, fullscreen, swipe, phím tắt | `framework/` (tự gắn khi build — không chép) |
+| Đúng/Sai, Quiz, Máy gợi ý, checklist, k-card, Bác sĩ, huy hiệu | component `framework/components/` — chỉ viết markup `data-arena` / `data-quiz` / `data-slot` / `data-checklist` + dữ liệu trong `deck.json` |
+| Mẫu **buổi Học** (15 slide, 4 lab mô phỏng) | chép thư mục `decks/tuan-16-buoi-31/` |
+| Mẫu **buổi Bài tập** (15 slide, lab hoạt hình, máy gợi ý, huy hiệu) | chép thư mục `decks/tuan-3-buoi-6/` |
 
-- **Tên file:** `tuan-{tuần}-buoi-{buổi}.html` ở thư mục gốc repo.
+- **Tên:** thư mục `decks/tuan-{tuần}-buoi-{buổi}/`; build ra `tuan-{tuần}-buoi-{buổi}.html` ở gốc bằng `node tools/build.mjs <tên>`. Không sửa tay file build.
+- **Kiểm tra:** `node tools/lint.mjs <tên>` (0 lỗi: chữ khối, thành phần bắt buộc, block-head…) rồi `python tools/test-decks.py <tên>.html --shots <thư mục>` và xem ảnh.
 - **Tự chứa 100%:** chỉ Google Font Nunito, không thư viện ngoài.
-- **100% Tiếng Việt chuẩn Scratch**, không song ngữ trong `.block`.
+- **100% Tiếng Việt chuẩn Scratch**, không song ngữ trong `.block`; chữ khối theo `framework/l10n/vi.json`.
 - **Không âm thanh:** chỉ animation (`shake`, `bounce`, `popIn`, `slotSpin`, `pulse`). Lab về âm thanh cũng chỉ mô phỏng bằng hình.
-- **Đổi metadata khi copy:** `<title>`, `aria-valuemax`, `counter` mặc định `1 / N`, `brandSub` (`· Tuần X Buổi Y`), badge Tuần/Buổi, câu "Bật mí buổi sau", ghi chú giáo viên.
+- **Metadata:** `deck.json` (`title`, `week`, `session`, `type`); số slide, counter, dots do engine tự tính. Còn phải tự sửa: badge Tuần/Buổi trên slide, câu "Bật mí buổi sau", ghi chú giáo viên.
 
 ---
 
@@ -120,10 +122,10 @@ Các lab đã có (copy nguyên):
 | Phòng thí nghiệm hoạt hình (`#animLab`) | buổi 6 | `đợi` giữa các lần đổi trang phục vs quên `đợi` |
 | Game Lab công tắc + thanh cuốn hút (`.game-lab`) | buổi 31 | Nút Bắt đầu / nhạc / tiếng ting làm game hấp dẫn hơn |
 | Phòng thí nghiệm Phát tin (`#bcLab`) | buổi 31 | Tên tin khớp vs gõ sai chữ hoa |
-| Phòng thí nghiệm âm thanh (`#sndLab`) | buổi 31 | `bắt đầu âm thanh` vs `phát âm thanh … cho đến hết` |
-| Phòng thí nghiệm Thắng/Thua (`#endLab`) | buổi 31 | Luật thắng/thua bằng phát tin; công tắc 🐞 quên `dừng lại [tập lệnh này]` |
+| Phòng thí nghiệm âm thanh (`#sndLab`) | buổi 31 | `bắt đầu âm thanh` vs `phát âm thanh … đến hết` |
+| Phòng thí nghiệm Thắng/Thua (`#endLab`) | buổi 31 | Luật thắng/thua bằng phát tin; công tắc 🐞 quên `dừng lại [kịch bản này]` |
 | Điều khiển từ xa (`.rm-lab`) | buổi 7 | Khởi động bấm-lệnh thay cho trò vận động; người máy làm theo nút bấm |
-| Phi thuyền (`#shipLab`, `.mini-stage.focusable`) | buổi 7 | `khi nhấn phím` + `thay đổi x/y`; bàn phím thật chỉ nhận khi **click Sân khấu (focus)**; nút "Thêm khối ← →" |
+| Phi thuyền (`#shipLab`, `.mini-stage.focusable`) | buổi 7 | `khi bấm phím` + `thay đổi x/y`; bàn phím thật chỉ nhận khi **click Sân khấu (focus)**; nút "Thêm khối ← →" |
 | Ai nghe sự kiện nào? (`#evtLab`) | buổi 7 | Mỗi khối Events chỉ chạy khi đúng sự kiện; chuỗi vừa chạy sáng lên |
 | Điệp viên đoán phím (`#spyLab`) | buổi 7 | Bản máy tính của trò chơi cặp "đoán phím" |
 | Săn lỗi trên game mẫu (`#huntLab`, `.hotspot`) | buổi 32 | Click chỗ đáng nghi → lỗi vào Phiếu Bắt Lỗi (có 1 điểm "không phải lỗi" làm bẫy) |

@@ -1,0 +1,1671 @@
+<!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-22-buoi-43/ — KHÔNG sửa trực tiếp file này. hash:dfa206a14e -->
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a2744">
+  <title>Tuần 22 — Buổi 43: Ghép Điều Kiện Với Và · Hoặc · Không</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    :root {
+      --scratch-orange: #ff8c1a;
+      --scratch-blue: #4c97ff;
+      --scratch-purple: #9966ff;
+      --scratch-green: #59c059;
+      --scratch-yellow: #ffbf00;
+      --scratch-red: #ff6680;
+      --scratch-cyan: #00bcd4;
+      --scratch-dark: #1e2a3a;
+      --scratch-bg: #f0f4f8;
+      --slide-w: min(1120px, 95vw);
+      --slide-h: min(720px, 86vh);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #1e3a8a 0%, #0f172a 90%);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; color: var(--scratch-dark); user-select: none;
+    }
+    body.presenting .hint { opacity: 0; pointer-events: none; }
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 5px; width: 0;
+      background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow), var(--scratch-green), var(--scratch-cyan));
+      transition: width 0.35s ease; z-index: 200;
+      box-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
+    }
+    .deck { width: var(--slide-w); height: var(--slide-h); position: relative; margin-top: 56px; }
+    .slide {
+      position: absolute; inset: 0; background: #ffffff; border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98);
+      pointer-events: none; z-index: 0;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.32s;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1; visibility: visible; transform: translateX(0) scale(1);
+      pointer-events: auto; z-index: 10;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s;
+    }
+    .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
+    .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
+    @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
+    .global-topbar {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 22px; background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 16px;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.25); z-index: 150; backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--scratch-dark); white-space: nowrap; }
+    .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #ff8c1a, #00bcd4); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0,188,212,0.35); }
+    .brand-sub { font-weight: 700; color: #64748b; font-size: 0.8rem; }
+    .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; padding: 0; transition: transform 0.2s, background 0.2s; }
+    .dot:hover { transform: scale(1.3); background: #94a3b8; }
+    .dot.active { background: var(--scratch-orange); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,140,26,0.8); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
+    .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
+    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
+    .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
+    .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .slide-tag.orange { background: var(--scratch-orange); }
+    .slide-tag.purple { background: var(--scratch-purple); }
+    .slide-tag.green  { background: var(--scratch-green); }
+    .slide-tag.red    { background: var(--scratch-red); }
+    .slide-tag.cyan   { background: #0284c7; }
+    .slide-tag.yellow { background: #b45309; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
+    .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
+    .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
+    .slide-body::-webkit-scrollbar { width: 6px; }
+    .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
+    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
+    .title-emoji span:nth-child(2) { animation-delay: 0.2s; }
+    .title-emoji span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .title-slide h1 { background: linear-gradient(135deg, #ea580c 0%, #d97706 40%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .badge { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 18px; font-weight: 800; font-size: 0.92rem; color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
+    li { margin-bottom: 5px; }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    strong { font-weight: 800; color: #0f172a; }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
+    .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
+    .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
+    .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
+    .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+    .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .card.purple h3 { color: var(--scratch-purple); }
+    .card.orange h3 { color: var(--scratch-orange); }
+    .card.green  h3 { color: #16a34a; }
+    .card.red    h3 { color: var(--scratch-red); }
+    .card.blue   h3 { color: #0284c7; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
+
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* Điều hướng & toàn màn hình */
+    .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
+    .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
+    .nav button:disabled { opacity: 0.28; cursor: default; }
+    .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
+    .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
+    html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
+    html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
+    html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
+    html:fullscreen .slide, html:-webkit-full-screen .slide { border-radius: 0; box-shadow: none; }
+    html:fullscreen .global-topbar, html:-webkit-full-screen .global-topbar { display: none; }
+    html:fullscreen .hint, html:-webkit-full-screen .hint { display: none; }
+    html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
+    html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
+    html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
+    .fs-exit:hover { background: rgba(0,0,0,0.75); }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
+
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+    .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
+    .blocks-container + .blocks-container { margin-top: 8px; }
+    .block { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
+    .blocks-container.compact .block { padding: 4px 10px; }
+    .block.event   { background: #ffbf00; color: #5c3b00; }
+    .block.motion  { background: #4c97ff; }
+    .block.looks   { background: #9966ff; }
+    .block.control { background: #ffab19; color: #402300; }
+    .block.sensing { background: #5cb1d6; }
+    .block.variable{ background: #ff8c1a; }
+    .block.sound   { background: #d65cd6; }
+    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 8px; width: 100%; }
+    /* Header .c-block trộn text + .block-arg phải bọc trong ĐÚNG MỘT .block-head, nếu không flex-column tách từng đoạn thành một dòng. */
+    .block-head { display: block; }
+    .c-body { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 4px solid rgba(0,0,0,0.15); margin: 4px 0; width: 100%; }
+    .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
+    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
+    .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.variables { background: #ff8c1a; }
+    .block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
+
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
+
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+    .btn-anim:disabled { opacity: 0.45; cursor: default; }
+    .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+    .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
+
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+    .clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+    .clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+    .clinic-card.cured .btn-cure { display: none; }
+
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .quiz-explain.show { display: block; }
+    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+    .btn-quiz-next.show { display: inline-flex; }
+    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
+
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
+    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
+    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
+    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
+    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; transition: all 0.16s; }
+    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
+    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
+    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
+    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
+    .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
+
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
+    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
+    .award-emoji { font-size: 1.6rem; display: block; }
+    .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
+    .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
+
+    /* deck.css */
+    .slide-tag.music  { background: #0f9d76; }
+    .highlight-box.yellow { background: #fefce8; border-color: var(--scratch-yellow); color: #713f12; }
+    .table-custom { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.86rem; }
+    .table-custom th, .table-custom td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; vertical-align: middle; }
+    .table-custom th { background: #f1f5f9; font-weight: 800; color: #1e293b; }
+    .table-custom tr:nth-child(even) td { background: #f8fafc; }
+    .table-custom td { font-weight: 600; color: #334155; }
+    .table-custom .block { color: #fff; font-weight: 800; font-size: 0.8rem; flex-wrap: nowrap; white-space: nowrap; }
+    .block.music   { background: #0fbd8c; }
+    .legend-optional { font-size: 0.74rem; font-weight: 700; color: #64748b; margin-top: 4px; }
+    .legend-optional span { display: inline-block; width: 22px; height: 10px; border: 2px dashed #475569; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+    .knowledge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .k-card.wide { grid-column: span 2; }
+    .k-card-title { font-size: 0.84rem; font-weight: 900; color: #0f172a; }
+    .k-card-desc { font-size: 0.78rem; font-weight: 700; color: #475569; line-height: 1.4; }
+    .k-card .block { font-size: 0.76rem; padding: 3px 9px; color: #fff; font-weight: 800; }
+    .k-card .block.control { color: #402300; }
+    .k-card .block.event { color: #5c3b00; }
+    .anim-stage { position: relative; height: 150px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 70%, #bbf7d0 70%, #86efac 100%); border-radius: 12px; border: 2px solid #cbd5e1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+    .anim-sprite { font-size: 4rem; line-height: 1; margin-bottom: 18px; transition: transform 0.12s; }
+    .anim-sprite.hop { transform: translateY(-14px); }
+    .anim-bubble { position: absolute; top: 10px; left: 50%; transform: translateX(8px); background: #fff; border: 2px solid #94a3b8; border-radius: 14px; padding: 4px 10px; font-size: 0.78rem; font-weight: 800; color: #0f172a; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+    .anim-bubble.show { opacity: 1; }
+    .anim-tag { position: absolute; top: 8px; left: 10px; background: #9966ff; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+    .anim-count { position: absolute; top: 8px; right: 10px; background: #1e293b; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+    .btn-anim:hover { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover { border-color: #ef4444; background: #fef2f2; }
+    .clinic-badge.cure { background: #dcfce7; color: #15803d; }
+    .level-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 900; padding: 4px 10px; border-radius: 8px; color: #fff; margin-bottom: 4px; }
+    .level-a { background: #16a34a; }
+    .level-b { background: #2563eb; }
+    .level-c { background: #9333ea; }
+    .ex-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+    .ex-card.a { border-top: 5px solid #16a34a; }
+    .ex-card.b { border-top: 5px solid #2563eb; }
+    .ex-card.c { border-top: 5px solid #9333ea; }
+    .ex-card .level-badge { align-self: flex-start; margin-bottom: 0; }
+    .ex-card h3 { font-size: 1.02rem; font-weight: 900; color: #0f172a; }
+    .ex-req { font-size: 0.8rem; font-weight: 700; color: #334155; line-height: 1.45; }
+    .ex-try { background: #fefce8; border: 2px dashed #facc15; border-radius: 10px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; color: #713f12; line-height: 1.45; }
+    .ex-check { font-size: 0.76rem; font-weight: 800; color: #15803d; }
+    .scene-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .scene-pill { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 10px; padding: 6px; text-align: center; font-size: 0.74rem; font-weight: 800; color: #1e3a8a; line-height: 1.35; }
+    .scene-pill b { display: block; font-size: 1.2rem; }
+    .slide-tag.blue { background: var(--scratch-blue); }
+    .checklist.interactive li .check-icon { background: #e2e8f0; color: #0f172a; }
+    .ex-card { gap: 5px; padding: 9px 12px; }
+    .ex-card h3 { font-size: 0.95rem; }
+    .ex-req, .ex-try { font-size: 0.75rem; line-height: 1.38; }
+    .ex-try { padding: 5px 9px; }
+    .ex-check { font-size: 0.73rem; }
+    .ex-card .block-label { margin: 0; }
+    .ex-card .blocks-container.compact { font-size: 0.71rem; padding: 6px 9px; gap: 2px; }
+    .ex-card .blocks-container.compact .block { padding: 3px 8px; }
+    .ex-card .blocks-container.compact .block.c-block { padding: 3px 8px; }
+    .ex-card .c-body { gap: 2px; margin: 2px 0; }
+    .ex-card .blocks-container + .blocks-container { margin-top: 4px; }
+    .ex-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: start; }
+    .ex-pair .blocks-container + .blocks-container { margin-top: 0; }
+    .ex-card .scene-pill { padding: 3px; font-size: 0.7rem; }
+    .ex-card .scene-pill b { font-size: 1rem; }
+    .block.control.optional { border-color: rgba(64,35,0,0.55); }
+    .anim-btns.two { grid-template-columns: repeat(2, 1fr); }
+    .btn-anim.active { border-color: #22c55e; background: #f0fdf4; color: #166534; box-shadow: 0 0 0 2px rgba(34,197,94,0.3); }
+    .btn-anim.bug-on { border-color: #ef4444; background: #fef2f2; color: #991b1b; box-shadow: 0 0 0 2px rgba(239,68,68,0.25); }
+    .btn-anim[data-hold], .btn-anim[data-jump] { touch-action: none; -webkit-user-select: none; user-select: none; }
+    .anim-lab-hint { font-size: 0.74rem; font-weight: 700; color: #64748b; text-align: center; line-height: 1.35; }
+    .anim-lab-hint kbd { background: #fff; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; font-family: inherit; font-weight: 900; color: #1e293b; }
+    .k-reveal .block.c-block { padding: 3px 8px; }
+    .k-reveal .c-body { gap: 2px; margin: 2px 0; }
+    .k-note { font-size: 0.76rem; font-weight: 800; color: #334155; background: #f1f5f9; border-radius: 8px; padding: 3px 9px; }
+    .muted-row { color: #64748b; font-size: 0.74rem; font-weight: 800; padding-left: 4px; }
+    .c-body .muted-row { color: rgba(30,41,59,0.75); }
+    .compact-code .blocks-container.compact { font-size: 0.72rem; padding: 6px 9px; gap: 2px; }
+    .compact-code .blocks-container.compact .block { padding: 2px 7px; }
+    .compact-code .blocks-container.compact .block.c-block { padding: 3px 7px; }
+    .compact-code .c-body { gap: 2px; margin: 2px 0; }
+    .compact-code .block-label { margin: 2px 0; }
+    .level-row { display: flex; flex-direction: column; gap: 3px; }
+    .level-row .card { padding: 8px 12px; }
+    .level-row .card h3 { margin-bottom: 2px; font-size: 0.92rem; }
+    .level-row .card .desc { font-size: 0.78rem; line-height: 1.4; }
+    .k-reveal .block.operator, .table-custom .block.operator { color: #fff; }
+    .table-custom .block.control, .table-custom .block.event { color: #402300; }
+    .cmp-dial { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 10px; }
+    .cmp-dial .cmp-num { font-size: 1.6rem; font-weight: 900; color: #c2410c; min-width: 52px; text-align: center; }
+    .cmp-dial .cmp-label { font-size: 0.74rem; font-weight: 900; color: #475569; }
+    .btn-step { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 1.1rem; font-weight: 900; cursor: pointer; color: #1e293b; }
+    .btn-step:hover { border-color: var(--scratch-purple); background: #faf5ff; }
+    .cmp-rows { display: flex; flex-direction: column; gap: 5px; }
+    .cmp-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 4px 8px; transition: border-color 0.2s, background 0.2s; }
+    .cmp-row.match { border-color: #86efac; background: #f0fdf4; }
+    .cmp-row.miss { border-color: #fca5a5; background: #fef2f2; }
+    .cmp-row .block { font-size: 0.74rem; padding: 3px 9px; }
+    .cmp-val { font-size: 0.7rem; font-weight: 900; border-radius: 6px; padding: 2px 8px; }
+    .cmp-val.t { background: #dcfce7; color: #15803d; }
+    .cmp-val.f { background: #fee2e2; color: #b91c1c; }
+    .cmp-goal { text-align: center; font-size: 0.74rem; font-weight: 900; color: #1e3a8a; background: #eff6ff; border-radius: 8px; padding: 3px 8px; }
+    .bool { display: inline; padding: 2px 7px; border-radius: 999px; color: #fff; font-weight: 800; border: 1.5px solid rgba(0,0,0,0.18); line-height: 2.05; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .bool .bool { padding: 1px 6px; }
+    .bool.sense, .bool.op:not(:has(.bool)), .rep { white-space: nowrap; }
+    .bool.op { background: #59c059; }
+    .bool.sense { background: #5cb1d6; }
+    .bool.empty { display: inline-block; vertical-align: middle; line-height: 1; background: rgba(255,255,255,0.35); width: 34px; height: 16px; padding: 0; border: 2px dashed rgba(0,0,0,0.45); }
+    .rep { display: inline; background: #ff8c1a; color: #fff; border-radius: 999px; padding: 1px 6px; font-weight: 800; border: 1.5px solid rgba(0,0,0,0.15); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .checklist li code { white-space: nowrap; }
+    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: #ef4444; border: 2px solid #fff; vertical-align: middle; }
+    .lab-code { text-align: center; font-size: 0.74rem; font-weight: 900; }
+    .lab-code .block { font-size: 0.72rem; padding: 3px 9px; }
+    .lab-hud { display: flex; justify-content: space-between; gap: 6px; font-size: 0.72rem; font-weight: 800; color: #1e293b; background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 5px 10px; }
+    .lab-hud b { color: #7c3aed; font-size: 0.9rem; }
+    .lab-hud b.no { color: #b91c1c; }
+    .lab-hud b.yes { color: #15803d; }
+    .lab-stage { position: relative; height: 120px; border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 70%, #bbf7d0 70%, #86efac 100%); }
+    .lab-sprite { position: absolute; bottom: 24px; font-size: 2.3rem; line-height: 1; transform: translateX(-50%); transition: left 0.45s ease, opacity 0.3s; }
+    .lab-sprite.step { transition: left 0.06s linear; }
+    .lab-sprite.gone { opacity: 0; }
+    .stage-bubble { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid #94a3b8; border-radius: 12px; padding: 3px 10px; font-size: 0.74rem; font-weight: 900; color: #0f172a; white-space: nowrap; opacity: 0; transition: opacity 0.2s; z-index: 5; }
+    .stage-bubble.show { opacity: 1; animation: popIn 0.3s ease; }
+    .stage-bubble.ok { border-color: #22c55e; color: #15803d; }
+    .stage-bubble.no { border-color: #ef4444; color: #b91c1c; }
+    .cmp-row .bool { font-size: 0.72rem; }
+    .cmp-row > span:first-child { font-size: 0.74rem; font-weight: 800; color: #1e293b; }
+    .door-stage { position: relative; height: 128px; border: 2px solid #cbd5e1; border-radius: 14px; background: linear-gradient(180deg, #ede9fe 0%, #faf5ff 75%, #e9d5ff 75%, #ddd6fe 100%); display: flex; align-items: center; justify-content: center; gap: 22px; overflow: hidden; padding-bottom: 18px; }
+    .door-icon { font-size: 4rem; line-height: 1; }
+    .door-icon.open { animation: bounce 0.45s ease; filter: drop-shadow(0 0 12px rgba(34,197,94,0.8)); }
+    .door-icon.locked { animation: shake 0.4s ease; }
+    .door-items { display: flex; flex-direction: column; gap: 6px; }
+    .door-item { font-size: 1.6rem; line-height: 1; opacity: 0.2; filter: grayscale(1); transition: all 0.2s; }
+    .door-item.on { opacity: 1; filter: none; }
+    .door-status { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font-size: 0.74rem; font-weight: 900; background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+    .door-status.ok { border-color: #22c55e; color: #15803d; }
+    .door-status.no { border-color: #ef4444; color: #b91c1c; }
+    .btn-try { background: linear-gradient(135deg, #9966ff, #4c97ff); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(76,151,255,0.35); transition: transform 0.15s; }
+    .btn-try:hover { transform: translateY(-2px); }
+    .tt { width: 100%; border-collapse: separate; border-spacing: 4px; }
+    .tt th { font-size: 0.78rem; font-weight: 900; color: #475569; }
+    .tt td { text-align: center; font-size: 1.1rem; background: #fff; border: 2px solid #e2e8f0; border-radius: 8px; padding: 2px; }
+    .tt-cell { width: 100%; background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 8px; font-family: inherit; font-size: 1rem; font-weight: 900; color: #475569; cursor: pointer; padding: 3px 0; transition: all 0.15s; }
+    .tt-cell:hover { background: #ede9fe; border-color: #a78bfa; }
+    .tt-cell.t { background: #dcfce7; border: 2px solid #22c55e; animation: popIn 0.3s ease; }
+    .tt-cell.f { background: #fee2e2; border: 2px solid #ef4444; animation: popIn 0.3s ease; }
+    .gate-lock { position: absolute; top: -8px; right: -10px; font-size: 1rem; }
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
+
+<header class="global-topbar">
+  <div class="brand">
+    <span class="brand-icon">🚀</span>
+    <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
+  </div>
+  <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btnFullscreen" title="Toàn màn hình (F)">⛶</button>
+  </div>
+</header>
+
+<div class="deck" id="deck">
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🔑</span><span>🔗</span><span>⭐</span></div>
+      <h1>Ghép Điều Kiện: Và · Hoặc · Không</h1>
+      <p class="subtitle">Một khối <strong>nếu</strong> kiểm tra được nhiều điều cùng lúc — mở cổng cần chìa khóa <strong>và</strong> đứng trước cổng!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 22</span>
+        <span class="badge">📘 Buổi 43 — Học</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động — Cửa thần kỳ -->
+  <section class="slide" data-index="1" aria-label="Khởi động Cửa thần kỳ">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (8 phút)</span>
+      <h2>Cửa Thần Kỳ: Khi Nào Cửa Mở? 🚪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="highlight-box purple" style="margin-top:0;">
+              🪄 Cánh cửa có <strong>2 công tắc</strong>: 🔑 <strong>Có chìa khóa</strong> và ⭐ <strong>Đủ 3 sao</strong>.<br>
+              Luật 1: Cửa mở khi có chìa khóa <strong>VÀ</strong> đủ 3 sao.<br>
+              Luật 2: Cửa mở khi có chìa khóa <strong>HOẶC</strong> đủ 3 sao.
+            </div>
+            <p class="section-label">🎮 Cách chơi</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> Một bạn lên bật / tắt 2 công tắc.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Cả lớp đoán to: cửa MỞ hay ĐÓNG?</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Bấm "🚪 Thử mở cửa!" để kiểm tra.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">4</span> Chơi đủ 4 kiểu bật / tắt rồi đổi sang Luật HOẶC.</div>
+            </div>
+            <div class="tip"><span class="tip-icon">🤔</span><div>Luật nào làm cửa <strong>dễ mở hơn</strong>? Đếm xem mỗi luật mở được cửa mấy lần trong 4 kiểu!</div></div>
+          </div>
+          <div class="anim-lab" id="labDoor">
+            <div class="anim-lab-title">🚪 Phòng thí nghiệm: cửa thần kỳ</div>
+            <div class="anim-btns two">
+              <button class="btn-anim active" id="btnRuleAnd">Luật VÀ</button>
+              <button class="btn-anim" id="btnRuleOr">Luật HOẶC</button>
+            </div>
+            <div class="lab-code" id="doorCode"></div>
+            <div class="door-stage">
+              <div class="door-items"><span class="door-item" id="doorKey">🔑</span><span class="door-item" id="doorStar">⭐⭐⭐</span></div>
+              <div class="door-icon" id="doorIcon">🚪</div>
+              <div class="door-status" id="doorStatus">Cả lớp đoán: mở hay đóng?</div>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnSwKey">🔑 Có chìa khóa: TẮT</button>
+              <button class="btn-anim" id="btnSwStar">⭐ Đủ 3 sao: TẮT</button>
+            </div>
+            <button class="btn-try" id="btnDoorTry">🚪 Thử mở cửa!</button>
+            <div class="anim-feedback" id="doorFeedback">Bật / tắt công tắc, đoán trước rồi mới bấm "Thử mở cửa!".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Kiến thức mới -->
+  <section class="slide" data-index="2" aria-label="Kiến thức mới ba khối logic">
+    <div class="slide-main">
+      <span class="slide-tag green">💡 Kiến thức mới (nhóm Các phép toán)</span>
+      <h2>3 Khối Xanh Lá: Và · Hoặc · Không 🟩</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="knowledge-grid">
+            <div class="k-card">
+              <span class="k-card-title">🤝 <span class="bool op"><span class="bool empty"></span> và <span class="bool empty"></span></span></span>
+              <span class="k-card-desc">Đúng khi <strong>CẢ HAI</strong> đều đúng. Ví dụ: được ra chơi khi làm xong bài <strong>và</strong> trời không mưa.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">NgoiSao ▾</span>?</span> và <span class="bool op"><span class="rep">mạng</span> &gt; <span class="block-arg">0</span></span></span> thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">1</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🙌 <span class="bool op"><span class="bool empty"></span> hoặc <span class="bool empty"></span></span></span>
+              <span class="k-card-desc">Đúng khi <strong>ÍT NHẤT MỘT</strong> cái đúng. Ví dụ: được ăn kem khi là sinh nhật <strong>hoặc</strong> được 10 điểm.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên phải ▾</span> được bấm?</span> hoặc <span class="bool sense">phím <span class="block-arg">d ▾</span> được bấm?</span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">5</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🔄 <span class="bool op">không <span class="bool empty"></span></span></span>
+              <span class="k-card-desc"><strong>Đảo ngược</strong>: đúng thành sai, sai thành đúng. Ví dụ: đi tiếp khi <strong>không</strong> có đèn đỏ.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op">không <span class="bool op"><span class="rep">điểm</span> &lt; <span class="block-arg">10</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Từ 10 điểm trở lên!</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🧩 Lắp đúng thứ tự</span>
+              <span class="k-card-desc">Kéo khối <code>và</code> vào ô của <code>nếu</code> <strong>trước</strong>, rồi mới thả 2 điều kiện vào <strong>2 ô</strong> của nó. Ô còn trống luôn bị tính là <strong>sai</strong>!</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">Cong ▾</span>?</span> và <span class="bool empty"></span></span> thì</span><div class="c-body"><div class="muted-row">← ô trống = sai → không bao giờ chạy!</div></div></div></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labTruth">
+            <div class="anim-lab-title">🃏 Bảng lật: và / hoặc</div>
+            <table class="tt">
+              <thead><tr><th>Điều 1</th><th>Điều 2</th><th>và</th><th>hoặc</th></tr></thead>
+              <tbody id="ttBody"></tbody>
+            </table>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim" id="btnTtReset">🔄 Úp lại tất cả</button>
+            </div>
+            <div class="anim-feedback" id="ttFeedback">Cả lớp đoán từng ô ❓ rồi bấm để lật!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Ví dụ 1 — và -->
+  <section class="slide" data-index="3" aria-label="Ví dụ 1 khối và">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Ví dụ 1 · Khối và</span>
+      <h2>Nhặt Sao Chỉ Khi Còn Mạng 🐱⭐</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">Sprite Meo</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">điểm ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">NgoiSao ▾</span>?</span> và <span class="bool op"><span class="rep">mạng</span> &gt; <span class="block-arg">0</span></span></span> thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">1</span></div><div class="block event">phát tin <span class="block-arg">sao bị nhặt ▾</span></div></div></div></div></div></div>
+            <div class="highlight-box" style="font-size:0.84rem;">
+              Đọc to thành câu: "<strong>Nếu</strong> đang chạm Ngôi sao <strong>và</strong> mạng lớn hơn 0 <strong>thì</strong> cộng 1 điểm." Hết mạng (mạng = 0) thì chạm sao cũng <strong>không</strong> được điểm.
+            </div>
+            <div class="k-card" style="margin-top:6px;">
+              <span class="k-card-title">🤔 Em đoán xem? <code>điểm</code> = 5, <code>mạng</code> = 0</span>
+              <span class="k-card-desc">① <code>&lt;điểm &gt; 3&gt; và &lt;mạng &gt; 0&gt;</code> · ② <code>&lt;điểm &gt; 3&gt; hoặc &lt;mạng &gt; 0&gt;</code> · ③ <code>không &lt;mạng &gt; 0&gt;</code></span>
+              <button class="btn-reveal">👀 Xem đáp án</button>
+              <div class="k-reveal"><span class="k-note">① <strong>sai</strong> (mạng &gt; 0 sai) · ② <strong>đúng</strong> (điểm &gt; 3 đúng) · ③ <strong>đúng</strong> (đảo của sai)</span></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labStar">
+            <div class="anim-lab-title">⭐ Phòng thí nghiệm: nhặt sao</div>
+            <div class="cmp-dial">
+              <span class="cmp-label">mạng =</span>
+              <button class="btn-step" id="btnLifeDown" aria-label="Giảm mạng">−</button>
+              <span class="cmp-num" id="lifeNum">3</span>
+              <button class="btn-step" id="btnLifeUp" aria-label="Tăng mạng">+</button>
+              <span class="cmp-label" style="margin-left:8px;">điểm = <b id="starScore" style="color:#7c3aed;">0</b></span>
+            </div>
+            <div class="lab-stage" id="starStage">
+              <div class="lab-sprite" id="starCat" style="left:14%;">🐱</div>
+              <div class="lab-sprite" id="starStar" style="left:74%;">⭐</div>
+              <div class="stage-bubble" id="starBubble"></div>
+            </div>
+            <div class="cmp-rows" id="starRows"></div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnStarRun">🐱 Cho Mèo chạm sao</button>
+              <button class="btn-anim danger" id="btnStarBug">🐞 Thiếu "và mạng &gt; 0": TẮT</button>
+            </div>
+            <div class="anim-feedback" id="starFeedback">Thử mạng = 3 rồi mạng = 0. Sau đó bật 🐞 và thử lại mạng = 0!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Ví dụ 2 — hoặc -->
+  <section class="slide" data-index="4" aria-label="Ví dụ 2 khối hoặc">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Ví dụ 2 · Khối hoặc</span>
+      <h2>Hai Bộ Phím Cùng Điều Khiển 🎮</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">Sprite Robot</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên phải ▾</span> được bấm?</span> hoặc <span class="bool sense">phím <span class="block-arg">d ▾</span> được bấm?</span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">5</span></div></div></div><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên trái ▾</span> được bấm?</span> hoặc <span class="bool sense">phím <span class="block-arg">a ▾</span> được bấm?</span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-5</span></div></div></div></div></div></div>
+            <div class="highlight-box green" style="font-size:0.84rem;">
+              ✅ Một khối <code>nếu</code> thay cho hai khối. Bạn quen mũi tên hay quen phím <strong>A D</strong> đều chơi được.
+            </div>
+            <div class="tip"><span class="tip-icon">⚠️</span><div>Nếu lỡ dùng <code>và</code>, robot chỉ chạy khi em bấm <strong>cùng lúc</strong> cả mũi tên phải lẫn phím d. Thử ở Lab bên phải!</div></div>
+          </div>
+          <div class="anim-lab" id="labKeys">
+            <div class="anim-lab-title">🎮 Phòng thí nghiệm: hai bộ phím</div>
+            <div class="anim-btns two">
+              <button class="btn-anim active" id="btnKeysOr">✅ Code dùng "hoặc"</button>
+              <button class="btn-anim danger" id="btnKeysAnd">🐞 Code dùng "và"</button>
+            </div>
+            <div class="lab-code" id="keysCode"></div>
+            <div class="lab-stage" id="keysStage">
+              <div class="lab-sprite step" id="keysBot" style="left:12%;">🤖</div>
+              <div class="stage-bubble" id="keysBubble"></div>
+            </div>
+            <div class="lab-hud"><span>x = <b id="keysX">-150</b></span><span>phím đang giữ: <b id="keysHeld">—</b></span></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-keys="right">➡️ Giữ mũi tên phải</button>
+              <button class="btn-anim" data-keys="d">🅳 Giữ phím d</button>
+              <button class="btn-anim" data-keys="both">⌨️ Giữ cả hai</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim" id="btnKeysReset">🔄 Đưa Robot về chỗ cũ</button>
+            </div>
+            <div class="anim-feedback" id="keysFeedback">Mỗi lần bấm = giữ phím 1 giây. Thử từng phím với "hoặc", rồi đổi sang "và".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Ví dụ 3 — không & khoảng giá trị -->
+  <section class="slide" data-index="5" aria-label="Ví dụ 3 khối không và khoảng giá trị">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Ví dụ 3 · Khối không &amp; khoảng giá trị</span>
+      <h2>Viết Được Cả "≥" Và "Khác" Mà Scratch Không Có! 🪄</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">① "Từ 10 điểm trở lên" (≥ 10)</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op">không <span class="bool op"><span class="rep">điểm</span> &lt; <span class="block-arg">10</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Lên cấp! 🚀</span></div></div></div></div>
+            <p class="block-label" style="margin-top:4px;">② "Trả lời khác bí mật" (≠)</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op">không <span class="bool op"><span class="rep">trả lời</span> = <span class="block-arg">bí mật</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Sai mật khẩu! 🔒</span></div></div></div></div>
+            <p class="block-label" style="margin-top:4px;">③ "Tuổi từ 7 đến 10" (khoảng giá trị)</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool op"><span class="rep">tuổi</span> &gt; <span class="block-arg">6</span></span> và <span class="bool op"><span class="rep">tuổi</span> &lt; <span class="block-arg">11</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Mời lấy vé thiếu nhi 🎟️</span></div></div></div></div>
+            <div class="tip"><span class="tip-icon">🔤</span><div>Nhớ: phép <code>=</code> không phân biệt hoa / thường — gõ <code>BÍ MẬT</code> vẫn khớp <code>bí mật</code>.</div></div>
+          </div>
+          <div class="anim-lab" id="labAge">
+            <div class="anim-lab-title">🎟️ Phòng thí nghiệm: máy bán vé thiếu nhi</div>
+            <div class="cmp-dial">
+              <span class="cmp-label">tuổi =</span>
+              <button class="btn-step" id="btnAgeDown" aria-label="Giảm tuổi">−</button>
+              <span class="cmp-num" id="ageNum">5</span>
+              <button class="btn-step" id="btnAgeUp" aria-label="Tăng tuổi">+</button>
+            </div>
+            <div class="cmp-goal" id="ageGoal"></div>
+            <div class="cmp-rows" id="ageRows"></div>
+            <div class="anim-feedback" id="ageFeedback">Bấm − / + để đổi tuổi. Khối nào luôn khớp luật "từ 7 đến 10"?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Minigame Đúng / Sai -->
+  <section class="slide" data-index="6" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">⚡ Minigame (5 phút)</span>
+      <h2>Đúng Hay Sai? Thử Tài Và · Hoặc · Không! ⚡</h2>
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: TH1 — Cánh cổng hai điều kiện -->
+  <section class="slide" data-index="7" aria-label="Thực hành 1 Cánh cổng hai điều kiện">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Thực hành · TH1 (15 phút)</span>
+      <h2><span class="th-badge">TH1</span> Cánh Cổng Hai Điều Kiện 🔑🚪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.25fr 0.75fr;">
+            <div>
+              <p class="block-label">Sprite NhanVat (đi bằng mũi tên ở kịch bản khác)</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">có chìa ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">Cong ▾</span>?</span> và <span class="bool op"><span class="rep">có chìa</span> = <span class="block-arg">1</span></span></span> thì</span><div class="c-body"><div class="block event">phát tin <span class="block-arg">mở cổng ▾</span></div></div></div><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">Cong ▾</span>?</span> và <span class="bool op">không <span class="bool op"><span class="rep">có chìa</span> = <span class="block-arg">1</span></span></span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-20</span></div><div class="block looks">nói <span class="block-arg">Cần chìa khóa!</span> trong <span class="block-arg">1</span> giây</div></div></div></div></div></div>
+              <p class="block-label" style="margin-top:3px;">Sprite ChiaKhoa</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div><div class="block control">đợi đến khi <span class="bool sense">đang chạm <span class="block-arg">NhanVat ▾</span>?</span></div><div class="block variable">đặt <span class="block-arg">có chìa ▾</span> thành <span class="block-arg">1</span></div><div class="block looks">ẩn</div></div>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Checklist TH1</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> Chưa có chìa → "Cần chìa khóa!"</li>
+                <li><span class="check-icon">✓</span> Có chìa + chạm cổng → mở</li>
+                <li><span class="check-icon">✓</span> Cờ xanh: có chìa về 0</li>
+                <li><span class="check-icon">✓</span> Lưu <code>TH1-canh-cong</code></li>
+              </ul>
+              <p class="block-label" style="margin-top:6px;">Sprite Cong</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div></div>
+              <div class="blocks-container compact"><div class="block event">khi nhận <span class="block-arg">mở cổng ▾</span></div><div class="block looks">ẩn</div></div>
+              <div class="tip" style="font-size:0.74rem; padding:6px 8px;"><span class="tip-icon">🌐</span><div>Tạo biến <code>có chìa</code> <strong>cho mọi nhân vật</strong>.</div></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labKey">
+            <div class="anim-lab-title">🔑 Phòng thí nghiệm: cánh cổng</div>
+            <div class="lab-code" id="keyCode"></div>
+            <div class="lab-stage" id="keyStage">
+              <div class="lab-sprite" id="keyKey" style="left:10%;">🔑</div>
+              <div class="lab-sprite" id="keyHero" style="left:46%;">🧒</div>
+              <div class="lab-sprite" id="keyGate" style="left:88%;">🚪<span class="gate-lock" id="keyLock">🔒</span></div>
+              <div class="stage-bubble" id="keyBubble"></div>
+            </div>
+            <div class="lab-hud"><span>có chìa = <b id="keyHas">0</b></span><span>chạm Cong? <b id="keyTouch">sai</b></span><span>cổng: <b id="keyGateState" class="no">đóng</b></span></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnKeyPick">🔑 Đi nhặt chìa</button>
+              <button class="btn-anim" id="btnKeyGo">🚪 Đi tới cổng</button>
+              <button class="btn-anim" id="btnKeyFlag">🏳️ Bấm cờ xanh</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim danger" id="btnKeyBug">🐞 Dùng "hoặc" thay cho "và": TẮT</button>
+            </div>
+            <div class="anim-feedback" id="keyFeedback">Thử đi tới cổng khi chưa có chìa, rồi nhặt chìa và đi lại. Sau đó bật 🐞!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: TH2 — Robot né tường -->
+  <section class="slide" data-index="8" aria-label="Thực hành 2 Robot né tường">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Thực hành · TH2 (15 phút)</span>
+      <h2><span class="th-badge">TH2</span> Robot Né Tường &amp; Bẫy 🤖🧱</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">Sprite Robot — điều khiển (↑ ↓ / w s làm tương tự với y)</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-200</span> y: <span class="block-arg">-140</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op">không <span class="bool sense">đang chạm <span class="block-arg">Dich ▾</span>?</span></span> thì</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên phải ▾</span> được bấm?</span> hoặc <span class="bool sense">phím <span class="block-arg">d ▾</span> được bấm?</span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">5</span></div><div class="block control c-block"><span class="block-head">nếu <span class="bool sense">đang chạm màu <span class="swatch"></span>?</span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-5</span></div></div></div></div></div><div class="muted-row">(mũi tên trái hoặc a: thay đổi x -5, chạm tường thì +5)</div></div></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">Sprite Robot — bẫy</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">Lava ▾</span>?</span> hoặc <span class="bool sense">đang chạm <span class="block-arg">Gai ▾</span>?</span></span> thì</span><div class="c-body"><div class="block motion">đi tới điểm x: <span class="block-arg">-200</span> y: <span class="block-arg">-140</span></div></div></div></div></div></div>
+          </div>
+          <div>
+            <div class="card blue" style="padding:10px 13px;">
+              <h3>🎯 Yêu cầu</h3>
+              <p class="desc">• <code>hoặc</code> cho 2 bộ phím (mũi tên + WASD).<br>• <code>không</code>: tới Đích thì robot <strong>dừng</strong>, hết điều khiển.<br>• Chạm tường đỏ: <strong>bước rồi lùi lại</strong> đúng bước đó.<br>• <code>hoặc</code> cho 2 loại bẫy: Lava, Gai.</p>
+            </div>
+            <p class="section-label">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Mũi tên và WASD đều điều khiển được</li>
+              <li><span class="check-icon">✓</span> Không xuyên tường, không dính tường</li>
+              <li><span class="check-icon">✓</span> Chạm Lava hoặc Gai → về xuất phát</li>
+              <li><span class="check-icon">✓</span> Tới Đích → robot đứng yên</li>
+            </ul>
+            <div class="tip" style="font-size:0.78rem; padding:7px 10px;"><span class="tip-icon">🚀</span><div><strong>Em nhanh:</strong> thêm bẫy thứ ba (Ma) bằng <code>hoặc</code> lồng <code>hoặc</code>.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Bác sĩ Scratch -->
+  <section class="slide" data-index="9" aria-label="Bác sĩ Scratch sửa lỗi điều kiện ghép">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Điều Kiện Ghép 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">🤒 Bệnh nhân 1 — Cổng</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">đang chạm <span class="block-arg">Cong ▾</span>?</span> và <span class="bool empty"></span></span> thì</span><div class="c-body"><div class="block event">phát tin <span class="block-arg">mở cổng ▾</span></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 2 — Robot</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên phải ▾</span> được bấm?</span> và <span class="bool sense">phím <span class="block-arg">d ▾</span> được bấm?</span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">5</span></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 3 — Máy bán vé</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool op"><span class="rep">tuổi</span> &gt; <span class="block-arg">6</span></span> hoặc <span class="bool op"><span class="rep">tuổi</span> &lt; <span class="block-arg">11</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Vé thiếu nhi 🎟️</span></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 4 — Robot đi trái</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool sense">phím <span class="block-arg">mũi tên trái ▾</span> được bấm?</span> và <span class="bool op">không <span class="bool sense">đang chạm màu <span class="swatch"></span>?</span></span></span> thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-5</span></div></div></div><div class="muted-row">(đi phải cũng viết y hệt như vậy)</div></div>
+            <p style="margin-top:3px; font-size:0.8rem; font-weight:800; color:#9f1239;">👉 Cả lớp tìm xem mỗi bệnh nhân bị gì?</p>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Ô trống 🕳️</span>
+              <span class="clinic-symptom">Nhặt chìa rồi, chạm cổng mãi mà cổng <strong>không bao giờ</strong> mở.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Ô trống của <code>và</code> luôn bị tính là <strong>sai</strong>, nên cả khối <code>và</code> luôn sai. Kéo <code>&lt;có chìa = 1&gt;</code> vào ô còn trống.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Phải bấm 2 phím 🎹</span>
+              <span class="clinic-symptom">Bấm mũi tên phải: đứng yên. Bấm d: đứng yên. Bấm cả hai cùng lúc mới chạy.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure"><code>và</code> cần <strong>cả hai</strong> phím cùng được bấm. Đổi thành <code>hoặc</code>: bấm một phím là đủ.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Ai cũng được vé 👴</span>
+              <span class="clinic-symptom">Ông 70 tuổi và em bé 2 tuổi đều được vé thiếu nhi.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Số nào cũng <code>&gt; 6</code> <strong>hoặc</strong> <code>&lt; 11</code> → luôn đúng. Khoảng giá trị phải dùng <code>và</code>: <code>&lt;tuổi &gt; 6&gt; và &lt;tuổi &lt; 11&gt;</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Dính tường 🧲</span>
+              <span class="clinic-symptom">Robot chạm tường đỏ rồi <strong>đứng im mãi</strong>, bấm phím nào cũng không đi.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Đã chạm tường thì <code>không &lt;đang chạm màu đỏ?&gt;</code> luôn sai → mọi hướng bị khóa. Cách đúng: <strong>bước trước</strong>, rồi <code>nếu đang chạm màu đỏ thì</code> lùi lại đúng bước đó (như TH2).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Thám tử luật chơi -->
+  <section class="slide" data-index="10" aria-label="Thám tử luật chơi">
+    <div class="slide-main">
+      <span class="slide-tag orange">🤝 Thử thách nhóm (8 phút)</span>
+      <h2>Thám Tử Luật Chơi: Biến Lời Nói Thành Khối Lệnh 🕵️</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Mỗi cặp viết điều kiện ra giấy → đổi cho cặp khác kiểm tra → bấm xem đáp án</p>
+        <div class="knowledge-grid">
+          <div class="k-card">
+            <span class="k-card-title">🔦 Được vào hang khi có đèn pin <u>và</u> không chạm Rắn.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool op"><span class="rep">đèn pin</span> = <span class="block-arg">1</span></span> và <span class="bool op">không <span class="bool sense">đang chạm <span class="block-arg">Ran ▾</span>?</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Vào hang thôi!</span></div></div></div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">🍦 Được ăn kem khi là sinh nhật <u>hoặc</u> được 10 điểm.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool op"><span class="rep">sinh nhật</span> = <span class="block-arg">1</span></span> hoặc <span class="bool op"><span class="rep">điểm</span> = <span class="block-arg">10</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Ăn kem nào! 🍦</span></div></div></div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">⚽ Được ra chơi khi làm xong bài <u>và</u> trời <u>không</u> mưa.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op"><span class="bool op"><span class="rep">xong bài</span> = <span class="block-arg">1</span></span> và <span class="bool op">không <span class="bool op"><span class="rep">thời tiết</span> = <span class="block-arg">mưa</span></span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Ra sân thôi! ⚽</span></div></div></div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">🚣 Thuyền được qua cầu khi <u>không</u> chở quá 3 người.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu <span class="bool op">không <span class="bool op"><span class="rep">số người</span> &gt; <span class="block-arg">3</span></span></span> thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Mời qua cầu! 🚣</span></div></div></div></div>
+          </div>
+        </div>
+        <div class="tip"><span class="tip-icon">🗣️</span><div><strong>Mẹo thám tử:</strong> đọc to điều kiện thành câu tiếng Việt. Câu đọc lên nghe <strong>đúng luật</strong> thì code thường đúng. Chữ "và", "hoặc", "không" trong câu chính là khối em cần!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Đấu trường Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Bậc Thầy Ghép Điều Kiện! 🧠</h2>
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Rà soát & lưu bài -->
+  <section class="slide" data-index="12" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag yellow">📋 Rà soát &amp; lưu bài</span>
+      <h2>Kiểm Tra Lần Cuối Rồi Lưu Dự Án! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Bấm vào từng mục để tick khi em đã làm xong:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. TH1: chưa có chìa thì cổng <strong>không</strong> mở; có chìa và chạm cổng thì mở.</span></li>
+          <li><span class="check-icon">✓</span><span>2. TH1: bấm cờ xanh lại thì <code>có chìa</code> về 0, chìa khóa hiện lại.</span></li>
+          <li><span class="check-icon">✓</span><span>3. TH2: cả mũi tên lẫn WASD đều điều khiển được (khối <code>hoặc</code>).</span></li>
+          <li><span class="check-icon">✓</span><span>4. TH2: không đi xuyên tường, không bị dính tường.</span></li>
+          <li><span class="check-icon">✓</span><span>5. Mọi khối <code>và</code> / <code>hoặc</code> đã lấp <strong>đủ 2 ô</strong>, không còn ô trống.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu <code>TH1-canh-cong</code> và <code>TH2-robot-ne-tuong</code>.</span></li>
+        </ul>
+        <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết -->
+  <section class="slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🎉 Tổng kết (5 phút)</span>
+      <h2>Một Khối Nếu, Nhiều Điều Kiện! 🔗</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <table class="table-custom" style="margin-top:0;">
+              <tr><th>Khối</th><th>Đúng khi nào?</th><th>Dùng để</th></tr>
+              <tr><td><span class="bool op"><span class="bool empty"></span> và <span class="bool empty"></span></span></td><td><strong>Cả hai</strong> đều đúng</td><td>Cổng cần chìa, khoảng giá trị</td></tr>
+              <tr><td><span class="bool op"><span class="bool empty"></span> hoặc <span class="bool empty"></span></span></td><td><strong>Ít nhất một</strong> đúng</td><td>2 bộ phím, nhiều loại bẫy</td></tr>
+              <tr><td><span class="bool op">không <span class="bool empty"></span></span></td><td>Điều bên trong <strong>sai</strong></td><td>Viết "≥" và "khác"</td></tr>
+            </table>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">🔑</span><span class="award-name">Người giữ chìa</span><span class="award-desc">Cổng hai điều kiện chuẩn nhất</span></button>
+              <button class="award"><span class="award-emoji">🤖</span><span class="award-name">Kỹ sư robot</span><span class="award-desc">Robot không dính tường</span></button>
+              <button class="award"><span class="award-emoji">🕵️</span><span class="award-name">Thám tử luật chơi</span><span class="award-desc">Dịch luật thành khối nhanh nhất</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Ghép 2 điều kiện bằng <code>và</code>, <code>hoặc</code><br>
+              • Đảo điều kiện bằng <code>không</code><br>
+              • Viết khoảng "từ 7 đến 10" bằng <code>và</code>
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí Buổi 44:</h3>
+              <p class="desc">Buổi Bài tập: em luyện điều kiện ghép với <strong>máy kiểm tra số hợp lệ</strong>, <strong>ngày nghỉ cuối tuần</strong>, ổ khóa và robot hút bụi! 🔐🏖️</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 43 ✨</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> TH1 + phần phím <code>hoặc</code> của TH2.</li>
+              <li><strong>Học sinh vừa:</strong> TH2 đủ tường + 2 bẫy.</li>
+              <li><strong>Học sinh nhanh:</strong> bẫy thứ ba bằng <code>hoặc</code> lồng <code>hoặc</code>; tự viết thêm 1 thẻ "Thám tử".</li>
+              <li>Em dùng 2 khối <code>nếu</code> lồng nhau thay cho <code>và</code> vẫn đúng — khen, rồi chỉ cách gọn hơn.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li>Nhầm <code>và</code> với <code>hoặc</code> (khoảng giá trị dùng <code>hoặc</code> → luôn đúng).</li>
+              <li>Thả điều kiện ra <strong>ngoài</strong> khối <code>và</code>: ô trống = sai.</li>
+              <li>Chặn tường bằng <code>không &lt;chạm màu đỏ&gt;</code> → robot <strong>dính tường</strong>; dùng bước-rồi-lùi.</li>
+              <li><code>nói … trong 1 giây</code> chung <code>liên tục</code> với phần di chuyển → nhân vật khựng 1 giây. Tách kịch bản như TH1.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🔇 Âm thanh &amp; giải lao</h3>
+            <p class="desc">Lab &amp; minigame trên slide đều <strong>không phát âm thanh</strong>; muốn nghe thì bật project Scratch mẫu. Giải lao (tùy chọn, ngoài slide): "Thầy nói VÀ / HOẶC / KHÔNG" — cả lớp nhận ra <code>hoặc</code> cho nhiều bạn được làm hơn <code>và</code>.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–8p: Khởi động Cửa thần kỳ (Slide 2)<br>
+              • 8–28p: Kiến thức mới + 3 ví dụ có lab (Slide 3–6)<br>
+              • 28–33p: Minigame Đúng/Sai (Slide 7)<br>
+              • 33–48p: TH1 (Slide 8) · 48–53p: giải lao<br>
+              • 53–68p: TH2 (Slide 9) · 68–74p: Bác sĩ (Slide 10)<br>
+              • 74–82p: Thám tử luật chơi (Slide 11) · 82–86p: Quiz (Slide 12)<br>
+              • 86–90p: Rà soát, lưu &amp; Tổng kết (Slide 13–14)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="Điều hướng slide">
+  <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
+  <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
+</nav>
+<p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
+<button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
+
+<script type="application/json" id="deckData">{"file":"tuan-22-buoi-43.html","title":"Tuần 22 — Buổi 43: Ghép Điều Kiện Với Và · Hoặc · Không","week":22,"session":43,"type":"hoc","arenas":{"main":{"rule":"Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG<\/strong> hoặc <strong>❌ SAI<\/strong>","items":[{"emoji":"🤝","text":"Khối \"và\" chỉ đúng khi CẢ HAI điều kiện đều đúng.","sub":"Đúng hay sai?","answer":true,"explain":"Chỉ cần một điều kiện sai là cả khối \"và\" sai."},{"emoji":"🙌","text":"Khối \"hoặc\" cần cả hai điều kiện đều đúng thì mới đúng.","sub":"Đúng hay sai?","answer":false,"explain":"\"hoặc\" chỉ cần ít nhất MỘT điều kiện đúng là đủ."},{"emoji":"🔄","text":"Khối \"không\" đặt quanh một điều đúng sẽ cho ra kết quả sai.","sub":"Đúng hay sai?","answer":true,"explain":"\"không\" đảo ngược: đúng thành sai, sai thành đúng."},{"emoji":"🕳️","text":"Khối \"và\" còn một ô trống vẫn có thể cho kết quả đúng.","sub":"Đúng hay sai?","answer":false,"explain":"Ô trống luôn bị tính là sai, nên khối \"và\" đó luôn sai. Nhớ lấp đủ 2 ô!"},{"emoji":"🎟️","text":"\"Tuổi từ 7 đến 10\" viết được là <(tuổi) > (6)> và <(tuổi) < (11)>.","sub":"Đúng hay sai?","answer":true,"explain":"Số nguyên vừa lớn hơn 6 vừa nhỏ hơn 11 là 7, 8, 9, 10."},{"emoji":"🎮","text":"Muốn bấm mũi tên phải hoặc phím d đều đi được, em dùng khối \"và\".","sub":"Đúng hay sai?","answer":false,"explain":"Dùng \"và\" thì phải bấm cùng lúc cả hai phím. Cần dùng \"hoặc\"."},{"emoji":"🪜","text":"không <(điểm) < (10)> nghĩa là điểm từ 10 trở lên.","sub":"Đúng hay sai?","answer":true,"explain":"Không nhỏ hơn 10 tức là bằng 10 hoặc lớn hơn 10."}]}},"quizzes":{"main":{"name":"Buổi 43","questions":[{"q":"Biến điểm = 5, mạng = 0. Điều kiện <(điểm) > (3)> và <(mạng) > (0)> cho kết quả gì?","opts":["Đúng","Sai","Scratch báo lỗi","Lúc đúng lúc sai"],"ans":1,"explain":"điểm > 3 đúng nhưng mạng > 0 sai. \"và\" cần cả hai đúng nên kết quả là sai."},{"q":"Viết điều kiện \"tuổi từ 7 đến 10\" bằng khối nào?","opts":["<(tuổi) > (6)> hoặc <(tuổi) < (11)>","<(tuổi) > (7)> và <(tuổi) < (10)>","<(tuổi) = (7)> và <(tuổi) = (10)>","<(tuổi) > (6)> và <(tuổi) < (11)>"],"ans":3,"explain":"Lớn hơn 6 và nhỏ hơn 11 là 7, 8, 9, 10. Phương án B bỏ sót 7 và 10; phương án A luôn đúng."},{"q":"Scratch không có dấu ≠. Viết \"điểm khác 0\" thế nào?","opts":["không <(điểm) = (0)>","<(điểm) < (0)>","không <(điểm) > (0)>","<(điểm) = (0)>"],"ans":0,"explain":"\"không\" đảo \"điểm = 0\" thành \"điểm khác 0\". Phương án C lại nghĩa là điểm từ 0 trở xuống."},{"q":"Bấm mũi tên phải hoặc phím d đều làm nhân vật đi sang phải. Cần khối nào?","opts":["và","không","hoặc","="],"ans":2,"explain":"\"hoặc\" chỉ cần một phím được bấm. \"và\" bắt bấm cùng lúc cả hai phím."},{"q":"không <không <đang chạm [Tuong]?>> giống với điều kiện nào?","opts":["không <đang chạm [Tuong]?>","<đang chạm [Tuong]?>","Luôn đúng","Luôn sai"],"ans":1,"explain":"Đảo hai lần thì về như cũ: đúng → sai → đúng."}],"titles":{"high":"🏆 Bậc thầy logic","mid":"🥈 Thám tử logic","low":"🌱 Người luyện logic"},"trophy":"🏆🧠","finale":"Em đã luyện tư duy logic bằng các điều kiện và biến trạng thái. Tuyệt vời!"}},"brandSub":"· Tuần 22 · Buổi 43"}</script>
+<script>
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const progressBar = document.getElementById('progressBar');
+  const counter = document.getElementById('counter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
+
+  function render() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev', 'next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
+    });
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
+    progressBar.setAttribute('aria-valuenow', current + 1);
+    counter.textContent = (current + 1) + ' / ' + total;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
+  }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
+
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
+  btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
+  btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
+  document.addEventListener('click', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+  });
+
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+  document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
+  }, { passive: true });
+
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
+
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
+      const isOpen = btn.closest('.k-card').classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
+    });
+  });
+})();
+
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
+  });
+})();
+
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
+    }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
+    });
+    load();
+  });
+})();
+
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
+    }
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
+    }
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+      });
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
+      } else {
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
+      }
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
+    }
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
+  });
+})();
+
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
+/* deck.js */
+(() => {
+/* ===== Hằng số & tiện ích dùng chung ===== */
+const LAB_FRAME_MS = 33;          // 1 "khung hình" mô phỏng (Scratch thật ~33ms)
+const isActive = id => document.getElementById(id).classList.contains('active');
+const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const ok = t => `<span style="color:#15803d;">${t}</span>`;
+const bad = t => `<span style="color:#dc2626;">${t}</span>`;
+function markActive(buttons, activeBtn) { buttons.forEach(b => b.classList.toggle('active', b === activeBtn)); }
+function shakeStage(stage) { stage.classList.remove('shake-it'); void stage.offsetWidth; stage.classList.add('shake-it'); }
+/* ===== Tiện ích hiển thị điều kiện ===== */
+const TXT_TRUE = 'ĐÚNG', TXT_FALSE = 'SAI';
+const valTag = v => `<span class="cmp-val ${v ? 't' : 'f'}">${v ? TXT_TRUE : TXT_FALSE}</span>`;
+const condRow = (html, value, cls) => `<div class="cmp-row ${cls || ''}"><span>${html}</span>${valTag(value)}</div>`;
+const boolSense = t => `<span class="bool sense">${t}</span>`;
+const boolOp = t => `<span class="bool op">${t}</span>`;
+const rep = t => `<span class="rep">${t}</span>`;
+const arg = t => `<span class="block-arg">${t}</span>`;
+function showStageBubble(el, text, cls) {
+  el.textContent = text;
+  el.className = `stage-bubble show ${cls || ''}`;
+}
+function hideStageBubble(el) { el.className = 'stage-bubble'; }
+/* ===== LAB 0 (Slide 2): CỬA THẦN KỲ ===== */
+const DOOR_COMBOS = 4;
+const door = { key: false, star: false, rule: 'and' };
+const doorTried = { and: new Map(), or: new Map() };
+const doorEls = { code: document.getElementById('doorCode'), key: document.getElementById('doorKey'), star: document.getElementById('doorStar'), icon: document.getElementById('doorIcon'), status: document.getElementById('doorStatus'), feedback: document.getElementById('doorFeedback') };
+const btnRuleAnd = document.getElementById('btnRuleAnd');
+const btnRuleOr = document.getElementById('btnRuleOr');
+const btnSwKey = document.getElementById('btnSwKey');
+const btnSwStar = document.getElementById('btnSwStar');
+const doorWord = () => (door.rule === 'and' ? 'và' : 'hoặc');
+const doorOpens = () => (door.rule === 'and' ? door.key && door.star : door.key || door.star);
+function renderDoor() {
+  doorEls.code.innerHTML = `<span class="block control">nếu ${boolOp(`${boolSense('có chìa khóa?')} ${doorWord()} ${boolSense('đủ 3 sao?')}`)} thì mở cửa</span>`;
+  doorEls.key.classList.toggle('on', door.key);
+  doorEls.star.classList.toggle('on', door.star);
+  btnSwKey.textContent = `🔑 Có chìa khóa: ${door.key ? 'BẬT' : 'TẮT'}`;
+  btnSwStar.textContent = `⭐ Đủ 3 sao: ${door.star ? 'BẬT' : 'TẮT'}`;
+  btnSwKey.classList.toggle('active', door.key);
+  btnSwStar.classList.toggle('active', door.star);
+  markActive([btnRuleAnd, btnRuleOr], door.rule === 'and' ? btnRuleAnd : btnRuleOr);
+  doorEls.icon.textContent = '🚪';
+  doorEls.icon.className = 'door-icon';
+  doorEls.status.textContent = 'Cả lớp đoán: mở hay đóng?';
+  doorEls.status.className = 'door-status';
+}
+function tryDoor() {
+  const opens = doorOpens();
+  const tried = doorTried[door.rule];
+  tried.set(`${door.key}-${door.star}`, opens);
+  const openCount = [...tried.values()].filter(Boolean).length;
+  doorEls.icon.textContent = opens ? '🔓' : '🔒';
+  doorEls.icon.className = `door-icon ${opens ? 'open' : 'locked'}`;
+  doorEls.status.textContent = opens ? 'Cửa MỞ! 🎉' : 'Cửa vẫn ĐÓNG';
+  doorEls.status.className = `door-status ${opens ? 'ok' : 'no'}`;
+  const k = door.key ? '✅' : '❌', s = door.star ? '✅' : '❌';
+  const why = door.rule === 'and'
+    ? (opens ? 'VÀ: cả hai đều đúng nên cửa mở.' : 'VÀ cần CẢ HAI đều đúng — thiếu một là đóng.')
+    : (opens ? 'HOẶC: có ít nhất một cái đúng là đủ.' : 'HOẶC: cả hai đều sai nên cửa đóng.');
+  const progress = `Luật ${door.rule === 'and' ? 'VÀ' : 'HOẶC'}: đã thử ${tried.size}/${DOOR_COMBOS} kiểu, cửa mở ${openCount} lần.`;
+  const msg = `🔑 ${k} ⭐ ${s} → ${why}<br>${progress}`;
+  doorEls.feedback.innerHTML = opens ? ok(msg) : bad(msg);
+}
+btnSwKey.addEventListener('click', e => { e.stopPropagation(); door.key = !door.key; renderDoor(); doorEls.feedback.textContent = 'Cả lớp đoán xem cửa có mở không?'; });
+btnSwStar.addEventListener('click', e => { e.stopPropagation(); door.star = !door.star; renderDoor(); doorEls.feedback.textContent = 'Cả lớp đoán xem cửa có mở không?'; });
+btnRuleAnd.addEventListener('click', e => { e.stopPropagation(); door.rule = 'and'; renderDoor(); doorEls.feedback.textContent = 'Luật VÀ: cửa mở khi có chìa khóa VÀ đủ 3 sao.'; });
+btnRuleOr.addEventListener('click', e => { e.stopPropagation(); door.rule = 'or'; renderDoor(); doorEls.feedback.textContent = 'Luật HOẶC: cửa mở khi có chìa khóa HOẶC đủ 3 sao.'; });
+document.getElementById('btnDoorTry').addEventListener('click', e => { e.stopPropagation(); tryDoor(); });
+renderDoor();
+/* ===== LAB 1 (Slide 3): BẢNG LẬT VÀ / HOẶC ===== */
+const TT_ROWS = [[true, true], [true, false], [false, true], [false, false]];
+const TT_OPS = { and: (a, b) => a && b, or: (a, b) => a || b };
+const TT_TOTAL = TT_ROWS.length * Object.keys(TT_OPS).length;
+const ttBody = document.getElementById('ttBody');
+const ttFeedback = document.getElementById('ttFeedback');
+const mark = v => (v ? '✅' : '❌');
+function renderTruth() {
+  ttBody.innerHTML = TT_ROWS.map(([a, b], r) =>
+    `<tr><td>${mark(a)}</td><td>${mark(b)}</td>` +
+    Object.keys(TT_OPS).map(op => `<td><button class="tt-cell" data-row="${r}" data-op="${op}">❓</button></td>`).join('') +
+    '</tr>'
+  ).join('');
+  ttBody.querySelectorAll('.tt-cell').forEach(cell => cell.addEventListener('click', e => { e.stopPropagation(); flipCell(cell); }));
+}
+function flipCell(cell) {
+  if (cell.dataset.done) return;
+  const [a, b] = TT_ROWS[Number(cell.dataset.row)];
+  const op = cell.dataset.op;
+  const v = TT_OPS[op](a, b);
+  cell.dataset.done = '1';
+  cell.textContent = mark(v);
+  cell.classList.add(v ? 't' : 'f');
+  const flipped = ttBody.querySelectorAll('.tt-cell[data-done]').length;
+  if (flipped === TT_TOTAL) {
+    ttFeedback.innerHTML = ok('🎉 Nhìn cột: <b>và</b> chỉ ✅ đúng <b>1 lần</b> (khi cả hai ✅). <b>hoặc</b> chỉ ❌ sai <b>1 lần</b> (khi cả hai ❌)!');
+    return;
+  }
+  const word = op === 'and' ? 'và' : 'hoặc';
+  const reason = op === 'and'
+    ? (v ? 'cả hai đều đúng' : 'có ít nhất một cái sai')
+    : (v ? 'có ít nhất một cái đúng' : 'cả hai đều sai');
+  ttFeedback.innerHTML = `${mark(a)} ${word} ${mark(b)} → <b>${v ? TXT_TRUE : TXT_FALSE}</b> vì ${reason}. (Đã lật ${flipped}/${TT_TOTAL})`;
+}
+document.getElementById('btnTtReset').addEventListener('click', e => { e.stopPropagation(); renderTruth(); ttFeedback.textContent = 'Cả lớp đoán từng ô ❓ rồi bấm để lật!'; });
+renderTruth();
+/* ===== LAB 2 (Slide 4): NHẶT SAO — khối và ===== */
+const STAR_WALK_MS = 520, LIFE_MIN = 0, LIFE_MAX = 3, LIFE_START = 3;
+const STAR_POS = { catStart: 14, catAtStar: 66, star: 74 };
+const starEls = { life: document.getElementById('lifeNum'), score: document.getElementById('starScore'), cat: document.getElementById('starCat'), star: document.getElementById('starStar'), bubble: document.getElementById('starBubble'), rows: document.getElementById('starRows'), feedback: document.getElementById('starFeedback') };
+const btnStarRun = document.getElementById('btnStarRun');
+const btnStarBug = document.getElementById('btnStarBug');
+let starLife = LIFE_START, starScore = 0, starBug = false, starRunId = 0;
+const starCondition = touching => (starBug ? touching : touching && starLife > 0);
+function renderStarRows(touching) {
+  const lifeOk = starLife > 0;
+  const finalHtml = starBug
+    ? '🐞 Chỉ cần chạm sao → được cộng điểm?'
+    : '🤝 Cả hai cùng đúng (và) → được cộng điểm?';
+  starEls.rows.innerHTML =
+    condRow(boolSense(`đang chạm ${arg('NgoiSao')}?`), touching) +
+    condRow(boolOp(`${rep('mạng')} &gt; ${arg('0')}`) + (starBug ? ' (bị bỏ quên)' : ''), lifeOk) +
+    condRow(finalHtml, starCondition(touching), 'match');
+}
+function resetStarStage() {
+  starRunId++;
+  starEls.cat.textContent = starLife > 0 ? '🐱' : '👻';
+  starEls.cat.style.left = STAR_POS.catStart + '%';
+  starEls.star.classList.remove('gone');
+  hideStageBubble(starEls.bubble);
+  btnStarRun.disabled = false;
+  renderStarRows(false);
+}
+function stepLife(delta) {
+  starLife = Math.min(LIFE_MAX, Math.max(LIFE_MIN, starLife + delta));
+  starEls.life.textContent = String(starLife);
+  resetStarStage();
+  starEls.feedback.textContent = starLife > 0 ? `Còn ${starLife} mạng. Bấm "Cho Mèo chạm sao"!` : 'Hết mạng (mạng = 0) rồi! Chạm sao có được điểm không?';
+}
+async function runStar() {
+  resetStarStage();
+  const runId = starRunId;
+  btnStarRun.disabled = true;
+  await sleep(60);
+  starEls.cat.style.left = STAR_POS.catAtStar + '%';
+  await sleep(STAR_WALK_MS);
+  if (runId !== starRunId) return;
+  const collects = starCondition(true);
+  renderStarRows(true);
+  if (collects) {
+    starScore++;
+    starEls.score.textContent = String(starScore);
+    starEls.star.classList.add('gone');
+    showStageBubble(starEls.bubble, '+1 điểm ⭐', starLife > 0 ? 'ok' : 'no');
+  } else {
+    showStageBubble(starEls.bubble, 'Hết mạng — không được điểm', 'no');
+  }
+  btnStarRun.disabled = false;
+  if (starLife > 0) starEls.feedback.innerHTML = ok('✅ Chạm sao <b>đúng</b>, mạng &gt; 0 <b>đúng</b> → cả hai đúng nên "và" đúng: +1 điểm.');
+  else if (!collects) starEls.feedback.innerHTML = ok('✅ Chạm sao đúng nhưng mạng &gt; 0 <b>sai</b> → "và" sai: hết mạng thì không ăn điểm. Đúng luật!');
+  else starEls.feedback.innerHTML = bad('🐞 Thiếu "và mạng &gt; 0" nên con ma 👻 hết mạng vẫn nhặt sao, vẫn được điểm. Luật game bị phá!');
+}
+btnStarRun.addEventListener('click', e => { e.stopPropagation(); runStar(); });
+document.getElementById('btnLifeDown').addEventListener('click', e => { e.stopPropagation(); stepLife(-1); });
+document.getElementById('btnLifeUp').addEventListener('click', e => { e.stopPropagation(); stepLife(1); });
+btnStarBug.addEventListener('click', e => {
+  e.stopPropagation();
+  starBug = !starBug;
+  btnStarBug.innerHTML = `🐞 Thiếu "và mạng &gt; 0": ${starBug ? 'BẬT' : 'TẮT'}`;
+  btnStarBug.classList.toggle('bug-on', starBug);
+  resetStarStage();
+  starEls.feedback.textContent = starBug ? 'Lỗi đang BẬT: đặt mạng = 0 rồi cho Mèo chạm sao!' : 'Đã sửa: code có lại "và mạng > 0".';
+});
+resetStarStage();
+/* ===== LAB 3 (Slide 5): HAI BỘ PHÍM — khối hoặc ===== */
+const KEYS_HOLD_FRAMES = 30, KEYS_STEP = 5, KEYS_X_START = -150, KEYS_X_MAX = 200;
+const KEYS_STAGE_HALF = 240, KEYS_STAGE_SPREAD = 44;
+const KEYS_LABEL = { right: 'mũi tên phải', d: 'phím d', both: 'mũi tên phải + d' };
+const keysEls = { code: document.getElementById('keysCode'), bot: document.getElementById('keysBot'), bubble: document.getElementById('keysBubble'), x: document.getElementById('keysX'), held: document.getElementById('keysHeld'), feedback: document.getElementById('keysFeedback') };
+const btnKeysOr = document.getElementById('btnKeysOr');
+const btnKeysAnd = document.getElementById('btnKeysAnd');
+const keysBtns = [...document.querySelectorAll('#labKeys [data-keys]')];
+let keysMode = 'or', keysX = KEYS_X_START, keysRunId = 0;
+function renderKeysCode() {
+  const word = keysMode === 'or' ? 'hoặc' : 'và';
+  keysEls.code.innerHTML = `<span class="block control">nếu ${boolOp(`${boolSense(`phím ${arg('mũi tên phải')} được bấm?`)} ${word} ${boolSense(`phím ${arg('d')} được bấm?`)}`)} thì thay đổi x ${KEYS_STEP}</span>`;
+  markActive([btnKeysOr, btnKeysAnd], keysMode === 'or' ? btnKeysOr : btnKeysAnd);
+}
+function placeBot() {
+  keysEls.x.textContent = String(keysX);
+  keysEls.bot.style.left = (50 + (keysX / KEYS_STAGE_HALF) * KEYS_STAGE_SPREAD) + '%';
+}
+function resetKeys() {
+  keysRunId++;
+  keysX = KEYS_X_START;
+  keysEls.held.textContent = '—';
+  keysBtns.forEach(b => { b.disabled = false; });
+  markActive(keysBtns, null);
+  hideStageBubble(keysEls.bubble);
+  placeBot();
+}
+async function runKeys(btn) {
+  keysRunId++;
+  const runId = keysRunId;
+  const which = btn.dataset.keys;
+  const right = which === 'right' || which === 'both';
+  const d = which === 'd' || which === 'both';
+  const moves = keysMode === 'or' ? right || d : right && d;
+  keysBtns.forEach(b => { b.disabled = true; });
+  markActive(keysBtns, btn);
+  keysEls.held.textContent = KEYS_LABEL[which];
+  hideStageBubble(keysEls.bubble);
+  const xBefore = keysX;
+  for (let f = 0; f < KEYS_HOLD_FRAMES; f++) {
+    await sleep(LAB_FRAME_MS);
+    if (runId !== keysRunId) return;
+    if (moves) keysX = Math.min(KEYS_X_MAX, keysX + KEYS_STEP);
+    placeBot();
+  }
+  keysBtns.forEach(b => { b.disabled = false; });
+  markActive(keysBtns, null);
+  keysEls.held.textContent = '—';
+  const word = keysMode === 'or' ? 'hoặc' : 'và';
+  if (moves && keysX === xBefore) {
+    showStageBubble(keysEls.bubble, 'Chạm mép rồi!', 'ok');
+    keysEls.feedback.innerHTML = ok('Robot đã tới mép phải. Bấm "🔄 Đưa Robot về chỗ cũ" rồi thử tiếp!');
+  } else if (moves) {
+    showStageBubble(keysEls.bubble, `x +${keysX - xBefore}`, 'ok');
+    keysEls.feedback.innerHTML = ok(`✅ Giữ ${KEYS_LABEL[which]} → điều kiện "${word}" <b>đúng</b> → Robot chạy sang phải.`);
+  } else {
+    showStageBubble(keysEls.bubble, 'Đứng im…', 'no');
+    keysEls.feedback.innerHTML = bad(`🐞 Chỉ giữ ${KEYS_LABEL[which]} nên một ô sai → "và" <b>sai</b> → Robot đứng im! Muốn bấm một phím là chạy thì dùng "hoặc".`);
+  }
+}
+keysBtns.forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); runKeys(btn); }));
+btnKeysOr.addEventListener('click', e => { e.stopPropagation(); keysMode = 'or'; renderKeysCode(); resetKeys(); keysEls.feedback.textContent = 'Code dùng "hoặc": thử giữ từng phím một.'; });
+btnKeysAnd.addEventListener('click', e => { e.stopPropagation(); keysMode = 'and'; renderKeysCode(); resetKeys(); keysEls.feedback.textContent = 'Code dùng "và": thử giữ mũi tên phải hoặc phím d xem sao!'; });
+document.getElementById('btnKeysReset').addEventListener('click', e => { e.stopPropagation(); resetKeys(); keysEls.feedback.textContent = 'Robot đã về x = -150.'; });
+renderKeysCode();
+resetKeys();
+/* ===== LAB 4 (Slide 6): MÁY BÁN VÉ — khoảng giá trị & không ===== */
+const AGE_MIN = 0, AGE_MAX = 15, AGE_START = 5, AGE_FROM = 7, AGE_TO = 10;
+const ageCmp = (op, n) => boolOp(`${rep('tuổi')} ${op} ${arg(n)}`);
+const AGE_RULES = [
+  { html: `${ageCmp('&gt;', AGE_FROM - 1)} và ${ageCmp('&lt;', AGE_TO + 1)}`, test: t => t > AGE_FROM - 1 && t < AGE_TO + 1, name: 'dùng "và"' },
+  { html: `${ageCmp('&gt;', AGE_FROM - 1)} hoặc ${ageCmp('&lt;', AGE_TO + 1)}`, test: t => t > AGE_FROM - 1 || t < AGE_TO + 1, name: 'dùng "hoặc"', why: 'số nào cũng lớn hơn 6 hoặc nhỏ hơn 11 nên khối này <b>luôn đúng</b>' },
+  { html: `không ${ageCmp('&lt;', AGE_FROM)}`, test: t => !(t < AGE_FROM), name: 'chỉ dùng "không"', why: 'nó chỉ có nghĩa "từ 7 trở lên", <b>không chặn</b> phía trên 10' }
+];
+const ageEls = { num: document.getElementById('ageNum'), goal: document.getElementById('ageGoal'), rows: document.getElementById('ageRows'), feedback: document.getElementById('ageFeedback') };
+let ageValue = AGE_START;
+function renderAge() {
+  const should = ageValue >= AGE_FROM && ageValue <= AGE_TO;
+  ageEls.num.textContent = String(ageValue);
+  ageEls.goal.innerHTML = `Luật: "Vé thiếu nhi cho tuổi từ ${AGE_FROM} đến ${AGE_TO}" → tuổi ${ageValue}: <b>${should ? 'ĐƯỢC vé' : 'KHÔNG được vé'}</b>`;
+  ageEls.rows.innerHTML = AGE_RULES.map(r => condRow(boolOp(r.html), r.test(ageValue), r.test(ageValue) === should ? 'match' : 'miss')).join('');
+  const wrong = AGE_RULES.filter(r => r.test(ageValue) !== should);
+  if (wrong.length === 0) {
+    ageEls.feedback.innerHTML = ok(`Với tuổi ${ageValue}, cả 3 khối đều khớp luật. Thử tuổi <b>3</b> và <b>12</b> xem!`);
+    return;
+  }
+  ageEls.feedback.innerHTML = bad(`⚠️ Tuổi ${ageValue}: khối ${wrong.map(r => `${r.name} sai vì ${r.why}`).join('; khối ')}. Chỉ khối dùng <b>"và"</b> luôn khớp!`);
+}
+function stepAge(delta) { ageValue = Math.min(AGE_MAX, Math.max(AGE_MIN, ageValue + delta)); renderAge(); }
+document.getElementById('btnAgeDown').addEventListener('click', e => { e.stopPropagation(); stepAge(-1); });
+document.getElementById('btnAgeUp').addEventListener('click', e => { e.stopPropagation(); stepAge(1); });
+renderAge();
+ageEls.feedback.textContent = 'Bấm − / + để đổi tuổi. Khối nào luôn khớp luật "từ 7 đến 10"?';
+/* ===== LAB 5 (Slide 8): CÁNH CỔNG — TH1 ===== */
+const KEY_WALK_MS = 560;
+const KEY_POS = { key: 10, heroAtKey: 16, heroStart: 46, heroAtGate: 78, pushBack: 64, through: 95 };
+const keyEls = { code: document.getElementById('keyCode'), key: document.getElementById('keyKey'), hero: document.getElementById('keyHero'), gate: document.getElementById('keyGate'), lock: document.getElementById('keyLock'), bubble: document.getElementById('keyBubble'), has: document.getElementById('keyHas'), touch: document.getElementById('keyTouch'), gateState: document.getElementById('keyGateState'), feedback: document.getElementById('keyFeedback') };
+const btnKeyBug = document.getElementById('btnKeyBug');
+const keyBtns = ['btnKeyPick', 'btnKeyGo', 'btnKeyFlag'].map(id => document.getElementById(id));
+const keyState = { has: 0, keyShown: true, gateOpen: false, touching: false, bug: false };
+let keyRunId = 0;
+const keyGateCondition = () => (keyState.bug ? keyState.touching || keyState.has === 1 : keyState.touching && keyState.has === 1);
+function renderKeyCode() {
+  const word = keyState.bug ? 'hoặc' : 'và';
+  keyEls.code.innerHTML = `<span class="block control">nếu ${boolOp(`${boolSense(`đang chạm ${arg('Cong')}?`)} ${word} ${boolOp(`${rep('có chìa')} = ${arg('1')}`)}`)} thì phát tin mở cổng</span>`;
+}
+function renderKeyHud() {
+  keyEls.has.textContent = String(keyState.has);
+  keyEls.has.className = keyState.has === 1 ? 'yes' : '';
+  keyEls.touch.textContent = keyState.touching ? 'đúng' : 'sai';
+  keyEls.gateState.textContent = keyState.gateOpen ? 'mở' : 'đóng';
+  keyEls.gateState.className = keyState.gateOpen ? 'yes' : 'no';
+  keyEls.key.classList.toggle('gone', !keyState.keyShown);
+  keyEls.gate.classList.toggle('gone', keyState.gateOpen);
+}
+function setKeyBusy(busy) { keyBtns.forEach(b => { b.disabled = busy; }); }
+function openGate() { keyState.gateOpen = true; renderKeyHud(); }
+function greenFlagKey() {
+  keyRunId++;
+  Object.assign(keyState, { has: 0, keyShown: true, gateOpen: false, touching: false });
+  keyEls.hero.style.left = KEY_POS.heroStart + '%';
+  hideStageBubble(keyEls.bubble);
+  setKeyBusy(false);
+  renderKeyHud();
+}
+async function walkHero(pos) {
+  const runId = keyRunId;
+  keyState.touching = false;
+  renderKeyHud();
+  keyEls.hero.style.left = pos + '%';
+  await sleep(KEY_WALK_MS);
+  return runId === keyRunId;
+}
+async function pickKey() {
+  setKeyBusy(true);
+  hideStageBubble(keyEls.bubble);
+  if (!(await walkHero(KEY_POS.heroAtKey))) return;
+  if (!keyState.keyShown) {
+    showStageBubble(keyEls.bubble, 'Chìa đã nhặt rồi!', 'ok');
+    keyEls.feedback.textContent = 'Chìa khóa đã ẩn từ trước, có chìa vẫn = 1.';
+    setKeyBusy(false);
+    return;
+  }
+  Object.assign(keyState, { has: 1, keyShown: false });
+  renderKeyHud();
+  showStageBubble(keyEls.bubble, 'Nhặt được chìa! 🔑', 'ok');
+  if (keyGateCondition() && !keyState.gateOpen) {
+    openGate();
+    keyEls.feedback.innerHTML = bad('🐞 "hoặc": có chìa = 1 là đủ đúng → cổng <b>tự mở</b> dù em đang đứng tận đầu bên kia, chưa hề chạm cổng!');
+  } else {
+    keyEls.feedback.innerHTML = ok('✅ <code>có chìa</code> = 1. Chưa chạm cổng nên "và" vẫn sai → cổng còn đóng. Giờ bấm "🚪 Đi tới cổng"!');
+  }
+  setKeyBusy(false);
+}
+async function goToGate() {
+  setKeyBusy(true);
+  hideStageBubble(keyEls.bubble);
+  if (keyState.gateOpen) {
+    if (!(await walkHero(KEY_POS.through))) return;
+    showStageBubble(keyEls.bubble, 'Qua cổng rồi! 🎉', 'ok');
+    keyEls.feedback.innerHTML = keyState.has === 1 ? ok('🎉 Cổng đã mở, em đi qua. Bấm 🏳️ để chơi lại!') : bad('🐞 Đi qua cổng mà không cần chìa khóa — luật bị phá!');
+    setKeyBusy(false);
+    return;
+  }
+  if (!(await walkHero(KEY_POS.heroAtGate))) return;
+  keyState.touching = true;
+  renderKeyHud();
+  if (keyGateCondition()) {
+    openGate();
+    showStageBubble(keyEls.bubble, 'Cổng mở! 🔓', keyState.has === 1 ? 'ok' : 'no');
+    keyEls.feedback.innerHTML = keyState.has === 1
+      ? ok('✅ Chạm cổng <b>đúng</b> và có chìa = 1 <b>đúng</b> → "và" đúng → phát tin mở cổng, cổng ẩn đi.')
+      : bad('🐞 "hoặc": chỉ cần chạm cổng là đúng → cổng mở dù <b>chưa có chìa</b>! Phải dùng "và".');
+    setKeyBusy(false);
+    return;
+  }
+  showStageBubble(keyEls.bubble, 'Cần chìa khóa!', 'no');
+  await sleep(KEY_WALK_MS / 2);
+  keyEls.hero.style.left = KEY_POS.pushBack + '%';
+  keyState.touching = false;
+  renderKeyHud();
+  keyEls.feedback.innerHTML = ok('✅ Chạm cổng nhưng <code>không &lt;có chìa = 1&gt;</code> đúng → bị đẩy lùi và nói "Cần chìa khóa!". Đi nhặt chìa trước nhé!');
+  setKeyBusy(false);
+}
+document.getElementById('btnKeyPick').addEventListener('click', e => { e.stopPropagation(); pickKey(); });
+document.getElementById('btnKeyGo').addEventListener('click', e => { e.stopPropagation(); goToGate(); });
+document.getElementById('btnKeyFlag').addEventListener('click', e => { e.stopPropagation(); greenFlagKey(); keyEls.feedback.textContent = '🏳️ Cờ xanh: có chìa = 0, chìa khóa hiện lại, cổng đóng.'; });
+btnKeyBug.addEventListener('click', e => {
+  e.stopPropagation();
+  keyState.bug = !keyState.bug;
+  btnKeyBug.textContent = `🐞 Dùng "hoặc" thay cho "và": ${keyState.bug ? 'BẬT' : 'TẮT'}`;
+  btnKeyBug.classList.toggle('bug-on', keyState.bug);
+  renderKeyCode();
+  greenFlagKey();
+  keyEls.feedback.textContent = keyState.bug ? 'Lỗi đang BẬT: thử đi tới cổng khi chưa có chìa, hoặc nhặt chìa xem sao!' : 'Đã sửa: code dùng lại "và".';
+});
+renderKeyCode();
+greenFlagKey();
+})();
+</script>
+</body>
+</html>

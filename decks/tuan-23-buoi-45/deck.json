@@ -1,0 +1,19 @@
+{
+  "file":"tuan-23-buoi-45.html","title":"Tuần 23 — Buổi 45: Điều kiện lồng nhau & nhiều nhánh","week":23,"session":45,"type":"hoc",
+  "arenas":{"main":{"rule":"Đọc tình huống, bấm ✅ ĐÚNG hoặc ❌ SAI rồi bấm Câu tiếp theo.","items":[
+    {"emoji":"🔢","text":"Với nhiều ngưỡng số, nên kiểm tra từ cao xuống thấp.","sub":"Ví dụ: 10 > 8 được xếp trước 10 > 6.","answer":true,"explain":"Đúng. Nhánh đúng đầu tiên được chọn và các nhánh sau bị bỏ qua."},
+    {"emoji":"🧩","text":"Đặt khối nếu thứ hai bên ngoài khối nếu không thì vẫn là chuỗi lồng nhau.","sub":"Vị trí thả khối quyết định cây.","answer":false,"explain":"Sai. Khối thứ hai phải nằm bên trong ô nếu không thì."},
+    {"emoji":"🌿","text":"Mỗi lần chạy chuỗi nếu lồng nhau chỉ nói đúng một kết quả.","sub":"Máy dừng ở nhánh đúng đầu tiên.","answer":true,"explain":"Đúng. Đây là điểm khác với nhiều khối nếu rời."},
+    {"emoji":"⚠️","text":"Điểm bằng 4 sẽ vào nhánh điểm > 4.","sub":"Hãy chú ý dấu lớn hơn.","answer":false,"explain":"Sai. 4 không lớn hơn 4 nên đi vào nhánh còn lại."},
+    {"emoji":"🐾","text":"Câu hỏi tầng dưới của cây quyết định nằm trong nhánh của câu hỏi tầng trên.","sub":"Ví dụ: hỏi Biết nói? sau khi biết Biết bay?.","answer":true,"explain":"Đúng. Câu hỏi sau phụ thuộc câu trả lời trước."},
+    {"emoji":"🥤","text":"Từ 20 trở lên có thể viết là điểm > 20.","sub":"Tiền là số nguyên.","answer":false,"explain":"Sai. Với số nguyên, từ 20 trở lên là điểm > 19 hoặc điểm ≥ 20."},
+    {"emoji":"🌳","text":"Ba câu hỏi có/không có thể tạo nhiều nhất 8 kết quả.","sub":"Mỗi tầng chia đôi số đường đi.","answer":true,"explain":"Đúng. 2 × 2 × 2 = 8 lá nếu mọi nhánh đều có đủ câu hỏi."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 45","questions":[
+    {"q":"Điểm = 9 trong chuỗi 4 mức sẽ nói gì?","opts":["Xuất sắc!","Giỏi!","Khá!","Cố lên nhé!"],"ans":0,"explain":"9 > 8 nên vào nhánh đầu tiên."},
+    {"q":"Khối nếu thứ hai cần đặt ở đâu?","opts":["Trong ô nếu không thì","Bên ngoài mọi khối","Trong ô nếu thì","Trên sân khấu"],"ans":0,"explain":"Đặt trong ô nếu không thì để tạo nhánh lồng."},
+    {"q":"Điều kiện nào kiểm tra ‘từ 20 trở lên’ với tiền nguyên?","opts":["tiền > 20","tiền > 19","tiền < 20","tiền = 19"],"ans":1,"explain":"Tiền = 20 phải được nhận, nên dùng > 19."},
+    {"q":"Nhiều khối nếu rời với điểm 10 có thể làm gì?","opts":["Không nói gì","Chỉ nói Khá","Nói nhiều câu","Tự vẽ cây"],"ans":2,"explain":"Cả ba điều kiện > 8, > 6, > 4 đều đúng nên có thể nói cả ba câu."},
+    {"q":"Cây quyết định giúp em làm gì trước khi code?","opts":["Chọn phông nền","Vẽ đường đi và đếm số lá","Bật âm thanh","Xóa biến"],"ans":1,"explain":"Vẽ cây trước giúp không bỏ sót trường hợp."}
+  ],"titles":{"high":"🏆 Kiến trúc sư cây quyết định","mid":"🌿 Người trồng cây logic","low":"🌱 Mầm non nhiều nhánh"},"trophy":"🌳🏆","finale":"Em đã biết lồng nếu, kiểm tra ngưỡng từ cao xuống thấp và vẽ cây quyết định!"}}
+}

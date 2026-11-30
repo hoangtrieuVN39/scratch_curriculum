@@ -1,0 +1,18 @@
+{
+  "file":"tuan-24-buoi-47.html","title":"Tuần 24 — Buổi 47: Thuật toán với biến và danh sách","week":24,"session":47,"type":"hoc",
+  "arenas":{"main":{"rule":"Đọc tình huống, chọn ĐÚNG hoặc SAI rồi giải thích.","items":[
+    {"emoji":"🧮","text":"Tổng cần bắt đầu bằng 0.","sub":"Mỗi phần tử được cộng dần vào tổng.","answer":true,"explain":"Đúng! 0 là phần tử trung hòa của phép cộng."},
+    {"emoji":"🔁","text":"Quên tăng i vẫn đi qua được danh sách.","sub":"i là vị trí đang xem.","answer":false,"explain":"Sai! i không đổi thì thuật toán cứ đọc phần tử đầu tiên."},
+    {"emoji":"🏆","text":"Tìm lớn nhất nên bắt đầu bằng phần tử đầu tiên.","sub":"Dữ liệu có thể gồm số âm.","answer":true,"explain":"Đúng! Bắt đầu bằng 0 có thể sai nếu mọi số đều âm."},
+    {"emoji":"🧹","text":"Bấm cờ xanh nhiều lần thì không cần xóa danh sách.","sub":"Dữ liệu sẽ tự sạch.","answer":false,"explain":"Sai! Hãy dùng xóa tất cả trong danh sách trước khi thêm dữ liệu."},
+    {"emoji":"🔎","text":"Khối có chứa phù hợp khi chỉ cần biết có hay không.","sub":"Không cần biết vị trí.","answer":true,"explain":"Đúng! Khi cần vị trí, em tự viết thuật toán tìm kiếm."},
+    {"emoji":"📋","text":"Thuật toán là một dãy bước rõ ràng theo đúng thứ tự.","sub":"Làm đủ bước sẽ cho kết quả.","answer":true,"explain":"Đúng! Đó là cách máy giải bài toán ổn định."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 47","questions":[
+    {"q":"Biến i dùng để làm gì?","opts":["Đếm số điểm","Ghi vị trí phần tử đang xem","Lưu điểm cao nhất","Xóa danh sách"],"ans":1,"explain":"i là chỉ số giúp ta lấy phần tử thứ i."},
+    {"q":"Tổng của 7, 9, 5, 10, 8 là bao nhiêu?","opts":["35","39","40","41"],"ans":1,"explain":"7 + 9 + 5 + 10 + 8 = 39."},
+    {"q":"Có bao nhiêu điểm lớn hơn 7 trong dữ liệu mẫu?","opts":["2","3","4","5"],"ans":1,"explain":"Các điểm 9, 10, 8: có 3 bạn."},
+    {"q":"Điểm cao nhất của dữ liệu mẫu là gì?","opts":["7","8","9","10"],"ans":3,"explain":"Thuật toán giữ kỷ lục và tìm được 10."},
+    {"q":"Khi chỉ cần biết danh sách có số 10 hay không, nên dùng gì?","opts":["Khối có chứa","Biến i","Đặt tổng thành 0","Xóa tất cả"],"ans":0,"explain":"Khối có chứa trả lời nhanh câu hỏi có/không."}
+  ],"titles":{"high":"🏆 Nhà vô địch Thuật toán","mid":"🔍 Thám tử Danh sách","low":"🌱 Người học Logic bền bỉ"},"trophy":"🏆🧮","finale":"Em đã biết đi qua từng phần tử để đếm, tính tổng, tìm lớn nhất và tìm kiếm!"}}
+}

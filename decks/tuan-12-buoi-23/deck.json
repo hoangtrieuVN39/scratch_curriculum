@@ -1,0 +1,18 @@
+{
+  "file":"tuan-12-buoi-23.html","title":"Tuần 12 — Buổi 23: Định nghĩa Khối của tôi","week":12,"session":23,"type":"hoc",
+  "arenas":{"main":{"rule":"Đọc tình huống → chọn ĐÚNG hoặc SAI → bấm Câu tiếp theo.","items":[
+    {"emoji":"🧩","text":"định nghĩa là nơi viết các lệnh bên trong khối tự tạo.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Khối định nghĩa chứa phần thân sẽ chạy khi được gọi."},
+    {"emoji":"▶️","text":"Chỉ cần tạo định nghĩa là Scratch tự chạy ngay.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Phải kéo khối mang tên riêng vào kịch bản để gọi."},
+    {"emoji":"🧹","text":"Sửa code trong định nghĩa giúp mọi lần gọi dùng bản sửa.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Đây là lợi ích gom code một chỗ."},
+    {"emoji":"🐞","text":"Debug nghĩa là đoán bừa rồi xóa hết code.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Debug là tái hiện lỗi, tìm nguyên nhân, sửa và thử lại."},
+    {"emoji":"📦","text":"Một My Block có thể được gọi nhiều lần.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Một khối tự tạo có thể tái sử dụng."},
+    {"emoji":"🔍","text":"Tên khối tự tạo nên gợi nhớ nhiệm vụ.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Tên rõ ràng giúp đọc chương trình dễ hơn."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 23","questions":[
+    {"q":"Khối nào chứa phần thân của My Block?","opts":["định nghĩa …","đợi 1 giây","xóa bản sao này","ẩn"],"ans":0,"explain":"định nghĩa … là nơi đặt các lệnh của khối tự tạo."},
+    {"q":"Muốn chạy My Block, em làm gì?","opts":["Xóa định nghĩa","Kéo khối mang tên riêng vào kịch bản","Đổi phông nền","Tắt Scratch"],"ans":1,"explain":"Khối mang tên riêng là lời gọi thực thi phần định nghĩa."},
+    {"q":"Bước đầu của debug là gì?","opts":["Đoán lỗi","Tái hiện lỗi","Đổi màu","Lưu ảnh"],"ans":1,"explain":"Tái hiện lỗi giúp quan sát chính xác điều đang xảy ra."},
+    {"q":"Lợi ích chính của My Block là gì?","opts":["Gom code để tái sử dụng","Làm máy chạy không cần lệnh","Xóa biến","Thay thế sân khấu"],"ans":0,"explain":"My Block gom chuỗi lệnh và gọi lại nhiều lần."},
+    {"q":"Tên khối nào rõ ràng hơn?","opts":["abc","làm_mọi_thứ","đặt lại điểm","khối1"],"ans":2,"explain":"Tên đặt lại điểm mô tả đúng nhiệm vụ."}
+  ],"titles":{"high":"🏆 Kiến trúc sư khối","mid":"🥈 Thợ săn lỗi","low":"🌱 Nhà khám phá My Block"},"trophy":"🧩🐞","finale":"Em biết định nghĩa, gọi My Block và debug có phương pháp!"}}
+}

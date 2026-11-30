@@ -1,0 +1,131 @@
+{
+  "file": "tuan-19-buoi-37.html",
+  "title": "Tuần 19 — Buổi 37: Platformer, Chạy Nhảy Trên Bệ Đá",
+  "week": 19,
+  "session": 37,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "items": [
+        {
+          "emoji": "🌍",
+          "text": "Game platformer chỉ cần kiểm tra \"tọa độ y < mặt đất\" giống bài tuần trước là đủ.",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Platformer có nhiều bệ ở các độ cao khác nhau, nên phải hỏi \"đang chạm [bệ]?\" thay vì so tọa độ y với một con số."
+        },
+        {
+          "emoji": "🧱",
+          "text": "Khối \"đang chạm [bệ]?\" cho biết nhân vật có đang chạm sprite bệ đó hay không.",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Khối này trả về đúng khi hai sprite chạm nhau, nên dùng để biết nhân vật có đang đứng trên bệ không."
+        },
+        {
+          "emoji": "🤕",
+          "text": "Không thêm điều kiện \"vy < 1\" thì nhân vật nhảy từ dưới lên vẫn đi xuyên qua bệ bình thường.",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Thiếu điều kiện này, đầu vừa chạm bệ là vy bị đặt về 0 và nhân vật bị \"dính trần\", lơ lửng dưới bệ."
+        },
+        {
+          "emoji": "🍂",
+          "text": "Nếu nhân vật không chạm bệ nào, vy sẽ giảm dần mỗi khung hình và nhân vật rơi nhanh dần.",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Nhánh \"nếu không thì\" chạy khối thay đổi vy một lượng -1 nên nhân vật tiếp tục rơi, giống rơi qua khoảng trống giữa hai bệ."
+        },
+        {
+          "emoji": "🔗",
+          "text": "Có 3 bệ thì ta ghép ba khối \"đang chạm\" bằng khối \"và\".",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Phải dùng \"hoặc\": chỉ cần chạm một trong ba bệ là đứng được. Dùng \"và\" thì phải chạm cả ba bệ cùng lúc mới đứng, điều này không thể xảy ra."
+        },
+        {
+          "emoji": "📏",
+          "text": "Khoảng cách giữa hai bệ nên nhỏ hơn quãng đường nhân vật nhảy được.",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Nếu bệ xa hơn quãng nhảy thì không ai qua được. Em nên nhảy thử trước khi đặt bệ."
+        },
+        {
+          "emoji": "🗺️",
+          "text": "Một màn chơi platformer cần có: bệ, vực, vật thu thập (sao) và đích (cờ).",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Bệ để đứng, vực làm khó, sao để cộng điểm, cờ đích để thắng màn. Đủ bốn thứ thì màn chơi mới hoàn chỉnh."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 37",
+      "questions": [
+        {
+          "q": "Vì sao game platformer không dùng \"tọa độ y < -120\" như bài tuần trước?",
+          "opts": [
+            "Vì khối đó bị lỗi",
+            "Vì tọa độ y của nhân vật luôn bằng 0",
+            "Vì có nhiều bệ ở các độ cao khác nhau, không chỉ một mặt đất",
+            "Vì nhân vật không có tọa độ y"
+          ],
+          "ans": 2,
+          "explain": "Bệ nằm ở nhiều độ cao, nên máy tính phải hỏi \"đang chạm [bệ]?\" để biết nhân vật đứng trên bệ nào."
+        },
+        {
+          "q": "Khối nào giúp kiểm tra nhân vật có đang đứng trên bệ hay không?",
+          "opts": [
+            "đang chạm [bệ]?",
+            "phím [phím trắng] được bấm?",
+            "thay đổi x một lượng 4",
+            "đợi 1 giây"
+          ],
+          "ans": 0,
+          "explain": "Khối \"đang chạm [bệ]?\" đúng khi nhân vật chạm sprite bệ, nên dùng nó để quyết định đứng lại hay rơi tiếp."
+        },
+        {
+          "q": "Vì sao cần thêm điều kiện \"vy < 1\" khi kiểm tra chạm bệ?",
+          "opts": [
+            "Để nhân vật chạy nhanh hơn",
+            "Để bệ đổi màu",
+            "Để điểm số tăng lên",
+            "Để nhân vật chỉ dừng khi đang rơi hoặc đứng yên, nhảy từ dưới lên không bị dính trần"
+          ],
+          "ans": 3,
+          "explain": "Khi bay lên vy lớn hơn 0 nên chưa bị chặn, nhân vật đi xuyên qua bệ rồi mới đáp lên mặt bệ lúc vy = 0."
+        },
+        {
+          "q": "Nhân vật đứng ở khoảng trống giữa hai bệ, không chạm bệ nào. Chuyện gì xảy ra?",
+          "opts": [
+            "Đứng yên lơ lửng trên không",
+            "vy giảm 1 mỗi khung hình nên nhân vật rơi nhanh dần",
+            "Nhân vật bay lên",
+            "Game tự dừng lại"
+          ],
+          "ans": 1,
+          "explain": "Không chạm bệ thì nhánh \"nếu không thì\" chạy: thay đổi vy một lượng -1, nên nhân vật rơi nhanh dần."
+        },
+        {
+          "q": "Em muốn nhân vật đứng được trên cả 3 bệ. Nên nối ba khối \"đang chạm\" bằng khối nào?",
+          "opts": [
+            "và",
+            "không phải",
+            "hoặc",
+            "đợi"
+          ],
+          "ans": 2,
+          "explain": "Chỉ cần chạm một trong ba bệ là đứng được, nên dùng \"hoặc\". Dùng \"và\" thì phải chạm cả ba bệ cùng lúc."
+        }
+      ],
+      "titles": {
+        "high": "KIẾN TRÚC SƯ MÀN CHƠI TÀI BA!",
+        "mid": "NGƯỜI LEO BỆ DŨNG CẢM!",
+        "low": "TÂN BINH NHẢY BẬC!"
+      },
+      "trophy": "🏆🧱",
+      "finale": "Em đã hoàn thành các thử thách và sẵn sàng sáng tạo tiếp!"
+    }
+  }
+}

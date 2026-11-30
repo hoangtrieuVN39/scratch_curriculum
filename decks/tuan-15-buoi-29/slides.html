@@ -1,0 +1,491 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji">🍎☄️</div>
+      <h1>Vật Phẩm Rơi &amp; Va Chạm — Bản Sao (Clone)!</h1>
+      <p class="subtitle">Thổi hồn cho Game bằng kỹ thuật Bản sao (Clone) &amp; Cảm biến Va chạm</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 15</span>
+        <span class="badge">🍎 Buổi 29 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu khám phá phép thuật Clone!</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & Khung giờ vàng -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu & Khung giờ vàng">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 15–20 Phút Demo ➡️ 60–65 Phút Code Thật! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Vật phẩm tự động rơi bằng Bản sao (Clone) và biết va chạm với nhân vật chính!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:12px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 15–20 Phút Đầu</h3>
+            <p style="font-size:0.86rem; color:#7c2d12; line-height:1.55; font-weight:700;">
+              Thầy/Cô demo trực tiếp cơ chế Bản sao (Clone) và cảm biến va chạm, chỉ ra 2 lỗi Clone kinh điển cần tránh.
+            </p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 60–65 Phút Thực Chiến</h3>
+            <p style="font-size:0.86rem; color:#14532d; line-height:1.55; font-weight:700;">
+              Các em tự lập trình <strong>TH1 (vật rơi)</strong> và <strong>TH2 (va chạm)</strong> ngay trên project game của mình, thầy cô hỗ trợ debug tại chỗ!
+            </p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 5–10 Phút Cuối</h3>
+            <p style="font-size:0.86rem; color:#1e3a8a; line-height:1.55; font-weight:700;">
+              Rà soát tốc độ rơi, tự kiểm theo checklist, và lưu project cẩn thận.
+            </p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:14px;">
+          <span class="tip-icon">💡</span>
+          <div>
+            <strong>Lời khuyên vàng:</strong> Bản sao (Clone) là "phiên bản tạm thời" của sprite gốc — luôn nhớ xóa nó khi hết nhiệm vụ, nếu không màn hình sẽ ngợp và máy sẽ bị đơ!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Khởi động tương tác -->
+  <section class="slide" data-index="2" aria-label="Khởi động tương tác">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động nhanh (5 phút)</span>
+      <h2>Kiểm Tra Nhân Vật Lái Thử &amp; Dự Đoán Phép Thuật Clone! 🕵️‍♂️✨</h2>
+      <div class="slide-body">
+        <div class="highlight-box purple" style="margin-top:0;">
+          Trước tiên, mở lại project đã lưu từ Buổi 28, bấm cờ xanh và lái thử nhân vật 30 giây. Sau đó, cùng đoán xem "Bản sao (Clone)" dùng để làm gì nhé!
+        </div>
+        <div class="warmup-box" style="margin-top:10px;">
+          <div class="warmup-q" id="warmupQ">
+            Câu hỏi đang tải...
+          </div>
+          <div class="warmup-grid" id="warmupGrid">
+            <!-- Buttons rendered via JS -->
+          </div>
+          <div class="warmup-feedback" id="warmupFeedback">
+            Hãy click chọn đáp án đúng nhất!
+          </div>
+        </div>
+        <div class="anim-lab" id="warmupLab" data-interactive>
+          <div class="anim-lab-title">🔬 Thử nhanh: Bản sao có tự dọn dẹp?</div>
+          <div class="anim-feedback" id="warmupLabFeedback">Bấm để kiểm tra dự đoán.</div>
+          <div class="anim-btns"><button class="btn-anim" id="btnWarmupLab">✅ Kiểm tra</button></div>
+        </div>
+        <div class="tip" style="margin-top:10px;">
+          <span class="tip-icon">✨</span>
+          <div><strong>Bí kíp vàng:</strong> Sprite gốc luôn ẩn đi và chỉ đứng "chờ lệnh" ở hậu trường — chính các bản sao (Clone) mới là "diễn viên" thật sự xuất hiện và rơi trên sân khấu!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Bản sao (Clone) là gì? -->
+  <section class="slide" data-index="3" aria-label="Bản sao Clone là gì">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌌 Kiến thức mới</span>
+      <h2>Bản Sao (Clone) — Phép Thuật Nhân Bản Không Giới Hạn! 🪄</h2>
+      <div class="slide-body">
+        <div class="cols-3">
+          <div class="card blue">
+            <div style="font-size:2rem; margin-bottom:4px;">🧑‍🚀</div>
+            <h3>1. Sprite Gốc</h3>
+            <p style="font-size:0.85rem; color:#334155; line-height:1.55; font-weight:600;">
+              Chỉ có <strong>DUY NHẤT 1</strong>, luôn <code>ẩn</code> đi, đóng vai trò "nhà máy" liên tục sản xuất bản sao mới.
+            </p>
+          </div>
+          <div class="card orange">
+            <div style="font-size:2rem; margin-bottom:4px;">🍎</div>
+            <h3>2. Bản Sao (Clone)</h3>
+            <p style="font-size:0.85rem; color:#334155; line-height:1.55; font-weight:600;">
+              Là phiên bản y hệt sprite gốc, tạo ra <strong>VÔ SỐ lần</strong>, mỗi bản sao tự chạy kịch bản riêng bắt đầu bằng <code>khi tôi bắt đầu là một bản sao</code>.
+            </p>
+          </div>
+          <div class="card red">
+            <div style="font-size:2rem; margin-bottom:4px;">🗑️</div>
+            <h3>3. Xóa Bản Sao</h3>
+            <p style="font-size:0.85rem; color:#334155; line-height:1.55; font-weight:600;">
+              Mỗi bản sao <strong>PHẢI tự xóa mình</strong> khi hoàn thành nhiệm vụ (rơi hết màn hình / chạm nhân vật) để không làm đầy bộ nhớ.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-box green" style="margin-top:14px;">
+          👉 <strong>Nguyên lý vàng:</strong> 1 Sprite gốc (ẩn) ➡️ N Bản sao (mỗi bản sao là 1 quả táo / thiên thạch rơi riêng biệt) ➡️ Tự xóa khi xong việc!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Demo cơ chế Clone: vật phẩm rơi -->
+  <section class="slide" data-index="4" aria-label="Demo Clone vật rơi">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 1</span>
+      <h2>Cơ Chế Vật Phẩm Rơi Liên Tục Bằng Bản Sao (Clone) 🍎⬇️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="block-label">Sprite gốc (Sao)</p>
+            <div class="blocks-container">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block looks">ẩn</div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control">tạo bản sao của <span class="block-arg">bản thân tôi v</span></div>
+                  <div class="block control">đợi <span class="block-arg">lấy ngẫu nhiên từ (1) đến (2)</span> giây</div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label" style="margin-top:10px;">Bản sao</p>
+            <div class="blocks-container">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">ngẫu nhiên (-200) đến (200)</span> y: <span class="block-arg">170</span></div>
+              <div class="block looks">hiện</div>
+              <div class="block control c-block">
+                <span class="block-head">lặp lại cho đến khi &lt;đang chạm <span class="block-arg">cạnh v</span>?&gt;</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">-6</span></div>
+                </div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+            <div class="tip" style="margin-top:8px;">
+              <span class="tip-icon">⚡</span>
+              <div>Muốn vật rơi nhanh hơn? Tăng số trong <code>thay đổi y (-6)</code> lên <code>-10</code>! Muốn rơi chậm, dễ bắt hơn? Giảm xuống <code>-4</code>!</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">💡 Vì sao dùng cấu trúc này?</p>
+            <ul>
+              <li>Sprite gốc (Sao) luôn ẩn đi, chỉ lo "đẻ" bản sao mới đều đặn 1–2 giây/lần.</li>
+              <li>Mỗi bản sao xuất hiện ở <code>y = 170</code> (đỉnh màn hình), <code>x</code> ngẫu nhiên từ -200 đến 200 → vị trí rơi không trùng lặp.</li>
+              <li>Vòng lặp <code>lặp lại cho đến khi y &lt; -160</code> khiến bản sao rơi dần xuống đáy rồi tự dừng.</li>
+              <li>Cuối cùng bắt buộc có <code>xóa bản sao này</code> — quên bước này, clone sẽ kẹt lại và chồng chất!</li>
+            </ul>
+          <div class="anim-lab" id="cloneLab" data-interactive>
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm Bản sao rơi</div>
+            <div class="clone-stage" id="cloneStage"><span id="cloneItem">🍎</span><span id="clonePlayer">🧑‍🚀</span><b id="cloneStatus">Bấm chạy để thả vật phẩm</b></div>
+            <div class="anim-btns"><button class="btn-anim" id="btnCloneGood">▶️ Có đợi 0.4 giây</button><button class="btn-anim danger" id="btnCloneBad">⚡ Không đợi</button><button class="btn-anim" id="btnCloneReset">🔄 Làm lại</button></div>
+            <div class="anim-feedback" id="cloneFeedback">So sánh khoảng cách giữa các bản sao.</div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Demo cảm biến va chạm -->
+  <section class="slide" data-index="5" aria-label="Demo cảm biến va chạm">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 2</span>
+      <h2>Cảm Biến Va Chạm "Đang Chạm [Sprite]?" — Bắt Hoặc Né! 🤝</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="block-label">Thêm vào kịch bản bản sao (trước khi xóa)</p>
+            <div class="blocks-container">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;đang chạm <span class="block-arg">PhiHanhGia v</span>?&gt; thì</span>
+                <div class="c-body">
+                  <div class="block sound">bắt đầu âm thanh <span class="block-arg">Pop v</span></div>
+                  <div class="block control">xóa bản sao này</div>
+                </div>
+              </div>
+            </div>
+          <div class="anim-lab" id="collisionLab" data-interactive>
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm Va chạm</div>
+            <div class="collision-stage" id="collisionStage"><span id="collisionStar">⭐</span><span id="collisionHero">🧑‍🚀</span></div>
+            <div class="anim-btns"><button class="btn-anim" id="btnCollisionHit">✅ Cho chạm</button><button class="btn-anim danger" id="btnCollisionMiss">❌ Cho trượt</button><button class="btn-anim" id="btnCollisionReset">🔄 Làm lại</button></div>
+            <div class="anim-feedback" id="collisionFeedback">Bấm thử để xem xóa bản sao sau va chạm.</div>
+          </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">💡 Cách dùng đúng</p>
+            <ul>
+              <li>Đặt khối <code>nếu &lt;đang chạm...&gt;</code> ngay bên trong vòng lặp rơi để kiểm tra liên tục mỗi khung hình.</li>
+              <li>Tên sprite trong ngoặc <code>[...]</code> phải khớp <strong>100%</strong> tên nhân vật chính, nếu không va chạm sẽ không "ăn".</li>
+              <li>Khi chạm: phát âm thanh vui tai / đổi hiệu ứng, rồi <strong>ngay lập tức</strong> <code>xóa bản sao này</code> để tránh "ăn 1 lần biến mất cả chùm".</li>
+              <li>Nếu là chướng ngại vật (Thiên thạch), có thể đảo ngược: trừ Mạng thay vì cộng Điểm.</li>
+            </ul>
+            <div class="tip" style="margin-top:8px;">
+              <span class="tip-icon">💡</span>
+              <div>Gợi ý: đặt khối kiểm tra va chạm <strong>trước</strong> khối <code>thay đổi y</code> trong vòng lặp để phản ứng tức thì!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Ví dụ mẫu hoàn chỉnh -->
+  <section class="slide" data-index="6" aria-label="Ví dụ mẫu hoàn chỉnh">
+    <div class="slide-main">
+      <span class="slide-tag green">📋 Hồ sơ ví dụ chuẩn</span>
+      <h2>Ráp Nối Hoàn Chỉnh: Game "Bắt Sao Bay" 🚀</h2>
+      <div class="slide-body">
+        <div class="cols" style="align-items:start;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Bảng vai trò Sprite</p>
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Tên sprite</th>
+                  <th>Vai trò</th>
+                  <th>Hành vi Clone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PhiHanhGia</strong></td>
+                  <td>Nhân vật chính</td>
+                  <td>Không dùng Clone — chỉ di chuyển &amp; cảm biến va chạm</td>
+                </tr>
+                <tr>
+                  <td><strong>Sao</strong></td>
+                  <td>Vật cần bắt</td>
+                  <td>Clone rơi liên tục, chạm PhiHanhGia thì tự xóa</td>
+                </tr>
+                <tr>
+                  <td><strong>ThienThach</strong></td>
+                  <td>Vật cần né</td>
+                  <td>Clone rơi liên tục, chạm PhiHanhGia thì tự xóa</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="highlight-box orange" style="margin-top:10px;">
+              👉 <strong>Ghi nhớ:</strong> Mỗi loại vật phẩm (Sao / ThienThach) là <strong>MỘT</strong> sprite riêng, có script Clone riêng — nhưng dùng chung công thức "rơi + kiểm tra chạm + tự xóa"!
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Kịch bản Bản sao (Sao)</p>
+            <div class="blocks-container" style="font-size:0.8rem;">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">ngẫu nhiên</span> y: <span class="block-arg">170</span></div>
+              <div class="block looks">hiện</div>
+              <div class="block control c-block">
+                <span class="block-head">lặp lại cho đến khi &lt;đang chạm <span class="block-arg">cạnh v</span>?&gt;</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">-6</span></div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm <span class="block-arg">PhiHanhGia v</span>?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block sound">bắt đầu âm thanh <span class="block-arg">Pop v</span></div>
+                      <div class="block control">xóa bản sao này</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Bác sĩ Scratch & Minigame vận động -->
+  <section class="slide" data-index="7" aria-label="Bác sĩ Scratch & Minigame">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch &amp; ⚡ Đúng hay Sai (10 phút)</span>
+      <h2>Chữa Bệnh Clone Rồi Thử Tài: "Đúng Hay Sai?" ⚡🚑</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Rác bản sao đơ màn hình 🧟</span>
+              <p class="clinic-symptom">Bản sao rơi chạm đáy không bị xóa, game dần bị đơ.</p>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm <code>xóa bản sao này</code> ở cuối hành trình rơi.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Sprite gốc không chịu ẩn 👻</span>
+              <p class="clinic-symptom">Trên đỉnh sân khấu có một vật đứng yên kỳ cục.</p>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Cờ xanh dùng <code>ẩn</code>; kịch bản bản sao dùng <code>hiện</code>.</div>
+            </div>
+          </div>
+          <div class="arena-wrap" data-arena="main"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Luyện tập 1 (TH1) -->
+  <section class="slide" data-index="8" aria-label="Luyện tập 1">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Bắt tay vào làm · Phần 1 (25 phút)</span>
+      <h2><span class="th-badge">TH1</span> Lập Trình Vật Phẩm Rơi Liên Tục Bằng Clone 🍎⬇️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
+            <ol>
+              <li>Thêm sprite vật phẩm (ví dụ: <code>SaoVang</code>, <code>QuaTao</code>, <code>ThienThach</code>).</li>
+              <li>Đổi tên sprite tiếng Việt không dấu.</li>
+              <li>Ở sprite gốc: gắn <code>khi bấm vào 🏳️</code> ➡️ <code>ẩn</code> ➡️ <code>liên tục</code> chứa <code>tạo bản sao của [bản thân tôi]</code> + <code>đợi</code> ngẫu nhiên 1 đến 2 giây.</li>
+              <li>Ở kịch bản bản sao: xuất hiện tại <code>y = 170</code>, <code>x</code> ngẫu nhiên từ -200 đến 200.</li>
+              <li>Cho bản sao rơi dần xuống đáy bằng <code>thay đổi y một lượng (-6)</code> trong vòng lặp, rồi <code>xóa bản sao này</code>.</li>
+            </ol>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm TH1</p>
+            <ul class="checklist">
+              <li class="checked"><span class="check-icon">✓</span> Vật phẩm rơi liên tục, vị trí xuất hiện không bị trùng một chỗ</li>
+              <li class="checked"><span class="check-icon">✓</span> Rơi chạm đáy màn hình thì tự biến mất sạch sẽ</li>
+              <li class="checked"><span class="check-icon">✓</span> Sprite gốc ẩn đi, không bị kẹt trên đỉnh</li>
+            </ul>
+            <div class="tip" style="margin-top:12px;">
+              <span class="tip-icon">⏱️</span>
+              <div>Hết 25 phút: Dừng lại để chuyển sang lập trình va chạm!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Luyện tập 2 (TH2) -->
+  <section class="slide" data-index="9" aria-label="Luyện tập 2">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Bắt tay vào làm · Phần 2 (25 phút)</span>
+      <h2><span class="th-badge">TH2</span> Cảm Biến Va Chạm &amp; Phản Hồi 🤝✨</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
+            <ol>
+              <li>Mở lại kịch bản bản sao đã làm ở TH1.</li>
+              <li>Trong vòng lặp rơi, thêm khối kiểm tra: <code>nếu &lt;đang chạm [NhanVatChinh]?&gt; thì</code>.</li>
+              <li>Khi chạm: phát âm thanh vui tai (hoặc cảnh báo), có thể đổi costume hoặc hiệu ứng nhỏ.</li>
+              <li>Ngay sau đó: <code>xóa bản sao này</code> để không bị "ăn 1 lần biến mất cả chùm".</li>
+              <li>Chơi thử: lái nhân vật chạm vào vật phẩm và quan sát kết quả.</li>
+            </ol>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li class="checked"><span class="check-icon">✓</span> Lái nhân vật chạm vào vật phẩm: vật phẩm biến mất ngay lập tức</li>
+              <li class="checked"><span class="check-icon">✓</span> Không bị lỗi "ăn 1 lần biến mất cả chùm"</li>
+              <li class="checked"><span class="check-icon">✓</span> Đã lưu project mới nhất</li>
+            </ul>
+            <div class="highlight-box green" style="margin-top:10px;">
+              🎉 <strong>Chúc mừng:</strong> Nhân vật của em đã chính thức biết tương tác với vật phẩm rơi!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Đấu trường Quiz -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Kỹ Sư Lập Trình Bản Sao (Clone) 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Mẹo nhỏ & Gỡ lỗi / Rà soát trước khi lưu -->
+  <section class="slide" data-index="11" aria-label="Mẹo nhỏ và gỡ lỗi">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🛡️ Mẹo nhỏ &amp; Rà soát trước khi lưu (10 phút)</span>
+      <h2>Gỡ Lỗi Nhanh &amp; Rà Soát Trước Khi Lưu Bài 🔍💾</h2>
+      <div class="slide-body">
+        <div class="cols-3">
+          <div class="card orange">
+            <h3>🍎 Bản sao biến mất ngay?</h3>
+            <p style="font-size:0.84rem; color:#334155; line-height:1.55; font-weight:600;">
+              Kiểm tra tọa độ y rơi đã đúng chiều âm chưa: <code>thay đổi y (-6)</code> chứ không phải <code>(+6)</code>.
+            </p>
+          </div>
+          <div class="card blue">
+            <h3>🤝 Va chạm không ăn?</h3>
+            <p style="font-size:0.84rem; color:#334155; line-height:1.55; font-weight:600;">
+              Kiểm tra tên sprite trong khối <code>đang chạm [...]?</code> có đúng 100% tên sprite nhân vật chính không.
+            </p>
+          </div>
+          <div class="card green">
+            <h3>🔊 Dùng âm thanh nhỏ để test</h3>
+            <p style="font-size:0.84rem; color:#334155; line-height:1.55; font-weight:600;">
+              Thêm <code>bắt đầu âm thanh [Pop]</code> khi va chạm giúp em biết code đã chạy đúng mà không cần nhìn chăm chú.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-box orange" style="margin-top:12px;">
+          👉 <strong>Rà soát trước khi lưu:</strong> Chơi thử 2 phút xem vật rơi có quá nhanh/quá chậm không, điều chỉnh số trong khối <code>thay đổi y (...)</code>, rồi lưu file project cẩn thận!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Tổng kết -->
+  <section class="slide title-slide" data-index="12" aria-label="Tổng kết">
+    <div class="slide-main">
+      <div class="title-emoji">🎉🍎</div>
+      <h2 style="font-size:1.85rem; margin-bottom:10px;">Hoàn Thành Xuất Sắc Buổi 29! 🚀</h2>
+      <div class="highlight-box green" style="max-width:740px; text-align:left; margin-bottom:10px;">
+        🌟 <strong>Thành tựu lập trình hôm nay của Em:</strong>
+        <ul style="margin-top:4px;">
+          <li>✅ Vật phẩm đã rơi liên tục bằng Bản sao (Clone), không bị trùng vị trí.</li>
+          <li>✅ Nhân vật chính đã biết va chạm để bắt hoặc né vật phẩm!</li>
+          <li>✅ Không còn "rác" clone làm đơ máy — mọi bản sao đều tự dọn dẹp sạch sẽ.</li>
+        </ul>
+      </div>
+      <div class="card" style="max-width:740px; text-align:left; background:#fff; border:2px solid var(--scratch-orange); margin-bottom:10px;">
+        <h3 style="color:var(--scratch-orange);">🔮 Bật mí Buổi 30:</h3>
+        <p style="font-size:0.9rem; font-weight:700; color:#1e293b; line-height:1.55;">
+          Em sẽ tạo biến <strong>Điểm</strong>, biến <strong>Mạng</strong> và lập trình <strong>Luật Thắng (đủ điểm) &amp; Luật Thua (hết mạng)</strong> để game hoàn thiện khoảng 50%!
+        </p>
+      </div>
+      <p style="margin-top:6px; font-size:1rem; color:var(--scratch-blue); font-weight:900;">
+        Nhớ bấm "Tập tin ➡️ Lưu về máy tính" để bảo vệ thành quả nhé! 💾
+      </p>
+    </div>
+  </section>
+
+  <!-- Slide 14: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="13" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 29 🍎</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <div class="card">
+            <h3>⚡ Hỗ trợ học sinh theo nhịp độ</h3>
+            <ul style="font-size:0.85rem; line-height:1.6; margin-top:4px;">
+              <li><strong>Học sinh thao tác chậm:</strong> Ưu tiên hoàn thành xong TH1 (vật rơi) chắc chắn trước khi chuyển sang TH2 (va chạm), có thể dùng sprite vật phẩm có sẵn trong thư viện.</li>
+              <li><strong>Học sinh xong sớm:</strong> Khuyến khích thêm 1 loại vật phẩm thứ hai (chướng ngại vật cần né) để áp dụng lại cùng công thức Clone.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Trọng điểm gỡ lỗi (Debugging)</h3>
+            <ul style="font-size:0.85rem; line-height:1.6; margin-top:4px;">
+              <li>Lỗi phổ biến nhất: Quên khối <code>xóa bản sao này</code> khiến clone rơi kẹt ở mép dưới. Giáo viên đi nhắc học sinh thêm khối xóa clone ở đáy.</li>
+              <li>Lỗi thứ hai thường gặp: Tên sprite trong khối <code>đang chạm [...]?</code> không khớp 100% với tên sprite thật.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card purple" style="margin-top:10px;">
+          <h3 style="margin-bottom:4px;">⏱️ Phân bổ thời gian gợi ý (90 phút):</h3>
+          <p style="font-size:0.85rem; line-height:1.55; color:#4c1d95; font-weight:700;">
+            • 00–05p: Khởi động &amp; Dự đoán khái niệm Clone (Slide 1–3)<br>
+            • 05–20p: Bản sao là gì, Demo Clone rơi &amp; va chạm, Ví dụ mẫu, Bác sĩ Scratch &amp; Minigame (Slide 4–8)<br>
+            • 20–45p: Thực hành TH1: Vật phẩm rơi liên tục bằng Clone (Slide 9)<br>
+            • 45–70p: Thực hành TH2: Cảm biến va chạm &amp; phản hồi (Slide 10)<br>
+            • 70–75p: Đấu trường Quiz củng cố nhanh (Slide 11)<br>
+            • 75–85p: Mẹo nhỏ, rà soát lỗi &amp; lưu bài (Slide 12)<br>
+            • 85–90p: Tổng kết &amp; dặn dò Buổi 30 (Slide 13–14)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>

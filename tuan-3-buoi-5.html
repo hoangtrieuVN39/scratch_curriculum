@@ -1,14 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-3-buoi-5/ — KHÔNG sửa trực tiếp file này. hash:2cd1556d4a -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1a2744">
-  <title>Tuần 3 — Buổi 5: Hoạt hình & Chuỗi lệnh</title>
+  <title>Tuần 3 — Buổi 5: Hoạt hình và khối đợi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     :root {
       --scratch-orange: #ff8c1a;
       --scratch-blue: #4c97ff;
@@ -16,752 +18,302 @@
       --scratch-green: #59c059;
       --scratch-yellow: #ffbf00;
       --scratch-red: #ff6680;
+      --scratch-cyan: #00bcd4;
       --scratch-dark: #1e2a3a;
       --scratch-bg: #f0f4f8;
-      --slide-w: min(1100px, 94vw);
-      --slide-h: min(700px, 84vh);
+      --slide-w: min(1120px, 95vw);
+      --slide-h: min(720px, 86vh);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: "Nunito", "Segoe UI", sans-serif;
-      background: linear-gradient(135deg, #1a2744 0%, #2d4a7a 50%, #1a2744 100%);
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #1e3a8a 0%, #0f172a 90%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--scratch-dark);
-      user-select: none;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; color: var(--scratch-dark); user-select: none;
     }
-
     body.presenting .hint { opacity: 0; pointer-events: none; }
-
-    /* Progress */
     .progress-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 4px;
-      width: 0;
-      background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow));
-      transition: width 0.35s ease;
-      z-index: 200;
+      position: fixed; top: 0; left: 0; height: 5px; width: 0;
+      background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow), var(--scratch-green), var(--scratch-cyan));
+      transition: width 0.35s ease; z-index: 200;
+      box-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
     }
-
-    /* Deck */
-    .deck {
-      width: var(--slide-w);
-      height: var(--slide-h);
-      position: relative;
-      margin-top: 56px;
-    }
-
+    .deck { width: var(--slide-w); height: var(--slide-h); position: relative; margin-top: 56px; }
     .slide {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.38);
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(40px);
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s linear 0.32s;
+      position: absolute; inset: 0; background: #ffffff; border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98);
+      pointer-events: none; z-index: 0;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.32s;
       overflow: hidden;
     }
-
     .slide.active {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-      pointer-events: auto;
-      z-index: 10;
-      transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s;
+      opacity: 1; visibility: visible; transform: translateX(0) scale(1);
+      pointer-events: auto; z-index: 10;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s;
     }
-
-    .slide.prev {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(-40px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .slide.next {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(40px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slide, .progress-bar { transition: none; }
-    }
-
-    /* Global top bar */
+    .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
+    .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
+    @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
     .global-topbar {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: var(--slide-w);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 20px;
-      background: rgba(255,255,255,0.96);
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 14px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-      z-index: 150;
-      backdrop-filter: blur(10px);
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 22px; background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 16px;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.25); z-index: 150; backdrop-filter: blur(12px);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--scratch-dark);
-      white-space: nowrap;
-    }
-
-    .brand-icon {
-      width: 30px; height: 30px;
-      background: linear-gradient(135deg, var(--scratch-orange), var(--scratch-blue));
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .brand-sub {
-      font-weight: 600;
-      color: #7a8a9e;
-      font-size: 0.78rem;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 360px;
-    }
-
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #d0d8e4;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .dot:hover { transform: scale(1.25); background: #aab4c4; }
-    .dot.active { background: var(--scratch-orange); transform: scale(1.2); }
-
-    .topbar-actions { display: flex; gap: 6px; }
-
-    .icon-btn {
-      width: 34px; height: 34px;
-      border: 1px solid #dde3ec;
-      background: #fff;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
-      color: var(--scratch-dark);
-    }
-
-    .icon-btn:hover { background: var(--scratch-bg); }
-
-    /* Slide content */
-    .slide-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 24px 40px 20px;
-      min-height: 0;
-    }
-
-    .title-slide .slide-main {
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 32px;
-    }
-
-    .slide-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fff;
-      background: var(--scratch-blue);
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-      align-self: flex-start;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--scratch-dark); white-space: nowrap; }
+    .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #ff8c1a, #00bcd4); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0,188,212,0.35); }
+    .brand-sub { font-weight: 700; color: #64748b; font-size: 0.8rem; }
+    .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; padding: 0; transition: transform 0.2s, background 0.2s; }
+    .dot:hover { transform: scale(1.3); background: #94a3b8; }
+    .dot.active { background: var(--scratch-orange); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,140,26,0.8); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
+    .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
+    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
+    .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
+    .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .slide-tag.orange { background: var(--scratch-orange); }
     .slide-tag.purple { background: var(--scratch-purple); }
     .slide-tag.green  { background: var(--scratch-green); }
     .slide-tag.red    { background: var(--scratch-red); }
-    .slide-tag.yellow { background: #c98a00; }
+    .slide-tag.cyan   { background: #0284c7; }
+    .slide-tag.yellow { background: #b45309; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
+    .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
+    .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
+    .slide-body::-webkit-scrollbar { width: 6px; }
+    .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
+    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
+    .title-emoji span:nth-child(2) { animation-delay: 0.2s; }
+    .title-emoji span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .title-slide h1 { background: linear-gradient(135deg, #ea580c 0%, #d97706 40%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .badge { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 18px; font-weight: 800; font-size: 0.92rem; color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
+    li { margin-bottom: 5px; }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    strong { font-weight: 800; color: #0f172a; }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
+    .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
+    .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
+    .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
+    .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+    .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .card.purple h3 { color: var(--scratch-purple); }
+    .card.orange h3 { color: var(--scratch-orange); }
+    .card.green  h3 { color: #16a34a; }
+    .card.red    h3 { color: var(--scratch-red); }
+    .card.blue   h3 { color: #0284c7; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
 
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1.2;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-    h2 {
-      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-      line-height: 1.25;
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: #5a6a7e;
-      font-weight: 600;
-    }
-
-    .slide-body {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 6px;
-      min-height: 0;
-    }
-
-    .slide-body::-webkit-scrollbar { width: 5px; }
-    .slide-body::-webkit-scrollbar-thumb { background: #c8d0da; border-radius: 4px; }
-
-    /* Title slide */
-    .title-slide {
-      background: linear-gradient(160deg, #fff8f0 0%, #fff 55%, #f0f7ff 100%);
-    }
-
-    .title-emoji {
-      font-size: clamp(3rem, 8vw, 4.5rem);
-      margin-bottom: 8px;
-      line-height: 1;
-    }
-
-    .title-slide h1 {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .title-meta {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .badge {
-      background: #fff;
-      border: 2px solid #dde3ec;
-      border-radius: 12px;
-      padding: 7px 16px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .start-hint {
-      margin-top: 28px;
-      color: #7a8a9e;
-      font-size: 0.88rem;
-      font-weight: 600;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 1; }
-    }
-
-    /* Typography */
-    ul, ol {
-      padding-left: 1.3em;
-      line-height: 1.7;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    li { margin-bottom: 4px; }
-
-    code {
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 0.92em;
-      font-weight: 700;
-      background: #eef2f7;
-      color: #5b3ea8;
-      padding: 1px 7px;
-      border-radius: 5px;
-    }
-
-    strong { font-weight: 800; }
-
-    .highlight-box {
-      background: #f0f7ff;
-      border-left: 4px solid var(--scratch-blue);
-      border-radius: 0 12px 12px 0;
-      padding: 14px 18px;
-      margin: 12px 0;
-      font-size: 1rem;
-      line-height: 1.6;
-      font-weight: 600;
-    }
-
-    .highlight-box.orange { background: #fff8f0; border-color: var(--scratch-orange); }
-    .highlight-box.green  { background: #f0fff4; border-color: var(--scratch-green); }
-    .highlight-box.purple { background: #f5f0ff; border-color: var(--scratch-purple); }
-
-    /* Scratch blocks */
-    .blocks {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      margin: 10px 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .block {
-      position: relative;
-      display: inline-block;
-      padding: 7px 14px 7px 12px;
-      border-radius: 6px;
-      color: #fff;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.18);
-      white-space: normal;
-      line-height: 1.35;
-      max-width: 100%;
-    }
-
-    .block::before {
-      content: "";
-      position: absolute;
-      top: -3px; left: 10px;
-      width: 12px; height: 6px;
-      background: inherit;
-      border-radius: 3px 3px 0 0;
-      filter: brightness(0.92);
-    }
-
-    .block:first-child::before,
-    .block.event::before,
-    .block.c-block::before { display: none; }
-
-    .block.event {
-      background: #ffbf00;
-      color: #422c00;
-      border-radius: 14px 6px 6px 6px;
-      padding-top: 9px;
-    }
-
-    .block.looks   { background: #9966ff; }
-    .block.control { background: #ffab19; color: #422c00; }
-    .block.motion  { background: #4c97ff; }
-
-    .block.indent   { margin-left: 20px; }
-    .block.indent-2 { margin-left: 40px; }
-    .block.optional { opacity: 0.65; font-style: italic; }
-
-    .block.c-block {
-      border-radius: 6px 6px 4px 4px;
-      padding-bottom: 4px;
-    }
-
-    .c-body {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin: 4px 0 2px 8px;
-      padding-left: 8px;
-      border-left: 3px solid rgba(0,0,0,0.12);
-    }
-
-    /* Layout */
-    .cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 6px;
-    }
-
-    .cols-60-40 { grid-template-columns: 1.1fr 0.9fr; }
-
-    @media (max-width: 720px) {
-      .cols, .cols-60-40 { grid-template-columns: 1fr; }
-      .slide-main { padding: 18px 22px 14px; }
-      .global-topbar { padding: 8px 12px; top: 8px; }
-      .slide-dots { display: none; }
-      .brand-sub { display: none; }
-    }
-
-    .card {
-      background: var(--scratch-bg);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .card h3 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--scratch-blue);
-      margin-bottom: 8px;
-    }
-
-    .section-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #7a8a9e;
-      margin: 10px 0 6px;
-    }
-
-    /* Checklist */
-    .checklist {
-      list-style: none;
-      padding: 0;
-    }
-
-    .checklist li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 6px;
-      background: var(--scratch-bg);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .checklist li::before {
-      content: "☐";
-      font-size: 1.1rem;
-      color: var(--scratch-green);
-      flex-shrink: 0;
-    }
-
-    .checklist li.checked {
-      background: #e8f8ec;
-      text-decoration: line-through;
-      color: #5a7a62;
-    }
-
-    .checklist li.checked::before { content: "☑"; }
-
-    /* Knowledge grid */
-    .knowledge-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-    }
-
-    .k-card {
-      border-radius: 12px;
-      padding: 14px 16px;
-      color: #fff;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .k-card strong {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    .k-card.span-2 { grid-column: span 2; }
-    .k-card.span-3 { grid-column: span 3; }
-
-    .k-card.blue   { background: var(--scratch-blue); }
-    .k-card.orange { background: var(--scratch-orange); color: #422c00; }
-    .k-card.purple { background: var(--scratch-purple); }
-    .k-card.green  { background: var(--scratch-green); }
-    .k-card.red    { background: var(--scratch-red); }
-
-    @media (max-width: 720px) {
-      .knowledge-grid { grid-template-columns: 1fr; }
-      .k-card.span-2, .k-card.span-3 { grid-column: span 1; }
-    }
-
-    /* Quiz */
-    .quiz-item {
-      background: var(--scratch-bg);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .quiz-item:hover { background: #e4eaf2; }
-
-    .quiz-num {
-      background: var(--scratch-purple);
-      color: #fff;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.82rem;
-      flex-shrink: 0;
-    }
-
-    .quiz-answer {
-      display: none;
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: #e8f4e8;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #2d6a3a;
-    }
-
-    .quiz-item.revealed .quiz-answer { display: block; }
-    .quiz-item.revealed { background: #eef6ee; }
-
-    /* Tips */
-    .tip {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: #fffbe6;
-      border: 2px dashed var(--scratch-yellow);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 8px;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      font-weight: 600;
-    }
-
-    .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
-
-    /* Labels */
-    .th-label {
-      display: inline-block;
-      background: var(--scratch-green);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-right: 4px;
-      vertical-align: middle;
-      letter-spacing: 0.03em;
-    }
-
-    .btvn-label { background: var(--scratch-red); }
-
-    .emoji-row {
-      font-size: 1.6rem;
-      letter-spacing: 6px;
-      margin: 10px 0;
-    }
-
-    /* Navigation */
-    .nav {
-      position: fixed;
-      bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      z-index: 100;
-    }
-
-    .nav button {
-      background: rgba(255,255,255,0.14);
-      border: 2px solid rgba(255,255,255,0.38);
-      color: #fff;
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      backdrop-filter: blur(8px);
-    }
-
-    .nav button:hover:not(:disabled) {
-      background: rgba(255,255,255,0.28);
-      transform: scale(1.07);
-    }
-
+    /* Điều hướng & toàn màn hình */
+    .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
+    .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
     .nav button:disabled { opacity: 0.28; cursor: default; }
+    .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
+    .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
+    html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
+    html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
+    html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
+    html:fullscreen .slide, html:-webkit-full-screen .slide { border-radius: 0; box-shadow: none; }
+    html:fullscreen .global-topbar, html:-webkit-full-screen .global-topbar { display: none; }
+    html:fullscreen .hint, html:-webkit-full-screen .hint { display: none; }
+    html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
+    html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
+    html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
+    .fs-exit:hover { background: rgba(0,0,0,0.75); }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
 
-    .slide-counter {
-      color: rgba(255,255,255,0.9);
-      font-size: 0.88rem;
-      font-weight: 800;
-      min-width: 56px;
-      text-align: center;
-    }
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+    .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
+    .blocks-container + .blocks-container { margin-top: 8px; }
+    .block { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
+    .blocks-container.compact .block { padding: 4px 10px; }
+    .block.event   { background: #ffbf00; color: #5c3b00; }
+    .block.motion  { background: #4c97ff; }
+    .block.looks   { background: #9966ff; }
+    .block.control { background: #ffab19; color: #402300; }
+    .block.sensing { background: #5cb1d6; }
+    .block.variable{ background: #ff8c1a; }
+    .block.sound   { background: #d65cd6; }
+    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 8px; width: 100%; }
+    /* Header .c-block trộn text + .block-arg phải bọc trong ĐÚNG MỘT .block-head, nếu không flex-column tách từng đoạn thành một dòng. */
+    .block-head { display: block; }
+    .c-body { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 4px solid rgba(0,0,0,0.15); margin: 4px 0; width: 100%; }
+    .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
+    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
+    .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.variables { background: #ff8c1a; }
+    .block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
 
-    .hint {
-      position: fixed;
-      bottom: 76px;
-      color: rgba(255,255,255,0.42);
-      font-size: 0.74rem;
-      font-weight: 600;
-      transition: opacity 0.4s;
-    }
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
 
-    /* Fullscreen presentation */
-    html:fullscreen,
-    html:-webkit-full-screen {
-      width: 100%;
-      height: 100%;
-    }
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+    .btn-anim:disabled { opacity: 0.45; cursor: default; }
+    .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+    .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
 
-    html:fullscreen body,
-    html:-webkit-full-screen body {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      background: #1a2744;
-      padding: 0;
-    }
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+    .clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+    .clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+    .clinic-card.cured .btn-cure { display: none; }
 
-    html:fullscreen .deck,
-    html:-webkit-full-screen .deck {
-      width: 100vw;
-      height: 100dvh;
-      height: 100vh;
-      max-width: none;
-      margin: 0;
-    }
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    html:fullscreen .slide,
-    html:-webkit-full-screen .slide {
-      border-radius: 0;
-      box-shadow: none;
-    }
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .quiz-explain.show { display: block; }
+    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+    .btn-quiz-next.show { display: inline-flex; }
+    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
 
-    html:fullscreen .global-topbar,
-    html:-webkit-full-screen .global-topbar {
-      display: none;
-    }
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
+    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
+    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
+    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
+    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; transition: all 0.16s; }
+    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
+    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
+    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
+    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
+    .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
 
-    html:fullscreen .hint,
-    html:-webkit-full-screen .hint {
-      display: none;
-    }
+    /* deck.css */
+    /* Lab đợi giữa các trang phục và thẻ kiến thức. */
+    .anim-stage { position: relative; height: 150px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 70%, #bbf7d0 70%, #86efac 100%); border-radius: 12px; border: 2px solid #cbd5e1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+    .anim-sprite { font-size: 4rem; line-height: 1; margin-bottom: 18px; transition: transform 0.12s; }
+    .anim-sprite.hop { transform: translateY(-14px); }
+    .anim-tag { position: absolute; top: 8px; left: 10px; background: #9966ff; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+    .anim-count { position: absolute; top: 8px; right: 10px; background: #1e293b; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+    .knowledge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .knowledge-grid .k-card.wide { grid-column: span 2; }
+    .k-card-title { font-size: 0.84rem; font-weight: 900; color: #0f172a; }
+    .k-card-desc { font-size: 0.78rem; font-weight: 700; color: #475569; line-height: 1.4; }
+    .slide-tag.blue { background: var(--scratch-blue); }
 
-    html:fullscreen .nav,
-    html:-webkit-full-screen .nav {
-      bottom: 16px;
-      opacity: 0.35;
-      transition: opacity 0.25s;
-    }
-
-    html:fullscreen .nav:hover,
-    html:-webkit-full-screen .nav:hover {
-      opacity: 1;
-    }
-
-    html:fullscreen .progress-bar,
-    html:-webkit-full-screen .progress-bar {
-      height: 3px;
-    }
-
-    /* Nút thoát fullscreen (chỉ hiện khi full màn hình) */
-    .fs-exit {
-      display: none;
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 300;
-      background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1rem;
-      backdrop-filter: blur(6px);
-      transition: background 0.15s;
-    }
-
-    .fs-exit:hover { background: rgba(0,0,0,0.65); }
-
-    html:fullscreen .fs-exit,
-    html:-webkit-full-screen .fs-exit {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Print */
-    @media print {
-      body { background: #fff; overflow: visible; }
-      .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
-      .deck { width: 100%; height: auto; }
-      .slide {
-        position: relative;
-        opacity: 1 !important;
-        transform: none !important;
-        page-break-after: always;
-        box-shadow: none;
-        border: 1px solid #ccc;
-        margin-bottom: 20px;
-        min-height: 90vh;
-      }
-    }
-  </style>
+</style>
 </head>
 <body>
 
-<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"></div>
 
 <header class="global-topbar">
   <div class="brand">
-    <span class="brand-icon">🐱</span>
+    <span class="brand-icon">🚀</span>
     <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
   </div>
   <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
@@ -771,572 +323,340 @@
 </header>
 
 <div class="deck" id="deck">
-
-  <!-- Slide 1 -->
-  <section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
-    <div class="slide-main">
-      <div class="title-emoji">🎬</div>
-      <h1>Hoạt hình &amp; Chuỗi lệnh</h1>
-      <p class="subtitle">Lập trình Scratch — Tháng 1 · Nội dung cơ bản (1)</p>
-      <div class="title-meta">
-        <span class="badge">📅 Tuần 3</span>
-        <span class="badge">📖 Buổi 5 — Học</span>
-        <span class="badge">🎯 7–10 tuổi</span>
-      </div>
-      <p class="start-hint">Nhấn → hoặc Space để bắt đầu</p>
-    </div>
-  </section>
-
-  <!-- Slide 2 -->
-  <section class="slide" data-index="1" aria-label="Mục tiêu">
-    <div class="slide-main">
-      <span class="slide-tag">Mục tiêu</span>
-      <h2>Hôm nay em học gì?</h2>
-      <div class="slide-body">
-        <div class="highlight-box orange">
-          Em tạo <strong>hoạt hình</strong> bằng chuỗi lệnh tuần tự, <code>wait</code>, đổi <strong>costume</strong> và cho sprite <strong>nói chuyện</strong>.
-        </div>
-        <div class="emoji-row">🎭 👗 💬 ⏱️</div>
-        <ul>
-          <li>Hiểu máy tính chạy lệnh <strong>từ trên xuống dưới</strong></li>
-          <li>Dùng <code>wait</code> để tạo nhịp điệu hoạt hình</li>
-          <li>Đổi costume để nhân vật "nhảy", "biến hình"</li>
-          <li>Cho sprite kể chuyện bằng <code>say</code></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 3: Khởi động -->
-  <section class="slide" data-index="2" aria-label="Khởi động">
-    <div class="slide-main">
-      <span class="slide-tag purple">🎬 Khởi động (10 phút)</span>
-      <h2>Trò chơi "Diễn hoạt hình sống"</h2>
-      <div class="slide-body">
-        <div class="highlight-box purple">
-          Cả lớp đứng dậy. Giáo viên hô liên tiếp <strong>3 "dáng"</strong> theo đúng thứ tự và một nhịp đều — ví dụ: "Dáng 1: giơ tay!" → "Dáng 2: cúi người!" → "Dáng 3: nhảy lên!" — lặp lại 2 vòng cho quen nhịp.
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <h3>💭 Hỏi cả lớp</h3>
-          <p style="font-weight:600; line-height:1.6;">"Nếu cô đổi thứ tự 3 dáng này, các em nhìn có còn giống điệu nhảy cũ không?"</p>
-        </div>
-        <div class="highlight-box orange" style="margin-top:14px;">
-          → Hoạt hình chính là nhiều "costume" (dáng) nối tiếp nhau <strong>đúng thứ tự</strong> — đổi liên tục tạo cảm giác chuyển động. Buổi trước (Buổi 4) mình cho sprite <em>di chuyển</em>; hôm nay mình học cách làm sprite <em>"diễn"</em>!
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 4 -->
-  <section class="slide" data-index="3" aria-label="Kiến thức mới">
-    <div class="slide-main">
-      <span class="slide-tag purple">Kiến thức mới (20 phút)</span>
-      <h2>5 khối lệnh quan trọng</h2>
-      <div class="slide-body">
-        <div class="knowledge-grid">
-          <div class="k-card blue span-2">
-            <strong>📋 Chuỗi lệnh</strong>
-            Máy chạy từ <em>trên xuống dưới</em>, từng khối một — không nhảy cóc!
-          </div>
-          <div class="k-card orange span-2">
-            <strong>⏱️ wait 1 seconds</strong>
-            Dừng 1 giây (nhóm <em>Control</em>) — tạo khoảng nghỉ giữa các động tác.
-          </div>
-          <div class="k-card purple span-2">
-            <strong>👗 switch costume to</strong>
-            Đổi trang phục / hình nhân vật (nhóm <em>Looks</em>).
-          </div>
-          <div class="k-card green span-3">
-            <strong>💬 say / think</strong>
-            Nói hoặc suy nghĩ — hiện bong bóng thoại trên Stage.
-          </div>
-          <div class="k-card red span-3">
-            <strong>👁️ show / hide</strong>
-            Hiện hoặc ẩn sprite — dùng khi kể chuyện nhiều cảnh.
-          </div>
-        </div>
-        <div class="highlight-box" style="margin-top:16px;">
-          💡 <strong>Nhớ:</strong> Hoạt hình = chuỗi lệnh + <code>wait</code> + đổi costume!
-        </div>
-        <div class="highlight-box orange" style="margin-top:12px;">
-          <strong>Vì sao quan trọng?</strong> Hoạt hình là thứ khiến nhân vật Scratch trông "sống động" thay vì đứng im — gần như mọi game và câu chuyện em làm sau này đều cần đổi costume, <code>say</code>, <code>wait</code> đúng nhịp để tạo cảm xúc cho nhân vật.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 5 -->
-  <section class="slide" data-index="4" aria-label="Ví dụ mẫu 1">
-    <div class="slide-main">
-      <span class="slide-tag">Ví dụ mẫu 1</span>
-      <h2>Nhảy và nói 🐱</h2>
-      <div class="slide-body">
-        <div class="cols">
-          <div>
-            <p style="margin-bottom:10px; font-weight:600;">Ghép các khối sau — nhân vật sẽ nhảy rồi nói:</p>
-            <div class="blocks">
-              <div class="block event">when green flag clicked / khi bấm cờ xanh</div>
-              <div class="block looks indent">switch costume to costume2 / đổi trang phục sang costume2</div>
-              <div class="block looks indent">say "Nhảy nào!" for 1 seconds / nói "Nhảy nào!" trong 1 giây</div>
-              <div class="block control indent">wait 0.5 seconds / chờ 0.5 giây</div>
-              <div class="block looks indent">switch costume to costume1 / đổi trang phục sang costume1</div>
-            </div>
-          </div>
-          <div>
-            <div class="card" style="margin-bottom:12px;">
-              <h3>🔍 Quan sát</h3>
-              <ul>
-                <li>Costume đổi → nhân vật "nhảy"</li>
-                <li><code>say</code> hiện lời nói 1 giây</li>
-                <li><code>wait</code> tạo khoảng dừng</li>
-              </ul>
-            </div>
-            <div class="card">
-              <h3>✏️ Thử ngay</h3>
-              <ul>
-                <li>Mở Scratch, chọn sprite Mèo</li>
-                <li>Tab <strong>Costumes</strong> — có mấy costume?</li>
-                <li>Ghép khối và bấm cờ xanh ▶️</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 6 -->
-  <section class="slide" data-index="5" aria-label="Ví dụ mẫu 2">
-    <div class="slide-main">
-      <span class="slide-tag">Ví dụ mẫu 2</span>
-      <h2>Nói thầm rồi biến mất 👻</h2>
-      <div class="slide-body">
-        <div class="cols">
-          <div>
-            <p style="margin-bottom:10px; font-weight:600;">Cùng dùng <code>wait</code> để tạo nhịp, nhưng lần này dùng <code>think</code> thay vì <code>say</code>, và thêm <code>hide</code>:</p>
-            <div class="blocks">
-              <div class="block event">when green flag clicked / khi bấm cờ xanh</div>
-              <div class="block looks indent">think "Mình sẽ biến mất nhé…" for 1 seconds / nghĩ trong 1 giây</div>
-              <div class="block control indent">wait 0.5 seconds / chờ 0.5 giây</div>
-              <div class="block looks indent">hide / ẩn đi</div>
-            </div>
-            <p style="margin-top:10px; font-size:0.92rem; color:#5a6a7e; font-weight:600;">Looks có nhiều khối khác nhau để tạo cảm xúc cho nhân vật!</p>
-          </div>
-          <div class="card">
-            <h3>🤔 Em đoán xem?</h3>
-            <p style="line-height:1.6; font-weight:600;">Nếu sprite dùng <code>hide</code> mà không có <code>show</code> ở sau, khi em bấm cờ xanh chạy lại <strong>lần 2</strong>, em đoán sprite có tự xuất hiện lại không?</p>
-            <p style="margin-top:8px; font-size:0.9rem; color:#5a6a7e; font-weight:700;">Đoán trước, rồi thử ngay trên Scratch để kiểm tra!</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 7: TH1 -->
-  <section class="slide" data-index="6" aria-label="TH1">
-    <div class="slide-main">
-      <span class="slide-tag green">Thực hành</span>
-      <h2><span class="th-label">TH1</span> Nhảy 3 bước 🦘</h2>
-      <div class="slide-body">
-        <div class="cols cols-60-40">
-          <div>
-            <div class="highlight-box green" style="margin-top:0;">
-              Đổi costume 3 lần + <code>wait</code> tạo hiệu ứng nhảy.
-            </div>
-            <p class="section-label">Yêu cầu</p>
-            <ul>
-              <li>Ít nhất <strong>3 lần</strong> <code>switch costume</code></li>
-              <li>Có <code>wait</code> giữa các lần đổi</li>
-            </ul>
-          </div>
-          <div>
-            <p class="section-label">Gợi ý từng bước</p>
-            <div class="blocks">
-              <div class="block event">when green flag clicked / khi bấm cờ xanh</div>
-              <div class="block looks indent">switch costume to costume1 / đổi trang phục sang costume1</div>
-              <div class="block control indent">wait 0.3 seconds / chờ 0.3 giây</div>
-              <div class="block looks indent">switch costume to costume2 / đổi trang phục sang costume2</div>
-              <div class="block control indent">wait 0.3 seconds / chờ 0.3 giây</div>
-              <div class="block looks indent">switch costume to costume3 / đổi trang phục sang costume3</div>
-              <div class="block control indent">wait 0.3 seconds / chờ 0.3 giây</div>
-              <div class="block looks indent optional">switch costume to costume1 / đổi trang phục sang costume1</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 8: TH1 checklist -->
-  <section class="slide" data-index="7" aria-label="TH1 checklist">
-    <div class="slide-main">
-      <span class="slide-tag green">Thực hành</span>
-      <h2><span class="th-label">TH1</span> Checklist tự kiểm</h2>
-      <div class="slide-body">
-        <ul class="checklist" data-checklist>
-          <li>3 lần đổi costume</li>
-          <li>Có <code>wait</code> giữa các lần đổi</li>
-          <li>Nhìn giống động tác nhảy</li>
-        </ul>
-        <div class="highlight-box orange" style="margin-top:24px;">
-          🙋 Xong TH1? Giơ tay cho cô biết!<br>
-          Tiếp theo: giải lao vận động, rồi <strong>TH2</strong> — kể chuyện 2 cảnh.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 9: Giải lao vận động -->
-  <section class="slide" data-index="8" aria-label="Giải lao vận động">
-    <div class="slide-main">
-      <span class="slide-tag orange">🤸 Giải lao vận động (5 phút)</span>
-      <h2>Trò chơi "Costume sống"</h2>
-      <div class="slide-body">
-        <div class="highlight-box orange">
-          Cả lớp đứng dậy. Giáo viên hô "Costume 1!" → cả lớp làm dáng A; "Costume 2!" → dáng B; "Costume 3!" → dáng C; "Wait!" → đứng im tuyệt đối 1 giây.
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <p style="font-weight:600; line-height:1.6;">Tăng dần tốc độ đổi dáng để cả lớp cảm nhận rõ: đổi dáng càng nhanh, càng giống hoạt hình mượt!</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 10: TH2 -->
-  <section class="slide" data-index="9" aria-label="TH2">
-    <div class="slide-main">
-      <span class="slide-tag green">Thực hành</span>
-      <h2><span class="th-label">TH2</span> Câu chuyện 2 cảnh 📖</h2>
-      <div class="slide-body">
-        <div class="cols">
-          <div>
-            <div class="highlight-box green" style="margin-top:0;">
-              Kể chuyện 2 cảnh — mỗi cảnh đổi costume + <code>say</code> 1 câu.
-            </div>
-            <p class="section-label">Yêu cầu</p>
-            <ul>
-              <li><strong>2 cảnh</strong> rõ ràng</li>
-              <li>Mỗi cảnh có <code>say</code> và đổi costume (hoặc backdrop)</li>
-            </ul>
-          </div>
-          <div>
-            <p class="section-label">Gợi ý từng bước</p>
-            <div class="blocks">
-              <div class="block event">when green flag clicked / khi bấm cờ xanh</div>
-              <div class="block looks indent">say "Ngày xửa ngày xưa…" for 2 seconds / nói "Ngày xửa ngày xưa…" trong 2 giây</div>
-              <div class="block control indent">wait 2 seconds / chờ 2 giây</div>
-              <div class="block looks indent">switch costume to costume2 / đổi trang phục sang costume2</div>
-              <div class="block looks indent">say "Có một chú mèo…" for 2 seconds / nói "Có một chú mèo…" trong 2 giây</div>
-              <div class="block control indent">wait 2 seconds / chờ 2 giây</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 11: TH2 checklist -->
-  <section class="slide" data-index="10" aria-label="TH2 checklist">
-    <div class="slide-main">
-      <span class="slide-tag green">Thực hành</span>
-      <h2><span class="th-label">TH2</span> Checklist tự kiểm</h2>
-      <div class="slide-body">
-        <ul class="checklist" data-checklist>
-          <li>2 cảnh rõ ràng</li>
-          <li>Mỗi cảnh có <code>say</code></li>
-          <li>Có đổi costume hoặc backdrop</li>
-        </ul>
-        <div class="cols" style="margin-top:20px;">
-          <div class="card">
-            <h3>💡 Gợi ý sáng tạo</h3>
-            <ul>
-              <li>Backdrop khác nhau mỗi cảnh</li>
-              <li>Dùng <code>think</code> thay <code>say</code></li>
-              <li>Thêm âm thanh (tuỳ chọn)</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>🎉 Hoàn thành!</h3>
-            <p style="line-height:1.6; font-weight:600;">Em đã biết tạo hoạt hình và kể chuyện. Giờ đến thử thách nhóm với bạn!</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 12: Thử thách nhóm/sáng tạo -->
-  <section class="slide" data-index="11" aria-label="Thử thách nhóm">
-    <div class="slide-main">
-      <span class="slide-tag orange">🤝 Thử thách nhóm/sáng tạo (15 phút)</span>
-      <h2>Nối tiếp câu chuyện của bạn</h2>
-      <div class="slide-body">
-        <div class="highlight-box orange">
-          Ghép cặp 2 bạn. Bạn A cho bạn B xem <strong>2 câu <code>say</code></strong> trong câu chuyện của mình ở TH2.
-        </div>
-        <div class="cols" style="margin-top:14px;">
-          <div class="card">
-            <h3>🗣️ Bạn B đoán</h3>
-            <p style="line-height:1.6; font-weight:600;">Nói to 1 câu <code>say</code> thứ 3 có thể tiếp nối câu chuyện đó một cách hợp lý (hoặc hài hước)!</p>
-          </div>
-          <div class="card">
-            <h3>🔄 Đổi vai</h3>
-            <p style="line-height:1.6; font-weight:600;">Nếu thích, bạn A có thể thêm luôn câu đó vào project. Đổi vai, thử với câu chuyện của bạn B.</p>
-          </div>
-        </div>
-        <div class="highlight-box" style="margin-top:14px;">
-          🙋 Giáo viên mời 1–2 cặp kể lại câu chuyện đã "nối" trước lớp!
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 13: Mẹo -->
-  <section class="slide" data-index="12" aria-label="Mẹo nhỏ">
-    <div class="slide-main">
-      <span class="slide-tag yellow">Mẹo nhỏ</span>
-      <h2>Gặp khó? Thử mẹo này!</h2>
-      <div class="slide-body">
-        <div class="cols">
-          <div>
-            <div class="tip">
-              <span class="tip-icon">🐇</span>
-              <div><strong>Nói quá nhanh?</strong><br>Tăng thời gian <code>say … for 2 seconds</code> hoặc thêm <code>wait</code>.</div>
-            </div>
-            <div class="tip">
-              <span class="tip-icon">👗</span>
-              <div><strong>Costume không đổi?</strong><br>Kiểm tra sprite có <strong>nhiều hơn 1 costume</strong> trong tab Costumes.</div>
-            </div>
-          </div>
-          <div>
-            <div class="tip">
-              <span class="tip-icon">⏱️</span>
-              <div><strong>Hoạt hình giật cục?</strong><br>Giảm <code>wait</code> xuống 0.2s (nhanh) hoặc tăng 0.5s (chậm).</div>
-            </div>
-            <div class="tip">
-              <span class="tip-icon">🔢</span>
-              <div><strong>Thứ tự lệnh sai?</strong><br>Scratch chạy <strong>từ trên xuống</strong> — thứ tự khối quyết định kết quả!</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 14: Ôn tập trò chơi -->
-  <section class="slide" data-index="13" aria-label="Tổng kết & Ôn tập trò chơi">
-    <div class="slide-main">
-      <span class="slide-tag purple">🎉 Tổng kết & Ôn tập trò chơi (10 phút)</span>
-      <h2>Giơ tay trả lời nhanh — 2 đội thi đua!</h2>
-      <div class="slide-body">
-        <p style="font-size:0.88rem; color:#7a8a9e; font-weight:700; margin-bottom:10px;">Đội nào giơ tay trước được trả lời — đúng ghi 1 điểm. Cô click để xem đáp án gợi ý ↓</p>
-        <div class="quiz-item" data-quiz>
-          <span class="quiz-num">1</span>
-          <div>Scratch chạy khối lệnh theo thứ tự nào?
-            <div class="quiz-answer">→ Từ trên xuống dưới, từng khối một.</div>
-          </div>
-        </div>
-        <div class="quiz-item" data-quiz>
-          <span class="quiz-num">2</span>
-          <div><code>wait</code> dùng để làm gì?
-            <div class="quiz-answer">→ Tạm dừng / chờ một khoảng thời gian (giây).</div>
-          </div>
-        </div>
-        <div class="quiz-item" data-quiz>
-          <span class="quiz-num">3</span>
-          <div><code>say</code> và <code>think</code> khác nhau thế nào?
-            <div class="quiz-answer">→ <code>say</code> = nói (bong bóng thoại), <code>think</code> = suy nghĩ (bong bóng ý nghĩ).</div>
-          </div>
-        </div>
-        <div class="quiz-item" data-quiz>
-          <span class="quiz-num">4</span>
-          <div>Làm sao đổi trang phục nhân vật?
-            <div class="quiz-answer">→ Dùng khối <code>switch costume to</code> hoặc <code>next costume</code> (nhóm Looks).</div>
-          </div>
-        </div>
-        <div class="quiz-item" data-quiz>
-          <span class="quiz-num">5</span>
-          <div>Em muốn sprite ẩn đi — dùng khối gì?
-            <div class="quiz-answer">→ <code>hide</code> (nhóm Looks). Muốn hiện lại dùng <code>show</code>.</div>
-          </div>
-        </div>
-        <div class="highlight-box" style="margin-top:14px;">
-          🙋 Mời 1–2 em chiếu màn hình kể lại câu chuyện 2 cảnh của mình ở TH2!
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Slide 15: Tổng kết -->
-  <section class="slide title-slide" data-index="14" aria-label="Tổng kết">
-    <div class="slide-main">
-      <div class="title-emoji">🎬</div>
-      <h2 style="font-size:1.9rem; margin-bottom:16px;">Tổng kết buổi học</h2>
-      <ul style="font-size:1.05rem; line-height:2; text-align:left; font-weight:700; max-width:480px;">
-        <li>✅ Chuỗi lệnh chạy <strong>từ trên xuống</strong></li>
-        <li>✅ <code>wait</code> = tạm dừng</li>
-        <li>✅ <code>switch costume</code> = đổi hình</li>
-        <li>✅ <code>say</code> / <code>think</code> = nói chuyện</li>
-        <li>✅ <code>show</code> / <code>hide</code> = hiện / ẩn</li>
-      </ul>
-      <p style="margin-top:24px; font-size:1.15rem; color:var(--scratch-orange); font-weight:800;">
-        Hẹn gặp lại ở buổi Bài tập tuần này để làm Luyện tập 1, 2 và bài mở rộng! 👋
-      </p>
-    </div>
-  </section>
-
+<section class="slide title-slide" data-index="0" aria-label="Tiêu đề"><div class="slide-main"><div class="title-emoji">🎭 ⏱️ 👕</div><h1>Hoạt hình có nhịp</h1><p class="subtitle">Đổi trang phục và dùng khối đợi để nhân vật chuyển động mượt mà!</p><div class="title-meta"><span class="badge highlight">📅 Tuần 3</span><span class="badge">🛠️ Buổi 5 — Học</span></div><p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p></div></section>
+<section class="slide" data-index="1" aria-label="Khởi động tương tác"><div class="slide-main"><span class="slide-tag purple">🎬 Khởi động tương tác</span><h2>Nhớ lại: Đúng hay Sai?</h2><div class="slide-body"><div data-arena="main"></div></div></div></section>
+<section class="slide" data-index="2" aria-label="Kiến thức cốt lõi"><div class="slide-main"><span class="slide-tag blue">🧠 Kiến thức cốt lõi</span><h2>Ba khối làm nhân vật sống động</h2><div class="slide-body"><div class="knowledge-grid"><div class="k-card"><span class="k-card-title">👕 Đổi dáng</span><div class="block looks">trang phục kế tiếp</div><span class="k-card-desc">Đổi sang trang phục tiếp theo.</span></div><div class="k-card"><span class="k-card-title">⏱️ Tạo nhịp</span><div class="block control">đợi <span class="block-arg">0.4</span> giây</div><span class="k-card-desc">Cho mắt kịp nhìn từng dáng.</span></div><div class="k-card wide"><span class="k-card-title">🔁 Lặp lại</span><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">4</span></span><div class="c-body"><div class="block looks">trang phục kế tiếp</div><div class="block control">đợi <span class="block-arg">0.4</span> giây</div></div></div></div></div></div></div></section>
+<section class="slide" data-index="3" aria-label="Phòng thí nghiệm có đợi"><div class="slide-main"><span class="slide-tag orange">🧪 Phòng thí nghiệm 1</span><h2>Có đợi: nhìn thấy từng trang phục</h2><div class="slide-body"><div class="anim-lab"><div class="anim-lab-title">🎬 So sánh tốc độ hoạt hình</div><div class="anim-stage"><span class="anim-tag" id="costumeTag">trang phục 1</span><span class="anim-count" id="costumeCount">0 / 4</span><div class="anim-sprite" id="costumeSprite">🧍</div></div><div class="anim-btns"><button class="btn-anim" id="costumeWait">▶️ trang phục kế tiếp + đợi 0.4 giây</button><button class="btn-anim danger" id="costumeFast">⚡ Quên khối đợi</button><button class="btn-anim" id="costumeReset">↺ Làm lại</button></div><div class="anim-feedback" id="costumeFeedback">Bấm hai cách để so sánh.</div></div></div></div></section>
+<section class="slide" data-index="4" aria-label="Phòng thí nghiệm chuỗi lệnh"><div class="slide-main"><span class="slide-tag cyan">🧪 Phòng thí nghiệm 2</span><h2>Thứ tự khối tạo thành câu chuyện</h2><div class="slide-body"><div class="anim-lab"><div class="anim-lab-title">📖 Nhân vật kể chuyện</div><div class="anim-stage"><span class="anim-tag" id="storyTag">Cảnh 1</span><div class="anim-sprite" id="storySprite">🐱</div></div><div class="anim-btns"><button class="btn-anim" id="storyRun">▶️ Chạy đúng thứ tự</button><button class="btn-anim danger" id="storySkip">⚡ Bỏ khối đợi</button><button class="btn-anim" id="storyReset">↺ Làm lại</button></div><div class="anim-feedback" id="storyFeedback">Mỗi bước là một khối chạy từ trên xuống.</div></div></div></div></section>
+<section class="slide" data-index="5" aria-label="Bác sĩ Scratch"><div class="slide-main"><span class="slide-tag red">🩺 Bác sĩ Scratch</span><h2>Ca bệnh: hoạt hình nhảy cóc</h2><div class="slide-body"><div class="cols"><div class="card"><h3>🤒 Triệu chứng</h3><p>Chỉ thấy trang phục cuối, nhân vật không kịp biểu diễn.</p><div class="blocks-container compact"><div class="block looks">trang phục kế tiếp</div><div class="block looks">trang phục kế tiếp</div></div></div><div class="clinic-card"><span class="clinic-badge sick">Bệnh: thiếu khoảng đợi</span><span class="clinic-symptom">Đổi dáng quá nhanh.</span><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Chèn <code>đợi 0.4 giây</code> sau mỗi khối <code>trang phục kế tiếp</code>.</div></div></div></div></div></section>
+<section class="slide" data-index="6" aria-label="Thực hành"><div class="slide-main"><span class="slide-tag green">✍️ Thực hành sáng tạo</span><h2>Đạo diễn một đoạn hoạt hình</h2><div class="slide-body"><div class="cols"><div class="card"><h3>Mức A</h3><p>Đổi 3 trang phục, có <code>đợi</code> giữa các dáng.</p></div><div class="card blue"><h3>Mức B</h3><p>Dùng <code>lặp lại 5</code> để tạo điệu nhảy.</p></div><div class="card purple"><h3>Mức C</h3><p>Kể chuyện 3 cảnh, mỗi cảnh có một <code>đợi</code>.</p></div></div><ul class="checklist interactive" id="costumeChecklist" data-checklist data-done="Đạo diễn hoàn thành!"><li><span class="check-icon">✓</span> Có ít nhất 2 trang phục</li><li><span class="check-icon">✓</span> Có khối <code>đợi</code></li><li><span class="check-icon">✓</span> Chạy đúng thứ tự</li></ul><div data-check-fill="costumeChecklist"></div><div data-check-status="costumeChecklist"></div></div></div></section>
+<section class="slide" data-index="7" aria-label="Đấu trường Quiz"><div class="slide-main"><span class="slide-tag purple">🏆 Đấu trường Quiz</span><h2>Thử tài đạo diễn nhí!</h2><div class="slide-body"><div data-quiz="main"></div></div></div></section>
+<section class="slide" data-index="8" aria-label="Ghi chú cho giáo viên"><div class="slide-main"><span class="slide-tag yellow">👩‍🏫 Dành cho giáo viên</span><h2>Gợi ý tổ chức Buổi 5</h2><div class="slide-body"><div class="cols"><div class="card"><h3>⏱️ Nhịp dạy</h3><p>Khởi động 10 phút · hai lab 20 phút · sáng tác 35 phút · quiz 10 phút.</p></div><div class="card orange"><h3>🔎 Lỗi thường gặp</h3><p>Đổi dáng không đợi, quên hiện lại sau khi ẩn, hoặc kéo khối sai thứ tự.</p></div></div><p class="tip">🔇 Lab, Đúng/Sai và Quiz chỉ dùng hiệu ứng hình ảnh, không phát âm thanh.</p></div></div></section>
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
   <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
-  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 9</span>
   <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
 </nav>
-<p class="hint" id="hint">← → hoặc Space · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
+<p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
+<script type="application/json" id="deckData">{"file":"tuan-3-buoi-5.html","title":"Tuần 3 — Buổi 5: Hoạt hình và khối đợi","week":3,"session":5,"type":"hoc","arenas":{"main":{"rule":"Đọc tình huống rồi bấm ĐÚNG hoặc SAI.","items":[{"emoji":"⏱️","text":"đợi giữa các lần trang phục kế tiếp giúp nhìn thấy từng dáng.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng: khoảng dừng tạo nhịp cho mắt."},{"emoji":"⚡","text":"Đổi trang phục liên tục không đợi vẫn luôn thấy đủ dáng.","sub":"Đúng hay sai?","answer":false,"explain":"Sai: máy chạy nhanh, mắt thường dễ chỉ thấy dáng cuối."},{"emoji":"🎭","text":"Scratch chạy chuỗi lệnh từ trên xuống dưới.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng: thứ tự khối quyết định câu chuyện."},{"emoji":"💬","text":"nói trong 2 giây không làm kịch bản chờ.","sub":"Đúng hay sai?","answer":false,"explain":"Sai: khối nói trong thời gian đã chọn giữ kịch bản chờ."},{"emoji":"👕","text":"trang phục là cảnh nền phía sau sân khấu.","sub":"Đúng hay sai?","answer":false,"explain":"Sai: trang phục là dáng của nhân vật; cảnh nền là phông nền."},{"emoji":"🔁","text":"Có thể dùng lặp lại 4 để đổi trang phục nhiều lần.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng: lặp lại giúp chuỗi ngắn gọn."}]}},"quizzes":{"main":{"name":"Buổi 5","questions":[{"q":"Khối nào tạo khoảng nghỉ?","opts":["đợi 1 giây","ẩn","nói","trang phục kế tiếp"],"ans":0,"explain":"đợi tạm dừng kịch bản."},{"q":"Scratch chạy chuỗi lệnh theo hướng nào?","opts":["Dưới lên","Ngẫu nhiên","Trên xuống","Chỉ khối cuối"],"ans":2,"explain":"Các khối chạy từ trên xuống."},{"q":"Muốn đổi sang dáng kế tiếp dùng khối nào?","opts":["hiện","trang phục kế tiếp","đợi","nghĩ"],"ans":1,"explain":"trang phục kế tiếp đổi dáng."},{"q":"Nếu bỏ đợi giữa hai dáng, điều gì dễ xảy ra?","opts":["Nhân vật biến mất","Chỉ thấy dáng cuối","Âm thanh tự phát","Sân khấu tắt"],"ans":1,"explain":"Đổi quá nhanh khiến mắt khó thấy từng dáng."},{"q":"Muốn nhân vật hiện lại sau khi ẩn, dùng khối nào?","opts":["hiện","đợi","nói","trang phục kế tiếp"],"ans":0,"explain":"hiện đưa nhân vật trở lại sân khấu."}],"titles":{"high":"🏆 Đạo diễn hoạt hình","mid":"🥈 Biên tập viên giỏi","low":"🌱 Người kể chuyện"},"trophy":"🎬","finale":"Em đã biết dùng trang phục và đợi để kể chuyện có nhịp!"}},"brandSub":"· Tuần 3 · Buổi 5"}</script>
 <script>
-  const slides = document.querySelectorAll('.slide');
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
-  let current = 0;
-  let hasNavigated = false;
-
   const progressBar = document.getElementById('progressBar');
-  const counter     = document.getElementById('counter');
-  const btnPrev     = document.getElementById('btnPrev');
-  const btnNext     = document.getElementById('btnNext');
-  const brandSub    = document.getElementById('brandSub');
+  const counter = document.getElementById('counter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
 
-  function buildDots() {
-    const template = Array.from({ length: total }, (_, i) =>
-      `<button class="dot${i === 0 ? ' active' : ''}" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`
-    ).join('');
-    document.getElementById('dots').innerHTML = template;
-  }
-
-  function updateDots() {
-    document.querySelectorAll('.dot').forEach(dot => {
-      dot.classList.toggle('active', Number(dot.dataset.goto) === current);
-    });
-  }
-
-  function goTo(index) {
-    if (index < 0 || index >= total || index === current) return;
-    if (!hasNavigated) {
-      hasNavigated = true;
-      document.body.classList.add('presenting');
-    }
-    current = index;
+  function render() {
     slides.forEach((s, i) => {
       s.classList.remove('active', 'prev', 'next');
-      s.setAttribute('aria-hidden', i !== current);
-      if (i === current) s.classList.add('active');
-      else if (i < current) s.classList.add('prev');
-      else s.classList.add('next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
     });
-    const pct = ((current + 1) / total * 100);
-    progressBar.style.width = pct + '%';
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
     progressBar.setAttribute('aria-valuenow', current + 1);
     counter.textContent = (current + 1) + ' / ' + total;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
-    brandSub.textContent = current === 0 || current === total - 1
-      ? '· Scratch'
-      : '· Tuần 3 Buổi 5';
-    updateDots();
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
   }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
 
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
   btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
   btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
-
   document.addEventListener('click', e => {
-    if (e.target.closest('button, .checklist li, .quiz-item, code, .global-topbar, .nav')) return;
-    const dot = e.target.closest('.dot');
-    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); return; }
-    const x = e.clientX;
-    if (x < window.innerWidth * 0.2) prev();
-    else if (x > window.innerWidth * 0.8) next();
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
   });
-
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); next(); }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
-  document.getElementById('btnFullscreen').addEventListener('click', e => {
-    e.stopPropagation();
-    toggleFullscreen();
-  });
-
-  document.getElementById('btnExitFs').addEventListener('click', e => {
-    e.stopPropagation();
-    exitFullscreen();
-  });
-
-  function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
-  }
-
-  function toggleFullscreen() {
-    if (isFullscreen()) exitFullscreen();
-    else enterFullscreen();
-  }
-
-  function enterFullscreen() {
-    const el = document.documentElement;
-    (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
-  }
-
-  function exitFullscreen() {
-    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
-  }
-
-  function onFullscreenChange() {
-    document.body.classList.toggle('is-fullscreen', isFullscreen());
-  }
-
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-
-  document.querySelectorAll('[data-checklist] li').forEach(li => {
-    li.addEventListener('click', e => {
-      e.stopPropagation();
-      li.classList.toggle('checked');
-    });
-  });
-
-  document.querySelectorAll('[data-quiz]').forEach(item => {
-    item.addEventListener('click', e => {
-      e.stopPropagation();
-      item.classList.toggle('revealed');
-    });
-  });
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+  document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
 
   let touchStartX = 0;
-  document.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
   document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
     const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 50) goTo(current + (diff < 0 ? 1 : -1));
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
   }, { passive: true });
 
-  buildDots();
-  slides.forEach((s, i) => {
-    s.setAttribute('aria-hidden', i !== 0);
-    if (i === 0) s.classList.add('active');
-    else s.classList.add('next');
-  });
-  progressBar.style.width = (1 / total * 100) + '%';
-  btnPrev.disabled = true;
-</script>
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
 
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
+  });
+})();
+
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
+    }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
+    });
+    load();
+  });
+})();
+
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
+    }
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
+    }
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+      });
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
+      } else {
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
+      }
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
+    }
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
+  });
+})();
+
+/* checklist.js — <ul class="checklist interactive" id="X" data-checklist data-done="câu chúc">;
+   thanh tiến độ tùy chọn: [data-check-fill="X"], dòng trạng thái: [data-check-status="X"]. */
+(() => {
+  document.querySelectorAll('.checklist.interactive[data-checklist]').forEach(list => {
+    const items = Array.from(list.querySelectorAll('li'));
+    const fill = list.id ? document.querySelector(`[data-check-fill="${list.id}"]`) : null;
+    const status = list.id ? document.querySelector(`[data-check-status="${list.id}"]`) : null;
+    const doneText = list.dataset.done || '🎉 Tuyệt vời! Em đã hoàn thành tất cả!';
+    function render() {
+      const done = items.filter(li => li.classList.contains('checked')).length;
+      if (fill) fill.style.width = (done / items.length) * 100 + '%';
+      if (status) status.textContent = done === items.length ? doneText : `${done} / ${items.length} mục hoàn thành`;
+    }
+    items.forEach(li => onClick(li, () => { li.classList.toggle('checked'); render(); }));
+    render();
+  });
+})();
+
+/* deck.js */
+(() => {
+const COSTUME_LIST = ['🧍', '🙆', '🤸', '🕺'];
+const COSTUME_WAIT_MS = 400;
+const COSTUME_STEPS = 4;
+const costumeSprite = document.getElementById('costumeSprite');
+const costumeTag = document.getElementById('costumeTag');
+const costumeCount = document.getElementById('costumeCount');
+const costumeFeedback = document.getElementById('costumeFeedback');
+const costumeGuard = createRunGuard();
+function showCostume(index) { const slot = index % COSTUME_LIST.length; costumeSprite.textContent = COSTUME_LIST[slot]; costumeTag.textContent = `trang phục ${slot + 1}`; costumeCount.textContent = `${index} / ${COSTUME_STEPS}`; }
+onClick('costumeWait', async () => { const run = costumeGuard.next(); showCostume(0); costumeFeedback.textContent = 'Đang chạy: trang phục kế tiếp rồi đợi 0.4 giây…'; for (let i = 1; i <= COSTUME_STEPS; i++) { await sleep(COSTUME_WAIT_MS); if (!costumeGuard.alive(run)) return; showCostume(i); } costumeFeedback.textContent = '🎉 Có đợi: em nhìn thấy đủ từng dáng.'; });
+onClick('costumeFast', () => { costumeGuard.next(); showCostume(COSTUME_STEPS); costumeFeedback.textContent = '⚡ Quên đợi: cả 4 lần đổi xảy ra trong nháy mắt, mắt chỉ kịp thấy trạng thái cuối.'; });
+onClick('costumeReset', () => { costumeGuard.next(); showCostume(0); costumeFeedback.textContent = 'Đã làm lại: trang phục 1.'; });
+const storyTag = document.getElementById('storyTag');
+const storyFeedback = document.getElementById('storyFeedback');
+const storyGuard = createRunGuard();
+onClick('storyRun', async () => { const run = storyGuard.next(); const scenes = ['Cảnh 1: Mở đầu', 'Cảnh 2: Bất ngờ', 'Cảnh 3: Kết thúc']; for (const scene of scenes) { if (!storyGuard.alive(run)) return; storyTag.textContent = scene; storyFeedback.textContent = `${scene} — đợi để khán giả kịp xem…`; await sleep(COSTUME_WAIT_MS); } storyFeedback.textContent = '🎬 Câu chuyện chạy đủ 3 cảnh theo thứ tự.'; });
+onClick('storySkip', () => { storyGuard.next(); storyTag.textContent = 'Cảnh 3: Kết thúc'; storyFeedback.textContent = '⚡ Bỏ đợi: cảnh chạy quá nhanh, khó theo dõi.'; });
+onClick('storyReset', () => { storyGuard.next(); storyTag.textContent = 'Cảnh 1'; storyFeedback.textContent = 'Đã làm lại câu chuyện.'; });
+})();
+</script>
 </body>
 </html>

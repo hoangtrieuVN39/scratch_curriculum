@@ -1,0 +1,498 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>✨</span><span>🖌️</span><span>🎆</span></div>
+      <h1>Luyện Hiệu Ứng &amp; Bút Vẽ</h1>
+      <p class="subtitle">Nhấp nháy cảnh báo, bông hoa nhiều cánh, pháo hoa rực rỡ — rồi tự chọn thử thách của em!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 20</span>
+        <span class="badge">🛠️ Buổi 40 — Bài tập</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động — Đúng hay Sai? -->
+  <section class="slide" data-index="1" aria-label="Khởi động Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động ôn tập (10 phút)</span>
+      <h2>Đúng Hay Sai? Nhớ Lại Buổi 39 Nào! ⚡</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+          <div class="arena-btns">
+            <button class="btn-arena win" id="btnArenaTrue">✅ ĐÚNG!</button>
+            <button class="btn-arena lose" id="btnArenaFalse">❌ SAI!</button>
+          </div>
+          <div class="arena-feedback-msg" id="arenaFeedback">Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!</div>
+          <button class="btn-arena-next" id="btnArenaNext" style="display:none;">Câu tiếp theo ➡️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng cốt lõi + Lab mờ dần -->
+  <section class="slide" id="slLabA" data-index="2" aria-label="Ôn nhanh hiệu ứng và bút vẽ">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Trạm kỹ năng cốt lõi</span>
+      <h2>4 Mảnh Ghép Của Hiệu Ứng &amp; Bút Vẽ ✨</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="knowledge-grid">
+            <div class="k-card">
+              <span class="k-card-title">👻 Hiệu ứng &amp; xóa hiệu ứng</span>
+              <span class="k-card-desc"><code>bóng ma</code>, <code>màu</code>, <code>xoáy</code>, <code>pixel</code>… Muốn trả về bình thường thì <strong>bỏ các hiệu ứng đồ họa</strong>.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">70</span></div><div class="block looks">bỏ các hiệu ứng đồ họa</div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🌫️ Mượt = lặp nhỏ + đợi ngắn</span>
+              <span class="k-card-desc">Thay đổi <strong>từng chút một</strong> trong vòng lặp, kèm <code>đợi</code> ngắn thì mắt mới thấy kịp.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">20</span></span><div class="c-body"><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">5</span></div><div class="block control">đợi <span class="block-arg">0.05</span> giây</div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🖊️ đặt bút / nhấc bút</span>
+              <span class="k-card-desc">Bút <strong>xuống</strong> thì đi tới đâu vẽ tới đó. Bút <strong>lên</strong> thì di chuyển không để lại nét.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block pen">đặt bút</div><div class="block pen">nhấc bút</div><div class="block pen">in hình</div><div class="block pen">xóa tất cả</div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">📐 Đa giác đều: 360 ÷ số cạnh</span>
+              <span class="k-card-desc">Vuông xoay 90°, tam giác xoay 120°, lục giác xoay 60°. Xoay xong cả vòng là 360°.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">3</span></span><div class="c-body"><div class="block motion">di chuyển <span class="block-arg">80</span> bước</div><div class="block motion">xoay ↻ <span class="block-arg">120</span> độ</div></div></div></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labA">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: biến mất &amp; hồi sinh</div>
+            <div class="fade-stage" id="fadeStage">
+              <div class="fade-hud"><span>bóng ma: <b id="fadeGhost">0</b></span><span>trạng thái: <b id="fadeShown" class="ok">hiện</b></span></div>
+              <div class="fade-outline" id="fadeOutline"><span>đang "hiện" mà không thấy!</span></div>
+              <div class="fade-sprite" id="fadeSprite">🐱</div>
+              <div class="ghost-bar"><div class="ghost-bar-fill" id="fadeBar"></div></div>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnFadeOk">✅ Mờ dần: lặp lại 20</button>
+              <button class="btn-anim danger" id="btnFadeBad">❌ Quên lặp lại</button>
+              <button class="btn-anim danger" id="btnReviveBad">🔁 Hồi sinh: chỉ có "hiện"</button>
+              <button class="btn-anim" id="btnReviveOk">🔁 Hồi sinh: xóa hiệu ứng + hiện</button>
+            </div>
+            <div class="anim-feedback" id="fadeFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: LT1 — Nhấp nháy cảnh báo + Lab nhấp nháy -->
+  <section class="slide" id="slLT1" data-index="3" aria-label="Luyện tập 1 Nhấp nháy cảnh báo">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT1</span>
+      <h2><span class="th-badge">LT1</span> Nhân Vật Nhấp Nháy Cảnh Báo ⚠️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.1fr 0.9fr;">
+            <div>
+              <p class="block-label">Sprite bất kỳ</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">w ▾</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">6</span></span><div class="c-body"><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">70</span></div><div class="block control">đợi <span class="block-arg">0.15</span> giây</div><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">0</span></div><div class="block control">đợi <span class="block-arg">0.15</span> giây</div></div></div><div class="block looks">bỏ các hiệu ứng đồ họa</div></div>
+              <p class="legend-optional" style="margin-top:6px;">Khối <code>bỏ các hiệu ứng đồ họa</code> ở cuối là "ổ khóa an toàn": dù vòng lặp kết thúc ở bước nào, nhân vật vẫn về bình thường.</p>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT1</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> Phím <code>w</code> làm nhân vật nhấp nháy đúng 6</li>
+                <li><span class="check-icon">✓</span> Nhấp nháy đều nhịp, không giật</li>
+                <li><span class="check-icon">✓</span> Xong thì trở lại bình thường hoàn toàn</li>
+                <li><span class="check-icon">✓</span> Nhấn <code>w</code> 2 vẫn chạy đúng</li>
+                <li><span class="check-icon">✓</span> Đã lưu <code>LT1-nhap-nhay-canh-bao</code></li>
+              </ul>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">🔄</span>
+                <div>Đổi máy với bạn bên cạnh 2 phút để kiểm tra checklist của nhau!</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labB">
+            <div class="anim-lab-title">⚠️ Phòng thí nghiệm: nhấp nháy</div>
+            <div class="fade-stage" id="blinkStage">
+              <div class="fade-hud"><span>nhấp nháy: <b id="blinkCount">0 / 6</b></span><span>bóng ma: <b id="blinkGhost">0</b></span></div>
+              <div class="fade-sprite" id="blinkSprite">🚨</div>
+              <div class="ghost-bar"><div class="ghost-bar-fill" id="blinkBar"></div></div>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnBlinkOk">✅ Đủ bộ khối</button>
+              <button class="btn-anim danger" id="btnBlinkNoWait">⏱️ Quên khối đợi</button>
+              <button class="btn-anim danger" id="btnBlinkSwap">🔀 Đảo thứ tự</button>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnBlinkClear">🧹 Thêm "bỏ các hiệu ứng đồ họa"</button>
+              <button class="btn-anim" id="btnBlinkReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="blinkFeedback">Bấm 3 nút đầu để so sánh cách nhấp nháy!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: LT2 — Hoa nhiều cánh + Lab hoa -->
+  <section class="slide" id="slLT2" data-index="4" aria-label="Luyện tập 2 Vẽ bông hoa nhiều cánh">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT2</span>
+      <h2><span class="th-badge">LT2</span> Vẽ Bông Hoa Nhiều Cánh 🌸</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.15fr 0.85fr;">
+            <div>
+              <p class="block-label">Sprite bất kỳ</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">xóa tất cả</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block pen">nhấc bút</div><div class="block pen">đặt kích thước bút vẽ bằng <span class="block-arg">3</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">6</span></span><div class="c-body"><div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">30</span></div><div class="block pen">đặt bút</div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">4</span></span><div class="c-body"><div class="block motion">di chuyển <span class="block-arg">60</span> bước</div><div class="block motion">xoay ↻ <span class="block-arg">90</span> độ</div></div></div><div class="block pen">nhấc bút</div><div class="block motion">xoay ↻ <span class="block-arg">60</span> độ</div></div></div></div>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT2</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> Đếm được đúng 6 cánh hoa</li>
+                <li><span class="check-icon">✓</span> Các cánh cách đều quanh tâm</li>
+                <li><span class="check-icon">✓</span> Mỗi cánh một màu khác nhau</li>
+                <li><span class="check-icon">✓</span> Bấm cờ xanh 2 không bị chồng hình</li>
+                <li><span class="check-icon">✓</span> Đã lưu <code>LT2-hoa-nhieu-canh</code></li>
+              </ul>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">📐</span>
+                <div>Cánh không đều? Khối <code>xoay 60</code> phải nằm <strong>ngoài</strong> vòng lặp 4. Vì sao là 60? Vì 360 ÷ 6 = 60!</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labC">
+            <div class="anim-lab-title">🌸 Phòng thí nghiệm: vẽ hoa</div>
+            <div class="pen-wrap"><div class="pen-box" id="petalBox"></div></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnPetalOk">✅ Bấm cờ xanh</button>
+              <button class="btn-anim danger" id="btnPetalIn">🐞 Xoay 60 nằm trong vòng 4</button>
+              <button class="btn-anim danger" id="btnPetalSame">🐞 Quên đổi màu bút</button>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim danger" id="btnPetalNoErase">🐞 Quên xóa tất cả: TẮT</button>
+              <button class="btn-anim" id="btnPetalReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="petalFeedback">Bấm "Bấm cờ xanh" để xem 6 cánh hoa hiện ra!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Bác sĩ Scratch -->
+  <section class="slide" data-index="5" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Hiệu Ứng: Chữa Bệnh Cho Nét Vẽ! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">🤒 Bệnh nhân 1 — "Cảnh báo ốm"</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">w ▾</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">6</span></span><div class="c-body"><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">70</span></div><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">0</span></div></div></div></div>
+            <p class="block-label" style="margin-top:8px;">🤒 Bệnh nhân 2 — "Bông hoa ốm"</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">6</span></span><div class="c-body"><div class="block pen">đặt bút</div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">4</span></span><div class="c-body"><div class="block motion">di chuyển <span class="block-arg">60</span> bước</div><div class="block motion">xoay ↻ <span class="block-arg">90</span> độ</div><div class="block motion">xoay ↻ <span class="block-arg">60</span> độ</div></div></div><div class="block pen">nhấc bút</div></div></div></div>
+            <p style="margin-top:6px; font-size:0.84rem; font-weight:800; color:#9f1239;">👉 Cả lớp tìm xem có mấy bệnh?</p>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Nháy mà không thấy 👁️</span>
+              <span class="clinic-symptom">Nhấn <code>w</code> mà nhân vật chẳng nhấp nháy gì, chỉ hơi khựng một chút.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thiếu khối <code>đợi 0.15 giây</code>. Mờ rồi rõ ngay trong cùng một khung hình nên màn hình chưa kịp vẽ lúc mờ. Thêm <code>đợi</code> sau mỗi đổi.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Nháy xong mờ hẳn 🌫️</span>
+              <span class="clinic-symptom">Em đảo thứ tự (rõ rồi mới mờ) nên nháy xong nhân vật đứng mờ mãi.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Vòng lặp kết thúc ở bước "mờ". Thêm <code>bỏ các hiệu ứng đồ họa</code> ở cuối kịch bản (hoặc đặt lại: mờ trước, rõ sau).</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Hoa nhàu nát 🥀</span>
+              <span class="clinic-symptom">Các cánh hoa vặn vẹo, không còn là hình vuông và không xoay đều quanh tâm.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Khối <code>xoay 60</code> bị đặt <strong>trong</strong> vòng lặp 4 nên mỗi cạnh xoay 150° thay vì 90°. Kéo nó ra <strong>ngoài</strong> vòng lặp con, đặt sau khối nhấc bút.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Pháo hoa lệch tâm 🧭</span>
+              <span class="clinic-symptom">Pháo hoa không tỏa đều quanh tâm mà các chấm xoắn dần ra ngoài, lệch hẳn một bên.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Quên <code>đi tới điểm x: 0 y: 0</code> sau mỗi <code>in hình</code>. Không về tâm thì tia sau đi tiếp từ chỗ tia trước vừa dừng.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Giới thiệu bài mở rộng + Lab pháo hoa (demo B1) -->
+  <section class="slide" id="slIntro" data-index="6" aria-label="Giới thiệu bài mở rộng">
+    <div class="slide-main">
+      <span class="slide-tag green">🎯 Thử thách phân tầng (10 phút giới thiệu)</span>
+      <h2>Chọn Mức Thử Thách Của Em! 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="tip" style="margin-top:0; margin-bottom:8px; padding:8px 12px;">
+              <span class="tip-icon">📌</span>
+              <div>Em chọn <strong>1 mức</strong> A, B hoặc C, rồi chọn <strong>1 trong 2 bài</strong> của mức đó. Làm hết checklist rồi mới đổi bài nhé!</div>
+            </div>
+            <div class="level-row">
+              <div class="card green">
+                <span class="level-badge level-a">🅰️ Mức A — Cơ bản</span>
+                <h3>👻 Hiệu ứng Looks (mờ dần, sáng tắt)</h3>
+                <p class="desc"><strong>A1:</strong> Đèn lồng phát sáng · <strong>A2:</strong> Bong bóng xà phòng bay lên</p>
+              </div>
+              <div class="card blue">
+                <span class="level-badge level-b">🅱️ Mức B — Trung bình</span>
+                <h3>🖌️ Bút vẽ kết hợp chuyển động</h3>
+                <p class="desc"><strong>B1:</strong> Pháo hoa mừng chiến thắng · <strong>B2:</strong> Đường đua có vệt khói xe</p>
+              </div>
+              <div class="card purple">
+                <span class="level-badge level-c">🅲 Mức C — Thử thách</span>
+                <h3>🌀 Nhiều kỹ thuật cùng lúc</h3>
+                <p class="desc"><strong>C1:</strong> Vẽ vạn hoa xoay · <strong>C2:</strong> Game né đạn đầy hiệu ứng</p>
+              </div>
+            </div>
+            <div class="highlight-box purple" style="margin-top:8px; font-size:0.84rem; padding:8px 12px;">
+              👀 <strong>Thầy/cô demo trước bài B1:</strong> bấm nút bên phải để thấy <code>in hình</code> + màu ngẫu nhiên tỏa ra, và vì sao mỗi phải <code>đi tới</code> tâm!
+            </div>
+          </div>
+          <div class="anim-lab" id="labD">
+            <div class="anim-lab-title">🎆 Phòng thí nghiệm: pháo hoa</div>
+            <div class="pen-wrap"><div class="pen-box" id="fireBox"></div></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnFireOk">✅ Nhấn Space</button>
+              <button class="btn-anim danger" id="btnFireNoHome">🐞 Quên về tâm</button>
+              <button class="btn-anim danger" id="btnFireNoTurn">🐞 Quên xoay</button>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnFireClear">🧹 Phím c: xóa tất cả</button>
+              <button class="btn-anim" id="btnFireStop">⏹️ Dừng</button>
+            </div>
+            <div class="anim-feedback" id="fireFeedback">Bấm "Nhấn Space" để bắn pháo hoa 36 tia!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Mức A -->
+  <section class="slide" data-index="7" aria-label="Bài mở rộng Mức A">
+    <div class="slide-main">
+      <span class="slide-tag green">Bài mở rộng · Mức A (Cơ bản)</span>
+      <h2>Mức A: Đèn Lồng &amp; Bong Bóng 🏮🫧</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card a">
+            <span class="level-badge level-a">A1</span>
+            <h3>Đèn lồng phát sáng 🏮</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Đèn sáng dần rồi tắt dần mượt mà bằng <code>bóng ma</code>; lặp lại liên tục trong <code>liên tục</code>.</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">15</span></span><div class="c-body"><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">4</span></div><div class="block control">đợi <span class="block-arg">0.05</span> giây</div></div></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">15</span></span><div class="c-body"><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">-4</span></div><div class="block control">đợi <span class="block-arg">0.05</span> giây</div></div></div></div></div></div>
+            <p class="legend-optional">💡 Bóng ma không bao giờ nhỏ hơn 0. Nếu bắt đầu bằng "giảm" từ 0 thì vòng đầu chẳng thấy gì! Nên đi 0 → 60 (tắt dần) rồi 60 → 0 (sáng dần).</p>
+            <p class="ex-check">✅ Sáng dần rồi tắt dần liên tục · Mượt, không giật · Không dừng · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm 2–3 đèn lồng khác, mỗi đèn <code>đợi</code> một lúc khác nhau ở đầu để <strong>lệch nhịp</strong> như dãy đèn phố cổ.</div>
+          </div>
+          <div class="ex-card a">
+            <span class="level-badge level-a">A2</span>
+            <h3>Bong bóng xà phòng bay lên 🫧</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Bong bóng bay lên liên tục, <strong>mờ dần</strong> khi lên cao, tới đỉnh thì biến mất và quay về dưới để lặp lại.</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-150</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">3</span></div><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">1</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &gt; <span class="block-arg">150</span>&gt; thì</span><div class="c-body"><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-150</span></div><div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">0</span></div></div></div></div></div></div>
+            <p class="legend-optional">💡 Bay 3 bước mỗi thì đúng 100 để đi từ -150 lên 150, và bóng ma cũng vừa tăng tới 100: tới đỉnh là biến mất hẳn!</p>
+            <p class="ex-check">✅ Bay lên liên tục · Mờ dần khi lên cao · Quay lại từ đầu · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Tạo 3–4 bong bóng kích cỡ khác nhau, bay với tốc độ (<code>thay đổi y</code>) khác nhau cho tự nhiên.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Mức B -->
+  <section class="slide" data-index="8" aria-label="Bài mở rộng Mức B">
+    <div class="slide-main">
+      <span class="slide-tag">Bài mở rộng · Mức B (Trung bình)</span>
+      <h2>Mức B: Pháo Hoa &amp; Vệt Khói Xe Đua 🎆🏎️</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card b">
+            <span class="level-badge level-b">B1</span>
+            <h3>Pháo hoa mừng chiến thắng 🎆</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Nhấn Space → chùm pháo hoa tỏa nhiều hướng bằng <code>in hình</code> với màu ngẫu nhiên; phím <code>c</code> để xóa.</p>
+            <p class="block-label">Sprite chấm nhỏ</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">phím trắng ▾</span></div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">36</span></span><div class="c-body"><div class="block pen">chọn bút màu (lấy ngẫu nhiên <span class="block-arg">0</span> đến <span class="block-arg">200</span>)</div><div class="block motion">di chuyển (lấy ngẫu nhiên <span class="block-arg">20</span> đến <span class="block-arg">100</span>) bước</div><div class="block pen">in hình</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block motion">xoay ↻ <span class="block-arg">10</span> độ</div></div></div></div>
+            <div class="blocks-container compact" style="margin-top:4px;"><div class="block event">khi bấm phím <span class="block-arg">c ▾</span></div><div class="block pen">xóa tất cả</div></div>
+            <p class="ex-check">✅ Space tỏa nhiều hướng · Màu ngẫu nhiên rực rỡ · Phím c xóa được · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Cho pháo hoa <strong>bay lên rồi mới nổ</strong>: di chuyển thẳng lên một đoạn ngắn rồi mới tỏa tia.</div>
+          </div>
+          <div class="ex-card b">
+            <span class="level-badge level-b">B2</span>
+            <h3>Đường đua có vệt khói xe 🏎️</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Xe chạy bằng phím, để lại vệt bút xám nhạt; vệt khói <strong>không đọng mãi</strong> (xóa định kỳ hoặc mờ dần).</p>
+            <p class="block-label">Sprite Xe</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">xóa tất cả</div><div class="block pen">chọn bút màu <span class="block-arg">xám nhạt</span></div><div class="block pen">đặt bút</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="muted-row">(đi trái / phải bằng mũi tên)</div></div></div></div>
+            <div class="blocks-container compact" style="margin-top:4px;"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control">đợi <span class="block-arg">2</span> giây</div><div class="block pen">xóa tất cả</div></div></div></div>
+            <p class="ex-check">✅ Xe để lại vệt khi chạy · Vệt không tồn tại mãi · Điều khiển mượt · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Chạy càng lâu thì màu vệt càng đậm, chuyển sang cam/đỏ như xe tốc độ cao.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Mức C -->
+  <section class="slide" data-index="9" aria-label="Bài mở rộng Mức C">
+    <div class="slide-main">
+      <span class="slide-tag purple">Bài mở rộng · Mức C (Thử thách)</span>
+      <h2>Mức C: Vạn Hoa Xoay &amp; Game Né Đạn 🌀💥</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card c">
+            <span class="level-badge level-c">C1</span>
+            <h3>Vẽ vạn hoa xoay 🌀</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> ≥ 3 lớp vòng lặp lồng nhau; màu bút đổi liên tục; họa tiết đối xứng; có phím xóa để vẽ lại.</p>
+            <p class="block-label">Khi bấm phím [phím trắng] (đặt <code>cạnh</code> = 30, nhớ <code>đặt bút</code>)</p>
+            <div class="blocks-container compact"><div class="block pen">xóa tất cả</div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">3</span></span><div class="c-body"><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">12</span></span><div class="c-body"><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">5</span></span><div class="c-body"><div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">7</span></div><div class="block motion">di chuyển <span class="block-arg">cạnh</span> bước</div><div class="block motion">xoay ↻ <span class="block-arg">72</span> độ</div></div></div><div class="block motion">xoay ↻ <span class="block-arg">30</span> độ</div></div></div><div class="block variable">thay đổi <span class="block-arg">cạnh ▾</span> một lượng <span class="block-arg">20</span></div></div></div></div>
+            <p class="legend-optional">💡 5 cạnh × 72° = 360° nên ngũ giác tự khép lại ngay tại tâm, không cần đi về. 12 lớp × 30° = 360° nên xoay đều đối xứng.</p>
+            <p class="ex-check">✅ ≥ 3 lớp lồng · Đối xứng quanh tâm · Màu đổi liên tục · Có phím xóa · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm <code>đợi 0.02 giây</code> trong vòng trong cùng để thấy hoa văn hiện ra từ từ như video tua nhanh.</div>
+          </div>
+          <div class="ex-card c">
+            <span class="level-badge level-c">C2</span>
+            <h3>Game "né đạn" đầy hiệu ứng 💥</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Né đạn bằng phím trái/phải; đạn rơi từ trên xuống ở vị trí ngẫu nhiên; trúng đạn → nhấp nháy + nổ; có biến <code>mạng</code>.</p>
+            <div class="scene-strip">
+              <div class="scene-pill"><b>🏃</b>Nhân vật<br>né trái/phải</div>
+              <div class="scene-pill"><b>☄️</b>Đạn<br>rơi, x ngẫu nhiên</div>
+              <div class="scene-pill"><b>⚠️</b>Trúng đạn<br>nhấp nháy như LT1</div>
+              <div class="scene-pill"><b>💥</b>Nổ<br>in hình hình tia lửa</div>
+            </div>
+            <p class="block-label">Sprite Nhân vật — trong liên tục</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Đạn ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">mạng ▾</span> một lượng <span class="block-arg">-1</span></div><div class="block event">phát tin <span class="block-arg">nổ ▾</span></div><div class="muted-row">(nhấp nháy 6 như LT1)</div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">mạng</span> &lt; <span class="block-arg">1</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Thua rồi!</span> trong <span class="block-arg">2</span> giây</div><div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div></div></div></div>
+            <p class="legend-optional">💡 Sprite Đạn nhớ <code>đi tới y: 170</code> khi trúng, kẻo trúng liên tục mất hết mạng.</p>
+            <p class="ex-check">✅ Đạn rơi ngẫu nhiên · Né được · Trúng có nháy + nổ · Hết mạng dừng · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Đạn rơi nhanh dần theo thời gian sống sót và hiện <code>thời gian sống sót</code> khi thua.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Đấu trường Quiz -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Phù Thủy Hiệu Ứng! 🧙‍♂️</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Rà soát & lưu bài -->
+  <section class="slide" data-index="11" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag yellow">📋 Rà soát &amp; lưu bài</span>
+      <h2>Kiểm Tra Lần Cuối Rồi Lưu Dự Án! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Bấm vào từng mục để tick khi em đã làm xong:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. LT1: phím <code>w</code> làm nhân vật nhấp nháy <strong>đúng 6</strong> rồi trở lại bình thường.</span></li>
+          <li><span class="check-icon">✓</span><span>2. Hiệu ứng mượt có đủ <strong>vòng lặp nhỏ + thay đổi từng chút + đợi ngắn</strong>.</span></li>
+          <li><span class="check-icon">✓</span><span>3. LT2: bông hoa có đúng <strong>6 cánh đều</strong>, mỗi cánh một màu.</span></li>
+          <li><span class="check-icon">✓</span><span>4. Cờ xanh có <code>xóa tất cả</code> ở đầu nên chạy lại không bị chồng hình.</span></li>
+          <li><span class="check-icon">✓</span><span>5. Bài mở rộng em chọn (A / B / C) đã đạt đủ checklist.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu <code>LT1-nhap-nhay-canh-bao</code>, <code>LT2-hoa-nhieu-canh</code> và bài mở rộng.</span></li>
+        </ul>
+        <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Showcase & Tổng kết -->
+  <section class="slide" data-index="12" aria-label="Showcase và Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Showcase &amp; Tổng kết (10 phút)</span>
+      <h2>Triển Lãm Hiệu Ứng Của Lớp Mình! 🎪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🚶 Gallery walk — cách đi triển lãm</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> Để project đang chạy sẵn trên máy của em.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Đi xem 3–4 project gần nhất, chú ý bài mức C: hiệu ứng có đẹp và mượt không?</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Khen bạn 1 điều em thích nhất!</div>
+            </div>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">🎨</span><span class="award-name">Họa sĩ bút vẽ</span><span class="award-desc">Nét vẽ đẹp nhất</span></button>
+              <button class="award"><span class="award-emoji">🎆</span><span class="award-name">Pháo thủ rực rỡ</span><span class="award-desc">Hiệu ứng lung linh nhất</span></button>
+              <button class="award"><span class="award-emoji">🌀</span><span class="award-name">Phù thủy vạn hoa</span><span class="award-desc">Họa tiết đối xứng đỉnh nhất</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Luyện hiệu ứng Looks: mờ dần, nhấp nháy, sáng tắt<br>
+              • Luyện Bút vẽ: hoa nhiều cánh, in hình, vệt màu<br>
+              • Ghép nhiều kỹ thuật để làm game đẹp mắt hơn
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí Buổi 41:</h3>
+              <p class="desc">Đây là buổi cuối của <strong>Tháng 5</strong>! Tháng sau em dùng <strong>tất cả</strong> kỹ năng đã học để làm <strong>dự án game lớn</strong> và xuất bản cho cả thế giới chơi! 🚀</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="13" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 40 ✨</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Chắc LT1 và LT2 (cho phép vẽ 4 cánh thay vì 6, xoay 90°); chọn Mức A1.</li>
+              <li><strong>Học sinh vừa:</strong> Xong LT1, LT2, chọn Mức B; đổi máy 2 phút để kiểm checklist chéo.</li>
+              <li><strong>Học sinh nhanh:</strong> Mức C; thử "Thử thêm" (pháo hoa bay lên, tăng tốc đạn, vạn hoa tua nhanh).</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li>Quên <code>đợi</code> → <strong>nháy mà không thấy</strong>. Quên <code>bỏ các hiệu ứng đồ họa</code> → nhân vật mờ mãi.</li>
+              <li>Xoay 60° đặt trong vòng lặp con → hoa nhàu nát. Quên <code>xóa tất cả</code> → chạy lại bị chồng hình.</li>
+              <li>Pháo hoa không <code>đi tới</code> tâm → các chấm lệch khỏi tâm. Nhầm <code>bỏ các hiệu ứng đồ họa</code> (Looks) với <code>xóa tất cả</code> (Bút vẽ).</li>
+              <li>Bài A1/A2 và C1: đã chỉnh số cho khớp Scratch thật (bóng ma không nhỏ hơn 0; ngũ giác tự khép kín). Hãy nhắc em dùng đúng con số trên slide.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🔇 Âm thanh &amp; lưu ý lớp học</h3>
+            <p class="desc">Phòng thí nghiệm &amp; minigame trên slide đều <strong>không phát âm thanh</strong>; nếu muốn nghe, bật game Scratch mẫu. Trò "đi triển lãm" cần xếp hàng, tránh chen lấn quanh máy chiếu.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–10p: Khởi động Đúng/Sai (Slide 2)<br>
+              • 10–15p: Ôn nhanh + Lab mờ dần (Slide 3)<br>
+              • 15–35p: LT1, LT2 + Bác sĩ Scratch (Slide 4–6)<br>
+              • 35–45p: Giới thiệu mức A/B/C + demo B1 (Slide 7)<br>
+              • 45–75p: Làm bài mở rộng (Slide 8–10)<br>
+              • 75–80p: Quiz (Slide 11) · 80–85p: Rà soát &amp; lưu (Slide 12)<br>
+              • 85–90p: Showcase &amp; Tổng kết (Slide 13)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

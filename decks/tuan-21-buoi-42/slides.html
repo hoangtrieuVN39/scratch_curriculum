@@ -1,0 +1,493 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>⚖️</span><span>🚦</span><span>🪜</span></div>
+      <h1>Luyện So Sánh &amp; Biến Trạng Thái</h1>
+      <p class="subtitle">Lớn hơn, nhỏ hơn hay bằng? Dạy máy tự so sánh, tự lên cấp và tự đổi đèn giao thông!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 21</span>
+        <span class="badge">🛠️ Buổi 42 — Bài tập</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động — Đúng hay Sai? -->
+  <section class="slide" data-index="1" aria-label="Khởi động Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động ôn tập (10 phút)</span>
+      <h2>Đúng Hay Sai? Thử Tài Phép So Sánh! ⚡</h2>
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng + Lab máy so sánh -->
+  <section class="slide" data-index="2" aria-label="Trạm kỹ năng phép so sánh">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Trạm kỹ năng cốt lõi</span>
+      <h2>4 Điều Cần Nhớ Về Phép So Sánh ⚖️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="knowledge-grid">
+            <div class="k-card">
+              <span class="k-card-title">🔷 So sánh chỉ trả lời Đúng / Sai</span>
+              <span class="k-card-desc">Khối so sánh có hình <strong>lục giác</strong>, vừa khít ô của <code>nếu &lt; &gt; thì</code>.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">trả lời</span> &gt; <span class="block-arg">119</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Mời lên tàu!</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Chờ thêm nhé!</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">3️⃣ Scratch chỉ có &lt; = &gt;</span>
+              <span class="k-card-desc">Không có <strong>≥ ≤ ≠</strong>. "Từ 10 trở lên" (số nguyên) thì viết <code>điểm &gt; 9</code>.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block operator">&lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">9</span>&gt;</div><div class="block operator">&lt;<span class="block-arg">điểm</span> = <span class="block-arg">10</span>&gt;</div><div class="block operator">&lt;<span class="block-arg">điểm</span> &lt; <span class="block-arg">10</span>&gt;</div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🔤 = không phân biệt hoa / thường</span>
+              <span class="k-card-desc">So sánh chữ: <code>MEO</code> = <code>meo</code> là <strong>đúng</strong>. Gõ "VUI" vẫn khớp "vui".</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tâm trạng</span> = <span class="block-arg">vui</span>&gt; thì</span><div class="c-body"><div class="block looks">chuyển sang trang phục <span class="block-arg">cuoi ▾</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🚦 Biến trạng thái</span>
+              <span class="k-card-desc">Biến cho biết "đang ở tình huống nào": <code>màn hiện tại</code>, <code>đèn</code>, <code>tâm trạng</code>. Nhớ đặt lại khi bấm cờ xanh!</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">màn hiện tại ▾</span> thành <span class="block-arg">1</span></div><div class="block variable">đặt <span class="block-arg">đèn ▾</span> thành <span class="block-arg">1</span></div></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labCmp">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: máy so sánh</div>
+            <div class="cmp-dial">
+              <span class="cmp-label">điểm =</span>
+              <button class="btn-step" id="btnCmpDown" aria-label="Giảm điểm">−</button>
+              <span class="cmp-num" id="cmpNum">8</span>
+              <button class="btn-step" id="btnCmpUp" aria-label="Tăng điểm">+</button>
+            </div>
+            <div class="cmp-goal" id="cmpGoal">Luật: "Từ 10 điểm trở lên thì lên cấp"</div>
+            <div class="cmp-rows" id="cmpRows"></div>
+            <div class="anim-feedback" id="cmpFeedback">Bấm − / + để đổi điểm. Khối nào luôn khớp với luật?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: LT1 — Cổng soát vé + Lab -->
+  <section class="slide" data-index="3" aria-label="Luyện tập 1 Cổng soát vé tàu lượn">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT1</span>
+      <h2><span class="th-badge">LT1</span> Cổng Soát Vé Tàu Lượn 🎢</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.15fr 0.85fr;">
+            <div>
+              <p class="block-label">Sprite Nhân viên soát vé</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block sensing">hỏi <span class="block-arg">Em cao bao nhiêu cm?</span> và đợi</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">trả lời</span> &gt; <span class="block-arg">119</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Mời lên tàu lượn! 🎢</span> trong <span class="block-arg">2</span> giây</div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Chờ cao thêm chút nữa nhé!</span> trong <span class="block-arg">2</span> giây</div></div></div></div>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">🎯</span>
+                <div>Luật: cao <strong>từ 120 cm trở lên</strong> mới được lên. Vì sao code ghi <code>&gt; 119</code> chứ không phải <code>&gt; 120</code>? Thử ở Lab bên phải!</div>
+              </div>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT1</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> Hỏi được chiều cao</li>
+                <li><span class="check-icon">✓</span> 150 → được lên</li>
+                <li><span class="check-icon">✓</span> 100 → phải chờ</li>
+                <li><span class="check-icon">✓</span> <strong>Đúng 120</strong> → được lên</li>
+                <li><span class="check-icon">✓</span> Đã lưu <code>LT1-cong-soat-ve</code></li>
+              </ul>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">🧪</span>
+                <div>Chỉ cần thử <strong>3 số</strong>: lớn hơn mốc, nhỏ hơn mốc và <strong>đúng mốc</strong>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labGate">
+            <div class="anim-lab-title">🎢 Phòng thí nghiệm: cổng soát vé</div>
+            <div class="gate-stage" id="gateStage">
+              <div class="gate-ruler"><div class="gate-mark" style="bottom:60px;"><span>120 cm</span></div></div>
+              <div class="gate-kid" id="gateKid">🧒<span id="gateKidLabel">?</span></div>
+              <div class="gate-bar" id="gateBar">🚧</div>
+              <div class="gate-ride">🎢</div>
+              <div class="gate-bubble" id="gateBubble"></div>
+            </div>
+            <div class="gate-code" id="gateCode"></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-height="100">🧒 100 cm</button>
+              <button class="btn-anim" data-height="120">👦 Đúng 120 cm</button>
+              <button class="btn-anim" data-height="150">🧑 150 cm</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim danger" id="btnGateBug">🐞 Code dùng "&gt; 120": TẮT</button>
+            </div>
+            <div class="anim-feedback" id="gateFeedback">Chọn một bạn để đi qua cổng. Rồi bật 🐞 và thử lại bạn cao đúng 120 cm!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: LT2 — Lên cấp + Lab bẫy nhảy cóc -->
+  <section class="slide" data-index="4" aria-label="Luyện tập 2 Lên cấp khi đủ sao">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT2</span>
+      <h2><span class="th-badge">LT2</span> Lên Cấp Khi Đủ Sao ⭐</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.15fr 0.85fr;">
+            <div>
+              <p class="block-label">Sprite NgoiSao</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">điểm ▾</span> thành <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">màn hiện tại ▾</span> thành <span class="block-arg">1</span></div></div>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào nhân vật này</div><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">1</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> = <span class="block-arg">10</span>&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">màn hiện tại ▾</span> một lượng <span class="block-arg">1</span></div><div class="block looks">nói <span class="block-arg">Lên cấp! 🚀</span> trong <span class="block-arg">2</span> giây</div></div></div></div>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT2</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> Điểm tăng 1 mỗi lần click</li>
+                <li><span class="check-icon">✓</span> Đủ 10 → <code>màn hiện tại</code> = 2</li>
+                <li><span class="check-icon">✓</span> Chỉ lên cấp <strong>một lần</strong></li>
+                <li><span class="check-icon">✓</span> Giải thích được "bẫy nhảy cóc"</li>
+                <li><span class="check-icon">✓</span> Đã lưu <code>LT2-len-cap</code></li>
+              </ul>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">🐸</span>
+                <div><strong>Bẫy nhảy cóc:</strong> mỗi click +3 thì điểm đi 3, 6, 9, 12… không bao giờ <strong>bằng</strong> 10!</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labJump">
+            <div class="anim-lab-title">🐸 Phòng thí nghiệm: bẫy nhảy cóc</div>
+            <div class="jump-hud"><span>điểm: <b id="jumpScore">0</b></span><span>màn hiện tại: <b id="jumpLevel">1</b></span><span>số click: <b id="jumpClicks">0</b></span></div>
+            <div class="jump-log" id="jumpLog"><span class="jump-empty">Nhật ký điểm sau mỗi click sẽ hiện ở đây</span></div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnJumpEq1">✅ +1, dùng "= 10"</button>
+              <button class="btn-anim danger" id="btnJumpEq3">🐞 +3, dùng "= 10"</button>
+              <button class="btn-anim" id="btnJumpGt3">✅ +3, dùng "&gt; 9" rồi trừ 10</button>
+              <button class="btn-anim danger" id="btnJumpNoSub">🐞 +3, dùng "&gt; 9", quên trừ 10</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim" id="btnJumpReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="jumpFeedback">Bấm một nút để máy tự click Ngôi sao nhiều lần.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Bác sĩ Scratch -->
+  <section class="slide" data-index="5" aria-label="Bác sĩ Scratch sửa lỗi so sánh">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám So Sánh: Chữa Bệnh Lệch Mốc! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">🤒 Bệnh nhân 1 — Cổng soát vé</p>
+            <div class="blocks-container compact"><div class="block sensing">hỏi <span class="block-arg">Em cao bao nhiêu cm?</span> và đợi</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">trả lời</span> &gt; <span class="block-arg">120</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Mời lên tàu!</span></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 2 — Ngôi sao</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào nhân vật này</div><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">3</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> = <span class="block-arg">10</span>&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">màn hiện tại ▾</span> một lượng <span class="block-arg">1</span></div></div></div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 3 — Máy hỏi tuổi</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">trả lời</span> &lt; <span class="block-arg">7</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Em còn nhỏ quá!</span></div></div></div><div class="block sensing">hỏi <span class="block-arg">Em mấy tuổi?</span> và đợi</div></div>
+            <p class="block-label" style="margin-top:3px;">🤒 Bệnh nhân 4 — Sân khấu</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">đổi phông nền thành <span class="block-arg">Man1 ▾</span></div><div class="muted-row">(không đặt lại màn hiện tại)</div></div>
+            <p style="margin-top:3px; font-size:0.8rem; font-weight:800; color:#9f1239;">👉 Cả lớp tìm xem có mấy bệnh?</p>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Lệch mốc 📏</span>
+              <span class="clinic-symptom">Bạn cao đúng 120 cm bị từ chối, dù luật nói "từ 120 trở lên".</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure"><code>120 &gt; 120</code> là <strong>sai</strong>. Đổi thành <code>trả lời &gt; 119</code> (chiều cao là số nguyên). Luôn thử <strong>đúng con số mốc</strong>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Nhảy cóc 🐸</span>
+              <span class="clinic-symptom">Click mãi ngôi sao mà không bao giờ lên cấp.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Điểm đi 3, 6, 9, 12… nhảy qua 10. Dùng <code>điểm &gt; 9</code> rồi <code>thay đổi điểm một lượng -10</code> để không lên cấp liên tục.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Trả lời trước khi hỏi ⏪</span>
+              <span class="clinic-symptom">Vừa bấm cờ xanh, máy đã nói "Em còn nhỏ quá!" trước cả khi hỏi tuổi.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Khối <code>nếu</code> chạy <strong>trước</strong> khi hỏi nên nó so sánh <code>trả lời</code> <strong>cũ</strong> (lần đầu còn trống). Kéo <code>hỏi … và đợi</code> lên <strong>trên</strong> khối <code>nếu</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Trạng thái cũ 🗂️</span>
+              <span class="clinic-symptom">Chơi lại từ đầu mà <code>màn hiện tại</code> vẫn là 3 của ván trước.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Biến giữ giá trị cũ khi bấm cờ xanh. Thêm <code>đặt màn hiện tại thành 1</code> (và <code>đặt điểm thành 0</code>) ngay dưới cờ xanh.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Giới thiệu bài mở rộng + Lab đèn giao thông -->
+  <section class="slide" data-index="6" aria-label="Giới thiệu bài mở rộng">
+    <div class="slide-main">
+      <span class="slide-tag green">🎯 Thử thách phân tầng (10 phút giới thiệu)</span>
+      <h2>Chọn Mức Thử Thách Của Em! 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="tip" style="margin-top:0; margin-bottom:8px; padding:8px 12px;">
+              <span class="tip-icon">📌</span>
+              <div>Xong LT1, LT2 thì chọn <strong>1 mức</strong> A, B hoặc C, rồi chọn <strong>1 trong 2 bài</strong> của mức đó. Xong sớm thì thử bài khó hơn!</div>
+            </div>
+            <div class="level-row">
+              <div class="card green">
+                <span class="level-badge level-a">🅰️ Mức A — Cơ bản</span>
+                <h3>🔢 Một phép so sánh với số</h3>
+                <p class="desc"><strong>A1:</strong> Đèn giao thông · <strong>A2:</strong> Nhiệt kế vui</p>
+              </div>
+              <div class="card blue">
+                <span class="level-badge level-b">🅱️ Mức B — Trung bình</span>
+                <h3>🔁 So sánh nhiều lần / so sánh chữ</h3>
+                <p class="desc"><strong>B1:</strong> Đoán số có gợi ý · <strong>B2:</strong> Nhân vật có tâm trạng</p>
+              </div>
+              <div class="card purple">
+                <span class="level-badge level-c">Ⓒ Mức C — Thử thách</span>
+                <h3>🧠 Tránh bẫy &amp; so sánh hai biến</h3>
+                <p class="desc"><strong>C1:</strong> Lên cấp không nhảy cóc · <strong>C2:</strong> Ai thắng?</p>
+              </div>
+            </div>
+            <div class="highlight-box purple" style="margin-top:8px; font-size:0.82rem; padding:8px 12px;">
+              👀 <strong>Thầy/cô demo bài A1:</strong> biến <code>đèn</code> là biến trạng thái. Xe phải chạy theo phép so sánh nào để <strong>không vượt đèn đỏ</strong>?
+            </div>
+          </div>
+          <div class="anim-lab" id="labLight">
+            <div class="anim-lab-title">🚦 Phòng thí nghiệm: đèn giao thông</div>
+            <div class="light-stage">
+              <div class="light-hud">đèn: <b id="lightVal">1</b> · vượt đỏ: <b id="lightRed">0</b></div>
+              <div class="light-pole"><div class="light-dot r on" id="lightR"></div><div class="light-dot y" id="lightY"></div><div class="light-dot g" id="lightG"></div></div>
+              <div class="light-stop"></div>
+              <div class="light-car" id="lightCar" style="left:4%;">🚗</div>
+            </div>
+            <div class="gate-code" id="lightCode"></div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnLightRun">▶️ Chạy 2 vòng đèn</button>
+              <button class="btn-anim" id="btnLightStop">⏹️ Dừng</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim danger" id="btnLightBug">🐞 Xe dùng "đèn &lt; 3": TẮT</button>
+            </div>
+            <div class="anim-feedback" id="lightFeedback">1 = đỏ · 2 = xanh · 3 = vàng. Bấm ▶️ để chạy đèn!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Mức A -->
+  <section class="slide" data-index="7" aria-label="Bài mở rộng Mức A">
+    <div class="slide-main">
+      <span class="slide-tag green">Bài mở rộng · Mức A (Cơ bản)</span>
+      <h2>Mức A: Đèn Giao Thông &amp; Nhiệt Kế 🚦🌡️</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card a">
+            <span class="level-badge level-a">A1</span>
+            <h3>Đèn giao thông 🚦</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Biến <code>đèn</code> đổi 1 → 2 → 3 mỗi 2 giây (1 = đỏ, 2 = xanh, 3 = vàng). Sprite Đèn đổi trang phục theo giá trị của <code>đèn</code>.</p>
+            <div class="ex-pair">
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">đèn ▾</span> thành <span class="block-arg">1</span></div><div class="block control">đợi <span class="block-arg">2</span> giây</div><div class="block variable">đặt <span class="block-arg">đèn ▾</span> thành <span class="block-arg">2</span></div><div class="block control">đợi <span class="block-arg">2</span> giây</div><div class="muted-row">(…đèn = 3, đợi 2 giây)</div></div></div></div>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">đèn</span> = <span class="block-arg">1</span>&gt; thì</span><div class="c-body"><div class="block looks">chuyển sang trang phục <span class="block-arg">do ▾</span></div></div></div><div class="muted-row">(…tương tự cho 2 và 3)</div></div></div></div>
+            </div>
+            <p class="ex-check">✅ 3 màu đổi đúng thứ tự · Trang phục khớp giá trị · Chạy liên tục · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm sprite Xe: <code>nếu &lt;đèn = 2&gt; thì di chuyển 5 bước</code> — xe chỉ chạy khi đèn xanh (như Lab slide 7).</div>
+          </div>
+          <div class="ex-card a">
+            <span class="level-badge level-a">A2</span>
+            <h3>Nhiệt kế vui 🌡️</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Bấm phím cách → <code>nhiệt độ</code> ngẫu nhiên 0–40. Trên 30 nói "Nóng quá!", ngoài ra nói "Dễ chịu!". Nói kèm con số bằng <code>kết hợp</code>.</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">phím cách ▾</span></div><div class="block variable">đặt <span class="block-arg">nhiệt độ ▾</span> thành (lấy ngẫu nhiên từ <span class="block-arg">0</span> đến <span class="block-arg">40</span>)</div><div class="block looks">nói (kết hợp <span class="block-arg">Nhiệt độ: </span> (nhiệt độ)) trong <span class="block-arg">1</span> giây</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">nhiệt độ</span> &gt; <span class="block-arg">30</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Nóng quá! 🥵</span> trong <span class="block-arg">2</span> giây</div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Dễ chịu! 😊</span> trong <span class="block-arg">2</span> giây</div></div></div></div>
+            <p class="ex-check">✅ Nhiệt độ đổi mỗi lần bấm · Trên 30 nói "Nóng quá!" · Còn lại "Dễ chịu!" · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Đổi trang phục nhân vật: áo cộc khi nóng, áo bình thường khi dễ chịu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Mức B -->
+  <section class="slide" data-index="8" aria-label="Bài mở rộng Mức B">
+    <div class="slide-main">
+      <span class="slide-tag">Bài mở rộng · Mức B (Trung bình)</span>
+      <h2>Mức B: Đoán Số &amp; Tâm Trạng Nhân Vật 🔢😀</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card b">
+            <span class="level-badge level-b">B1</span>
+            <h3>Đoán số có gợi ý 🔢</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Máy nghĩ số 1–20. Em đoán; máy nói "Lớn hơn!" / "Nhỏ hơn!" cho tới khi đúng, rồi báo số lần đoán.</p>
+            <div class="blocks-container compact"><div class="block variable">đặt <span class="block-arg">số bí mật ▾</span> thành (lấy ngẫu nhiên từ <span class="block-arg">1</span> đến <span class="block-arg">20</span>)</div><div class="block variable">đặt <span class="block-arg">số lần ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">trả lời</span> = <span class="block-arg">số bí mật</span>&gt;</span><div class="c-body"><div class="block sensing">hỏi <span class="block-arg">Em đoán số mấy?</span> và đợi</div><div class="block variable">thay đổi <span class="block-arg">số lần ▾</span> một lượng <span class="block-arg">1</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">trả lời</span> &lt; <span class="block-arg">số bí mật</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Lớn hơn!</span> trong <span class="block-arg">1</span> giây</div></div></div><div class="muted-row">(…nếu lớn hơn số bí mật thì nói "Nhỏ hơn!")</div></div></div><div class="block looks">nói (kết hợp <span class="block-arg">Đúng rồi! Số lần: </span> (số lần))</div></div>
+            <p class="ex-check">✅ Gợi ý đúng · Đoán đúng thì dừng · Báo số lần · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Chỉ cho đoán 5 lần; hết lượt thì thua và lộ số bí mật.</div>
+          </div>
+          <div class="ex-card b">
+            <span class="level-badge level-b">B2</span>
+            <h3>Nhân vật có tâm trạng 😀😢😴</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Phím 1, 2, 3 đặt biến chữ <code>tâm trạng</code> thành "vui", "buồn", "ngủ". Nhân vật đổi trang phục + câu nói theo tâm trạng.</p>
+            <div class="ex-pair">
+              <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">1 ▾</span></div><div class="block variable">đặt <span class="block-arg">tâm trạng ▾</span> thành <span class="block-arg">vui</span></div><div class="muted-row">(phím 2 → buồn, phím 3 → ngủ)</div></div>
+              <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tâm trạng</span> = <span class="block-arg">vui</span>&gt; thì</span><div class="c-body"><div class="block looks">chuyển sang trang phục <span class="block-arg">cuoi ▾</span></div></div></div><div class="muted-row">(…buồn, ngủ)</div></div></div></div>
+            </div>
+            <p class="legend-optional">💡 Thử đặt "VUI" (chữ hoa) — vẫn khớp, vì <code>=</code> không phân biệt hoa thường.</p>
+            <p class="ex-check">✅ 3 phím → 3 tâm trạng · Trang phục khớp · Hiểu "VUI" = "vui" · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Sau 10 giây không bấm gì, tâm trạng tự thành "đói".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Mức C -->
+  <section class="slide" data-index="9" aria-label="Bài mở rộng Mức C">
+    <div class="slide-main">
+      <span class="slide-tag purple">Bài mở rộng · Mức C (Thử thách)</span>
+      <h2>Mức C: Lên Cấp Không Nhảy Cóc &amp; Ai Thắng? 🪜🥊</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card c">
+            <span class="level-badge level-c">C1</span>
+            <h3>Lên cấp không bị nhảy cóc 🪜</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Mỗi click cho <strong>ngẫu nhiên 1–3 điểm</strong>. Đủ 10 điểm trở lên thì lên 1 cấp và trừ 10 điểm. Tới cấp 3 thì nói "Về đích!".</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào nhân vật này</div><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng (lấy ngẫu nhiên từ <span class="block-arg">1</span> đến <span class="block-arg">3</span>)</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">9</span>&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">-10</span></div><div class="block variable">thay đổi <span class="block-arg">màn hiện tại ▾</span> một lượng <span class="block-arg">1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">màn hiện tại</span> = <span class="block-arg">3</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Về đích! 🏁</span></div></div></div></div>
+            <p class="ex-check">✅ Không kẹt ở 11, 12 điểm · Lên đúng 3 cấp · Cấp 3 báo "Về đích!" · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Đổi phông nền theo <code>màn hiện tại</code> (3 phông nền cho 3 cấp).</div>
+          </div>
+          <div class="ex-card c">
+            <span class="level-badge level-c">C2</span>
+            <h3>Ai thắng? So sánh hai người chơi 🥊</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Người A bấm <code>a</code>, người B bấm <code>l</code> để tăng điểm của mình trong 10 giây. Hết giờ, so sánh <strong>hai biến</strong> để báo A thắng / B thắng / Hòa.</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm A</span> &gt; <span class="block-arg">điểm B</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">A thắng! 🏆</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm A</span> &lt; <span class="block-arg">điểm B</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">B thắng! 🏆</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm A</span> = <span class="block-arg">điểm B</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Hòa! 🤝</span></div></div></div></div>
+            <p class="legend-optional">💡 Đếm ngược <code>thời gian</code> từ 10; chỉ cộng điểm khi <code>thời gian &gt; 0</code>.</p>
+            <p class="ex-check">✅ Hai phím, hai điểm riêng · Hết 10 giây thì dừng · Báo đúng cả 3 kết quả · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Người thắng hơn từ 5 điểm trở lên thì báo thêm "Thắng đậm!".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Đấu trường Quiz -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Thám Tử So Sánh! 🧠</h2>
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Rà soát & lưu bài -->
+  <section class="slide" data-index="11" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag yellow">📋 Rà soát &amp; lưu bài</span>
+      <h2>Kiểm Tra Lần Cuối Rồi Lưu Dự Án! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Bấm vào từng mục để tick khi em đã làm xong:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. LT1: bạn cao <strong>đúng 120 cm</strong> được lên tàu lượn.</span></li>
+          <li><span class="check-icon">✓</span><span>2. LT2: đủ 10 điểm thì <code>màn hiện tại</code> thành 2, chỉ lên cấp <strong>một lần</strong>.</span></li>
+          <li><span class="check-icon">✓</span><span>3. Em đã thử <strong>3 số</strong>: lớn hơn mốc, nhỏ hơn mốc và đúng mốc.</span></li>
+          <li><span class="check-icon">✓</span><span>4. Mọi biến trạng thái được <strong>đặt lại</strong> khi bấm cờ xanh.</span></li>
+          <li><span class="check-icon">✓</span><span>5. Bài mở rộng em chọn (A / B / C) đã đạt đủ checklist.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu <code>LT1-cong-soat-ve</code>, <code>LT2-len-cap</code> và bài mở rộng.</span></li>
+        </ul>
+        <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Showcase & Tổng kết -->
+  <section class="slide" data-index="12" aria-label="Showcase và Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Showcase &amp; Tổng kết (10 phút)</span>
+      <h2>Đoán Trước Rồi Mới Bấm Chạy! 🎪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🎤 Cách trình bày</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> 2–3 bạn chiếu bài của mình lên màn hình.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Cả lớp đưa ra một con số "khó" (đúng mốc 120, đúng 10 điểm…).</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Đoán kết quả trước, rồi bạn bấm chạy để kiểm tra!</div>
+            </div>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">📏</span><span class="award-name">Thợ đo mốc</span><span class="award-desc">Không lệch mốc nào</span></button>
+              <button class="award"><span class="award-emoji">🐸</span><span class="award-name">Thợ săn nhảy cóc</span><span class="award-desc">Gỡ bẫy giỏi nhất</span></button>
+              <button class="award"><span class="award-emoji">🚦</span><span class="award-name">Chỉ huy trạng thái</span><span class="award-desc">Biến trạng thái gọn nhất</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Dùng <code>&lt;</code> <code>=</code> <code>&gt;</code> để máy tự quyết định<br>
+              • Viết "từ 10 trở lên" bằng <code>&gt; 9</code>, tránh bẫy nhảy cóc<br>
+              • Dùng biến trạng thái: <code>màn hiện tại</code>, <code>đèn</code>, <code>tâm trạng</code>
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí Buổi 43:</h3>
+              <p class="desc">Một khối <code>nếu</code> mà kiểm tra được <strong>nhiều điều cùng lúc</strong>? Em sẽ học 3 khối <code>và</code>, <code>hoặc</code>, <code>không</code> để mở cánh cổng cần cả chìa khóa <strong>và</strong> đủ sao! 🔑⭐</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="13" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 42 ✨</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Chắc LT1, LT2; chọn A1 hoặc A2.</li>
+              <li><strong>Học sinh vừa:</strong> Mức B; nhắc thử đúng mốc trước khi báo xong.</li>
+              <li><strong>Học sinh nhanh:</strong> C1 rồi C2; thử thêm "Thắng đậm".</li>
+              <li><strong>Đổi hướng tháng 6:</strong> từ buổi này tháng 6 rèn logic, không làm dự án game lớn. Biến <code>màn hiện tại</code> của buổi 41 là cầu nối.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li>Dùng <code>&gt; 120</code> khi muốn "từ 120" → bạn đúng 120 bị từ chối.</li>
+              <li>Dùng <code>=</code> khi điểm tăng nhiều hơn 1 → không bao giờ lên cấp.</li>
+              <li>Dùng <code>&gt; 9</code> mà quên trừ 10 → lên cấp ở mọi click sau đó.</li>
+              <li>So sánh <code>trả lời</code> trước khi <code>hỏi … và đợi</code>; quên đặt lại biến khi bấm cờ xanh.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🔇 Âm thanh &amp; lưu ý lớp học</h3>
+            <p class="desc">Lab &amp; minigame trên slide đều <strong>không phát âm thanh</strong>; muốn nghe thì bật project Scratch mẫu. Khi học sinh báo "xong", hỏi lại: "Em đã thử đúng con số mốc chưa?"</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–10p: Khởi động Đúng/Sai (Slide 2)<br>
+              • 10–15p: Trạm kỹ năng + Lab máy so sánh (Slide 3)<br>
+              • 15–35p: LT1, LT2 + Bác sĩ Scratch (Slide 4–6)<br>
+              • 35–45p: Giới thiệu mức A/B/C + demo đèn (Slide 7)<br>
+              • 45–75p: Làm bài mở rộng (Slide 8–10)<br>
+              • 75–80p: Quiz (Slide 11) · 80–85p: Rà soát &amp; lưu (Slide 12)<br>
+              • 85–90p: Showcase &amp; Tổng kết (Slide 13)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

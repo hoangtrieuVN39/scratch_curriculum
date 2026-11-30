@@ -1,0 +1,491 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🧱</span><span>🏃</span><span>⭐</span></div>
+      <h1>Luyện Platformer</h1>
+      <p class="subtitle">4 bệ liên hoàn, thu thập sao — rồi tự dựng cả một màn chơi!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 19</span>
+        <span class="badge">🛠️ Buổi 38 — Bài tập</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động — Đúng hay Sai? -->
+  <section class="slide" data-index="1" aria-label="Khởi động Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động ôn tập (10 phút)</span>
+      <h2>Đúng Hay Sai? Nhớ Lại Buổi 37 Nào! ⚡</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng cốt lõi + Phòng thí nghiệm A -->
+  <section class="slide" id="slLabA" data-index="2" aria-label="Ôn nhanh platformer">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Trạm kỹ năng cốt lõi</span>
+      <h2>4 Mảnh Ghép Của Game Nhảy Trên Bệ 🧱</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="knowledge-grid">
+            <div class="k-card">
+              <span class="k-card-title">🧱 Đang chạm bệ?</span>
+              <span class="k-card-desc">Đứng được hay không là do nhân vật có <strong>đang chạm bệ</strong> — không phải do tọa độ y.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🤕 Chống dính trần: vy &lt; 1</span>
+              <span class="k-card-desc">Chỉ dừng khi đang rơi hoặc đứng yên. Đang bay lên (vy dương) thì cứ đi xuyên bệ.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu &lt;&lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🦘 Nhảy khi đang chạm bệ</span>
+              <span class="k-card-desc">Ghép <strong>và</strong> để chỉ nhảy được từ trên bệ, không nhảy giữa trời.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="block control c-block"><span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; và &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div></div>
+            </div>
+            <div class="k-card">
+              <span class="k-card-title">🗺️ Màn chơi có 4 thứ</span>
+              <span class="k-card-desc">Bệ để đứng, vực để thử thách, sao để cộng điểm, cờ để thắng màn.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><div class="k-note">🧱 Bệ: đang chạm thì đứng vững</div><div class="k-note">🕳️ Vực: tọa độ y &lt; -170 thì mất mạng</div><div class="k-note">⭐ Sao: chạm thì ẩn + cộng điểm</div><div class="k-note">🏁 Cờ đích: chạm (đủ sao) thì thắng</div></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labA">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: nhảy từ dưới bệ lên</div>
+            <div class="plat-stage" id="platStageA" aria-label="Sân khấu mini: nhân vật nhảy lên bệ"></div>
+            <div class="anim-btns three">
+              <button class="btn-anim active" id="btnAOk">✅ Đủ 3 mảnh ghép</button>
+              <button class="btn-anim danger" id="btnANoGuard">🤕 Thiếu vy &lt; 1</button>
+              <button class="btn-anim danger" id="btnAAnywhere">🛸 Nhảy không cần chạm bệ</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-jump>⬆️ Nhảy 1 lần</button>
+              <button class="btn-anim" data-hold="jump">⏫ Giữ phím [phím trắng]</button>
+              <button class="btn-anim" id="btnAReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-lab-hint">Hoặc bấm vào Sân khấu rồi dùng <kbd>→</kbd> <kbd>←</kbd> <kbd>Phím cách</kbd> · <kbd>Esc</kbd> để thoát.</div>
+            <div class="anim-feedback" id="platFeedbackA"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: LT1 — 4 bệ liên hoàn + Lab B -->
+  <section class="slide" id="slLT1" data-index="3" aria-label="Luyện tập 1 Bốn bệ liên hoàn">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT1</span>
+      <h2><span class="th-badge">LT1</span> 4 Bệ Liên Hoàn 🧱🧱🧱🧱</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1.3fr 0.7fr;">
+            <div>
+              <p class="block-label">Sprite Nhân vật (tạo biến <code>vy</code>)</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-180</span> y: <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="muted-row">(đi trái / phải bằng mũi tên như TH1)</div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;<span class="block-arg">đang chạm 1 trong 4 bệ</span>?&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; và &lt;<span class="block-arg">đang chạm 1 trong 4 bệ</span>?&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+              <p class="legend-optional" style="margin-top:4px;">«đang chạm 1 trong 4 bệ» = nối 4 khối <code>đang chạm bệ1…bệ4</code> bằng <strong>hoặc</strong>.</p>
+            </div>
+            <div>
+              <p class="section-label" style="margin-top:0;">Vị trí 4 bệ (đặt ở cờ xanh)</p>
+              <div class="scene-strip" style="grid-template-columns:1fr 1fr;">
+                <div class="scene-pill"><b>🧱</b>bệ1<br>x -180 · y -100</div>
+                <div class="scene-pill"><b>🧱</b>bệ2<br>x -80 · y -50</div>
+                <div class="scene-pill"><b>🧱</b>bệ3<br>x 20 · y 0</div>
+                <div class="scene-pill"><b>🧱</b>bệ4<br>x 120 · y 50</div>
+              </div>
+              <p class="section-label">Checklist tự kiểm LT1</p>
+              <ul class="checklist">
+                <li><span class="check-icon">✓</span> 4 bệ ở 4 độ cao khác nhau</li>
+                <li><span class="check-icon">✓</span> Đứng vững trên bệ, không rung</li>
+                <li><span class="check-icon">✓</span> Nhảy liền từ bệ 1 lên bệ 4</li>
+                <li><span class="check-icon">✓</span> Nhảy từ dưới lên không bị dính trần</li>
+              </ul>
+              <div class="tip" style="font-size:0.78rem; padding:7px 10px;">
+                <span class="tip-icon">📏</span>
+                <div>Hay bị kẹt hoặc nhảy hụt? Kiểm tra <strong>khoảng cách giữa hai bệ</strong> có nhỏ hơn quãng nhảy xa nhất không!</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labB">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: 4 bệ liên hoàn</div>
+            <div class="plat-stage" id="platStageB" aria-label="Sân khấu mini: bốn bệ bậc thang"></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnBFlag">🏳️ Bấm cờ xanh</button>
+              <button class="btn-anim" id="btnBJump">🦘 Nhảy sang bệ kế</button>
+              <button class="btn-anim danger" id="btnBFar">📏 Bệ 4 đặt xa: TẮT</button>
+            </div>
+            <div class="anim-lab-hint">Muốn tự chơi? Bấm vào Sân khấu rồi dùng <kbd>←</kbd> <kbd>→</kbd> và <kbd>Phím cách</kbd>. Bấm <kbd>Esc</kbd> để trả phím mũi tên cho slide.</div>
+            <div class="anim-feedback" id="platFeedbackB"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: LT2 — Thu thập 3 sao + Lab C -->
+  <section class="slide" id="slLT2" data-index="4" aria-label="Luyện tập 2 Thu thập đủ 3 ngôi sao">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT2</span>
+      <h2><span class="th-badge">LT2</span> Thu Thập Đủ 3 Ngôi Sao ⭐⭐⭐</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="cols compact-code" style="margin-top:0; grid-template-columns: 1fr 1fr;">
+            <div>
+              <p class="block-label">Mỗi sprite Sao (sao1, sao2, sao3)</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div><div class="block motion">đi tới điểm x: <span class="block-arg">…</span> y: <span class="block-arg">…</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Nhân vật ▾</span>?&gt; thì</span><div class="c-body"><div class="block looks">ẩn</div><div class="block event">phát tin <span class="block-arg">ăn sao ▾</span></div><div class="block control">dừng lại <span class="block-arg">kịch bản này ▾</span></div></div></div></div></div></div>
+              <p class="block-label" style="margin-top:6px;">Sprite Nhân vật — thêm vào</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">số sao ▾</span> thành <span class="block-arg">0</span></div><div class="block event">khi nhận <span class="block-arg">ăn sao ▾</span></div><div class="block variable">thay đổi <span class="block-arg">số sao ▾</span> một lượng <span class="block-arg">1</span></div></div>
+            </div>
+            <div>
+              <p class="block-label">Sprite Cờ đích</p>
+              <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Nhân vật ▾</span>?&gt; thì</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">số sao</span> = <span class="block-arg">3</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Thắng màn! Đủ 3 sao!</span> trong <span class="block-arg">3</span> giây</div><div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Còn thiếu sao!</span> trong <span class="block-arg">1</span> giây</div></div></div></div></div></div></div></div>
+              <ul class="checklist" style="margin-top:8px;">
+                <li><span class="check-icon">✓</span><span>Ăn sao thì sao biến mất, <code>số sao</code> tăng 1</span></li>
+                <li><span class="check-icon">✓</span> Chạm đích khi thiếu sao: chưa thắng</li>
+                <li><span class="check-icon">✓</span> Đủ 3 sao mới thắng được</li>
+              </ul>
+            </div>
+          </div>
+          <div class="anim-lab" id="labC">
+            <div class="anim-lab-title">⭐ Phòng thí nghiệm: ăn sao rồi chạm cờ</div>
+            <div class="plat-stage" id="platStageC" aria-label="Sân khấu mini: ba ngôi sao và cờ đích"></div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnCFlag">🏳️ Bấm cờ xanh</button>
+              <button class="btn-anim" id="btnCStar">⭐ Đi ăn sao kế tiếp</button>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnCGoal">🏁 Chạm cờ đích</button>
+              <button class="btn-anim danger" id="btnCBug">🐞 Quên kiểm tra số sao: TẮT</button>
+            </div>
+            <div class="anim-feedback" id="platFeedbackC"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Bác sĩ Scratch -->
+  <section class="slide" data-index="5" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Platformer: Chữa Bệnh Cho Màn Chơi! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div class="compact-code">
+            <p class="block-label">🤒 Bệnh nhân 1 — "Nhân vật ốm"</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+            <p class="block-label" style="margin-top:8px;">🤒 Bệnh nhân 2 — "Màn chơi ốm"</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">mạng ▾</span> thành <span class="block-arg">3</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-170</span>&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">mạng ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">mạng</span> &lt; <span class="block-arg">1</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Hết mạng!</span> trong <span class="block-arg">2</span> giây</div><div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div></div></div></div></div></div>
+            <p style="margin-top:6px; font-size:0.84rem; font-weight:800; color:#9f1239;">👉 Cả lớp tìm xem có mấy bệnh?</p>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Dính trần 🤕</span>
+              <span class="clinic-symptom">Nhảy từ dưới bệ lên, đầu vừa chạm bệ là nhân vật kẹt lơ lửng không rơi cũng không bay.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Ghép thêm <code>và &lt;vy &lt; 1&gt;</code> vào điều kiện <code>đang chạm bệ</code>. Đang bay lên (vy dương) thì chưa bị đặt về 0, nhân vật đi xuyên bệ rồi mới đáp lên mặt bệ.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Bay mãi 🛸</span>
+              <span class="clinic-symptom">Giữ phím [phím trắng] giữa trời là nhân vật cứ bay lên, không chịu rơi xuống.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Điều kiện nhảy chưa hỏi gì cả. Ghép <code>và &lt;đang chạm bệ?&gt;</code> để chỉ nhảy được khi đang đứng trên bệ.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Chơi lại bị lạ 🌑</span>
+              <span class="clinic-symptom">Chơi lần 2: các sao đã ăn vẫn tàng hình, và vừa chạm cờ đích là thắng luôn.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Biến và hình ẩn vẫn nhớ lần trước! Ở cờ xanh thêm <code>hiện</code> cho từng sao và <code>đặt số sao thành 0</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Rơi 1 lần hết mạng 💔</span>
+              <span class="clinic-symptom">Chỉ rơi xuống vực MỘT lần mà 3 mạng tụt hết về 0.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Nhân vật vẫn nằm dưới vực nên <code>tọa độ y &lt; -170</code> đúng mãi. Trong <code>nếu</code> thêm <code>đi tới</code> điểm xuất phát và <code>đặt vy thành 0</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Giới thiệu bài mở rộng + Lab D (demo B1) -->
+  <section class="slide" id="slIntro" data-index="6" aria-label="Giới thiệu bài mở rộng">
+    <div class="slide-main">
+      <span class="slide-tag green">🎯 Thử thách phân tầng (10 phút giới thiệu)</span>
+      <h2>Chọn Mức Thử Thách Của Em! 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="tip" style="margin-top:0; margin-bottom:8px; padding:8px 12px;">
+              <span class="tip-icon">📌</span>
+              <div>Em chọn <strong>1 mức</strong> A, B hoặc C, rồi chọn <strong>1 trong 2 bài</strong> của mức đó. Làm hết checklist rồi mới đổi bài nhé!</div>
+            </div>
+            <div class="level-row">
+              <div class="card green">
+                <span class="level-badge level-a">🅰️ Mức A — Cơ bản</span>
+                <h3>🧗 Đứng vững &amp; nhảy qua vài bệ</h3>
+                <p class="desc"><strong>A1:</strong> Chú thỏ nhảy bậc thang · <strong>A2:</strong> Robot leo dây chuyền nhà máy</p>
+              </div>
+              <div class="card blue">
+                <span class="level-badge level-b">🅱️ Mức B — Trung bình</span>
+                <h3>🕳️ Kết hợp bệ với vực hoặc vật thu thập</h3>
+                <p class="desc"><strong>B1:</strong> Màn chơi có vực nguy hiểm · <strong>B2:</strong> Thu thập vàng trên bệ nổi</p>
+              </div>
+              <div class="card purple">
+                <span class="level-badge level-c">🅲 Mức C — Thử thách</span>
+                <h3>🏁 Màn chơi hoàn chỉnh nhiều bệ, nhiều sao</h3>
+                <p class="desc"><strong>C1:</strong> Bệ + sao + đích · <strong>C2:</strong> Tháp thử thách 3 tầng</p>
+              </div>
+            </div>
+            <div class="highlight-box purple" style="margin-top:8px; font-size:0.84rem; padding:8px 12px;">
+              👀 <strong>Thầy/cô demo trước bài B1:</strong> bấm 3 nút bên phải để thấy cách kiểm tra "rơi xuống vực" bằng <code>tọa độ y</code> quá thấp và vì sao phải đưa nhân vật về chỗ cũ!
+            </div>
+          </div>
+          <div class="anim-lab" id="labD">
+            <div class="anim-lab-title">🕳️ Phòng thí nghiệm: rơi xuống vực mất mạng</div>
+            <div class="plat-stage" id="platStageD" aria-label="Sân khấu mini: hai bệ có vực ở giữa"></div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnDOk">✅ Đủ 3 việc</button>
+              <button class="btn-anim danger" id="btnDNoHome">🔁 Quên về chỗ cũ</button>
+              <button class="btn-anim danger" id="btnDLow">📏 Ngưỡng -300</button>
+            </div>
+            <div class="anim-feedback" id="platFeedbackD">Bấm thử 3 nút: nhân vật tự đi sang phải, bước ra mép bệ rồi rơi xuống vực!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Mức A -->
+  <section class="slide" data-index="7" aria-label="Bài mở rộng Mức A">
+    <div class="slide-main">
+      <span class="slide-tag green">Bài mở rộng · Mức A (Cơ bản)</span>
+      <h2>Mức A: Chú Thỏ &amp; Chú Robot Leo Bệ 🐰🤖</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card a">
+            <span class="level-badge level-a">A1</span>
+            <h3>Chú thỏ nhảy bậc thang 🐰</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 3 bệ độ cao tăng dần; thỏ đứng vững đúng công thức chạm bệ; nhảy từ bệ thấp lên bệ cao nhất.</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-150</span> y: <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="muted-row">(đi trái / phải bằng mũi tên như TH1)</div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;<span class="block-arg">đang chạm 1 trong 3 bệ</span>?&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; và &lt;<span class="block-arg">đang chạm 1 trong 3 bệ</span>?&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+            <p class="ex-check">✅ 3 bệ độ cao khác nhau · Đứng vững từng bệ · Nhảy hết 3 bệ · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Đặt bệ thứ 4 xa hơn bình thường, và cho thỏ <code>nói [Nhảy xa quá!] trong 1 giây</code> khi rơi hụt (<code>nếu &lt;tọa độ y &lt; -170&gt;</code>).</div>
+          </div>
+          <div class="ex-card a">
+            <span class="level-badge level-a">A2</span>
+            <h3>Robot leo dây chuyền nhà máy 🤖</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 3–4 bệ dạng "băng chuyền" (đổi màu cho giống); robot đứng vững &amp; nhảy đúng công thức; tới bệ cao nhất thì báo hoàn thành.</p>
+            <div class="scene-strip">
+              <div class="scene-pill"><b>🏭</b>Băng chuyền 1<br>thấp</div>
+              <div class="scene-pill"><b>🏭</b>Băng chuyền 2<br>giữa</div>
+              <div class="scene-pill"><b>🏭</b>Băng chuyền 3<br>cao</div>
+              <div class="scene-pill"><b>🎛️</b>Phòng điều khiển<br>cao nhất</div>
+            </div>
+            <p class="block-label">Sprite Bệ cao nhất (hoặc Phòng điều khiển)</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Robot ▾</span>?&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Đã tới phòng điều khiển!</span> trong <span class="block-arg">2</span> giây</div></div></div></div></div></div>
+            <p class="ex-check">✅ Robot đứng vững từng bệ · Lên được bệ cao nhất · Có thông báo khi tới đích · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Cho một bệ <strong>trượt ngang</strong> (<code>thay đổi x</code>, chạm mép thì đổi hướng) — robot phải canh đúng lúc để nhảy lên.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Mức B -->
+  <section class="slide" data-index="8" aria-label="Bài mở rộng Mức B">
+    <div class="slide-main">
+      <span class="slide-tag">Bài mở rộng · Mức B (Trung bình)</span>
+      <h2>Mức B: Vượt Vực Nguy Hiểm &amp; Săn Vàng 🕳️💰</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card b">
+            <span class="level-badge level-b">B1</span>
+            <h3>Màn chơi có vực nguy hiểm 🕳️</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> ≥ 3 bệ có vực xen giữa; biến <code>mạng</code> (= 3); rơi xuống vực → mất 1 mạng + về chỗ cũ; hết mạng → dừng game.</p>
+            <p class="block-label">Sprite Nhân vật — thêm vào trong liên tục</p>
+            <div class="blocks-container compact"><div class="muted-row">(trọng lực, đi ngang, nhảy như LT1)</div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-170</span>&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">mạng ▾</span> một lượng <span class="block-arg">-1</span></div><div class="block motion">đi tới điểm x: <span class="block-arg">-150</span> y: <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">mạng</span> &lt; <span class="block-arg">1</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Hết mạng!</span> trong <span class="block-arg">2</span> giây</div><div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div></div></div></div>
+            <p class="ex-check">✅ Có vực rõ ràng · Rơi vực mất đúng 1 mạng và về chỗ cũ · Hết mạng thì dừng · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Hiện số mạng bằng <strong>3 sprite trái tim</strong> ❤️, ẩn dần từng cái khi mất mạng.</div>
+          </div>
+          <div class="ex-card b">
+            <span class="level-badge level-b">B2</span>
+            <h3>Thu thập vàng trên các bệ nổi 💰</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 3–4 bệ; ≥ 4 đồng vàng rải trên các bệ; biến <code>điểm</code> tăng khi ăn vàng; vàng biến mất sau khi ăn.</p>
+            <p class="block-label">Mỗi sprite Vàng</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Nhân vật ▾</span>?&gt; thì</span><div class="c-body"><div class="block looks">ẩn</div><div class="block event">phát tin <span class="block-arg">ăn vàng ▾</span></div><div class="block control">dừng lại <span class="block-arg">kịch bản này ▾</span></div></div></div></div></div></div>
+            <p class="block-label">Sprite Nhân vật</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">điểm ▾</span> thành <span class="block-arg">0</span></div><div class="block event">khi nhận <span class="block-arg">ăn vàng ▾</span></div><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">1</span></div></div>
+            <p class="ex-check">✅ ≥ 4 đồng vàng · Ăn thì biến mất và cộng điểm · Không cộng 2 lần · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Một đồng vàng "đặc biệt" ở chỗ khó nhảy tới nhất, đáng <strong>5 điểm</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Mức C -->
+  <section class="slide" data-index="9" aria-label="Bài mở rộng Mức C">
+    <div class="slide-main">
+      <span class="slide-tag purple">Bài mở rộng · Mức C (Thử thách)</span>
+      <h2>Mức C: Màn Chơi Hoàn Chỉnh &amp; Tháp Thử Thách 🏁🗼</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card c">
+            <span class="level-badge level-c">C1</span>
+            <h3>Bệ + sao + đích: màn chơi đủ bộ 🏁</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> ≥ 4 bệ; ≥ 3 sao; biến <code>mạng</code> và <code>số sao</code>; vực làm mất mạng; cờ đích chỉ cho thắng khi đủ sao.</p>
+            <div class="scene-strip">
+              <div class="scene-pill"><b>🧱</b>≥ 4 bệ<br>như LT1</div>
+              <div class="scene-pill"><b>⭐</b>≥ 3 sao<br>như LT2</div>
+              <div class="scene-pill"><b>🕳️</b>Vực + mạng<br>như B1</div>
+              <div class="scene-pill"><b>🏁</b>Cờ đích<br>đủ sao mới thắng</div>
+            </div>
+            <p class="block-label">Cờ xanh của Nhân vật — đặt lại mọi thứ</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block variable">đặt <span class="block-arg">mạng ▾</span> thành <span class="block-arg">3</span></div><div class="block variable">đặt <span class="block-arg">số sao ▾</span> thành <span class="block-arg">0</span></div><div class="block motion">đi tới điểm x: <span class="block-arg">-180</span> y: <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div>
+            <p class="ex-check">✅ Nhảy qua mọi bệ · Ăn đủ sao · Rơi vực mất mạng · Đích đúng luật · Hết mạng thì thua · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> <strong>Kẻ địch</strong> đi qua lại trên một bệ; chạm vào cũng mất 1 mạng như rơi vực.</div>
+          </div>
+          <div class="ex-card c">
+            <span class="level-badge level-c">C2</span>
+            <h3>Tháp thử thách 3 tầng 🗼</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 3 tầng rõ rệt, khó dần (bệ xa hơn, thêm vực hoặc kẻ địch); biến <code>tầng hiện tại</code> tự cập nhật; tới đỉnh tháp thì thắng.</p>
+            <div class="scene-strip">
+              <div class="scene-pill"><b>1️⃣</b>Tầng 1<br>dễ, bệ gần nhau</div>
+              <div class="scene-pill"><b>2️⃣</b>Tầng 2<br>có vực</div>
+              <div class="scene-pill"><b>3️⃣</b>Tầng 3<br>bệ xa + kẻ địch</div>
+              <div class="scene-pill"><b>🏆</b>Đỉnh tháp<br>cờ đích</div>
+            </div>
+            <p class="block-label">Trong liên tục của Nhân vật (mốc chỉ là ví dụ)</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &gt; <span class="block-arg">-40</span>&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">tầng hiện tại ▾</span> thành <span class="block-arg">2</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &gt; <span class="block-arg">60</span>&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">tầng hiện tại ▾</span> thành <span class="block-arg">3</span></div></div></div></div>
+            <p class="ex-check">✅ 3 tầng khó dần · <code>tầng hiện tại</code> đổi đúng · Tầng 3 khó hẳn · Tới đỉnh báo thắng · Đã lưu</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Hiện <code>tầng hiện tại</code> thành chữ to trên Sân khấu để người chơi luôn biết mình đang ở đâu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Đấu trường Quiz -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Kiến Trúc Sư Màn Chơi! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Rà soát & lưu bài -->
+  <section class="slide" data-index="11" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag yellow">📋 Rà soát &amp; lưu bài</span>
+      <h2>Kiểm Tra Lần Cuối Rồi Lưu Dự Án! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Bấm vào từng mục để tick khi em đã làm xong:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. Nhân vật đứng vững trên <strong>mọi bệ</strong>; bước ra khoảng trống thì rơi nhanh dần.</span></li>
+          <li><span class="check-icon">✓</span><span>2. Nhảy từ dưới bệ lên <strong>không bị dính trần</strong> (có <code>vy &lt; 1</code>) và chỉ nhảy khi đang chạm bệ.</span></li>
+          <li><span class="check-icon">✓</span><span>3. LT1: nhảy liền được từ bệ 1 lên bệ 4. Các bệ đặt cố định vị trí ở cờ xanh.</span></li>
+          <li><span class="check-icon">✓</span><span>4. LT2: ăn sao thì sao <strong>ẩn</strong> và <code>số sao</code> tăng; đủ 3 sao mới thắng.</span></li>
+          <li><span class="check-icon">✓</span><span>5. Bài mở rộng em chọn (A / B / C) đã đạt đủ checklist.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu <code>LT1-4-be-lien-hoan</code>, <code>LT2-thu-thap-3-sao</code> và bài mở rộng.</span></li>
+        </ul>
+        <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Showcase & Tổng kết -->
+  <section class="slide" data-index="12" aria-label="Showcase và Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Showcase &amp; Tổng kết (10 phút)</span>
+      <h2>Triển Lãm Màn Chơi Của Lớp Mình! 🎪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🚶 Gallery walk — cách đi triển lãm</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> Để project đang chạy sẵn trên máy của em.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Đi xem 3–4 project của các bạn gần nhất, chú ý màn chơi mức C: bệ đặt có hợp lý không?</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Khen bạn 1 điều em thích nhất!</div>
+            </div>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">🏗️</span><span class="award-name">Kiến trúc sư màn chơi</span><span class="award-desc">Bố trí bệ thú vị nhất</span></button>
+              <button class="award"><span class="award-emoji">🧗</span><span class="award-name">Nhà leo bệ</span><span class="award-desc">Nhảy chuẩn, mượt nhất</span></button>
+              <button class="award"><span class="award-emoji">⭐</span><span class="award-name">Thợ săn sao</span><span class="award-desc">Giấu sao thông minh nhất</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Dựng 4 bệ liên hoàn bằng <code>đang chạm bệ</code><br>
+              • Làm sao thu thập và cờ đích chỉ mở khi đủ sao<br>
+              • Thêm vực, mạng và vật thu thập để có màn chơi hoàn chỉnh
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí Buổi 39:</h3>
+              <p class="desc"><strong>Hiệu ứng đồ họa &amp; Pen</strong> — làm game của em <strong>đẹp mắt hơn</strong> bằng hiệu ứng hình ảnh và bút vẽ! ✨🖌️</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="13" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 38 🧱</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Chắc chắn LT1 (4 bệ), LT2 làm phần ăn sao trước; chọn Mức A1; cho phép dùng 3 bệ thay vì 4.</li>
+              <li><strong>Học sinh vừa:</strong> Xong LT1, LT2, chọn Mức B; đổi máy 2 phút để kiểm checklist chéo.</li>
+              <li><strong>Học sinh nhanh:</strong> Mức C; thử "Thử thêm" (kẻ địch, bệ trượt, hiện tầng trên Sân khấu).</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li>Quên <code>vy &lt; 1</code> → <strong>dính trần</strong>; quên <code>và &lt;đang chạm bệ&gt;</code> trong điều kiện nhảy → giữ phím [phím trắng] là <strong>bay mãi</strong>.</li>
+              <li>Kéo nhầm vị trí bệ lúc thiết kế mà không có <code>đi tới</code> ở cờ xanh → chạy lại màn chơi không về đúng chỗ.</li>
+              <li>Hai bệ quá sát nhau → nhân vật chạm cả hai cùng lúc, hình bị giật. Bệ quá hẹp thì khó nhảy trúng.</li>
+              <li>Nhân vật hơi lún vào bệ vài điểm ảnh là bình thường (Scratch kiểm tra chạm sau khi di chuyển).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🔇 Âm thanh &amp; lưu ý lớp học</h3>
+            <p class="desc">Phòng thí nghiệm &amp; minigame trên slide đều <strong>không phát âm thanh</strong>; nếu muốn nghe, bật game Scratch mẫu. Trò "đi triển lãm" cần xếp hàng, tránh chen lấn quanh máy chiếu.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–10p: Khởi động Đúng/Sai (Slide 2)<br>
+              • 10–15p: Ôn nhanh + Lab bệ (Slide 3)<br>
+              • 15–35p: LT1, LT2 + Bác sĩ Scratch (Slide 4–6)<br>
+              • 35–45p: Giới thiệu mức A/B/C + demo B1 (Slide 7)<br>
+              • 45–75p: Làm bài mở rộng (Slide 8–10)<br>
+              • 75–80p: Quiz (Slide 11) · 80–85p: Rà soát &amp; lưu (Slide 12)<br>
+              • 85–90p: Showcase &amp; Tổng kết (Slide 13)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

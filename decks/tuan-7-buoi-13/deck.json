@@ -1,0 +1,23 @@
+{
+  "file": "tuan-7-buoi-13.html",
+  "title": "Tuần 7 — Buổi 13: Vòng lặp",
+  "week": 7,
+  "session": 13,
+  "type": "hoc",
+  "arenas": {"main": {"rule": "Đọc tình huống, chọn ĐÚNG hoặc SAI rồi bấm Câu tiếp theo.", "items": [
+    {"emoji":"🔁","text":"Khối lặp lại 5 chạy phần bên trong đúng 5 lần rồi tự dừng.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Số trong khối quyết định số vòng."},
+    {"emoji":"♾️","text":"Khối liên tục tự dừng sau đúng 10 vòng.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Liên tục chỉ dừng khi bấm nút dừng hoặc có khối dừng."},
+    {"emoji":"✏️","text":"Muốn vẽ hình vuông, có thể lặp lại 4 với di chuyển và quay 90 độ.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Bốn cạnh và bốn góc quay tạo thành hình vuông."},
+    {"emoji":"🧩","text":"Đặt khối di chuyển bên ngoài lặp lại thì nó vẫn chạy nhiều lần.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Chỉ khối nằm bên trong vùng lặp mới được chạy nhiều lần."},
+    {"emoji":"🛑","text":"Có thể dừng liên tục bằng nút dừng đỏ của Scratch.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Nút dừng đỏ dừng các kịch bản đang chạy."},
+    {"emoji":"🔄","text":"Đổi lặp lại 3 thành lặp lại 6 thì phần bên trong chạy thêm ba vòng.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Số vòng tăng từ 3 lên 6."},
+    {"emoji":"📐","text":"Vẽ tam giác đều với quay 90 độ.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Tam giác đều cần quay 120 độ sau mỗi cạnh."}
+  ]}},
+  "quizzes": {"main": {"name":"Buổi 13", "questions":[
+    {"q":"Khối nào lặp đúng số vòng em nhập?","opts":["liên tục","lặp lại 10","đợi 1 giây","dừng lại [tất cả]"],"ans":1,"explain":"Lặp lại N chạy phần bên trong đúng N vòng."},
+    {"q":"Khối nào chạy mãi cho tới khi dừng?","opts":["liên tục","lặp lại 3","nếu <…> thì","đợi đến khi <…>"],"ans":0,"explain":"Liên tục không tự kết thúc."},
+    {"q":"Muốn vẽ tam giác đều, mỗi vòng nên quay bao nhiêu độ?","opts":["60 độ","90 độ","120 độ","180 độ"],"ans":2,"explain":"Ba lần quay 120 độ khép kín tam giác."},
+    {"q":"Khối nào cần nằm trong lặp để sprite nhảy nhiều lần?","opts":["di chuyển 10 bước","Khi bấm vào 🏳️","lặp lại 5","đặt x bằng 0"],"ans":0,"explain":"Di chuyển đặt trong vùng lặp sẽ chạy lại mỗi vòng."},
+    {"q":"Khi muốn xóa nét bút trước khi vẽ, dùng khối nào?","opts":["nhấc bút","Xóa tất cả","đổi phông nền thành","ẩn"],"ans":1,"explain":"Xóa tất cả xóa các nét bút trên sân khấu."}
+  ], "titles":{"high":"🏆 Kiến trúc sư vòng lặp","mid":"🌟 Nhà thám hiểm vòng lặp","low":"🌱 Mầm non lập trình"},"trophy":"🔁🏆","finale":"Em đã biết chọn vòng lặp đúng cho hành động, chuyển động và nét vẽ!"}}
+}

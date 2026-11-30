@@ -1,0 +1,484 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🕹️</span><span>🐱</span><span>⌨️</span></div>
+      <h1>Luyện Events — Em Là Điều Khiển Viên!</h1>
+      <p class="subtitle">Ôn lại khi bấm phím, khi bấm vào nhân vật — rồi tự làm mini game theo mức em chọn!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 4</span>
+        <span class="badge">🛠️ Buổi 8 — Bài tập</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động — Đúng hay Sai? -->
+  <section class="slide" data-index="1" aria-label="Khởi động Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động ôn tập (10 phút)</span>
+      <h2>Nhanh Tay Nhanh Mắt — Đúng Hay Sai? ⚡</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng cốt lõi + Phòng thí nghiệm Events -->
+  <section class="slide" data-index="2" aria-label="Ôn nhanh Events">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Trạm kỹ năng cốt lõi (10 phút)</span>
+      <h2>Events Là "Khi… Thì…" — Thử Bấm Xem Sao! 🧪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="knowledge-grid">
+            <div class="k-card">
+              <span class="k-emoji">⌨️</span>
+              <span class="k-title">Khi bấm phím</span>
+              <span class="k-desc">Chạy <strong>mỗi lần</strong> em nhấn đúng phím đó.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><span class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></span></div>
+            </div>
+            <div class="k-card">
+              <span class="k-emoji">🖱️</span>
+              <span class="k-title">Khi bấm vào nhân vật này</span>
+              <span class="k-desc">Chạy khi em click chuột vào nhân vật.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><span class="block event">Khi bấm vào nhân vật này</span></div>
+            </div>
+            <div class="k-card">
+              <span class="k-emoji">📋</span>
+              <span class="k-title">Mỗi khối một chuỗi</span>
+              <span class="k-desc">Mỗi khối Events có chuỗi lệnh <strong>riêng</strong>, không dùng chung.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><span class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></span><span class="block looks">trang phục kế tiếp</span></div>
+            </div>
+            <div class="k-card">
+              <span class="k-emoji">🏃</span>
+              <span class="k-title">Đổi vị trí từng bước</span>
+              <span class="k-desc">Số <strong>dương</strong> đi lên / sang phải; số <strong>âm</strong> đi xuống / sang trái.</span>
+              <button class="btn-reveal">👀 Xem khối lệnh</button>
+              <div class="k-reveal"><span class="block motion">thay đổi x một lượng <span class="block-arg">-10</span></span></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="evtLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm Events</div>
+            <div class="mini-stage">
+              <div class="mini-bubble" id="labBubble">Chào bạn!</div>
+              <div class="mini-sprite" id="labCat" style="font-size:3rem;">🐱</div>
+              <div class="mini-tag" id="labTag">trang phục 1 · đã nhấn Space 0 lần</div>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnLabSpace">⌨️ Nhấn Space</button>
+              <button class="btn-anim" id="btnLabClick">🖱️ Click vào mèo</button>
+              <button class="btn-anim danger" id="btnLabUp">⬆️ Nhấn ↑ (chưa có khối)</button>
+            </div>
+            <div class="anim-feedback" id="labFeedback">Thử 3 nút — mỗi nút là một <strong>sự kiện</strong>. Nút nào làm mèo phản ứng?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: LT1 — Space đổi trang phục -->
+  <section class="slide" data-index="3" aria-label="Luyện tập 1 Space đổi trang phục">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT1 (10 phút)</span>
+      <h2><span class="th-badge">LT1</span> Space Đổi Trang Phục ⌨️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ</p>
+            <p style="font-size:0.9rem; font-weight:700; color:#334155; line-height:1.55;">Em làm nhân vật <strong>đổi trang phục mỗi lần nhấn phím Space</strong>. Mỗi lần bấm Space, hình phải đổi đúng 1 bước.</p>
+            <p class="block-label" style="margin-top:10px;">Kịch bản mẫu</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></div>
+              <div class="block looks">trang phục kế tiếp</div>
+            </div>
+            <p class="legend-optional">🎁 Bật mí: chỉ cần <strong>2 khối</strong>. Khối Events nằm trên, khối đổi trang phục nằm dưới.</p>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT1</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Nhấn Space đổi hình</li>
+              <li><span class="check-icon">✓</span> Nhân vật có ít nhất 2 trang phục</li>
+              <li><span class="check-icon">✓</span> Mỗi lần nhấn chỉ đổi 1 bước</li>
+            </ul>
+            <div class="tip">
+              <span class="tip-icon">⚠️</span>
+              <div>Nhấn Space không đổi? Click vào <strong>Sân khấu</strong> trước rồi nhấn lại nhé!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: LT2 — Click để chào -->
+  <section class="slide" data-index="4" aria-label="Luyện tập 2 Click để chào">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp · LT2 (10 phút)</span>
+      <h2><span class="th-badge">LT2</span> Click Để Chào 👋</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ</p>
+            <p style="font-size:0.9rem; font-weight:700; color:#334155; line-height:1.55;">Em làm nhân vật <strong>nói lời chào mỗi khi được click</strong>. Em có thể click nhiều lần — mỗi lần đều phải chào!</p>
+            <p class="block-label" style="margin-top:10px;">Kịch bản mẫu</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block looks">nói <span class="block-arg">Chào bạn!</span> trong <span class="block-arg">2</span> giây</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm LT2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Click sprite có phản ứng</li>
+              <li><span class="check-icon">✓</span> Có lời chào</li>
+              <li><span class="check-icon">✓</span> Click nhiều lần vẫn chào</li>
+            </ul>
+            <div class="highlight-box red" style="font-size:0.84rem; margin-top:10px;">
+              ❗ <strong>Lỗi hay gặp:</strong> nói <code>Chào bạn!</code> <strong>không có thời gian</strong> → bong bóng hiện mãi, không tắt!
+            </div>
+            <div class="tip" style="font-size:0.82rem;">
+              <span class="tip-icon">🔄</span>
+              <div><strong>Đổi máy 2 phút:</strong> Em và bạn bên cạnh kiểm tra checklist của nhau!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Bác sĩ Scratch -->
+  <section class="slide" data-index="5" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi (5 phút)</span>
+      <h2>Phòng Khám Events: Chữa Bệnh Cho Chú Mèo! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="block-label">🤒 Bệnh nhân — "Mèo lạc nhịp"</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></div>
+              <div class="block looks">trang phục kế tiếp</div>
+              <div class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></div>
+              <div class="block looks">trang phục kế tiếp</div>
+            </div>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block looks">nói <span class="block-arg">Chào bạn!</span></div>
+            </div>
+            <div class="highlight-box red" style="font-size:0.84rem;">
+              🔎 <strong>Triệu chứng:</strong> Nhấn Space 1 lần mà mèo đổi dáng 2 bước! Click mèo thì bong bóng không bao giờ tắt. Đôi khi nhấn Space chẳng thấy gì.<br>
+              👉 Cả lớp tìm xem có mấy bệnh?
+            </div>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Trùng khối 👯</span>
+              <span class="clinic-symptom">Nhấn Space 1 lần, mèo đổi dáng 2 bước.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Hai khối <code>khi bấm phím [phím trắng]</code> cùng chạy → <strong>xóa bớt một khối</strong>. Mỗi phím chỉ cần một chuỗi.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Nói mãi 💬</span>
+              <span class="clinic-symptom">Bong bóng "Chào bạn!" không bao giờ tắt.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm thời gian: <code>nói [Chào bạn!] trong (2) giây</code> — bong bóng tự tắt.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Phím "điếc" 🎯</span>
+              <span class="clinic-symptom">Nhấn Space, không thấy gì dù code đúng.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Click vào <strong>Sân khấu</strong> trước để Scratch "focus", rồi nhấn Space lại.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Nhầm sự kiện 🚩</span>
+              <span class="clinic-symptom">Đổi hình bằng <code>khi bấm vào 🏳️</code> — cờ xanh chỉ chạy 1 lần lúc đầu.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Đổi thành <code>khi bấm phím [phím trắng]</code>. Muốn chạy mỗi lần nhấn Space thì phải dùng khối đó.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Giới thiệu mức A/B/C -->
+  <section class="slide" data-index="6" aria-label="Giới thiệu bài mở rộng">
+    <div class="slide-main">
+      <span class="slide-tag green">🎯 Thử thách phân tầng (10 phút giới thiệu)</span>
+      <h2>Chọn Mức Thử Thách Của Em! 🚀</h2>
+      <div class="slide-body">
+        <div class="tip" style="margin-top:0; margin-bottom:10px;">
+          <span class="tip-icon">📌</span>
+          <div>Em chọn <strong>1 mức</strong> A, B hoặc C, rồi chọn <strong>1 trong 2 bài</strong> của mức đó. Xong sớm thì thử mức cao hơn!</div>
+        </div>
+        <div class="cols-3">
+          <div class="card green">
+            <span class="level-badge level-a">🅰️ Mức A — Cơ bản</span>
+            <h3>⌨️ Điều khiển 4 phím</h3>
+            <p class="desc">Mỗi phím một khối Events, kèm <strong>hướng nhìn</strong> đúng cho nhân vật.</p>
+            <p class="desc" style="margin-top:6px;"><strong>A1:</strong> Tứ phương<br><strong>A2:</strong> Trái và phải</p>
+          </div>
+          <div class="card blue">
+            <span class="level-badge level-b">🅱️ Mức B — Trung bình</span>
+            <h3>🎭 Phím + phản ứng</h3>
+            <p class="desc">Mỗi phím đổi trang phục, phát âm thanh, hoặc nhân vật <strong>nhảy</strong>.</p>
+            <p class="desc" style="margin-top:6px;"><strong>B1:</strong> Nhân vật phản ứng<br><strong>B2:</strong> Nhảy khi Space</p>
+          </div>
+          <div class="card purple">
+            <span class="level-badge level-c">🅲 Mức C — Thử thách</span>
+            <h3>🎮 Mini game tương tác</h3>
+            <p class="desc">Tự làm trò chơi có người <strong>chạy</strong> và người <strong>bắt</strong>.</p>
+            <p class="desc" style="margin-top:6px;"><strong>C1:</strong> Mini đuổi bắt<br><strong>C2:</strong> Trốn thợ săn chuột</p>
+          </div>
+        </div>
+        <div class="highlight-box purple" style="margin-top:12px; font-size:0.88rem;">
+          👀 <strong>Thầy/cô demo trước:</strong> Bài <strong>A1</strong> trên máy chiếu — chỉ rõ chỗ đặt khối <code>hướng về</code> trước khi <code>thay đổi y</code>. Sau đó em tự chọn mức!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Mức A -->
+  <section class="slide" data-index="7" aria-label="Bài mở rộng Mức A">
+    <div class="slide-main">
+      <span class="slide-tag green">Bài mở rộng · Mức A (Cơ bản)</span>
+      <h2>Mức A: Điều Khiển Như Game Thủ 🧭</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card a">
+            <span class="level-badge level-a">A1</span>
+            <h3>Tứ phương 🧭</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 4 phím mũi tên; mỗi phím 1 khối Events; mỗi phím có <code>đặt hướng bằng</code> đúng (↑ 0 · ↓ 180 · ← -90 · → 90).</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></div>
+              <div class="block motion">đặt hướng bằng <span class="block-arg">0</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">10</span></div>
+              <div style="color:#64748b; font-size:0.76rem; font-weight:800; padding-left:6px;">… 3 phím nữa ⬇️</div>
+            </div>
+            <p class="ex-check">✅ 4 phím · 4 khối Events · Hướng đúng · Di chuyển mượt</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm <code>chạm biên thì quay đầu</code> để nhân vật không chạy khỏi sân khấu.</div>
+          </div>
+          <div class="ex-card a">
+            <span class="level-badge level-a">A2</span>
+            <h3>Trái và phải ↔️</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Chỉ dùng phím ← và →. Nhân vật quay mặt đúng hướng khi đổi chiều.</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên trái v</span></div>
+              <div class="block motion">đặt hướng bằng <span class="block-arg">-90</span></div>
+              <div class="block motion">thay đổi x một lượng <span class="block-arg">-10</span></div>
+            </div>
+            <p class="ex-check">✅ ← hoạt động · → hoạt động · Quay hướng đúng</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm <code>trang phục kế tiếp</code> khi bắt đầu đi để nhân vật trông như đang bước đi.</div>
+          </div>
+        </div>
+        <p class="legend-optional"><span></span>Khối viền đứt = phần <strong>thử thêm</strong>, không bắt buộc.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Mức B -->
+  <section class="slide" data-index="8" aria-label="Bài mở rộng Mức B">
+    <div class="slide-main">
+      <span class="slide-tag">Bài mở rộng · Mức B (Trung bình)</span>
+      <h2>Mức B: Phím Nào, Phản Ứng Nấy! 🎭</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card b">
+            <span class="level-badge level-b">B1</span>
+            <h3>Nhân vật phản ứng 🎭</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 3 phím (ví dụ a / s / d). Mỗi phím: đổi <strong>trang phục khác nhau</strong> và phát <strong>âm thanh khác nhau</strong>.</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">a v</span></div>
+              <div class="block looks">chuyển sang trang phục <span class="block-arg">trang phục 1 v</span></div>
+              <div class="block sound">phát âm thanh <span class="block-arg">Pop v</span> đến hết</div>
+              <div style="color:#64748b; font-size:0.76rem; font-weight:800; padding-left:6px;">… lặp lại cho phím s và d ⬇️</div>
+            </div>
+            <p class="ex-check">✅ 3 phím · Mỗi phím một trang phục · Mỗi phím một âm thanh</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm <code>nói</code> ngắn mỗi khi bấm phím, và thử phím thứ 4 với phản ứng hoàn toàn mới.</div>
+          </div>
+          <div class="ex-card b">
+            <span class="level-badge level-b">B2</span>
+            <h3>Nhảy khi Space 🦘</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> Nhấn Space thì nhân vật nhảy lên rồi rơi xuống. <strong>Chỉ nhảy khi đang đứng trên sàn.</strong></p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></div>
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;đang chạm màu <span class="block-arg">màu sàn</span>?&gt; thì</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">30</span></div>
+                  <div class="block control">đợi <span class="block-arg">0.3</span> giây</div>
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">-30</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="ex-check">✅ Space nhảy · Có lên và xuống · Không bay mãi</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Thêm <code>phát âm thanh</code> khi nhảy, và thêm phím ← → để nhảy vừa đi ngang.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Mức C -->
+  <section class="slide" data-index="9" aria-label="Bài mở rộng Mức C">
+    <div class="slide-main">
+      <span class="slide-tag purple">Bài mở rộng · Mức C (Thử thách)</span>
+      <h2>Mức C: Làm Mini Game Của Riêng Em! 🎮</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="ex-card c">
+            <span class="level-badge level-c">C1</span>
+            <h3>Mini đuổi bắt 🐱</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> 2 sprite. <strong>Player</strong> điều khiển bằng 4 phím; <strong>Target</strong> tự chạy ngẫu nhiên. Chạm Target thì nói và ẩn.</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm <span class="block-arg">Target v</span>?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block looks">nói <span class="block-arg">Bắt được!</span> trong <span class="block-arg">1</span> giây</div>
+                      <div class="block looks">ẩn</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="block event">Khi bấm vào 🏳️</div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">lướt trong <span class="block-arg">1</span> giây tới <span class="block-arg">vị trí ngẫu nhiên v</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="ex-check">✅ 2 sprite · Player điều khiển được · Target chạy · Chạm thì ẩn</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Bấm cờ xanh → <code>hiện</code> Target lại để chơi tiếp.</div>
+          </div>
+          <div class="ex-card c">
+            <span class="level-badge level-c">C2</span>
+            <h3>Trốn thợ săn chuột 🐭</h3>
+            <p class="ex-req">🎯 <strong>Yêu cầu:</strong> <strong>Chuột</strong> chạy bằng 4 phím. <strong>Mèo</strong> luôn quay về phía con trỏ và đuổi theo. Mèo chạm Chuột thì <code>dừng [tất cả]</code>.</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">hướng về phía đối tượng <span class="block-arg">con trỏ chuột v</span></div>
+                  <div class="block motion">di chuyển <span class="block-arg">8</span> bước</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm <span class="block-arg">Chuột v</span>?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block looks">nói <span class="block-arg">Bắt được!</span> trong <span class="block-arg">1</span> giây</div>
+                      <div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ex-check">✅ Chuột điều khiển được · Mèo đuổi theo chuột · Dừng khi bắt được</p>
+            <div class="ex-try">✨ <strong>Thử thêm:</strong> Chuột <code>nói</code> "Còn chạy được!" mỗi 5 giây, và tăng tốc Mèo dần theo thời gian.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Quiz -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Điều Khiển Viên — Ôn Events! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Showcase & Tổng kết -->
+  <section class="slide" data-index="11" aria-label="Showcase và Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Showcase &amp; Tổng kết (15 phút)</span>
+      <h2>Triển Lãm Mini Game Của Lớp Mình! 🎪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🚶 Cách đi triển lãm</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> Để dự án chạy sẵn trên màn hình của em.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Đi xem 3–4 dự án của các bạn ngồi gần.</div>
+              <div style="display:flex; align-items:center; font-size:0.86rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Chơi thử và khen bạn 1 điều em thích nhất!</div>
+            </div>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">🏅</span><span class="award-name">Chuyên gia Events</span><span class="award-desc">Dùng đúng khối sự kiện</span></button>
+              <button class="award"><span class="award-emoji">🐱</span><span class="award-name">Mèo chăm chỉ</span><span class="award-desc">Điều khiển nhân vật mượt</span></button>
+              <button class="award"><span class="award-emoji">🎨</span><span class="award-name">Sáng tạo nhất</span><span class="award-desc">Mini game độc đáo</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Ôn lại <strong>khi bấm phím</strong> và <strong>khi bấm vào nhân vật này</strong><br>
+              • Làm LT1, LT2 và bài mở rộng theo mức em chọn<br>
+              • Tự chữa bệnh cho chú mèo 🩺
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí Buổi 9:</h3>
+              <p class="desc"><strong>Âm thanh &amp; nhiều sprite</strong> — nhân vật sẽ phát nhạc, phát tiếng khi click, và nói chuyện với nhau! 🎶🐱🐶</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="12" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 8 🕹️</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card purple">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Làm xong LT1, LT2 và Mức A (A1 hoặc A2). Chỉ dùng phím ← → hoặc ↑ ↓ trước.</li>
+              <li><strong>Học sinh vừa:</strong> LT1, LT2 đủ, chọn Mức B.</li>
+              <li><strong>Học sinh nhanh:</strong> Mức C và tự thêm phím thứ 5 cho mini game của mình.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li>Gộp nhiều phím vào chung một khối — mỗi phím cần một khối <code>khi bấm phím</code> riêng.</li>
+              <li>Quên click vào <strong>Sân khấu</strong> trước khi nhấn phím — nhắc lại nhiều lần.</li>
+              <li>Dùng <code>nói</code> mà quên thời gian → bong bóng hiện mãi.</li>
+              <li>Nhầm dấu <code>+</code>/<code>-</code> hoặc nhầm <strong>x</strong> với <strong>y</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:10px;">
+          <div class="card orange">
+            <h3>🔇 Quản lý lớp học</h3>
+            <p class="desc">Lab và minigame trên slide <strong>không phát âm thanh</strong>. Trong giờ Showcase, nhắc học sinh đi vòng xem máy bạn bằng mắt, không tự bấm thử trên máy người khác.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–10p: Khởi động Đúng/Sai (Slide 2)<br>
+              • 10–20p: Trạm kỹ năng + Phòng thí nghiệm (Slide 3)<br>
+              • 20–35p: LT1, LT2 (Slide 4–5)<br>
+              • 35–40p: Bác sĩ Scratch (Slide 6)<br>
+              • 40–50p: Giới thiệu mức (Slide 7)<br>
+              • 50–80p: Bài mở rộng (Slide 8–10)<br>
+              • 80–85p: Quiz (Slide 11) · 85–90p: Showcase (Slide 12)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

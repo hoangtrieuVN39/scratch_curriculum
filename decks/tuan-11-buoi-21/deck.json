@@ -1,0 +1,22 @@
+{
+  "file": "tuan-11-buoi-21.html",
+  "title": "Tuần 11 — Buổi 21: Clone (Nhân Bản Sprite)",
+  "week": 11,
+  "session": 21,
+  "type": "hoc",
+  "arenas": {"main": {"items": [
+    {"emoji":"👥","text":"Clone giống hệt hình của bản gốc lúc vừa được tạo.","sub":"Đúng hay sai?","answer":true,"explain":"Clone sao chép hình và âm thanh của bản gốc, nhưng có thể đổi vị trí riêng."},
+    {"emoji":"🏳️","text":"Clone chạy lại khối \"khi bấm vào 🏳️\" của bản gốc.","sub":"Đúng hay sai?","answer":false,"explain":"Clone không chạy lại khối cờ xanh. Nó chỉ chạy khối \"khi tôi bắt đầu là một bản sao\" của chính nó."},
+    {"emoji":"📍","text":"Mỗi clone có thể đứng ở một vị trí riêng.","sub":"Đúng hay sai?","answer":true,"explain":"Đổi x, y của một clone không làm các clone khác hay bản gốc di chuyển theo."},
+    {"emoji":"🧹","text":"Clone sẽ tự biến mất khi ra khỏi sân khấu.","sub":"Đúng hay sai?","answer":false,"explain":"Clone không tự biến mất. Em phải dùng \"xóa bản sao này\" để xóa nó."},
+    {"emoji":"🔁","text":"Khi clone vừa được tạo, khối \"khi tôi bắt đầu là một bản sao\" chạy ngay.","sub":"Đúng hay sai?","answer":true,"explain":"Khối này chạy ngay khi clone ra đời, nên em đặt code riêng của clone ở đó."},
+    {"emoji":"💥","text":"Khối \"xóa bản sao này\" xóa luôn bản gốc.","sub":"Đúng hay sai?","answer":false,"explain":"Khối này chỉ xóa clone đang chạy. Bản gốc vẫn còn và vẫn tạo được clone mới."}
+  ]}},
+  "quizzes": {"main": {"name":"Buổi 21","questions":[
+    {"q":"Khối nào tạo ra một bản sao của chính sprite này?","opts":["khi tôi bắt đầu là một bản sao","tạo bản sao của [bản thân tôi]","xóa bản sao này","đợi 1 giây"],"ans":1,"explain":"tạo bản sao của [bản thân tôi] nhân bản sprite đang chạy."},
+    {"q":"Em muốn clone biến mất khi chạm đáy. Khối nào làm việc đó?","opts":["ẩn","đi tới điểm x: 0 y: 0","tạo bản sao của [bản thân tôi]","xóa bản sao này"],"ans":3,"explain":"xóa bản sao này xóa đúng clone đang chạy."},
+    {"q":"Clone có chạy lại khối cờ xanh của bản gốc không?","opts":["Không — clone không chạy lại khối cờ xanh","Có — clone luôn chạy lại","Có, nhưng chỉ một lần","Scratch báo lỗi"],"ans":0,"explain":"Clone chỉ chạy khối khi tôi bắt đầu là một bản sao."},
+    {"q":"Ba clone chọn x bằng số ngẫu nhiên sẽ có vị trí thế nào?","opts":["Luôn giống nhau","Luôn bằng x của bản gốc","Khác nhau — mỗi clone tự chọn số riêng","Scratch chọn một số cho cả ba"],"ans":2,"explain":"Mỗi clone chạy dòng chọn số ngẫu nhiên của riêng nó."},
+    {"q":"Quên xóa bản sao này thì điều gì xảy ra?","opts":["Clone tự xóa sau 1 giây","Clone tích tụ, game chậm dần","Bản gốc biến mất","Clone đổi thành bản gốc"],"ans":1,"explain":"Clone không xóa sẽ tích tụ mãi và làm game chậm dần."}
+  ],"titles":{"high":"Bậc thầy nhân bản","mid":"Kỹ sư clone","low":"Nhà thám hiểm clone"},"trophy":"🏆🧬","finale":"Em đã nắm được cách tạo, điều khiển và xóa clone!"}}
+}

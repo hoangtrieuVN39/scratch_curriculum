@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, DECKS_DIR, loadDeck } from './lib/deck.mjs';
 import { parseHTML, walk, classesOf, hasClass, textContent } from './lib/html.mjs';
-import { normalizeBlock, blockHeadText, blockArgs, isBlock } from './lib/blocks.mjs';
+import { normalizeBlock, blockHeadText, blockMidHeads, blockArgs, isBlock } from './lib/blocks.mjs';
 
 const DICT = JSON.parse(readFileSync(join(ROOT, 'framework/scratch-blocks-vi.json'), 'utf8'));
 // Khối tên tự đặt (Khối của tôi) và khối chú thích (.note) không so với từ điển, chỉ cấm tiếng Anh.
@@ -62,13 +62,17 @@ function lintDeck(name) {
   for (const n of nodes) {
     if (!isBlock(n)) continue;
     const cls = classesOf(n);
-    const head = blockHeadText(n).replace(/\s+/g, ' ').trim();
+    let head = blockHeadText(n).replace(/\s+/g, ' ').trim();
+    // Khối chỉ chứa một biểu thức .bool (vd phép so sánh đứng riêng): xét chữ của chính biểu thức đó.
+    const soleBool = n.children.filter(ch => ch.tag && hasClass(ch, 'bool'));
+    if (head === '%' && soleBool.length === 1) head = blockHeadText(soleBool[0]).replace(/\s+/g, ' ').trim();
     const norm = normalizeBlock(head);
     if (cls.includes('c-block')) {
       const loose = n.children.filter(ch => (ch.text !== undefined && ch.text.trim()) || (ch.tag && hasClass(ch, 'block-arg')));
       if (loose.length && n.children.some(ch => ch.tag && hasClass(ch, 'c-body'))) err(n.line, `c-block "${head}": bọc chữ + block-arg trong một <span class="block-head">`);
     }
     if (FREE_NAME.some(c => cls.includes(c))) {
+      if (cls.includes('note') && !/^[(…]/.test(head)) err(n.line, `khối .note chỉ dành cho chú thích dạng "(…)", không dùng để né lint khối thật: "${head}"`);
       if (ENGLISH.test(head)) err(n.line, `khối của tôi "${head}" có chữ tiếng Anh`);
       continue;
     }
@@ -77,11 +81,18 @@ function lintDeck(name) {
       continue;
     }
     if (/\s\/\s/.test(head)) { err(n.line, `khối song ngữ "${head}"`); continue; }
-    const tpl = DICT.templates[norm];
+    // Khối điều kiện đứng riêng "<(a) > (b)>": thử bỏ cặp <…> ngoài cùng. "+" không có trong vi.json (giống tiếng Anh).
+    const tpl = DICT.templates[norm]
+      ?? (/^<.*>$/s.test(head) ? DICT.templates[normalizeBlock(head.slice(1, -1))] : undefined)
+      ?? (norm === '% + %' ? { id: 'OPERATOR_ADD' } : undefined);
     if (!tpl) {
       const hint = WRONG_TEXT.find(([re]) => re.test(head));
       err(n.line, `khối không đúng chữ Scratch chính thức: "${head}"${hint ? ` → dùng "${hint[1]}"` : ''}`);
       continue;
+    }
+    for (const mid of blockMidHeads(n)) {
+      const m = mid.replace(/\s+/g, ' ').trim();
+      if (m && !DICT.templates[normalizeBlock(m)]) err(n.line, `nhánh giữa của khối "${head}" không đúng chữ Scratch: "${m}" (vd "nếu không thì")`);
     }
     const args = blockArgs(n);
     if (tpl.id === 'CONTROL_STOP' && args[0] && !DICT.menus.stop.includes(args[0].toLowerCase()))
@@ -124,6 +135,9 @@ function lintDeck(name) {
   const count = c => nodes.filter(n => hasClass(n, c)).length;
   const arenaKeys = nodes.filter(n => n.attrs?.['data-arena']).map(n => n.attrs['data-arena']);
   const quizKeys = nodes.filter(n => n.attrs?.['data-quiz']).map(n => n.attrs['data-quiz']);
+  for (const n of nodes.filter(n => n.attrs?.['data-arena'] || n.attrs?.['data-quiz'])) {
+    if (n.children.some(ch => ch.tag || (ch.text !== undefined && ch.text.trim()))) errors.push(`slides.html:${n.line}: container data-arena/data-quiz phải rỗng (framework tự dựng nội dung; markup tĩnh cũ gây lặp/tràn)`);
+  }
   for (const k of arenaKeys) {
     const items = d.arenas?.[k]?.items;
     if (!items) { errors.push(`deck.json: thiếu arenas.${k}`); continue; }

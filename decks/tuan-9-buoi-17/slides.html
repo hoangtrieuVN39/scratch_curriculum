@@ -1,0 +1,565 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🎲</span><span>🔢</span><span>⏱️</span></div>
+      <h1>Tung Xúc Xắc Thần Kỳ — Số Ngẫu Nhiên &amp; Nhiều Biến!</h1>
+      <p class="subtitle">Khối chọn ngẫu nhiên, "đặt" khác "thay đổi" thế nào, và game có cả điểm lẫn thời gian</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 9</span>
+        <span class="badge">🎲 Buổi 17 — Học: Biến &amp; Toán tử</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu tung xúc xắc! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & Khung giờ -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian buổi học</span>
+      <h2>Hôm Nay: Khám Phá Toán Tử Rồi Làm Ngay Game Xúc Xắc Và Game Đếm Giờ! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Dùng được <code>chọn ngẫu nhiên</code>, phân biệt <code>đặt</code> với <code>thay đổi</code>, và làm game có <strong>2 biến</strong> chạy cùng lúc!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:12px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> Khởi động &amp; Demo</h3>
+            <p class="desc">Đoán số bí mật cùng máy tính, rồi thử 3 phòng thí nghiệm: <strong>ngẫu nhiên</strong>, <strong>đặt khác thay đổi</strong>, <strong>hai biến</strong>. Bác sĩ Scratch gỡ lỗi.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> Thực hành thật</h3>
+            <p class="desc"><strong>TH1:</strong> Hiển thị xúc xắc ngẫu nhiên 🎲<br><strong>TH2:</strong> Hai biến điểm + thời gian ⏱️🏆<br>Cuối buổi: thi đấu 30 giây theo cặp!</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> Ôn &amp; lưu bài</h3>
+            <p class="desc">Quiz 5 câu, tự rà soát bằng checklist, lưu project <code>TH1</code> và <code>TH2</code> cho buổi Bài tập.</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:14px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Lời khuyên vàng:</strong> Game mà ván nào cũng y hệt thì rất nhanh chán. <strong>Số ngẫu nhiên</strong> giúp mỗi ván một khác, còn <strong>nhiều biến</strong> giúp game nhớ cùng lúc điểm, thời gian, mạng…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Khởi động — Đoán số bí mật -->
+  <section class="slide" data-index="2" aria-label="Khởi động Đoán số bí mật">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
+      <h2>Đoán Số Bí Mật Của Máy Tính! 🔮</h2>
+      <div class="slide-body">
+        <div class="anim-lab" id="secLab">
+          <div class="anim-lab-title">🔮 Trò chơi "Đoán số bí mật" (từ 1 đến 6)</div>
+          <div class="sec-grid">
+            <div class="sec-stage">
+              <div class="sec-box" id="secBox">❓</div>
+              <div class="sec-hint" id="secHint"></div>
+              <div class="sec-tries" id="secTries">Lượt đoán: 0</div>
+            </div>
+            <div class="sec-side">
+              <p class="section-label" style="margin:0;">Cả lớp hô một số → thầy/cô bấm số đó</p>
+              <div class="sec-pad" id="secPad"></div>
+              <button class="btn-anim" id="btnSecNew">🎲 Số bí mật mới</button>
+            </div>
+          </div>
+          <div class="anim-feedback" id="secFeedback"></div>
+        </div>
+        <div class="highlight-box purple" style="margin-top:10px;">
+          🤔 <strong>Hỏi cả lớp:</strong> Chơi lại thì số bí mật có đổi không? Trong Scratch có khối nào giúp máy tính <strong>tự bốc</strong> một số như vậy không?
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Kiến thức mới -->
+  <section class="slide" data-index="3" aria-label="Kiến thức mới Toán tử và nhiều biến">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌌 Kiến thức mới (20 phút)</span>
+      <h2>Ba Món Đồ Nghề Mới: Số Ngẫu Nhiên, Toán Tử Và Nhiều Biến! 🧰</h2>
+      <div class="slide-body">
+        <div class="cols-3">
+          <div class="k-card">
+            <span class="k-emoji">🎲</span>
+            <span class="k-title">1. chọn ngẫu nhiên</span>
+            <span class="k-desc">Máy tính tự <strong>bốc một số</strong> trong khoảng em chọn, như tung xúc xắc. Mỗi lần có thể ra một số khác!</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block operator">lấy ngẫu nhiên từ <span class="block-arg">1</span> đến <span class="block-arg">6</span></span>
+              <span class="block operator">lấy ngẫu nhiên từ <span class="block-arg">-200</span> đến <span class="block-arg">200</span></span>
+            </div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">🧮</span>
+            <span class="k-title">2. Các toán tử khác</span>
+            <span class="k-desc">Cộng trừ nhân chia, <strong>so sánh</strong> lớn hơn / nhỏ hơn / bằng, <strong>nối chữ</strong>, và <strong>chia lấy dư</strong>.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block operator"><span class="block-arg">5</span> + <span class="block-arg">3</span></span>
+              <span class="block operator">&lt;<span class="block-arg var">điểm</span> &gt; <span class="block-arg">10</span>&gt;</span>
+              <span class="block operator">kết hợp <span class="block-arg">Điểm: </span> <span class="block-arg var">điểm</span></span>
+              <span class="block operator"><span class="block-arg">7</span> chia lấy dư <span class="block-arg">2</span></span>
+            </div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">📊</span>
+            <span class="k-title">3. Nhiều biến</span>
+            <span class="k-desc">Mỗi biến là một <strong>hộp nhớ riêng</strong>: <code>điểm</code>, <code>thời gian</code>, <code>mạng</code>… Biến nào cũng có "đặt" và "thay đổi" riêng.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block variable">đặt <span class="block-arg">điểm v</span> thành <span class="block-arg">0</span></span>
+              <span class="block variable">đặt <span class="block-arg">thời gian v</span> thành <span class="block-arg">30</span></span>
+              <span class="block variable">thay đổi <span class="block-arg">thời gian v</span> một lượng <span class="block-arg">-1</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box green" style="margin-top:12px;">
+          👉 <strong>Vì sao quan trọng?</strong> <code>chọn ngẫu nhiên</code> giống xáo bài trước mỗi ván: vị trí quái vật, số xúc xắc, câu đố… mỗi lần một khác. Nhiều biến giúp game <strong>nhớ song song</strong> điểm và thời gian — nền tảng để tuần sau học Phát tin!
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <span class="tip-icon">📌</span>
+          <div><strong>Cách tạo biến:</strong> nhóm <strong>Biến số</strong> ➡️ <strong>Tạo một biến</strong> ➡️ đặt tên. Tick ô vuông cạnh tên biến để hiện số trên Sân khấu.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Demo 1 — chọn ngẫu nhiên + lab -->
+  <section class="slide" data-index="4" aria-label="Demo chọn ngẫu nhiên">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 1</span>
+      <h2>Tung Xúc Xắc Bằng "chọn ngẫu nhiên" 🎲</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Xúc xắc — khi bấm phím [phím trắng]</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">cách v</span></div>
+              <div class="block variable">đặt <span class="block-arg">số xúc xắc v</span> thành <span class="block-arg op">lấy ngẫu nhiên từ <span class="block-arg">1</span> đến <span class="block-arg">6</span></span></div>
+              <div class="block looks">nói <span class="block-arg op">nối <span class="block-arg">Em tung được: </span> <span class="block-arg var">số xúc xắc</span></span> trong <span class="block-arg">2</span> giây</div>
+            </div>
+            <p class="block-label">Vị trí ngẫu nhiên — khi bấm vào nhân vật</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg op">lấy ngẫu nhiên từ <span class="block-arg">-200</span> đến <span class="block-arg">200</span></span> y: <span class="block-arg op">lấy ngẫu nhiên từ <span class="block-arg">-150</span> đến <span class="block-arg">150</span></span></div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🟢</span>
+              <div>Khối <code>chọn ngẫu nhiên</code> nằm ở nhóm <strong>Toán tử</strong> (màu xanh lá). Kéo thả vào ô trống — <strong>đừng gõ tay một số cứng</strong> nhé!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="diceLab">
+            <div class="anim-lab-title">🎲 Phòng thí nghiệm Ngẫu nhiên</div>
+            <div class="dice-stage">
+              <div class="dice-face" id="diceFace">?</div>
+              <span class="dice-label">số xúc xắc</span>
+              <div class="dice-cat" id="diceCat">🐱</div>
+              <div class="dice-coord" id="diceCoord">x: 0 y: 0</div>
+            </div>
+            <div class="dice-hist" id="diceHist"></div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnDiceRandom">🎲 chọn ngẫu nhiên 1→6</button>
+              <button class="btn-anim danger" id="btnDiceFixed">🔒 đặt thành 4 (gõ tay)</button>
+              <button class="btn-anim" id="btnDiceMove">📍 đi tới x, y ngẫu nhiên</button>
+              <button class="btn-anim" id="btnDiceReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="diceFeedback">Bấm tung nhiều lần ở cả hai nút xúc xắc rồi so sánh dãy số bên dưới!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Demo 2 — đặt vs thay đổi + lab -->
+  <section class="slide" data-index="5" aria-label="Demo đặt và thay đổi">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 2</span>
+      <h2>"đặt" Khác "thay đổi" Thế Nào? 📌➕</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Hai khối, hai cách làm việc</p>
+            <div class="blocks-container compact">
+              <div class="block variable">đặt <span class="block-arg">điểm v</span> thành <span class="block-arg">0</span></div>
+              <div class="block variable">thay đổi <span class="block-arg">điểm v</span> một lượng <span class="block-arg">1</span></div>
+            </div>
+            <div class="cols" style="margin-top:8px;">
+              <div class="card purple">
+                <h3>📌 đặt … thành</h3>
+                <p class="desc"><strong>Ghi đè</strong> giá trị mới, không quan tâm số cũ. Dùng để <strong>bắt đầu lại từ đầu</strong>.</p>
+              </div>
+              <div class="card orange">
+                <h3>➕ thay đổi … một lượng</h3>
+                <p class="desc"><strong>Cộng / trừ thêm</strong> vào số cũ. Dùng để <strong>cộng dồn</strong> điểm, trừ thời gian.</p>
+              </div>
+            </div>
+            <div class="highlight-box orange" style="margin-top:8px;">
+              🤔 <strong>Em đoán xem?</strong> Điểm đang là <strong>5</strong>. Gắn liền <strong>2 khối</strong> <code>thay đổi điểm 1</code> thì điểm là bao nhiêu? Còn <strong>1 khối</strong> <code>đặt điểm thành 1</code> thì sao? Đoán trước rồi bấm thử bên phải!
+            </div>
+          </div>
+          <div class="anim-lab" id="varLab">
+            <div class="anim-lab-title">📊 Phòng thí nghiệm Đặt &amp; Thay đổi</div>
+            <div class="var-stage">
+              <div class="var-mon"><span class="var-name">điểm</span><span class="var-val" id="varVal">5</span></div>
+              <div class="var-log" id="varLog"></div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnVarChange">➕ thay đổi điểm một lượng 1</button>
+              <button class="btn-anim" id="btnVarSet1">📌 đặt điểm thành 1</button>
+              <button class="btn-anim" id="btnVarSet0">🔁 đặt điểm thành 0</button>
+              <button class="btn-anim" id="btnVarReset">🔄 Làm lại (điểm = 5)</button>
+            </div>
+            <div class="anim-feedback" id="varFeedback">Điểm đang là 5. Bấm từng khối và xem số trên Sân khấu thay đổi ra sao!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Demo 3 — Hai biến + lab -->
+  <section class="slide" data-index="6" aria-label="Demo hai biến điểm và thời gian">
+    <div class="slide-main">
+      <span class="slide-tag green">📋 Ví dụ mẫu hoàn chỉnh · Demo 3</span>
+      <h2>Hai Biến Chạy Cùng Lúc: Điểm + Thời Gian ⏱️🏆</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Nhân vật — đếm ngược thời gian</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable">đặt <span class="block-arg">điểm v</span> thành <span class="block-arg">0</span></div>
+              <div class="block variable">đặt <span class="block-arg">thời gian v</span> thành <span class="block-arg">30</span></div>
+              <div class="block control c-block">
+                <span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg var">thời gian</span> = <span class="block-arg">0</span>&gt;</span>
+                <div class="c-body">
+                  <div class="block control">đợi <span class="block-arg">1</span> giây</div>
+                  <div class="block variable">thay đổi <span class="block-arg">thời gian v</span> một lượng <span class="block-arg">-1</span></div>
+                </div>
+              </div>
+              <div class="block looks">nói <span class="block-arg op">nối <span class="block-arg">Hết giờ! Điểm: </span> <span class="block-arg var">điểm</span></span> trong <span class="block-arg">3</span> giây</div>
+              <div class="block control">dừng lại <span class="block-arg">tất cả v</span></div>
+            </div>
+            <p class="block-label">Nhân vật — mỗi lần bấm vào được 1 điểm</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block variable">thay đổi <span class="block-arg">điểm v</span> một lượng <span class="block-arg">1</span></div>
+            </div>
+          </div>
+          <div class="anim-lab" id="twoLab">
+            <div class="anim-lab-title">⏱️ Phòng thí nghiệm Hai biến</div>
+            <div class="two-stage">
+              <div class="two-mons">
+                <div class="var-mon"><span class="var-name">điểm</span><span class="var-val" id="twoPoints">0</span></div>
+                <div class="var-mon"><span class="var-name">thời gian</span><span class="var-val" id="twoTime">0</span></div>
+              </div>
+              <div class="two-cat-wrap">
+                <div class="two-say" id="twoSay"></div>
+                <button class="two-cat" id="btnTwoCat" aria-label="Bấm vào mèo để cộng điểm">🐱</button>
+              </div>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnTwoFlag">🏳️ Bấm cờ xanh</button>
+              <button class="btn-anim danger" id="btnTwoBug">🐞 Quên đặt biến</button>
+              <button class="btn-anim" id="btnTwoReset">🔄 Project mới</button>
+            </div>
+            <div class="anim-feedback" id="twoFeedback">Bấm cờ xanh rồi click thật nhanh vào mèo! Sau đó bật 🐞 và bấm cờ xanh lại.</div>
+            <div class="two-note">⏩ Slide tua nhanh cho lớp xem kịp: đếm từ 10 và mỗi giây Scratch = 0,5 giây thật. Bài thật là 30 giây.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Bác sĩ Scratch -->
+  <section class="slide" data-index="7" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Debug: Chữa Bệnh Cho Xúc Xắc Và Đồng Hồ! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="block-label">🤒 Bệnh nhân — xúc xắc</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">cách v</span></div>
+              <div class="block variable">đặt <span class="block-arg">số xúc xắc v</span> thành <span class="block-arg op">lấy ngẫu nhiên từ <span class="block-arg">0</span> đến <span class="block-arg">6</span></span></div>
+              <div class="block looks">nói <span class="block-arg">Em tung được: số xúc xắc</span> trong <span class="block-arg">2</span> giây</div>
+            </div>
+            <p class="block-label">🤒 Bệnh nhân — đồng hồ</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable">đặt <span class="block-arg">thời gian v</span> thành <span class="block-arg">30</span></div>
+              <div class="block control c-block">
+                <span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg var">thời gian</span> = <span class="block-arg">0</span>&gt;</span>
+                <div class="c-body">
+                  <div class="block control">đợi <span class="block-arg">1</span> giây</div>
+                  <div class="block variable">thay đổi <span class="block-arg">thời gian v</span> một lượng <span class="block-arg">-1</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box red" style="font-size:0.84rem;">
+              🔎 <strong>Triệu chứng:</strong> Có lúc xúc xắc ra số lạ, mèo đọc nguyên văn một câu kỳ cục, chơi ván 2 điểm đã to sẵn, và có bạn chẳng thấy số nào trên Sân khấu!<br>
+              👉 Cả lớp tìm xem có mấy bệnh?
+            </div>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Xúc xắc ra số 0 🕳️</span>
+              <span class="clinic-symptom">Tung mãi thỉnh thoảng lại ra 0 — xúc xắc nào có mặt 0 đâu!</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Sửa thành <code>lấy ngẫu nhiên từ 1 đến 6</code>. Hai đầu đều được tính nên 0 mới ra được.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Mèo đọc chữ nguyên văn 💬</span>
+              <span class="clinic-symptom">Mèo nói đúng chữ "Em tung được: số xúc xắc" thay vì hiện con số.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Em gõ tên biến như chữ. Kéo khối <code>nối</code>, gõ "Em tung được: " ở ô 1 rồi <strong>kéo biến</strong> <code>số xúc xắc</code> thả vào ô 2.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Điểm cộng dồn ván trước ➕</span>
+              <span class="clinic-symptom">Chơi lại ván 2 mà điểm không về 0, còn nguyên số của ván 1.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thiếu <code>đặt [điểm] thành 0</code> ở cờ xanh. Biến nhớ số cũ nên mỗi ván phải <strong>đặt lại</strong> điểm và thời gian ngay đầu kịch bản.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Biến tàng hình 🙈</span>
+              <span class="clinic-symptom">Số cứ đổi mà Sân khấu chẳng thấy biến nào hiện ra.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Quên tick ô vuông cạnh tên biến trong nhóm <strong>Biến số</strong>. Tick vào là biến hiện lên Sân khấu ngay.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Minigame Đúng hay Sai -->
+  <section class="slide" data-index="8" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag green">⚡ Minigame tương tác (5 phút)</span>
+      <h2>Đúng Hay Sai? Thử Tài Phản Xạ Của Kỹ Sư Nhí! 🧠</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: TH1 -->
+  <section class="slide" data-index="9" aria-label="Thực hành 1">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 1 (15 phút)</span>
+      <h2><span class="th-badge">TH1</span> Hiển Thị Xúc Xắc Ngẫu Nhiên 🎲</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
+            <ol style="font-size:0.88rem; line-height:1.55;">
+              <li>Tạo project mới, chọn sprite mèo (hoặc nhân vật em thích). Nhóm <strong>Biến số</strong> ➡️ <strong>Tạo một biến</strong> tên <code>số xúc xắc</code> (cho mọi sprite), tick hiện lên Sân khấu.</li>
+              <li>Ghép: <code>khi bấm vào 🏳️</code> ➡️ <code>đặt [số xúc xắc] thành (lấy ngẫu nhiên từ 1 đến 6)</code> ➡️ <code>nói (nối [Xúc xắc: ] (số xúc xắc)) trong 2 giây</code>.</li>
+              <li>(Tùy chọn) Thêm <code>khi bấm phím [phím trắng]</code> với đúng 2 khối đó để tung nhiều lần mà không cần bấm cờ xanh.</li>
+              <li>Tung ít nhất <strong>5 lần</strong> và kiểm tra số có đổi không. Lưu project tên <code>TH1-xuc-xac-random</code>.</li>
+            </ol>
+            <p class="section-label">Checklist tự kiểm TH1</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có biến <code>số xúc xắc</code> hiện trên Sân khấu</li>
+              <li><span class="check-icon">✓</span> Dùng <code>lấy ngẫu nhiên từ 1 đến 6</code> (không gõ số cứng)</li>
+              <li><span class="check-icon">✓</span> Mèo nói kết quả; tung ≥ 5 lần thấy số khác nhau</li>
+            </ul>
+          </div>
+          <div class="story-gen" id="thGen">
+            <div class="anim-lab-title" style="color:#9a3412;">🎲 Bí ý tưởng cho trò xúc xắc? Quay thử!</div>
+            <div class="story-reels">
+              <div class="story-reel" id="thReel0"><span class="story-reel-label">Nhân vật tung</span><span class="story-reel-val">🐱 Mèo may mắn</span></div>
+              <div class="story-reel" id="thReel1"><span class="story-reel-label">Lời mèo nói</span><span class="story-reel-val">"Em tung được: …"</span></div>
+              <div class="story-reel" id="thReel2"><span class="story-reel-label">Thử thách thêm</span><span class="story-reel-val">Tung 5 lần liên tiếp</span></div>
+            </div>
+            <button class="btn-spin" id="btnThSpin">🎰 QUAY Ý TƯỞNG MỚI!</button>
+            <div class="story-banner" id="thBanner">
+              <strong>Nhân vật:</strong> 🐱 Mèo may mắn.<br>
+              <strong>Lời nói:</strong> "Em tung được: …".<br>
+              <strong>Thử thách thêm:</strong> Tung 5 lần liên tiếp.
+            </div>
+            <div class="tip" style="margin-top:0; font-size:0.8rem;">
+              <span class="tip-icon">⏱️</span>
+              <div>Hết 15 phút: lưu bài rồi sang TH2 nhé!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: TH2 -->
+  <section class="slide" data-index="10" aria-label="Thực hành 2">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 2 (15 phút)</span>
+      <h2><span class="th-badge">TH2</span> Hai Biến: Điểm + Thời Gian ⏱️🏆</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
+            <ol>
+              <li>Tạo <strong>2 biến</strong> <code>điểm</code> và <code>thời gian</code>, tick hiện cả hai lên Sân khấu.</li>
+              <li><strong>Cờ xanh:</strong> <code>đặt [điểm] thành 0</code> ➡️ <code>đặt [thời gian] thành 30</code>.</li>
+              <li><strong>Đếm ngược:</strong> <code>lặp lại cho đến khi &lt;(thời gian) = 0&gt;</code> ➡️ <code>đợi 1 giây</code> ➡️ <code>thay đổi [thời gian] một lượng -1</code>. Hết vòng lặp: <code>nói (nối [Hết giờ! Điểm: ] (điểm)) trong 3 giây</code> ➡️ <code>dừng lại [tất cả]</code>.</li>
+              <li><strong>Ghi điểm:</strong> <code>Khi bấm vào nhân vật này</code> ➡️ <code>thay đổi [điểm] một lượng 1</code>.</li>
+              <li>Bấm cờ xanh, click nhanh trong 30 giây. Lưu project tên <code>TH2-diem-va-thoi-gian</code>.</li>
+            </ol>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có 2 biến hiện trên Sân khấu</li>
+              <li><span class="check-icon">✓</span> Cờ xanh đặt lại cả điểm và thời gian</li>
+              <li><span class="check-icon">✓</span> Click mèo làm điểm tăng; thời gian đếm ngược 30 → 0</li>
+              <li><span class="check-icon">✓</span> Hết giờ mèo nói tổng điểm và game dừng</li>
+            </ul>
+            <div class="tip">
+              <span class="tip-icon">🐞</span>
+              <div><strong>Mẹo gỡ lỗi:</strong> Số không đổi? Kiểm tra khối <code>đặt</code> / <code>thay đổi</code> có nằm <strong>bên trong</strong> khối sự kiện không, hay đã rớt ra ngoài.</div>
+            </div>
+            <div class="highlight-box green" style="margin-top:8px;">
+              🎉 <strong>Chúc mừng:</strong> Game của em đã có cả điểm lẫn thời gian như game thật!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Đấu trường Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Kỹ Sư Số Ngẫu Nhiên &amp; Biến! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena">
+          <div class="quiz-header">
+            <span id="quizProgressText">Câu hỏi 1 / 5</span>
+            <span id="quizScoreText" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span>
+          </div>
+          <div class="quiz-question-box" id="quizQuestion">1. Đang tải câu hỏi...</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-explain" id="quizExplain"></div>
+          <div class="quiz-nav-row">
+            <button class="btn-quiz-next" id="btnQuizNext">Câu tiếp theo ➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Rà soát & Thử thách nhóm -->
+  <section class="slide" data-index="12" aria-label="Rà soát, lưu bài và thử thách nhóm">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Rà soát &amp; Thử thách nhóm (12 phút)</span>
+      <h2>Tự Kiểm Tra Rồi Thi Đấu 30 Giây Cùng Bạn! ✅🤝</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Bấm vào từng mục khi em đã kiểm tra xong</p>
+            <ul class="checklist interactive" id="finalChecklist">
+              <li><span class="check-icon">✓</span> Có biến <code>số xúc xắc</code>, tung 5 lần thấy số khác nhau</li>
+              <li><span class="check-icon">✓</span> Dùng <code>lấy ngẫu nhiên từ 1 đến 6</code>, không gõ số cứng</li>
+              <li><span class="check-icon">✓</span> Cờ xanh đặt lại cả <code>điểm</code> và <code>thời gian</code></li>
+              <li><span class="check-icon">✓</span> Click mèo tăng điểm; thời gian đếm ngược 30 → 0</li>
+              <li><span class="check-icon">✓</span> Hết giờ mèo nói tổng điểm và game dừng</li>
+              <li><span class="check-icon">✓</span> Đã lưu <code>TH1-xuc-xac-random</code> và <code>TH2-diem-va-thoi-gian</code></li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+            <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+          </div>
+          <div>
+            <div class="card orange">
+              <h3>🤝 Thử thách nhóm: "Cùng thi đấu 30 giây"</h3>
+              <ul style="font-size:0.84rem; line-height:1.5; margin-top:4px;">
+                <li>Ghép cặp, mỗi bạn mở project <strong>TH2</strong> của mình.</li>
+                <li>Cùng bấm cờ xanh một lượt, xem trong 30 giây ai click được <strong>nhiều điểm hơn</strong>.</li>
+                <li>Hết giờ: so điểm và chia sẻ mẹo "Làm sao bạn click nhanh vậy?".</li>
+                <li>Còn thời gian? Rút xuống <strong>15 giây</strong> (đổi số 30 trong khối <code>đặt thời gian</code>) và thi vòng 2!</li>
+              </ul>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💾</span>
+              <div>Đặt tên file dễ nhớ, ví dụ <code>TH2_TenEm_Buoi17</code>, để buổi Bài tập mở lại nhanh.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết -->
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <div class="title-emoji" style="font-size:3.4rem;"><span>🎉</span><span>🎲</span></div>
+      <h2 style="font-size:1.75rem; margin-bottom:8px;">Hoàn Thành Xuất Sắc Buổi 17! 🚀</h2>
+      <div class="highlight-box green" style="max-width:740px; text-align:left; margin-bottom:8px; padding:9px 14px;">
+        🌟 <strong>Thành tựu lập trình hôm nay của Em:</strong>
+        <ul style="margin-top:2px; line-height:1.5;">
+          <li>✅ Dùng <code>chọn ngẫu nhiên</code> để tung xúc xắc và đặt vị trí bất kỳ.</li>
+          <li>✅ Phân biệt <code>đặt</code> (ghi đè) với <code>thay đổi</code> (cộng dồn).</li>
+          <li>✅ Làm game có 2 biến: điểm và thời gian đếm ngược!</li>
+        </ul>
+      </div>
+      <p class="section-label" style="margin:2px 0 0;">🏅 Bấm để nhận huy hiệu hôm nay</p>
+      <div class="award-grid">
+        <button class="award"><span class="award-emoji">🎲</span><span class="award-name">Thần Xúc Xắc</span><span class="award-desc">Dùng được chọn ngẫu nhiên</span></button>
+        <button class="award"><span class="award-emoji">⏱️</span><span class="award-name">Quản lý Biến</span><span class="award-desc">Điểm + thời gian cùng lúc</span></button>
+        <button class="award"><span class="award-emoji">🩺</span><span class="award-name">Bác sĩ Scratch</span><span class="award-desc">Tự sửa được lỗi</span></button>
+      </div>
+      <div class="card" style="max-width:740px; text-align:left; background:#fff; border:2px solid var(--scratch-orange); margin-top:10px; padding:10px 14px;">
+        <h3 style="color:var(--scratch-orange); margin-bottom:2px;">🔮 Bật mí Buổi 18:</h3>
+        <p class="desc">Buổi <strong>Bài tập: Luyện Operators</strong>! Em làm xúc xắc nhấn phím, đếm ngược và các thử thách Mức A / B / C để dùng thật thành thạo số ngẫu nhiên và nhiều biến.</p>
+      </div>
+      <p style="margin-top:8px; font-size:0.95rem; color:var(--scratch-blue); font-weight:900;">💾 Nhớ bấm "Tập tin ➡️ Lưu về máy tính" để bảo vệ thành quả nhé!</p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 17 🎲</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Xong TH1 (xúc xắc) và TH2 đến bước đếm ngược; phần ghi điểm khi click thêm sau.</li>
+              <li><strong>Học sinh xong sớm:</strong> Đổi xúc xắc sang 1–10, thêm biến <code>số lần tung</code>, hoặc <code>nếu &lt;số xúc xắc = 6&gt; thì</code> nói "Siêu may mắn!".</li>
+              <li><strong>Mở rộng:</strong> Sau hết giờ click mèo vẫn cộng điểm (khối <code>Khi bấm vào nhân vật này</code> vẫn chạy). Gợi ý bọc bằng <code>nếu &lt;thời gian &gt; 0&gt;</code>.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li>Gõ tay số cứng thay vì kéo khối <code>chọn ngẫu nhiên</code> (màu xanh lá); hoặc viết <code>0 đến 6</code>.</li>
+              <li>Quên tick hiện biến nên không thấy số đổi.</li>
+              <li>Quên <code>đặt</code> ở cờ xanh: <strong>điểm cộng dồn</strong> từ ván trước. Riêng <code>thời gian</code> thì vẫn là 0 của ván trước nên điều kiện <code>thời gian = 0</code> đúng ngay và <strong>hết giờ liền</strong>.</li>
+              <li>Gõ chữ "số xúc xắc" thay vì kéo biến vào khối <code>nối</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:10px;">
+          <div class="card orange">
+            <h3>🔇 Quản lý lớp học</h3>
+            <p class="desc">Khởi động: mỗi bạn đoán 1 lượt cho công bằng. Lab &amp; minigame trên slide đều <strong>không phát âm thanh</strong>; nếu em thêm tiếng "pop" ở TH2, nhắc vặn nhỏ loa hoặc đeo tai nghe. Thử thách nhóm: động viên, đừng so hơn thua giữa các cặp. Phần "Giải lao vận động" trong giáo án được thay bằng minigame Đúng/Sai bấm chuột (5 phút).</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 00–10p: Khởi động Đoán số bí mật (Slide 1–3)<br>
+              • 10–30p: Kiến thức, Demo 1–3 &amp; Bác sĩ (Slide 4–8)<br>
+              • 30–35p: Minigame Đúng/Sai (Slide 9)<br>
+              • 35–50p: TH1 xúc xắc (Slide 10) · 50–65p: TH2 hai biến (Slide 11)<br>
+              • 65–70p: Quiz (Slide 12) · 70–82p: Rà soát &amp; thi đấu 30 giây (Slide 13)<br>
+              • 82–90p: Tổng kết &amp; dặn dò Buổi 18 (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

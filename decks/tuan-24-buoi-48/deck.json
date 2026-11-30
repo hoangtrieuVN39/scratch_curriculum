@@ -1,0 +1,18 @@
+{
+  "file":"tuan-24-buoi-48.html","title":"Tuần 24 — Buổi 48: Thử thách logic cuối khóa và Tổng kết 6 tháng","week":24,"session":48,"type":"bai-tap",
+  "arenas":{"main":{"rule":"Đội thảo luận, chọn ĐÚNG hoặc SAI rồi giải thích.","items":[
+    {"emoji":"🔢","text":"Cổng nhận bạn cao đúng 120 cm nếu điều kiện là lớn hơn 120.","sub":"So sánh phải bao gồm mốc đúng bằng.","answer":false,"explain":"Sai! Dùng điều kiện lớn hơn hoặc bằng 120 để nhận đúng mốc."},
+    {"emoji":"🔀","text":"Cửa mở khi đủ 2 chìa và không có lính canh.","sub":"Hai điều kiện cùng cần đúng.","answer":true,"explain":"Đúng! Dùng và kết hợp với không."},
+    {"emoji":"🌳","text":"Xếp hạng thời gian chạy nên kiểm tra từ 16 xuống 10.","sub":"Thời gian càng nhỏ càng giỏi.","answer":false,"explain":"Sai! Kiểm tra từ nhỏ lên: dưới 10, dưới 13, dưới 16."},
+    {"emoji":"🧮","text":"Thuật toán tính tổng cần đi qua từng phần tử.","sub":"Danh sách có 6 số.","answer":true,"explain":"Đúng! Vòng lặp giúp cộng đủ mọi phần tử."},
+    {"emoji":"🧭","text":"Một đội có thể giải thích code dù chương trình chưa chạy đúng.","sub":"Nhiệm vụ chỉ đạt đủ điểm khi chạy đúng và giải thích được.","answer":false,"explain":"Sai! Chạy đúng là điều kiện trước, giải thích tốt mới được điểm cao nhất."},
+    {"emoji":"🤝","text":"Đổi vai người gõ, kiểm tra và giải thích sau mỗi vòng giúp cả đội cùng học.","sub":"Tinh thần đội cũng được cộng điểm.","answer":true,"explain":"Đúng! Phân vai và hỗ trợ nhau là một phần của giải đấu."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 48","questions":[
+    {"q":"Vòng 1 sửa cổng soát vé cần nhận bạn cao đúng 120 cm. Điều kiện nào phù hợp?","opts":["chiều cao > 120","chiều cao >= 120","chiều cao < 120","chiều cao = 90"],"ans":1,"explain":"Mốc đúng 120 cần điều kiện lớn hơn hoặc bằng 120."},
+    {"q":"Cửa hầm mở khi đủ 2 chìa và không có lính canh. Dùng phép nào?","opts":["hoặc","không","và kết hợp với không","chỉ so sánh"],"ans":2,"explain":"Cả hai điều kiện phải đúng: đủ chìa và không có lính canh."},
+    {"q":"Máy xếp hạng thời gian chạy nên kiểm tra mốc theo thứ tự nào?","opts":["16 rồi 13 rồi 10","10 rồi 13 rồi 16","ngẫu nhiên","chỉ kiểm tra 16"],"ans":1,"explain":"Thời gian nhỏ hơn là tốt hơn nên kiểm tra từ nhỏ lên."},
+    {"q":"Bảng thành tích cần đếm số bạn được từ 8 trở lên. Bắt đầu biến đếm bằng gì?","opts":["0","1","8","phần tử đầu tiên"],"ans":0,"explain":"Biến đếm bắt đầu bằng 0 rồi tăng khi gặp điểm đạt."},
+    {"q":"Đội được điểm nhiệm vụ cao nhất khi nào?","opts":["Chỉ nộp code","Chạy đúng nhưng không giải thích","Chạy đúng và giải thích được code","Đặt tên đội hay"],"ans":2,"explain":"Chạy đúng và giải thích được code được 40 điểm."}
+  ],"titles":{"high":"🏆 Đội Thám tử Logic","mid":"🌳 Bậc thầy Cây quyết định","low":"🤝 Đội Đồng lòng"},"trophy":"🏆🧠","finale":"Chúc mừng hành trình 6 tháng! Em đã biết so sánh, kết hợp điều kiện, rẽ nhánh và viết thuật toán."}}
+}

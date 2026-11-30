@@ -1,0 +1,18 @@
+{
+  "file":"tuan-7-buoi-14.html","title":"Tuần 7 — Buổi 14: Luyện vòng lặp","week":7,"session":14,"type":"bai-tap",
+  "arenas":{"main":{"rule":"Chọn ĐÚNG hoặc SAI, nghe giải thích rồi bấm Câu tiếp theo.","items":[
+    {"emoji":"🔢","text":"Lặp lại 10 luôn chạy đủ 10 vòng rồi dừng.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng, nếu không có khối dừng sớm bên trong."},
+    {"emoji":"♾️","text":"Liên tục tự dừng sau 10 giây.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Liên tục không tự dừng."},
+    {"emoji":"🚀","text":"Lặp lại cho đến khi phù hợp khi chưa biết trước số vòng.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Điều kiện quyết định lúc kết thúc."},
+    {"emoji":"🔺","text":"Tam giác đều dùng lặp lại 3 và quay 120 độ.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Ba cạnh, mỗi góc ngoài 120 độ."},
+    {"emoji":"🏀","text":"Khối di chuyển đặt ngoài liên tục vẫn được lặp.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Khối phải nằm bên trong vùng liên tục."},
+    {"emoji":"🧹","text":"Xóa tất cả giúp xóa nét bút cũ trước khi vẽ.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Đây là bước dọn sân khấu."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 14","questions":[
+    {"q":"Bài đếm ngược từ 10 về 0 nên dùng khối nào?","opts":["liên tục","lặp lại 3","lặp lại cho đến khi <đếm ngược = 0>","đợi 1 giây"],"ans":2,"explain":"Số vòng phụ thuộc điều kiện biến."},
+    {"q":"Trong tam giác, hai khối bên trong vòng lặp là gì?","opts":["di chuyển và quay","ẩn và hiện","hỏi và đợi","phát tin và nhận tin"],"ans":0,"explain":"Di chuyển tạo cạnh, quay 120 độ tạo góc."},
+    {"q":"Muốn bóng chạy mãi và nảy biên, chọn gì?","opts":["lặp lại 4","liên tục","lặp lại cho đến khi","dừng lại [tất cả]"],"ans":1,"explain":"Liên tục giữ chuyển động chạy mãi."},
+    {"q":"Khối nào cần đặt trước nét vẽ mới?","opts":["nhấc bút","Xóa tất cả","ẩn","nói …"],"ans":1,"explain":"Xóa nét cũ để hình mới rõ ràng."},
+    {"q":"Khi điều kiện của lặp lại cho đến khi đúng, điều gì xảy ra?","opts":["Lặp tiếp mãi","Vòng lặp dừng","Scratch tắt","Sprite biến mất luôn"],"ans":1,"explain":"Điều kiện đúng là tín hiệu kết thúc vòng lặp."}
+  ],"titles":{"high":"🏆 Kỹ sư vòng lặp","mid":"🌟 Người luyện tập chăm chỉ","low":"🌱 Mầm non vòng lặp"},"trophy":"🔁🏆","finale":"Em đã luyện lặp lại N, liên tục và lặp lại cho đến khi qua nhiều thử thách!"}}
+}

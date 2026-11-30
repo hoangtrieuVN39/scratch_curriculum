@@ -1,0 +1,566 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>📡</span><span>📢</span><span>👂</span></div>
+      <h1>Broadcast — Phát Tin Cho Cả Game Cùng Nghe!</h1>
+      <p class="subtitle">Gửi tin nhắn giữa các sprite, đếm ngược khởi động và màn hình Thắng / Thua</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 10</span>
+        <span class="badge">📡 Buổi 19 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & Khung giờ -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ vàng">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 20 Phút Demo ➡️ Hơn 30 Phút Code Thật! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Biết dùng <strong>phát tin</strong> và <strong>khi nhận</strong> để nhiều sprite cùng làm việc, và làm game có luồng chơi rõ ràng: Chờ ➡️ Đang chơi ➡️ Kết thúc!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:12px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 30 Phút Đầu</h3>
+            <p class="desc">Khởi động với <strong>Loa phát thanh lớp học</strong>, rồi Thầy/Cô demo <strong>phát tin</strong>, <strong>phát tin và đợi</strong>, màn hình Thắng / Thua. Bác sĩ Scratch và minigame củng cố ngay.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 30 Phút Thực Chiến</h3>
+            <p class="desc"><strong>TH1:</strong> Nút Play ➡️ đếm ngược 3-2-1 ➡️ cả 2 sprite cùng chạy.<br><strong>TH2:</strong> Thắng hay Game Over bằng 2 tin nhắn!</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 30 Phút Cuối</h3>
+            <p class="desc">Quiz củng cố, thử thách đoán tin nhắn theo cặp, tự rà soát và lưu project.</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:14px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Lời khuyên vàng:</strong> Không có phát tin, mỗi sprite chỉ biết nghe cờ xanh hoặc phím bấm. Có phát tin, <strong>một sprite hô lên — cả game cùng nghe và phối hợp nhịp nhàng</strong>!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Khởi động — Loa phát thanh lớp học -->
+  <section class="slide" data-index="2" aria-label="Khởi động Loa phát thanh lớp học">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
+      <h2>Loa Phát Thanh Lớp Học: Ai Nghe Thấy Tin Nào? 📢</h2>
+      <div class="slide-body">
+        <div class="anim-lab" id="loudLab">
+          <div class="anim-lab-title">📡 Mỗi bạn "đăng ký nghe" 1 tin — bấm nút <strong>👂</strong> để đổi tin bạn ấy nghe, rồi hô thử!</div>
+          <div class="loud-btns">
+            <button class="btn-anim" data-msg="tho">📢 Hô: 🐰 Con thỏ!</button>
+            <button class="btn-anim" data-msg="batdau">📢 Hô: 🚀 Bắt đầu!</button>
+            <button class="btn-anim" data-msg="ketthuc">📢 Hô: 🏁 Kết thúc!</button>
+            <button class="btn-anim" id="btnLoudReset">🔄 Làm lại</button>
+          </div>
+          <div class="loud-wave" id="loudWave">📢 Chưa ai hô tin nào</div>
+          <div class="loud-nodes" id="loudNodes"></div>
+          <div class="anim-feedback" id="loudFeedback">Thử hô từng tin: bạn nào đăng ký đúng tin đó sẽ phản ứng NGAY, bạn khác đứng yên!</div>
+        </div>
+        <div class="highlight-box purple" style="margin-top:8px;">
+          🤔 <strong>Câu hỏi dẫn dắt:</strong> Game có 2, 3 sprite trên Sân khấu. Làm sao để <strong>TẤT CẢ</strong> cùng bắt đầu khi em chỉ bấm 1 nút? ➡️ Đó chính là <strong>Broadcast</strong> trong Scratch!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Kiến thức mới -->
+  <section class="slide" data-index="3" aria-label="Kiến thức mới Broadcast">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌌 Kiến thức mới (20 phút)</span>
+      <h2>Broadcast Là Gì? Chiếc Loa Phát Thanh Của Cả Game 📡</h2>
+      <div class="slide-body">
+        <div class="cols-3" style="margin-top:0;">
+          <div class="k-card">
+            <span class="k-emoji">📢</span>
+            <span class="k-title">1. Phát tin</span>
+            <span class="k-desc"><strong>Gửi</strong> một tin nhắn cho mọi sprite. Gửi xong là sprite này <strong>làm tiếp ngay</strong>, không chờ ai.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block event">phát tin <span class="block-arg">BatDau v</span></span>
+            </div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">⏳</span>
+            <span class="k-title">2. Phát tin … và đợi</span>
+            <span class="k-desc">Gửi tin và <strong>đứng chờ</strong> đến khi mọi kịch bản nhận tin chạy xong mới làm tiếp.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block event">phát tin <span class="block-arg">DemSo v</span> và đợi</span>
+            </div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">👂</span>
+            <span class="k-title">3. Khi nhận tin</span>
+            <span class="k-desc"><strong>Nghe</strong> tin nhắn và chạy các khối bên dưới. Mỗi sprite có thể nghe nhiều tin khác nhau.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <span class="block event">khi nhận <span class="block-arg">BatDau v</span></span>
+              <span class="block looks">nói <span class="block-arg">Bắt đầu chơi!</span> trong <span class="block-arg">1</span> giây</span>
+            </div>
+          </div>
+        </div>
+        <p class="section-label">🎮 Game có 3 trạng thái — chuyển qua lại bằng tin nhắn</p>
+        <div class="state-strip">
+          <div class="state-chip wait">🟡 <strong>Chờ</strong><br>Hiện nút Play, chưa chơi</div>
+          <span class="state-arrow">➡️</span>
+          <div class="state-chip play">🟢 <strong>Đang chơi</strong><br>Di chuyển, tính điểm</div>
+          <span class="state-arrow">➡️</span>
+          <div class="state-chip over">🔴 <strong>Kết thúc</strong><br>Dừng game, hiện Thắng / Thua</div>
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <span class="tip-icon">✏️</span>
+          <div><strong>Tạo tin mới:</strong> bấm menu ▾ trong khối phát tin ➡️ <em>Tin nhắn mới</em> ➡️ đặt tên <strong>ngắn, không dấu</strong>: <code>BatDau</code>, <code>Thang</code>, <code>Thua</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Demo 1 — Nút Play + Phòng thí nghiệm tên tin -->
+  <section class="slide" data-index="4" aria-label="Demo Nút Play bằng phát tin">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 1</span>
+      <h2>Nút Play Bằng Phát Tin — Mèo Nghe Dù Không Bị Bấm! 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Sprite NutPlay — khi người chơi bấm</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block event">phát tin <span class="block-arg">BatDau v</span></div>
+            </div>
+            <p class="block-label">Sprite Mèo — chờ tin</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">BatDau v</span></div>
+              <div class="block looks">nói <span class="block-arg">Bắt đầu chơi!</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+            <div class="highlight-box orange" style="font-size:0.88rem;">
+              🤔 <strong>Em đoán xem?</strong> NutPlay phát tin <code>BatDau</code> nhưng Mèo lại chờ tin tên khác. Mèo có chạy không? <strong>Đoán trước</strong>, rồi bấm lab bên cạnh để kiểm tra!
+            </div>
+          </div>
+          <div class="anim-lab" id="bcLab">
+            <div class="anim-lab-title">📢 Phòng thí nghiệm Tên tin</div>
+            <div class="bc-stage">
+              <div class="bc-sender">🔘 NutPlay</div>
+              <div class="bc-wave" id="bcWave">📢 phát tin BatDau</div>
+              <div class="bc-receivers">
+                <div class="bc-node" id="bcNode0"><b>🐱</b>Mèo<br><span class="bc-status">😴 đang chờ</span></div>
+                <div class="bc-node" id="bcNode1"><b>⭐</b>Sao<br><span class="bc-status">😴 đang chờ</span></div>
+                <div class="bc-node" id="bcNode2"><b>📋</b>Bảng điểm<br><span class="bc-status">😴 đang chờ</span></div>
+              </div>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnBcOk">✅ Tin đúng: BatDau</button>
+              <button class="btn-anim danger" id="btnBcBad">❌ Chọn nhầm: BatDao</button>
+              <button class="btn-anim" id="btnBcReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="bcFeedback">Cả 3 sprite đều chờ tin <code>BatDau</code>. Bấm thử 2 nút đầu để so sánh!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Demo 2 — phát tin vs phát tin và đợi -->
+  <section class="slide" data-index="5" aria-label="Demo phát tin và phát tin và đợi">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Khối lệnh then chốt · Demo 2</span>
+      <h2><code>phát tin</code> Hay <code>phát tin … và đợi</code>? ⏳</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Sprite Mèo — Cách 1: phát tin thường</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block event">phát tin <span class="block-arg">DemSo v</span></div>
+              <div class="block looks">nói <span class="block-arg">Đã gửi tin xong!</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+            <p class="block-label">Sprite Mèo — Cách 2: phát tin và đợi</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block event">phát tin <span class="block-arg">DemSo v</span> và đợi</div>
+              <div class="block looks">nói <span class="block-arg">Đã gửi tin xong!</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+            <p class="block-label">Sprite Robot — cả 2 cách đều giống nhau</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">DemSo v</span></div>
+              <div class="block looks">nói <span class="block-arg">1</span> trong <span class="block-arg">1</span> giây</div>
+              <div class="block looks">nói <span class="block-arg">2</span> trong <span class="block-arg">1</span> giây</div>
+              <div class="block looks">nói <span class="block-arg">3</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="wlLab">
+            <div class="anim-lab-title">⏱️ Phòng thí nghiệm Đợi hay không đợi</div>
+            <div class="wl-stage">
+              <div class="wl-lane" id="wlCatLane"><b>🐱</b>Mèo (người gửi)<div class="wl-bubble" id="wlCatBubble">📢 Đã gửi tin xong!</div></div>
+              <div class="wl-lane" id="wlBotLane"><b>🤖</b>Robot (người nhận)<div class="wl-bubble" id="wlBotBubble">3</div></div>
+            </div>
+            <div class="wl-clock" id="wlClock">⏱️ Chưa chạy</div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnWlPlain">📢 phát tin</button>
+              <button class="btn-anim danger" id="btnWlWait">⏳ phát tin … và đợi</button>
+              <button class="btn-anim" id="btnWlReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="wlFeedback">Chạy từng cách rồi nhìn: Mèo nói "Đã gửi tin xong!" vào lúc nào?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Demo 3 — Thắng / Thua bằng tin nhắn -->
+  <section class="slide" data-index="6" aria-label="Demo Thắng Thua bằng phát tin">
+    <div class="slide-main">
+      <span class="slide-tag green">📋 Ví dụ mẫu hoàn chỉnh · Demo 3</span>
+      <h2>Thắng 🏆 Hay Game Over 💀 — Bảng Thông Báo Nghe Cả Hai Tin!</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Sprite Mèo — luật Thắng / Thua</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">BatDau v</span></div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;<span class="block-arg">Điểm</span> = <span class="block-arg">5</span>&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block event">phát tin <span class="block-arg">Thang v</span></div>
+                      <div class="block control">dừng lại <span class="block-arg">kịch bản này v</span></div>
+                    </div>
+                  </div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm <span class="block-arg">biên v</span>?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block event">phát tin <span class="block-arg">Thua v</span></div>
+                      <div class="block control">dừng lại <span class="block-arg">kịch bản này v</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label">Sprite BangThongBao — nghe CẢ HAI tin</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">Thua v</span></div>
+              <div class="block looks">nói <span class="block-arg">💀 Game Over!</span> trong <span class="block-arg">2</span> giây</div>
+              <div class="block control">dừng lại <span class="block-arg">tất cả v</span></div>
+            </div>
+            <div class="highlight-box green" style="font-size:0.82rem; margin-top:6px;">
+              ⭐ Sprite <strong>Sao</strong>: <code>nếu đang chạm Mèo</code> ➡️ <code>thay đổi Điểm một lượng 1</code> ➡️ <code>đi tới vị trí ngẫu nhiên</code>. Tin <code>Thang</code> làm y hệt tin <code>Thua</code> (nói "🏆 Chiến thắng!").
+            </div>
+          </div>
+          <div class="anim-lab" id="endLab">
+            <div class="anim-lab-title">🕹️ Phòng thí nghiệm Thắng / Thua</div>
+            <div class="end-stage">
+              <div class="end-stats">
+                <span>⭐ Điểm: <span id="endScore">0</span> / 5</span>
+                <span>📋 Bảng thông báo</span>
+              </div>
+              <div class="end-idle" id="endIdle">Game đang chạy… chạm đủ 5 sao để thắng, chạm biên thì thua!</div>
+              <div class="end-screen" id="endScreen"></div>
+              <div class="end-log" id="endLog">📮 Chưa có tin nhắn nào được phát.</div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnEndStar">⭐ Mèo chạm Sao (+1)</button>
+              <button class="btn-anim danger" id="btnEndEdge">🧱 Mèo chạm biên</button>
+              <button class="btn-anim" id="btnEndStarBug">🐞 Sao đứng yên</button>
+              <button class="btn-anim" id="btnEndStopBug">🐞 Quên dừng tập lệnh</button>
+            </div>
+            <button class="btn-anim" id="btnEndReset">🔄 Chơi lại</button>
+            <div class="anim-feedback" id="endFeedback">Thử thắng, thử thua. Rồi bật từng 🐞 để xem điều gì hỏng!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Bác sĩ Scratch -->
+  <section class="slide" data-index="7" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Debug: Chữa Bệnh Cho Tin Nhắn! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="block-label">🤒 Bệnh nhân — NutPlay &amp; Mèo</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block event">phát tin <span class="block-arg">BatDao v</span></div>
+            </div>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">BatDau v</span></div>
+              <div class="block looks">nói <span class="block-arg">Bắt đầu chơi!</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+            <p class="block-label">🤒 Bệnh nhân — Mèo</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">di chuyển <span class="block-arg">5</span> bước</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm <span class="block-arg">biên v</span>?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block event">phát tin <span class="block-arg">Thua v</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box red" style="font-size:0.82rem;">
+              🔎 <strong>Triệu chứng:</strong> bấm Play mà Mèo đứng im, Mèo chạy khi chưa bấm gì, Game Over không chịu dừng, điểm nhảy loạn xạ! 👉 Có mấy bệnh?
+            </div>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Không ai nghe tin 🙉</span>
+              <span class="clinic-symptom">Bấm nút Play mà Mèo vẫn đứng im, không nói gì.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">NutPlay phát <code>BatDao</code> còn Mèo chờ <code>BatDau</code>. Mở menu ▾ chọn <strong>cùng một tin</strong> ở cả hai khối (đừng tạo tin mới thêm).</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Chạy khi chưa bấm 🏃</span>
+              <span class="clinic-symptom">Vừa bấm cờ xanh Mèo đã chạy, chưa ai bấm nút Play.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Đổi <code>khi bấm vào 🏳️</code> thành <code>khi nhận [BatDau]</code>. Cờ xanh chỉ dùng để <code>ẩn</code> và đưa sprite về chỗ cũ.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Game Over mãi không dừng ♾️</span>
+              <span class="clinic-symptom">Chạm biên rồi mà game vẫn chạy, chữ Game Over cứ chớp mãi.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Tin nằm trong <code>liên tục</code> nên bị phát lại mỗi khung hình. Thêm <code>dừng lại [kịch bản này]</code> ngay sau <code>phát tin [Thua]</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Điểm tăng quá nhanh 🚀</span>
+              <span class="clinic-symptom">Chạm 1 sao mà Điểm nhảy 4–5, chưa gì đã thắng!</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Sao đứng yên nên bị chạm nhiều khung hình. Sau <code>thay đổi [Điểm]</code> thêm <code>đi tới [vị trí ngẫu nhiên]</code> cho Sao.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Minigame Đúng hay Sai -->
+  <section class="slide" data-index="8" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag green">⚡ Minigame tương tác</span>
+      <h2>Đúng Hay Sai? Thử Tài Phản Xạ Của Phát Thanh Viên Nhí! 🧠</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: TH1 -->
+  <section class="slide" data-index="9" aria-label="Thực hành 1">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 1 (15 phút)</span>
+      <h2><span class="th-badge">TH1</span> Đếm Ngược Khởi Động Cuộc Đua! 🏁</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ thực hiện trên máy tính</p>
+            <ol style="font-size:0.86rem; line-height:1.5;">
+              <li>Thêm sprite <code>NutPlay</code> (nút hoặc chữ START): <code>Khi bấm vào nhân vật này</code> ➡️ <code>phát tin [DemNguoc]</code> ➡️ <code>ẩn</code>.</li>
+              <li>Sprite <strong>Mèo</strong>: <code>khi nhận [DemNguoc]</code> ➡️ <code>hiện</code> ➡️ <code>nói [3] trong 1 giây</code>, <code>[2]</code>, <code>[1]</code> ➡️ <code>phát tin [BatDau]</code>.</li>
+              <li>Mèo <strong>và</strong> Sao đều có <code>khi nhận [BatDau]</code> ➡️ <code>hiện</code> ➡️ <code>liên tục</code>: <code>di chuyển 5 bước</code>, <code>nảy lại nếu chạm cạnh</code>.</li>
+              <li><code>khi bấm vào 🏳️</code>: <code>ẩn</code> hết nhân vật, <code>đi tới</code> vị trí ban đầu (Mèo bên trái, Sao bên phải).</li>
+            </ol>
+            <p class="section-label">Checklist tự kiểm TH1</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có sprite nút Play, bấm xong thì nút biến mất</li>
+              <li><span class="check-icon">✓</span> Nghe đếm "3, 2, 1" rồi mới phát tin <code>BatDau</code></li>
+              <li><span class="check-icon">✓</span> Mèo và Sao <strong>cùng lúc</strong> bắt đầu chạy khi nhận <code>BatDau</code></li>
+            </ul>
+          </div>
+          <div>
+            <div class="flow">
+              <div class="flow-title">🗺️ Bản đồ tin nhắn của TH1</div>
+              <div class="flow-row">🔘 <strong>NutPlay</strong> <span>📢</span> <span class="flow-msg">DemNguoc</span> <span>➡️</span> 🐱 <strong>Mèo</strong> đếm 3, 2, 1</div>
+              <div class="flow-row">🐱 <strong>Mèo</strong> <span>📢</span> <span class="flow-msg">BatDau</span> <span>➡️</span> 🐱 <strong>Mèo</strong> + ⭐ <strong>Sao</strong> cùng chạy!</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">⏱️</span>
+              <div>Mèo vừa <strong>nghe</strong> <code>DemNguoc</code> vừa <strong>phát</strong> <code>BatDau</code> — một sprite làm cả hai việc được! Hết 15 phút, dừng lại để sang TH2.</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💾</span>
+              <div>Lưu project với tên <code>TH1-dem-nguoc-cuoc-dua</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: TH2 -->
+  <section class="slide" data-index="10" aria-label="Thực hành 2">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 2 (15 phút)</span>
+      <h2><span class="th-badge">TH2</span> Thắng Hay Game Over? 🏆💀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Nhiệm vụ — mở rộng project TH1</p>
+            <ol style="font-size:0.86rem; line-height:1.5;">
+              <li>Tạo biến <code>Điểm</code>. Khi nhận <code>BatDau</code>: <code>đặt [Điểm] thành 0</code>.</li>
+              <li><strong>Sao</strong>: <code>nếu đang chạm [Mèo]</code> ➡️ <code>thay đổi [Điểm] một lượng 1</code> ➡️ <code>đi tới [vị trí ngẫu nhiên]</code>.</li>
+              <li><strong>Mèo</strong>: <code>Điểm = 5</code> ➡️ <code>phát tin [Thang]</code>; <code>đang chạm [biên]</code> ➡️ <code>phát tin [Thua]</code>. Mỗi nhánh có <code>dừng lại [kịch bản này]</code>.</li>
+              <li>Thêm sprite <strong>BangThongBao</strong>: <code>khi nhận [Thang]</code> và <code>khi nhận [Thua]</code>, mỗi tin <code>nói</code> lời khác nhau rồi <code>dừng lại [tất cả]</code>.</li>
+            </ol>
+            <p class="section-label">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có <code>phát tin [Thua]</code> khi chạm biên và <code>phát tin [Thang]</code> khi đủ 5 điểm</li>
+              <li><span class="check-icon">✓</span> BangThongBao nghe được cả 2 tin, nói đúng lời</li>
+              <li><span class="check-icon">✓</span> Thắng hoặc thua xong, game dừng hẳn</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flow">
+              <div class="flow-title">🗺️ Thêm 2 tin nhắn mới</div>
+              <div class="flow-row">🐱 <strong>Mèo</strong> <span>📢</span> <span class="flow-msg">Thang</span> <span>➡️</span> 📋 <strong>BangThongBao</strong> nói "🏆 Chiến thắng!"</div>
+              <div class="flow-row">🐱 <strong>Mèo</strong> <span>📢</span> <span class="flow-msg">Thua</span> <span>➡️</span> 📋 <strong>BangThongBao</strong> nói "💀 Game Over!"</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">⚠️</span>
+              <div><strong>Nhớ bẫy hôm nay:</strong> tin nằm trong <code>liên tục</code> mà quên <code>dừng lại [kịch bản này]</code> thì game không bao giờ dừng!</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🎮</span>
+              <div>Thử cả 2 kết quả: nhặt đủ 5 sao để thắng, rồi chạm biên để thua. Lưu <code>TH2-thang-hay-game-over</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Đấu trường Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Phát Thanh Viên Broadcast! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Thử thách nhóm + Rà soát -->
+  <section class="slide" data-index="12" aria-label="Thử thách nhóm và rà soát">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🤝 Thử thách đôi bạn &amp; Rà soát (15 phút)</span>
+      <h2>Đố Bạn Đoán Tin Nhắn Rồi Tự Kiểm Tra! ✅💾</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Bấm vào từng mục khi em đã kiểm tra xong</p>
+            <ul class="checklist interactive" id="finalChecklist">
+              <li><span class="check-icon">✓</span> Bấm cờ xanh: nhân vật ẩn hoặc đứng yên, game chưa chạy</li>
+              <li><span class="check-icon">✓</span> Bấm nút Play: nghe đếm 3, 2, 1 rồi Mèo và Sao cùng chạy</li>
+              <li><span class="check-icon">✓</span> Có ít nhất 2 sprite khác nhau dùng <code>khi nhận [BatDau]</code></li>
+              <li><span class="check-icon">✓</span> Nhặt đủ 5 sao: hiện Chiến thắng và game dừng hẳn</li>
+              <li><span class="check-icon">✓</span> Chạm biên: hiện Game Over và game dừng hẳn</li>
+              <li><span class="check-icon">✓</span> Tên tin ở <code>phát tin</code> và <code>khi nhận</code> giống hệt nhau (chọn từ menu ▾)</li>
+              <li><span class="check-icon">✓</span> Đã lưu project (Tập tin ➡️ Lưu về máy tính)</li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+            <div class="check-status" id="checkStatus">0 / 7 mục hoàn thành</div>
+          </div>
+          <div>
+            <div class="card purple">
+              <h3>🔍 Đố bạn đoán tin nhắn</h3>
+              <ul style="font-size:0.84rem; line-height:1.5; margin-top:4px;">
+                <li>Ghép đôi. Bạn A chạy project TH2 (<strong>không</strong> cho xem code).</li>
+                <li>Bạn B đoán: <em>lúc nào</em> tin <code>Thua</code> được phát, lúc nào tin <code>Thang</code> được phát?</li>
+                <li>Mở code kiểm tra, rồi đổi vai!</li>
+              </ul>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🚀</span>
+              <div><strong>Xong sớm?</strong> Đổi tên tin <code>Thua</code> thành <code>ThuaCuoc</code> ở <strong>cả hai</strong> chỗ — game vẫn chạy miễn tên khớp nhau!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết -->
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <div class="title-emoji" style="font-size:3.4rem;"><span>🎉</span><span>📡</span></div>
+      <h2 style="font-size:1.75rem; margin-bottom:8px;">Hoàn Thành Xuất Sắc Buổi 19! 🚀</h2>
+      <div class="highlight-box green" style="max-width:740px; text-align:left; margin-bottom:8px; padding:9px 14px;">
+        🌟 <strong>Thành tựu lập trình hôm nay của Em:</strong>
+        <ul style="margin-top:2px; line-height:1.5;">
+          <li>✅ Dùng <code>phát tin</code> và <code>khi nhận</code> để nhiều sprite cùng làm việc.</li>
+          <li>✅ Phân biệt <code>phát tin</code> với <code>phát tin … và đợi</code>.</li>
+          <li>✅ Làm game đếm ngược và kết thúc Thắng / Thua bằng tin nhắn.</li>
+        </ul>
+      </div>
+      <p class="section-label" style="margin:2px 0 0;">🏅 Bấm để nhận huy hiệu hôm nay</p>
+      <div class="award-grid">
+        <button class="award"><span class="award-emoji">📢</span><span class="award-name">Phát thanh viên</span><span class="award-desc">Làm được phát tin</span></button>
+        <button class="award"><span class="award-emoji">👂</span><span class="award-name">Người lắng nghe</span><span class="award-desc">Nhiều sprite cùng nghe tin</span></button>
+        <button class="award"><span class="award-emoji">🏁</span><span class="award-name">Quản trò game</span><span class="award-desc">Có màn Thắng / Thua</span></button>
+      </div>
+      <div class="card" style="max-width:740px; text-align:left; background:#fff; border:2px solid var(--scratch-orange); margin-top:10px; padding:10px 14px;">
+        <h3 style="color:var(--scratch-orange); margin-bottom:2px;">🔮 Bật mí Buổi 20:</h3>
+        <p class="desc">Buổi <strong>Bài tập — Trạng thái game</strong>: em luyện làm game có đủ 3 trạng thái <strong>Chờ ➡️ Đang chơi ➡️ Kết thúc</strong>, chuyển giữa các trạng thái bằng tin nhắn và cùng Bác sĩ Scratch gỡ lỗi!</p>
+      </div>
+      <p style="margin-top:8px; font-size:0.95rem; color:var(--scratch-blue); font-weight:900;">💾 Nhớ bấm "Tập tin ➡️ Lưu về máy tính" để bảo vệ thành quả nhé!</p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 19 📡</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Chỉ cần xong TH1 (nút Play ➡️ 2 sprite cùng nghe <code>BatDau</code>); bỏ phần đếm ngược nếu thiếu thời gian.</li>
+              <li><strong>Học sinh xong sớm:</strong> Làm TH2 đủ Thắng / Thua, thêm biến <code>Điểm</code> vào lời của Bảng thông báo, đổi tên tin theo ý thích.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li>Tạo tin mới hai lần với tên hơi khác nhau (<code>BatDau</code> / <code>BatDao</code>) — nhắc luôn <strong>chọn từ menu ▾</strong>.</li>
+              <li>Đặt <code>khi nhận</code> nhầm sprite (ví dụ trên NutPlay) — kiểm tra sprite đang chọn ở góc dưới trái.</li>
+              <li>Phát tin trong <code>liên tục</code> mà quên <code>dừng lại [kịch bản này]</code>, hoặc quên <code>dừng lại [tất cả]</code> ở Bảng thông báo.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:10px;">
+          <div class="card orange">
+            <h3>🔇 Lớp học yên tĩnh</h3>
+            <p class="desc">Các phòng thí nghiệm &amp; minigame trên slide đều <strong>không phát âm thanh</strong>. Khởi động bằng Loa phát thanh chỉ cần click; nếu muốn, Thầy/Cô có thể thêm trò hô tin nhắn thật ngoài slide.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 00–10p: Khởi động (Slide 1–3)<br>
+              • 10–30p: Kiến thức, Demo, Bác sĩ &amp; Minigame (Slide 4–9)<br>
+              • 30–45p: TH1 Đếm ngược (Slide 10)<br>
+              • 45–60p: TH2 Thắng / Thua (Slide 11)<br>
+              • 60–65p: Quiz (Slide 12) · 65–80p: Thử thách đôi &amp; rà soát (Slide 13)<br>
+              • 80–90p: Tổng kết, chia sẻ project &amp; dặn Buổi 20 (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

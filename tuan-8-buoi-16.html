@@ -1,14 +1,16 @@
 <!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-8-buoi-16/ — KHÔNG sửa trực tiếp file này. hash:9115bd9232 -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1a2744">
-  <title>Tuần 8 — Buổi 16: Game điểm cơ bản (Luyện tập Điều kiện &amp; Biến)</title>
+  <title>Tuần 8 — Buổi 16: Game điểm cơ bản</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     :root {
       --scratch-orange: #ff8c1a;
       --scratch-blue: #4c97ff;
@@ -57,7 +59,6 @@
     .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
     .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
     @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
-
     .global-topbar {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
       width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
@@ -75,7 +76,6 @@
     .topbar-actions { display: flex; gap: 8px; }
     .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
     .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
-
     .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
     .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
     .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
@@ -85,15 +85,13 @@
     .slide-tag.red    { background: var(--scratch-red); }
     .slide-tag.cyan   { background: #0284c7; }
     .slide-tag.yellow { background: #b45309; }
-
     h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
-    h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
-    .subtitle { font-size: 1.08rem; color: #475569; font-weight: 700; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
+    .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
     .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
     .slide-body::-webkit-scrollbar { width: 6px; }
     .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
-
     .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
     .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
     .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
@@ -106,215 +104,48 @@
     .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
     .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-    ul, ol { padding-left: 1.3em; line-height: 1.6; font-size: 0.9rem; font-weight: 600; color: #334155; }
-    li { margin-bottom: 4px; }
-    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.9em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
+    li { margin-bottom: 5px; }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
     strong { font-weight: 800; color: #0f172a; }
-
-    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 10px 14px; margin: 8px 0; font-size: 0.9rem; line-height: 1.5; font-weight: 600; color: #1e3a8a; }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
     .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
     .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
     .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
     .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
-    .highlight-box.yellow { background: #fefce8; border-color: var(--scratch-yellow); color: #713f12; }
-
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
     .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
     .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
     .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
-    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
-
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-    .card h3 { font-size: 0.95rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .card.purple h3 { color: var(--scratch-purple); }
     .card.orange h3 { color: var(--scratch-orange); }
     .card.green  h3 { color: #16a34a; }
     .card.red    h3 { color: var(--scratch-red); }
     .card.blue   h3 { color: #0284c7; }
-    .card p.desc { font-size: 0.82rem; color: #334155; line-height: 1.45; font-weight: 600; }
-    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.74rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
-    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 8px 12px; margin-top: 8px; font-size: 0.84rem; line-height: 1.45; font-weight: 600; color: #713f12; }
-    .tip-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
 
-    /* Khối lệnh Scratch 100% Tiếng Việt */
-    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 14px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.84rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
-    .blocks-container.compact { padding: 8px 11px; font-size: 0.76rem; gap: 3px; }
-    .blocks-container + .blocks-container { margin-top: 8px; }
-    .block { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
-    .blocks-container.compact .block { padding: 3px 8px; }
-    .block.event   { background: #ffbf00; color: #5c3b00; }
-    .block.motion  { background: #4c97ff; }
-    .block.looks   { background: #9966ff; }
-    .block.control { background: #ffab19; color: #402300; }
-    .block.sensing { background: #5cb1d6; }
-    .block.variable{ background: #ff8c1a; }
-    .block.sound   { background: #d65cd6; }
-    .block.operator{ background: #59c059; }
-    .block.optional{ border: 2px dashed #fde047; }
-    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 5px 8px; border-radius: 8px; width: 100%; }
-    .block-head { display: block; }
-    .c-body { display: flex; flex-direction: column; gap: 3px; padding-left: 12px; border-left: 4px solid rgba(0,0,0,0.18); margin: 3px 0; width: 100%; }
-    .block-arg { background: #ffffff; color: #1e293b; border-radius: 10px; padding: 1px 7px; font-size: 0.85em; font-weight: 800; }
-    .block-arg.oval { border-radius: 14px; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
-    .legend-optional { font-size: 0.74rem; font-weight: 700; color: #64748b; margin-top: 6px; }
-
-    /* Thẻ kiến thức bấm để xem khối lệnh */
-    .knowledge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: border-color 0.2s, box-shadow 0.2s; }
-    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
-    .k-title { font-size: 0.88rem; font-weight: 900; color: #0f172a; display: flex; align-items: center; gap: 6px; }
-    .k-desc { font-size: 0.78rem; font-weight: 600; color: #475569; line-height: 1.4; }
-    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 3px 9px; font-family: inherit; font-size: 0.72rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
-    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
-    .k-reveal { display: none; flex-direction: column; gap: 3px; margin-top: 3px; }
-    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
-
-    /* Phòng thí nghiệm mô phỏng */
-    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
-    .anim-stage { position: relative; height: 160px; background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%); border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
-    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
-    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px 8px; font-family: inherit; font-size: 0.76rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
-    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
-    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
-    .btn-anim:disabled { opacity: 0.45; cursor: default; }
-    .anim-feedback { font-size: 0.78rem; font-weight: 800; color: #475569; text-align: center; min-height: 38px; line-height: 1.4; display: flex; align-items: center; justify-content: center; }
-
-    /* Stage phòng thí nghiệm Biến Điểm */
-    .lb-monitor { position: absolute; top: 8px; left: 10px; display: flex; align-items: center; gap: 6px; background: #e6f0ff; border: 1.5px solid #93c5fd; border-radius: 6px; padding: 2px 7px; font-size: 0.76rem; font-weight: 900; color: #1e40af; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
-    .lb-monitor b { background: var(--scratch-orange); color: #fff; border-radius: 4px; padding: 0 8px; min-width: 28px; text-align: center; font-size: 0.8rem; }
-    .lb-monitor b.bump { animation: bounce 0.45s ease; }
-    .lb-sprite { position: absolute; bottom: 12px; left: 18%; font-size: 2.6rem; line-height: 1; transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .lb-star { position: absolute; bottom: 16px; left: 74%; font-size: 2.2rem; line-height: 1; transition: all 0.3s ease; }
-    .lb-star.hit { animation: bounce 0.45s ease; filter: drop-shadow(0 0 10px #facc15); }
-    .lb-bubble { position: absolute; top: 10px; right: 10px; max-width: 60%; background: #fff; border: 2px solid #94a3b8; border-radius: 12px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; color: #1e293b; line-height: 1.35; opacity: 0; transition: opacity 0.2s; z-index: 2; }
-    .lb-bubble.show { opacity: 1; animation: popIn 0.3s ease; }
-    .lb-bubble.good { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
-    .lb-trophy { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 3.2rem; z-index: 3; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 4px 12px rgba(234, 179, 8, 0.4)); }
-    .lb-trophy.show { transform: translate(-50%, -50%) scale(1); animation: bounceY 1.4s ease-in-out infinite; }
-
-    /* Minigame Đúng / Sai */
-    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
-    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
-    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
-    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 125px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
-    .arena-scenario.pop { animation: popIn 0.3s ease; }
-    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
-    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
     @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
     @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-    .arena-scenario-emoji { font-size: 2.2rem; }
-    .arena-scenario-text { font-size: 1.05rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
-    .arena-scenario-sub  { font-size: 0.82rem; font-weight: 700; color: #64748b; }
-    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-arena { padding: 11px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
-    .btn-arena:disabled { cursor: default; }
-    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
-    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
-    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
-    .arena-feedback-msg { text-align: center; font-size: 0.88rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
-    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
-    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    /* Máy gợi ý ý tưởng game */
-    .story-gen { background: linear-gradient(135deg, #fff7ed, #fdf2f8); border: 2px solid #fed7aa; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .story-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .story-reel { background: #fff; border: 2px solid #fdba74; border-radius: 12px; padding: 6px 6px 8px; text-align: center; min-height: 76px; display: flex; flex-direction: column; justify-content: center; gap: 3px; overflow: hidden; }
-    .story-reel-label { font-size: 0.64rem; font-weight: 900; text-transform: uppercase; color: #9a3412; letter-spacing: 0.04em; }
-    .story-reel-val { font-size: 0.8rem; font-weight: 900; color: #0f172a; line-height: 1.3; }
-    .story-reel.spinning .story-reel-val { animation: slotSpin 0.12s linear infinite; }
-    .story-reel.landed { animation: popIn 0.3s ease; border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.25); }
-    @keyframes slotSpin { 0% { transform: translateY(-40%); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(40%); opacity: 0.2; } }
-    .btn-spin { background: linear-gradient(135deg, #ff8c1a, #ff6680); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(255,102,128,0.35); transition: transform 0.15s; }
-    .btn-spin:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn-spin:disabled { opacity: 0.6; cursor: default; }
-    .story-banner { background: #fff; border-radius: 10px; border-left: 4px solid var(--scratch-orange); padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: #7c2d12; line-height: 1.45; }
-
-    /* Bác sĩ Scratch */
-    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
-    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
-    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
-    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
-    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
-    .clinic-symptom { font-size: 0.8rem; color: #475569; line-height: 1.4; font-weight: 700; }
-    .clinic-cure { display: none; font-size: 0.8rem; font-weight: 800; color: #15803d; line-height: 1.45; }
-    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
-    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
-    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
-    .clinic-card.cured .btn-cure { display: none; }
-
-    /* Thử thách phân tầng & Exercise cards */
-    .level-badge { display: inline-block; font-size: 0.74rem; font-weight: 900; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; width: fit-content; margin-bottom: 4px; }
-    .level-a { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
-    .level-b { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
-    .level-c { background: #f3e8ff; color: #6b21a8; border: 1.5px solid #d8b4fe; }
-    .ex-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-    .ex-card.a { border-color: #86efac; background: #fbfdfb; }
-    .ex-card.b { border-color: #93c5fd; background: #fbfdff; }
-    .ex-card.c { border-color: #d8b4fe; background: #fdfbfe; }
-    .ex-card h3 { font-size: 0.95rem; font-weight: 900; margin-bottom: 2px; }
-    .ex-req { font-size: 0.8rem; color: #334155; line-height: 1.45; font-weight: 600; }
-    .ex-check { font-size: 0.75rem; font-weight: 800; color: #166534; background: #f0fdf4; padding: 3px 8px; border-radius: 6px; width: fit-content; }
-    .ex-try { font-size: 0.75rem; font-weight: 700; color: #7c2d12; background: #fff7ed; padding: 4px 8px; border-radius: 6px; border-left: 3px solid var(--scratch-orange); line-height: 1.35; }
-
-    /* Quiz */
-    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
-    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
-    .quiz-question-box { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
-    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
-    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
-    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
-    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
-    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
-    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
-    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
-    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.86rem; font-weight: 700; color: #1e3a8a; }
-    .quiz-explain.show { display: block; }
-    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
-    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
-    .btn-quiz-next.show { display: inline-flex; }
-    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
-    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
-
-    /* Checklist & Awards */
-    .checklist { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding-left: 0; }
-    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; color: #334155; margin: 0; }
-    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
-    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
-    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 12px; transition: all 0.16s; }
-    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
-    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
-    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
-    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
-    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
-    .check-status { margin-top: 6px; font-size: 0.88rem; font-weight: 900; color: #475569; text-align: center; }
-
-    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; }
-    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
-    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
-    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
-    .award-emoji { font-size: 1.8rem; display: block; }
-    .award-name { font-size: 0.82rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
-    .award-desc { font-size: 0.72rem; font-weight: 700; color: #64748b; display: block; }
-
-    /* Nav bar dưới */
+    /* Điều hướng & toàn màn hình */
     .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
     .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
     .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
     .nav button:disabled { opacity: 0.28; cursor: default; }
     .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
     .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
-
-    /* Toàn màn hình */
     html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
     html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
     html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
@@ -327,7 +158,197 @@
     .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
     .fs-exit:hover { background: rgba(0,0,0,0.75); }
     html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
-  </style>
+
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+    .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
+    .blocks-container + .blocks-container { margin-top: 8px; }
+    .block { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
+    .blocks-container.compact .block { padding: 4px 10px; }
+    .block.event   { background: #ffbf00; color: #5c3b00; }
+    .block.motion  { background: #4c97ff; }
+    .block.looks   { background: #9966ff; }
+    .block.control { background: #ffab19; color: #402300; }
+    .block.sensing { background: #5cb1d6; }
+    .block.variable{ background: #ff8c1a; }
+    .block.sound   { background: #d65cd6; }
+    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 8px; width: 100%; }
+    /* Header .c-block trộn text + .block-arg phải bọc trong ĐÚNG MỘT .block-head, nếu không flex-column tách từng đoạn thành một dòng. */
+    .block-head { display: block; }
+    .c-body { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 4px solid rgba(0,0,0,0.15); margin: 4px 0; width: 100%; }
+    .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
+    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
+    .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.variables { background: #ff8c1a; }
+    .block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
+
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
+
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+    .btn-anim:disabled { opacity: 0.45; cursor: default; }
+    .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+    .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
+
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+    .clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+    .clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+    .clinic-card.cured .btn-cure { display: none; }
+
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .quiz-explain.show { display: block; }
+    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+    .btn-quiz-next.show { display: inline-flex; }
+    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
+
+    /* story-gen.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .story-gen { background: linear-gradient(135deg, #fff7ed, #fdf2f8); border: 2px solid #fed7aa; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .story-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .story-reel { background: #fff; border: 2px solid #fdba74; border-radius: 12px; padding: 6px 6px 8px; text-align: center; min-height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 3px; overflow: hidden; }
+    .story-reel-label { font-size: 0.64rem; font-weight: 900; text-transform: uppercase; color: #9a3412; letter-spacing: 0.04em; }
+    .story-reel-val { font-size: 0.8rem; font-weight: 900; color: #0f172a; line-height: 1.3; }
+    .story-reel.spinning .story-reel-val { animation: slotSpin 0.12s linear infinite; }
+    .story-reel.landed { animation: popIn 0.3s ease; border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.25); }
+    @keyframes slotSpin { 0% { transform: translateY(-40%); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(40%); opacity: 0.2; } }
+    .btn-spin { background: linear-gradient(135deg, #ff8c1a, #ff6680); color: #fff; border: none; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(255,102,128,0.35); transition: transform 0.15s; }
+    .btn-spin:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-spin:disabled { opacity: 0.6; cursor: default; }
+    .story-banner { background: #fff; border-radius: 10px; border-left: 4px solid var(--scratch-orange); padding: 7px 10px; font-size: 0.78rem; font-weight: 700; color: #7c2d12; line-height: 1.5; }
+
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
+    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
+    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
+    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
+    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; transition: all 0.16s; }
+    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
+    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
+    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
+    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
+    .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
+
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
+    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
+    .award-emoji { font-size: 1.6rem; display: block; }
+    .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
+    .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
+
+    /* deck.css */
+    .highlight-box.yellow { background: #fefce8; border-color: var(--scratch-yellow); color: #713f12; }
+    .block-arg.oval { border-radius: 14px; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .legend-optional { font-size: 0.74rem; font-weight: 700; color: #64748b; margin-top: 6px; }
+    .knowledge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .anim-stage { position: relative; height: 160px; background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%); border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+    .lb-monitor { position: absolute; top: 8px; left: 10px; display: flex; align-items: center; gap: 6px; background: #e6f0ff; border: 1.5px solid #93c5fd; border-radius: 6px; padding: 2px 7px; font-size: 0.76rem; font-weight: 900; color: #1e40af; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
+    .lb-monitor b { background: var(--scratch-orange); color: #fff; border-radius: 4px; padding: 0 8px; min-width: 28px; text-align: center; font-size: 0.8rem; }
+    .lb-monitor b.bump { animation: bounce 0.45s ease; }
+    .lb-sprite { position: absolute; bottom: 12px; left: 18%; font-size: 2.6rem; line-height: 1; transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .lb-star { position: absolute; bottom: 16px; left: 74%; font-size: 2.2rem; line-height: 1; transition: all 0.3s ease; }
+    .lb-star.hit { animation: bounce 0.45s ease; filter: drop-shadow(0 0 10px #facc15); }
+    .lb-bubble { position: absolute; top: 10px; right: 10px; max-width: 60%; background: #fff; border: 2px solid #94a3b8; border-radius: 12px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; color: #1e293b; line-height: 1.35; opacity: 0; transition: opacity 0.2s; z-index: 2; }
+    .lb-bubble.show { opacity: 1; animation: popIn 0.3s ease; }
+    .lb-bubble.good { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
+    .lb-trophy { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 3.2rem; z-index: 3; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 4px 12px rgba(234, 179, 8, 0.4)); }
+    .lb-trophy.show { transform: translate(-50%, -50%) scale(1); animation: bounceY 1.4s ease-in-out infinite; }
+    .level-badge { display: inline-block; font-size: 0.74rem; font-weight: 900; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; width: fit-content; margin-bottom: 4px; }
+    .level-a { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    .level-b { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .level-c { background: #f3e8ff; color: #6b21a8; border: 1.5px solid #d8b4fe; }
+    .ex-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .ex-card.a { border-color: #86efac; background: #fbfdfb; }
+    .ex-card.b { border-color: #93c5fd; background: #fbfdff; }
+    .ex-card.c { border-color: #d8b4fe; background: #fdfbfe; }
+    .ex-card h3 { font-size: 0.95rem; font-weight: 900; margin-bottom: 2px; }
+    .ex-req { font-size: 0.8rem; color: #334155; line-height: 1.45; font-weight: 600; }
+    .ex-check { font-size: 0.75rem; font-weight: 800; color: #166534; background: #f0fdf4; padding: 3px 8px; border-radius: 6px; width: fit-content; }
+    .ex-try { font-size: 0.75rem; font-weight: 700; color: #7c2d12; background: #fff7ed; padding: 4px 8px; border-radius: 6px; border-left: 3px solid var(--scratch-orange); line-height: 1.35; }
+    .slide[aria-label="Trạm kỹ năng cốt lõi"] .knowledge-grid { gap: 6px; }
+    .slide[aria-label="Trạm kỹ năng cốt lõi"] .k-card { padding: 8px 10px; gap: 4px; }
+    .slide[aria-label="Trạm kỹ năng cốt lõi"] .tip { margin-top: 6px !important; padding: 6px 10px; }
+
+</style>
 </head>
 <body>
 
@@ -335,7 +356,7 @@
 
 <header class="global-topbar">
   <div class="brand">
-    <span class="brand-icon">🎮</span>
+    <span class="brand-icon">🚀</span>
     <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
   </div>
   <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
@@ -345,9 +366,8 @@
 </header>
 
 <div class="deck" id="deck">
-
   <!-- Slide 1: Tiêu đề -->
-  <section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
     <div class="slide-main">
       <div class="title-emoji"><span>🎮</span><span>⭐</span><span>🏆</span></div>
       <h1>Luyện Game Điểm Cơ Bản</h1>
@@ -367,23 +387,7 @@
       <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
       <h2>Đúng Hay Sai? Thử Tài Lập Trình Viên! ⚡</h2>
       <div class="slide-body">
-        <div class="arena-wrap">
-          <div class="arena-rule-bar">
-            <span>Đọc to tình huống → cả lớp đoán → click <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong></span>
-            <span class="arena-streak-badge" id="arenaStreak">🔥 Chuỗi đúng: 0</span>
-          </div>
-          <div class="arena-scenario" id="arenaScenario">
-            <div class="arena-scenario-emoji" id="arenaEmoji">📦</div>
-            <div class="arena-scenario-text" id="arenaText">Đang tải câu hỏi...</div>
-            <div class="arena-scenario-sub" id="arenaSub"></div>
-          </div>
-          <div class="arena-btns">
-            <button class="btn-arena win" id="btnArenaTrue">✅ ĐÚNG!</button>
-            <button class="btn-arena lose" id="btnArenaFalse">❌ SAI!</button>
-          </div>
-          <div class="arena-feedback-msg" id="arenaFeedback">Cả lớp cùng phán đoán trước khi thầy/cô bấm kiểm tra nhé!</div>
-          <button class="btn-arena-next" id="btnArenaNext" style="display:none;">Câu tiếp theo ➡️</button>
-        </div>
+        <div class="arena-wrap" data-arena="main"></div>
       </div>
     </div>
   </section>
@@ -406,7 +410,7 @@
                     <div class="block control c-block">
                       <span class="block-head">nếu &lt;...&gt; thì</span>
                       <div class="c-body"><div class="block looks">nói <span class="block-arg">Thắng rồi!</span> trong <span class="block-arg">2</span> giây</div></div>
-                      <span class="block-head">không thì</span>
+                      <span class="block-head">nếu không thì</span>
                       <div class="c-body"><div class="block looks">nói <span class="block-arg">Cố lên!</span> trong <span class="block-arg">2</span> giây</div></div>
                     </div>
                   </div>
@@ -489,9 +493,8 @@
                 <span class="block-head">nếu &lt;<span class="block-arg oval">câu trả lời</span> = <span class="block-arg">10</span>&gt; thì</span>
                 <div class="c-body">
                   <div class="block looks">nói <span class="block-arg">Giỏi quá! 🎉</span> trong <span class="block-arg">2</span> giây</div>
-                  <div class="block looks">chuyển sang trang phục <span class="block-arg">vui ▾</span></div>
                 </div>
-                <span class="block-head">không thì</span>
+                <span class="block-head">nếu không thì</span>
                 <div class="c-body">
                   <div class="block looks">nói <span class="block-arg">Cố lên nhé! 💪</span> trong <span class="block-arg">2</span> giây</div>
                   <div class="block looks">chuyển sang trang phục <span class="block-arg">buồn ▾</span></div>
@@ -569,18 +572,7 @@
               </div>
             </div>
           </div>
-          <div class="story-gen" id="gameGen">
-            <div class="anim-lab-title" style="color:#9a3412;">🎲 Bí Ý Tưởng? Quay Guồng Sáng Tạo!</div>
-            <div class="story-reels">
-              <div class="story-reel" id="gameReel0"><span class="story-reel-label">Nhân vật</span><span class="story-reel-val">🐱 Mèo con</span></div>
-              <div class="story-reel" id="gameReel1"><span class="story-reel-label">Vật phẩm</span><span class="story-reel-val">⭐ Ngôi sao</span></div>
-              <div class="story-reel" id="gameReel2"><span class="story-reel-label">Nhiệm vụ</span><span class="story-reel-val">🎯 Ăn 10 điểm</span></div>
-            </div>
-            <button class="btn-spin" id="btnGameSpin">🎰 QUAY Ý TƯỞNG GAME MỚI!</button>
-            <div class="story-banner" id="gameBanner">
-              <strong>Gợi ý:</strong> Điều khiển 🐱 Mèo con đi săn ⭐ Ngôi sao để đạt 🎯 Ăn 10 điểm!
-            </div>
-          </div>
+          <div class="story-gen" data-slot="game"></div>
         </div>
       </div>
     </div>
@@ -776,7 +768,7 @@
                 <div class="c-body">
                   <div class="block motion">thay đổi y một lượng <span class="block-arg oval">tốc độ rơi</span></div>
                   <div class="block control c-block">
-                    <span class="block-head">nếu &lt;tọa độ y &lt; <span class="block-arg">-160</span>&gt; thì</span>
+                    <span class="block-head">nếu &lt;(tọa độ y) &lt; -160&gt; thì</span>
                     <div class="c-body"><div class="block motion">đi tới điểm x: <span class="block-arg">ngẫu nhiên</span> y: <span class="block-arg">160</span></div></div>
                   </div>
                 </div>
@@ -901,18 +893,7 @@
       <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
       <h2>Đấu Trường Tri Thức: Bậc Thầy Logic Game! 🧠</h2>
       <div class="slide-body">
-        <div class="quiz-arena">
-          <div class="quiz-header">
-            <span id="quizProgressText">Câu hỏi 1 / 5</span>
-            <span id="quizScoreText" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span>
-          </div>
-          <div class="quiz-question-box" id="quizQuestion">1. Đang tải câu hỏi...</div>
-          <div class="quiz-options" id="quizOptions"></div>
-          <div class="quiz-explain" id="quizExplain"></div>
-          <div class="quiz-nav-row">
-            <button class="btn-quiz-next" id="btnQuizNext">Câu tiếp theo ➡️</button>
-          </div>
-        </div>
+        <div class="quiz-arena" data-quiz="main"></div>
       </div>
     </div>
   </section>
@@ -1042,583 +1023,474 @@
       </div>
     </div>
   </section>
-
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
-  <button id="btnPrev" title="Slide trước (← hoặc Phím cách)">‹</button>
-  <span class="slide-counter" id="counter">1 / 15</span>
-  <button id="btnNext" title="Slide sau (→ hoặc Phím cách)">›</button>
+  <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
+  <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
 </nav>
-
-<div class="hint">Dùng phím mũi tên ← →, Phím cách hoặc phím F (Toàn màn hình)</div>
+<p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
+<script type="application/json" id="deckData">{"file":"tuan-8-buoi-16.html","title":"Tuần 8 — Buổi 16: Game điểm cơ bản","week":8,"session":16,"type":"bai-tap","arenas":{"main":{"items":[{"emoji":"📦","text":"Biến là một chiếc \"hộp nhớ\" dùng để lưu trữ một giá trị (thường là một con số).","sub":"Đúng hay sai?","answer":true,"explain":"Biến số giúp máy tính ghi nhớ điểm, thời gian, mạng sống... xuyên suốt ván chơi!"},{"emoji":"🔄","text":"Khối \"đặt [điểm] thành 0\" dùng để tăng điểm lên 1 mỗi khi ăn được quà.","sub":"Đúng hay sai?","answer":false,"explain":"Khối \"đặt ... thành 0\" dùng để gán hoặc làm mới giá trị về 0! Muốn tăng điểm, em phải dùng khối \"thay đổi [điểm] một lượng 1\"."},{"emoji":"👁️","text":"Muốn thấy điểm số hiển thị trên Sân khấu, em chỉ cần tick vào ô vuông nhỏ cạnh tên biến.","sub":"Đúng hay sai?","answer":true,"explain":"Vào nhóm Các biến số, tick vào ô vuông nhỏ cạnh tên biến để mở bảng điểm cho khán giả xem!"},{"emoji":"🔀","text":"Khối \"nếu ... thì ... không thì\" chỉ chạy một nhánh cố định, không có quyền lựa chọn.","sub":"Đúng hay sai?","answer":false,"explain":"Khối này có 2 nhánh: nếu điều kiện ĐÚNG thì làm nhánh trên, nếu điều kiện SAI thì nhảy xuống làm nhánh \"không thì\"!"},{"emoji":"🔁","text":"Khối \"nếu <đang chạm [Sao]?> thì\" nên đặt bên trong vòng lặp \"liên tục\".","sub":"Đúng hay sai?","answer":true,"explain":"Vòng lặp \"liên tục\" giúp Scratch kiểm tra va chạm liên tục từng khung hình trong suốt ván chơi!"},{"emoji":"🧩","text":"Trong Scratch, khối so sánh \"=\" màu xanh lá dùng để gán số mới cho biến.","sub":"Đúng hay sai?","answer":false,"explain":"Khối lục giác \"=\" màu xanh lá chỉ dùng để SO SÁNH xem hai số có bằng nhau không, không phải để gán giá trị!"},{"emoji":"🚩","text":"Nếu quên khối \"đặt [điểm] thành 0\" lúc cờ xanh, điểm của ván trước sẽ vẫn còn nguyên.","sub":"Đúng hay sai?","answer":true,"explain":"Biến sẽ giữ nguyên số cũ nếu không được reset khi cờ xanh, làm điểm cộng dồn từ ván này sang ván khác!"}]}},"slots":{"game":{"title":"🎲 Bí Ý Tưởng? Quay Guồng Sáng Tạo!","button":"🎰 QUAY Ý TƯỞNG GAME MỚI!","labels":["Nhân vật","Vật phẩm","Nhiệm vụ"],"reels":[["🐱 Mèo con","🚀 Phi thuyền","🧙 Phù thủy","🦀 Cua biển","🏎️ Siêu xe","🤖 Người máy"],["⭐ Ngôi sao","🍎 Táo đỏ","💎 Kim cương","🪙 Tiền vàng","🍰 Bánh kem","⚡ Tia chớp"],["🎯 Ăn 10 điểm","⏳ Sống sót 20 giây","❤️ Giữ đủ 3 mạng","🏆 Phá kỷ lục 15đ","👾 Né quái vật"]],"banner":"<strong>Ý tưởng mới:<\/strong> Điều khiển <strong>{0}<\/strong> đi săn <strong>{1}<\/strong> và hoàn thành nhiệm vụ <strong>{2}<\/strong>!"}},"quizzes":{"main":{"name":"Buổi 16","questions":[{"q":"Khối lệnh nào dùng để đặt lại điểm số về 0 khi bắt đầu ván chơi mới?","opts":["thay đổi [điểm] một lượng 0","đặt [điểm] thành 0","nói [điểm]","ẩn biến [điểm]"],"ans":1,"explain":"Khối \"đặt [điểm] thành 0\" gán giá trị 0 cho biến, giúp làm mới bảng điểm cho người chơi mới!"},{"q":"Trong khối \"nếu <> thì ... không thì ...\", khi nào các lệnh ở nhánh \"không thì\" (else) được chạy?","opts":["Khi điều kiện đúng","Chạy liên tục cả hai nhánh","Khi điều kiện SAI (không thỏa mãn)","Khi bấm phím [phím trắng]"],"ans":2,"explain":"Nhánh \"không thì\" chỉ chạy khi điều kiện kiểm tra bị SAI (ví dụ trả lời sai hoặc chưa đủ điểm)!"},{"q":"Muốn số điểm hiển thị trên Sân khấu để người chơi quan sát, em cần làm gì?","opts":["Tick vào ô vuông nhỏ cạnh tên biến trong nhóm Các biến số","Dùng khối \"nói [điểm] trong 2 giây\"","Vẽ số điểm lên phông nền","Bấm phím F để mở toàn màn hình"],"ans":0,"explain":"Ô tick vuông cạnh tên biến là công tắc bật/tắt bảng điểm trên Sân khấu!"},{"q":"Trong game bắt táo, tại sao khối \"nếu <đang chạm [Giỏ]?> thì\" phải đặt bên trong vòng lặp \"liên tục\"?","opts":["Để game chạy nhanh hơn","Vì nếu không có \"liên tục\", Scratch chỉ kiểm tra đúng 1 lần lúc bấm Cờ rồi dừng lại","Để quả táo tự đổi sang màu đỏ","Để giỏ có thể bay lên trời"],"ans":1,"explain":"Không có \"liên tục\", Scratch chỉ kiểm tra đúng tích tắc lúc cờ xanh vừa bấm — sau đó táo rơi qua giỏ cũng không được tính điểm!"},{"q":"Bạn Nam làm game mất mạng khi chạm quái, nhưng vừa chạm 1 cái là mất sạch cả 3 mạng. Nam nên sửa thế nào?","opts":["Đổi biến \"mạng\" thành biến \"điểm\"","Xóa nhân vật quái vật đi","Bấm cờ xanh thật nhanh 5 lần","Thêm khối \"đợi (1) giây\" ngay sau khối trừ mạng"],"ans":3,"explain":"Khối \"đợi (1) giây\" tạo thời gian bất tử tạm thời để người chơi kịp điều khiển nhân vật né ra xa quái vật!"}],"titles":{"high":"BẬC THẦY LẬP TRÌNH GAME! 🌟","mid":"LẬP TRÌNH VIÊN TẬP SỰ XUẤT SẮC! 🎮","low":"DŨNG SĨ VƯỢT THỬ THÁCH! 💪"},"trophy":"🏆⭐","finale":"Em đã làm chủ Điều kiện Nếu–Thì và Biến số điểm/thời gian. Sẵn sàng bước sang Tháng 3 với Phát tin &amp; Thu nhận tin nhắn!"}},"brandSub":"· Tuần 8 · Buổi 16"}</script>
 <script>
-  /* NAVIGATION ENGINE */
-  const slides = document.querySelectorAll('.slide');
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
-  let current = 0;
-  const counter = document.getElementById('counter');
   const progressBar = document.getElementById('progressBar');
-  const dotsContainer = document.getElementById('dots');
-  const brandSub = document.getElementById('brandSub');
+  const counter = document.getElementById('counter');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
+  const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
 
-  function buildDots() {
-    dotsContainer.innerHTML = '';
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'dot' + (i === 0 ? ' active' : '');
-      dot.title = `Tới slide ${i + 1}`;
-      dot.setAttribute('aria-label', `Slide ${i + 1}`);
-      dot.addEventListener('click', e => { e.stopPropagation(); goTo(i); });
-      dotsContainer.appendChild(dot);
+  function render() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev', 'next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
     });
-  }
-
-  function updateDots() {
-    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
-      d.classList.toggle('active', i === current);
-    });
-  }
-
-  function goTo(idx) {
-    if (idx < 0 || idx >= total || idx === current) return;
-    const prev = current;
-    current = idx;
-    slides[prev].className = 'slide ' + (idx > prev ? 'prev' : 'next');
-    slides[prev].setAttribute('aria-hidden', 'true');
-    slides[current].className = 'slide active';
-    slides[current].setAttribute('aria-hidden', 'false');
-
-    counter.textContent = `${current + 1} / ${total}`;
-    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
     progressBar.setAttribute('aria-valuenow', current + 1);
-
+    counter.textContent = (current + 1) + ' / ' + total;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
-
-    brandSub.textContent = current === 0
-      ? '· Scratch'
-      : current === total - 1
-        ? '· Ghi chú giáo viên'
-        : '· Tuần 8 Buổi 16';
-
-    updateDots();
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
   }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
 
-  btnPrev.addEventListener('click', e => { e.stopPropagation(); goTo(current - 1); });
-  btnNext.addEventListener('click', e => { e.stopPropagation(); goTo(current + 1); });
-
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
+  btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
+  btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
+  document.addEventListener('click', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
+  });
   document.addEventListener('keydown', e => {
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
-    else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
-    else if (e.key === 'Escape' && document.fullscreenElement) { exitFullscreen(); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
-  // Global click to advance slide, excluding interactive components
-  document.addEventListener('click', e => {
-    if (e.target.closest('button, code, .quiz-arena, .arena-wrap, .anim-lab, .game-lab, .story-gen, .clinic-card, .k-card, .award-grid, .checklist.interactive, .ex-card, input')) return;
-    const clickX = e.clientX;
-    const w = window.innerWidth;
-    if (clickX > w * 0.7) goTo(current + 1);
-    else if (clickX < w * 0.3) goTo(current - 1);
-  });
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
-  function exitFullscreen() {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  }
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
   document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
   document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
 
   let touchStartX = 0;
   document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
   document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
     const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 50) goTo(current + (diff < 0 ? 1 : -1));
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* 1. KHỞI ĐỘNG MINIGAME: ĐÚNG HAY SAI? */
-  const arenaScenarios = [
-    {
-      emoji: '📦',
-      text: 'Biến là một chiếc "hộp nhớ" dùng để lưu trữ một giá trị (thường là một con số).',
-      sub: 'Đúng hay sai?',
-      answer: true,
-      explain: 'Biến số giúp máy tính ghi nhớ điểm, thời gian, mạng sống... xuyên suốt ván chơi!'
-    },
-    {
-      emoji: '🔄',
-      text: 'Khối "đặt [điểm] thành 0" dùng để tăng điểm lên 1 mỗi khi ăn được quà.',
-      sub: 'Đúng hay sai?',
-      answer: false,
-      explain: 'Khối "đặt ... thành 0" dùng để gán hoặc làm mới giá trị về 0! Muốn tăng điểm, em phải dùng khối "thay đổi [điểm] một lượng 1".'
-    },
-    {
-      emoji: '🔀',
-      text: 'Khối "nếu ... thì ... không thì" chỉ chạy một nhánh cố định, không có quyền lựa chọn.',
-      sub: 'Đúng hay sai?',
-      answer: false,
-      explain: 'Khối này có 2 nhánh: nếu điều kiện ĐÚNG thì làm nhánh trên, nếu điều kiện SAI thì nhảy xuống làm nhánh "không thì"!'
-    },
-    {
-      emoji: '👁️',
-      text: 'Muốn thấy điểm số hiển thị trên Sân khấu, em chỉ cần tick vào ô vuông nhỏ cạnh tên biến.',
-      sub: 'Đúng hay sai?',
-      answer: true,
-      explain: 'Vào nhóm Các biến số, tick vào ô vuông nhỏ cạnh tên biến để mở bảng điểm cho khán giả xem!'
-    },
-    {
-      emoji: '🔁',
-      text: 'Khối "nếu <đang chạm [Sao]?> thì" nên đặt bên trong vòng lặp "liên tục".',
-      sub: 'Đúng hay sai?',
-      answer: true,
-      explain: 'Vòng lặp "liên tục" giúp Scratch kiểm tra va chạm liên tục từng khung hình trong suốt ván chơi!'
-    },
-    {
-      emoji: '🧩',
-      text: 'Trong Scratch, khối so sánh "=" màu xanh lá dùng để gán số mới cho biến.',
-      sub: 'Đúng hay sai?',
-      answer: false,
-      explain: 'Khối lục giác "=" màu xanh lá chỉ dùng để SO SÁNH xem hai số có bằng nhau không, không phải để gán giá trị!'
-    },
-    {
-      emoji: '🚩',
-      text: 'Nếu quên khối "đặt [điểm] thành 0" lúc cờ xanh, điểm của ván trước sẽ vẫn còn nguyên.',
-      sub: 'Đúng hay sai?',
-      answer: true,
-      explain: 'Biến sẽ giữ nguyên số cũ nếu không được reset khi cờ xanh, làm điểm cộng dồn từ ván này sang ván khác!'
-    }
-  ];
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
 
-  let arenaIdx = 0, arenaStreak = 0, arenaAnswered = false;
-  const arenaScenarioEl = document.getElementById('arenaScenario');
-  const arenaEmojiEl = document.getElementById('arenaEmoji');
-  const arenaTextEl = document.getElementById('arenaText');
-  const arenaSubEl = document.getElementById('arenaSub');
-  const arenaFeedbackEl = document.getElementById('arenaFeedback');
-  const arenaStreakEl = document.getElementById('arenaStreak');
-  const btnArenaTrue = document.getElementById('btnArenaTrue');
-  const btnArenaFalse = document.getElementById('btnArenaFalse');
-  const btnArenaNext = document.getElementById('btnArenaNext');
-
-  function loadArenaScenario() {
-    arenaAnswered = false;
-    btnArenaTrue.disabled = false; btnArenaFalse.disabled = false;
-    btnArenaTrue.classList.remove('correct-glow', 'wrong-glow');
-    btnArenaFalse.classList.remove('correct-glow', 'wrong-glow');
-    arenaScenarioEl.classList.remove('right', 'wrongc');
-    const s = arenaScenarios[arenaIdx];
-    arenaEmojiEl.textContent = s.emoji;
-    arenaTextEl.textContent = `Câu ${arenaIdx + 1}/${arenaScenarios.length}: ${s.text}`;
-    arenaSubEl.textContent = s.sub;
-    arenaFeedbackEl.textContent = 'Cả lớp cùng phán đoán trước khi thầy/cô bấm kiểm tra nhé!';
-    btnArenaNext.style.display = 'none';
-    if (arenaIdx === arenaScenarios.length - 1) {
-      btnArenaNext.textContent = 'Chơi lại từ đầu 🔄';
-    } else {
-      btnArenaNext.textContent = 'Câu tiếp theo ➡️';
-    }
-    arenaScenarioEl.classList.add('pop');
-    setTimeout(() => arenaScenarioEl.classList.remove('pop'), 300);
-  }
-
-  function handleArena(chosen) {
-    if (arenaAnswered) return;
-    arenaAnswered = true;
-    const s = arenaScenarios[arenaIdx];
-    const correct = chosen === s.answer;
-    const chosenBtn = chosen ? btnArenaTrue : btnArenaFalse;
-    btnArenaTrue.disabled = true; btnArenaFalse.disabled = true;
-
-    if (correct) {
-      arenaStreak++;
-      chosenBtn.classList.add('correct-glow');
-      arenaScenarioEl.classList.add('right');
-      arenaFeedbackEl.innerHTML = `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`;
-    } else {
-      arenaStreak = 0;
-      chosenBtn.classList.add('wrong-glow');
-      arenaScenarioEl.classList.add('wrongc');
-      arenaFeedbackEl.innerHTML = `<span style="color:#dc2626;">💡 Chưa đúng, đáp án là <strong>${s.answer ? 'ĐÚNG' : 'SAI'}</strong>! ${s.explain}</span>`;
-    }
-    arenaStreakEl.textContent = `🔥 Chuỗi đúng: ${arenaStreak}`;
-    arenaStreakEl.classList.remove('bump');
-    void arenaStreakEl.offsetWidth;
-    arenaStreakEl.classList.add('bump');
-    btnArenaNext.style.display = 'block';
-  }
-
-  btnArenaTrue.addEventListener('click', e => { e.stopPropagation(); handleArena(true); });
-  btnArenaFalse.addEventListener('click', e => { e.stopPropagation(); handleArena(false); });
-  btnArenaNext.addEventListener('click', e => {
-    e.stopPropagation();
-    if (arenaIdx < arenaScenarios.length - 1) {
-      arenaIdx++;
-    } else {
-      arenaIdx = 0;
-      arenaStreak = 0;
-      arenaStreakEl.textContent = `🔥 Chuỗi đúng: 0`;
-    }
-    loadArenaScenario();
-  });
-  loadArenaScenario();
-
-  /* 2. THẺ KIẾN THỨC BẤM XEM KHỐI LỆNH */
-  document.querySelectorAll('.btn-reveal').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const card = btn.closest('.k-card');
-      const isOpen = card.classList.toggle('open');
-      btn.textContent = isOpen ? '🙈 Ẩn bớt' : '👀 Xem khối lệnh';
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
+      const isOpen = btn.closest('.k-card').classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
     });
   });
+})();
 
-  /* 3. PHÒNG THÍ NGHIỆM BIẾN ĐIỂM (#scoreLab) */
-  let scoreVal = 0;
-  let scoreRunId = 0;
-  const lbScoreVal = document.getElementById('lbScoreVal');
-  const lbSprite = document.getElementById('lbSprite');
-  const lbStar = document.getElementById('lbStar');
-  const lbBubble = document.getElementById('lbBubble');
-  const lbTrophy = document.getElementById('lbTrophy');
-  const lbFeedback = document.getElementById('lbFeedback');
-  const btnScoreGood = document.getElementById('btnScoreGood');
-  const btnScoreBugNoReset = document.getElementById('btnScoreBugNoReset');
-  const btnScoreBugSet = document.getElementById('btnScoreBugSet');
-  const btnScoreReset = document.getElementById('btnScoreReset');
-
-  function updateScoreDisplay(val) {
-    lbScoreVal.textContent = val;
-    lbScoreVal.classList.remove('bump');
-    void lbScoreVal.offsetWidth;
-    lbScoreVal.classList.add('bump');
-  }
-
-  function resetLabVisuals() {
-    scoreRunId++;
-    lbSprite.style.left = '18%';
-    lbStar.style.left = '74%';
-    lbStar.style.bottom = '16%';
-    lbBubble.classList.remove('show', 'good');
-    lbTrophy.classList.remove('show');
-  }
-
-  btnScoreReset.addEventListener('click', e => {
-    e.stopPropagation();
-    resetLabVisuals();
-    scoreVal = 0;
-    updateScoreDisplay(0);
-    lbFeedback.innerHTML = '🔄 Đã làm mới ván chơi: biến <code>điểm = 0</code>.';
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
   });
+})();
 
-  async function runScoreStep(mode) {
-    resetLabVisuals();
-    const runId = scoreRunId;
-    btnScoreGood.disabled = true;
-    btnScoreBugNoReset.disabled = true;
-    btnScoreBugSet.disabled = true;
-
-    if (mode === 'bug-no-reset') {
-      // Simulate restarting without resetting score
-      lbBubble.textContent = `Bắt đầu ván mới nhưng điểm cũ còn: ${scoreVal}!`;
-      lbBubble.classList.add('show');
-      lbFeedback.innerHTML = `<span style="color:#dc2626;">⚠️ <strong>BỆNH QUÊN RESET:</strong> Điểm của ván trước (${scoreVal}) không về 0! Luôn cần <code>đặt [điểm] thành 0</code> ngay sau Cờ xanh.</span>`;
-      setTimeout(() => {
-        btnScoreGood.disabled = false;
-        btnScoreBugNoReset.disabled = false;
-        btnScoreBugSet.disabled = false;
-      }, 500);
-      return;
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
     }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
+    });
+    load();
+  });
+})();
 
-    // Cat moves towards Star
-    lbSprite.style.left = '64%';
-    await new Promise(r => setTimeout(r, 400));
-    if (runId !== scoreRunId) return;
-
-    lbStar.classList.add('hit');
-    setTimeout(() => lbStar.classList.remove('hit'), 450);
-
-    if (mode === 'good') {
-      scoreVal += 1;
-      updateScoreDisplay(scoreVal);
-      lbBubble.classList.add('show', 'good');
-
-      if (scoreVal >= 3) {
-        lbBubble.textContent = `Thắng rồi! 🎉 Đạt ${scoreVal} điểm!`;
-        lbTrophy.classList.add('show');
-        lbFeedback.innerHTML = `<span style="color:#15803d;">🎉 <strong>XUẤT SẮC!</strong> Đạt ${scoreVal} điểm → Điều kiện <code>nếu &lt;điểm &gt;= 3&gt; thì</code> kích hoạt chiến thắng!</span>`;
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
+    }
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
+    }
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+      });
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
       } else {
-        lbBubble.textContent = `Ngon quá! +1 điểm ⭐`;
-        lbFeedback.innerHTML = `<span style="color:#15803d;">✅ Dùng đúng <code>thay đổi [điểm] một lượng 1</code>: Mỗi lần chạm sao, điểm tăng thêm 1!</span>`;
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
       }
-      // Star jumps to a new spot
-      setTimeout(() => {
-        if (runId !== scoreRunId) return;
-        lbStar.style.left = '80%';
-        lbStar.style.bottom = '35px';
-      }, 300);
-    } else if (mode === 'bug-set') {
-      // Mistakenly using "set score to 1"
-      scoreVal = 1;
-      updateScoreDisplay(1);
-      lbBubble.classList.add('show');
-      lbBubble.textContent = `Điểm vẫn cứ là 1! 😐`;
-      lbFeedback.innerHTML = `<span style="color:#dc2626;">❌ <strong>LỖI DÙNG NHẦM [ĐẶT]:</strong> Dù chạm bao nhiêu lần, lệnh <code>đặt [điểm] thành 1</code> chỉ gán cố định số 1 chứ không tăng dồn!</span>`;
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
     }
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
+  });
+})();
 
+/* story-gen.js — Máy gợi ý (Slot Machine) 3 guồng. Markup: <div class="story-gen" data-slot="KEY"></div>
+   Dữ liệu deck.json: "slots": { "KEY": { "title": "🎲 ...", "button": "🎰 QUAY!", "labels": [3 nhãn],
+     "reels": [[...],[...],[...]], "banner": "html có {0} {1} {2}" } } */
+(() => {
+  const SPIN_MS = 900, STAGGER_MS = 350, TICK_MS = 80;
+  const fill = (tpl, vals) => tpl.replace(/\{(\d)\}/g, (_, i) => vals[i]);
+  document.querySelectorAll('[data-slot]').forEach(root => {
+    const cfg = Deck.data.slots?.[root.dataset.slot];
+    if (!cfg) throw new Error('story-gen: thiếu dữ liệu deck.json slots.' + root.dataset.slot);
+    root.classList.add('story-gen');
+    const first = cfg.reels.map(r => r[0]);
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="anim-lab-title" style="color:#9a3412;">${cfg.title}</div>
+      <div class="story-reels">${cfg.labels.map((label, i) =>
+        `<div class="story-reel"><span class="story-reel-label">${label}</span><span class="story-reel-val">${first[i]}</span></div>`).join('')}</div>
+      <button class="btn-spin">${cfg.button || '🎰 QUAY Ý TƯỞNG MỚI!'}</button>
+      <div class="story-banner">${fill(cfg.banner, first)}</div>`);
+    const reels = Array.from(root.querySelectorAll('.story-reel'));
+    const btn = root.querySelector('.btn-spin'), banner = root.querySelector('.story-banner');
+    function spin(i, stopAfter) {
+      const el = reels[i], val = el.querySelector('.story-reel-val');
+      el.classList.remove('landed'); el.classList.add('spinning');
+      const ticker = setInterval(() => { val.textContent = pickRandom(cfg.reels[i]); }, TICK_MS);
+      return new Promise(resolve => setTimeout(() => {
+        clearInterval(ticker);
+        const finalVal = pickRandom(cfg.reels[i]);
+        val.textContent = finalVal;
+        el.classList.remove('spinning'); el.classList.add('landed');
+        resolve(finalVal);
+      }, stopAfter));
+    }
+    onClick(btn, async () => {
+      btn.disabled = true;
+      const vals = await Promise.all(reels.map((_, i) => spin(i, SPIN_MS + i * STAGGER_MS)));
+      banner.innerHTML = fill(cfg.banner, vals);
+      btn.disabled = false;
+    });
+  });
+})();
+
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
+/* deck.js */
+(() => {
+const dotsContainer = document.getElementById('dots');
+// Global click to advance slide, excluding interactive components
+/* 3. PHÒNG THÍ NGHIỆM BIẾN ĐIỂM (#scoreLab) */
+let scoreVal = 0;
+let scoreRunId = 0;
+const lbScoreVal = document.getElementById('lbScoreVal');
+const lbSprite = document.getElementById('lbSprite');
+const lbStar = document.getElementById('lbStar');
+const lbBubble = document.getElementById('lbBubble');
+const lbTrophy = document.getElementById('lbTrophy');
+const lbFeedback = document.getElementById('lbFeedback');
+const btnScoreGood = document.getElementById('btnScoreGood');
+const btnScoreBugNoReset = document.getElementById('btnScoreBugNoReset');
+const btnScoreBugSet = document.getElementById('btnScoreBugSet');
+const btnScoreReset = document.getElementById('btnScoreReset');
+function updateScoreDisplay(val) {
+  lbScoreVal.textContent = val;
+  lbScoreVal.classList.remove('bump');
+  void lbScoreVal.offsetWidth;
+  lbScoreVal.classList.add('bump');
+}
+function resetLabVisuals() {
+  scoreRunId++;
+  lbSprite.style.left = '18%';
+  lbStar.style.left = '74%';
+  lbStar.style.bottom = '16%';
+  lbBubble.classList.remove('show', 'good');
+  lbTrophy.classList.remove('show');
+}
+btnScoreReset.addEventListener('click', e => {
+  e.stopPropagation();
+  resetLabVisuals();
+  scoreVal = 0;
+  updateScoreDisplay(0);
+  lbFeedback.innerHTML = '🔄 Đã làm mới ván chơi: biến <code>điểm = 0</code>.';
+});
+async function runScoreStep(mode) {
+  resetLabVisuals();
+  const runId = scoreRunId;
+  btnScoreGood.disabled = true;
+  btnScoreBugNoReset.disabled = true;
+  btnScoreBugSet.disabled = true;
+
+  if (mode === 'bug-no-reset') {
+    // Simulate restarting without resetting score
+    lbBubble.textContent = `Bắt đầu ván mới nhưng điểm cũ còn: ${scoreVal}!`;
+    lbBubble.classList.add('show');
+    lbFeedback.innerHTML = `<span style="color:#dc2626;">⚠️ <strong>BỆNH QUÊN RESET:</strong> Điểm của ván trước (${scoreVal}) không về 0! Luôn cần <code>đặt [điểm] thành 0</code> ngay sau Cờ xanh.</span>`;
     setTimeout(() => {
       btnScoreGood.disabled = false;
       btnScoreBugNoReset.disabled = false;
       btnScoreBugSet.disabled = false;
-    }, 600);
+    }, 500);
+    return;
   }
 
-  btnScoreGood.addEventListener('click', e => { e.stopPropagation(); runScoreStep('good'); });
-  btnScoreBugNoReset.addEventListener('click', e => { e.stopPropagation(); runScoreStep('bug-no-reset'); });
-  btnScoreBugSet.addEventListener('click', e => { e.stopPropagation(); runScoreStep('bug-set'); });
+  // Cat moves towards Star
+  lbSprite.style.left = '64%';
+  await new Promise(r => setTimeout(r, 400));
+  if (runId !== scoreRunId) return;
 
-  /* 4. MÁY GỢI Ý Ý TƯỞNG GAME (SLOT MACHINE) */
-  const gameReels = [
-    ['🐱 Mèo con', '🚀 Phi thuyền', '🧙 Phù thủy', '🦀 Cua biển', '🏎️ Siêu xe', '🤖 Người máy'],
-    ['⭐ Ngôi sao', '🍎 Táo đỏ', '💎 Kim cương', '🪙 Tiền vàng', '🍰 Bánh kem', '⚡ Tia chớp'],
-    ['🎯 Ăn 10 điểm', '⏳ Sống sót 20 giây', '❤️ Giữ đủ 3 mạng', '🏆 Phá kỷ lục 15đ', '👾 Né quái vật']
-  ];
-  const GAME_SPIN_MS = 800, GAME_STAGGER_MS = 300, GAME_TICK_MS = 75;
-  const btnGameSpin = document.getElementById('btnGameSpin');
-  const gameBanner = document.getElementById('gameBanner');
-  const reelEls = [0, 1, 2].map(i => document.getElementById('gameReel' + i));
+  lbStar.classList.add('hit');
+  setTimeout(() => lbStar.classList.remove('hit'), 450);
 
-  function pickRandomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  if (mode === 'good') {
+    scoreVal += 1;
+    updateScoreDisplay(scoreVal);
+    lbBubble.classList.add('show', 'good');
 
-  function spinGameReel(idx, stopAfterMs) {
-    const el = reelEls[idx];
-    const valEl = el.querySelector('.story-reel-val');
-    el.classList.remove('landed');
-    el.classList.add('spinning');
-    const ticker = setInterval(() => { valEl.textContent = pickRandomItem(gameReels[idx]); }, GAME_TICK_MS);
-    return new Promise(resolve => setTimeout(() => {
-      clearInterval(ticker);
-      const finalVal = pickRandomItem(gameReels[idx]);
-      valEl.textContent = finalVal;
-      el.classList.remove('spinning');
-      el.classList.add('landed');
-      resolve(finalVal);
-    }, stopAfterMs));
-  }
-
-  btnGameSpin.addEventListener('click', async e => {
-    e.stopPropagation();
-    btnGameSpin.disabled = true;
-    const [hero, item, goal] = await Promise.all(reelEls.map((_, i) => spinGameReel(i, GAME_SPIN_MS + i * GAME_STAGGER_MS)));
-    gameBanner.innerHTML = `<strong>Ý tưởng mới:</strong> Điều khiển <strong>${hero}</strong> đi săn <strong>${item}</strong> và hoàn thành nhiệm vụ <strong>${goal}</strong>!`;
-    btnGameSpin.disabled = false;
-  });
-
-  /* 5. BÁC SĨ SCRATCH */
-  document.querySelectorAll('.btn-cure').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      btn.closest('.clinic-card').classList.add('cured');
-    });
-  });
-
-  /* 6. CHECKLIST RÀ SOÁT TƯƠNG TÁC */
-  const checklistItems = document.querySelectorAll('#projectChecklist li');
-  const checkProgressFill = document.getElementById('checkProgressFill');
-  const checkStatus = document.getElementById('checkStatus');
-
-  function updateChecklistProgress() {
-    const checkedCount = document.querySelectorAll('#projectChecklist li.checked').length;
-    const totalCount = checklistItems.length;
-    const pct = Math.round((checkedCount / totalCount) * 100);
-    checkProgressFill.style.width = pct + '%';
-    if (checkedCount === totalCount) {
-      checkStatus.innerHTML = `<span style="color:#15803d;">🎉 <strong>Tuyệt vời!</strong> Dự án đã sẵn sàng 100% để nộp bài!</span>`;
+    if (scoreVal >= 3) {
+      lbBubble.textContent = `Thắng rồi! 🎉 Đạt ${scoreVal} điểm!`;
+      lbTrophy.classList.add('show');
+      lbFeedback.innerHTML = `<span style="color:#15803d;">🎉 <strong>XUẤT SẮC!</strong> Đạt ${scoreVal} điểm → Điều kiện <code>nếu &lt;điểm &gt;= 3&gt; thì</code> kích hoạt chiến thắng!</span>`;
     } else {
-      checkStatus.textContent = `Tiến độ: ${checkedCount} / ${totalCount} mục (${pct}%)`;
+      lbBubble.textContent = `Ngon quá! +1 điểm ⭐`;
+      lbFeedback.innerHTML = `<span style="color:#15803d;">✅ Dùng đúng <code>thay đổi [điểm] một lượng 1</code>: Mỗi lần chạm sao, điểm tăng thêm 1!</span>`;
     }
+    // Star jumps to a new spot
+    setTimeout(() => {
+      if (runId !== scoreRunId) return;
+      lbStar.style.left = '80%';
+      lbStar.style.bottom = '35px';
+    }, 300);
+  } else if (mode === 'bug-set') {
+    // Mistakenly using "set score to 1"
+    scoreVal = 1;
+    updateScoreDisplay(1);
+    lbBubble.classList.add('show');
+    lbBubble.textContent = `Điểm vẫn cứ là 1! 😐`;
+    lbFeedback.innerHTML = `<span style="color:#dc2626;">❌ <strong>LỖI DÙNG NHẦM [ĐẶT]:</strong> Dù chạm bao nhiêu lần, lệnh <code>đặt [điểm] thành 1</code> chỉ gán cố định số 1 chứ không tăng dồn!</span>`;
   }
 
-  checklistItems.forEach(item => {
-    item.addEventListener('click', e => {
-      e.stopPropagation();
-      item.classList.toggle('checked');
-      updateChecklistProgress();
-    });
-  });
-
-  /* 7. HUY HIỆU SHOWCASE */
-  document.querySelectorAll('.award').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      btn.classList.toggle('lit');
-    });
-  });
-
-  /* 8. ĐẤU TRƯỜNG QUIZ (5 CÂU HỎI) */
-  const quizQuestions = [
-    {
-      q: '1. Khối lệnh nào dùng để đặt lại điểm số về 0 khi bắt đầu ván chơi mới?',
-      opts: [
-        'thay đổi [điểm] một lượng 0',
-        'đặt [điểm] thành 0',
-        'nói [điểm]',
-        'ẩn biến [điểm]'
-      ],
-      ans: 1,
-      explain: 'Khối "đặt [điểm] thành 0" gán giá trị 0 cho biến, giúp làm mới bảng điểm cho người chơi mới!'
-    },
-    {
-      q: '2. Trong khối "nếu <> thì ... không thì ...", khi nào các lệnh ở nhánh "không thì" (else) được chạy?',
-      opts: [
-        'Khi điều kiện đúng',
-        'Chạy liên tục cả hai nhánh',
-        'Khi điều kiện SAI (không thỏa mãn)',
-        'Khi bấm phím cách'
-      ],
-      ans: 2,
-      explain: 'Nhánh "không thì" chỉ chạy khi điều kiện kiểm tra bị SAI (ví dụ trả lời sai hoặc chưa đủ điểm)!'
-    },
-    {
-      q: '3. Muốn số điểm hiển thị trên Sân khấu để người chơi quan sát, em cần làm gì?',
-      opts: [
-        'Tick vào ô vuông nhỏ cạnh tên biến trong nhóm Các biến số',
-        'Dùng khối "nói [điểm] trong 2 giây"',
-        'Vẽ số điểm lên phông nền',
-        'Bấm phím F để mở toàn màn hình'
-      ],
-      ans: 0,
-      explain: 'Ô tick vuông cạnh tên biến là công tắc bật/tắt bảng điểm trên Sân khấu!'
-    },
-    {
-      q: '4. Trong game bắt táo, tại sao khối "nếu <đang chạm [Giỏ]?> thì" phải đặt bên trong vòng lặp "liên tục"?',
-      opts: [
-        'Để game chạy nhanh hơn',
-        'Vì nếu không có "liên tục", Scratch chỉ kiểm tra đúng 1 lần lúc bấm Cờ rồi dừng lại',
-        'Để quả táo tự đổi sang màu đỏ',
-        'Để giỏ có thể bay lên trời'
-      ],
-      ans: 1,
-      explain: 'Không có "liên tục", Scratch chỉ kiểm tra đúng tích tắc lúc cờ xanh vừa bấm — sau đó táo rơi qua giỏ cũng không được tính điểm!'
-    },
-    {
-      q: '5. Bạn Nam làm game mất mạng khi chạm quái, nhưng vừa chạm 1 cái là mất sạch cả 3 mạng. Nam nên sửa thế nào?',
-      opts: [
-        'Đổi biến "mạng" thành biến "điểm"',
-        'Xóa nhân vật quái vật đi',
-        'Bấm cờ xanh thật nhanh 5 lần',
-        'Thêm khối "đợi (1) giây" ngay sau khối trừ mạng'
-      ],
-      ans: 3,
-      explain: 'Khối "đợi (1) giây" tạo thời gian bất tử tạm thời để người chơi kịp điều khiển nhân vật né ra xa quái vật!'
-    }
-  ];
-
-  let currentQuizIdx = 0, quizScore = 0, quizAnswered = false;
-  const quizProgressText = document.getElementById('quizProgressText');
-  const quizScoreText = document.getElementById('quizScoreText');
-  const quizQuestion = document.getElementById('quizQuestion');
-  const quizOptions = document.getElementById('quizOptions');
-  const quizExplain = document.getElementById('quizExplain');
-  const btnQuizNext = document.getElementById('btnQuizNext');
-
-  function renderQuizQuestion() {
-    quizAnswered = false;
-    const qData = quizQuestions[currentQuizIdx];
-    quizProgressText.textContent = `Câu hỏi ${currentQuizIdx + 1} / ${quizQuestions.length}`;
-    quizQuestion.textContent = qData.q;
-    quizExplain.className = 'quiz-explain';
-    quizExplain.textContent = '';
-    btnQuizNext.className = 'btn-quiz-next';
-    const letters = ['A', 'B', 'C', 'D'];
-    quizOptions.innerHTML = qData.opts.map((opt, i) =>
-      `<button class="quiz-opt-btn" data-opt="${i}">
-        <span class="quiz-opt-badge">${letters[i]}</span>
-        <span>${opt}</span>
-      </button>`
-    ).join('');
-
-    quizOptions.querySelectorAll('.quiz-opt-btn').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        if (quizAnswered) return;
-        handleQuizSelect(Number(btn.dataset.opt));
-      });
-    });
+  setTimeout(() => {
+    btnScoreGood.disabled = false;
+    btnScoreBugNoReset.disabled = false;
+    btnScoreBugSet.disabled = false;
+  }, 600);
+}
+btnScoreGood.addEventListener('click', e => { e.stopPropagation(); runScoreStep('good'); });
+btnScoreBugNoReset.addEventListener('click', e => { e.stopPropagation(); runScoreStep('bug-no-reset'); });
+btnScoreBugSet.addEventListener('click', e => { e.stopPropagation(); runScoreStep('bug-set'); });
+/* 6. CHECKLIST RÀ SOÁT TƯƠNG TÁC */
+const checklistItems = document.querySelectorAll('#projectChecklist li');
+const checkProgressFill = document.getElementById('checkProgressFill');
+const checkStatus = document.getElementById('checkStatus');
+function updateChecklistProgress() {
+  const checkedCount = document.querySelectorAll('#projectChecklist li.checked').length;
+  const totalCount = checklistItems.length;
+  const pct = Math.round((checkedCount / totalCount) * 100);
+  checkProgressFill.style.width = pct + '%';
+  if (checkedCount === totalCount) {
+    checkStatus.innerHTML = `<span style="color:#15803d;">🎉 <strong>Tuyệt vời!</strong> Dự án đã sẵn sàng 100% để nộp bài!</span>`;
+  } else {
+    checkStatus.textContent = `Tiến độ: ${checkedCount} / ${totalCount} mục (${pct}%)`;
   }
-
-  function handleQuizSelect(selectedIdx) {
-    quizAnswered = true;
-    const qData = quizQuestions[currentQuizIdx];
-    const isCorrect = selectedIdx === qData.ans;
-    quizOptions.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
-      btn.disabled = true;
-      if (i === qData.ans) btn.classList.add('correct');
-      else if (i === selectedIdx) btn.classList.add('wrong');
-    });
-
-    if (isCorrect) {
-      quizScore += 20;
-      quizScoreText.textContent = `⭐ Điểm: ${quizScore}`;
-      quizExplain.innerHTML = `🎉 <strong>Chính xác!</strong> ${qData.explain}`;
-    } else {
-      quizExplain.innerHTML = `💡 <strong>Chưa chính xác!</strong> ${qData.explain}`;
-    }
-    quizExplain.classList.add('show');
-    btnQuizNext.textContent = currentQuizIdx < quizQuestions.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
-    btnQuizNext.classList.add('show');
-  }
-
-  function quizTitleFor(score) {
-    if (score >= 80) return 'BẬC THẦY LẬP TRÌNH GAME! 🌟';
-    if (score >= 40) return 'LẬP TRÌNH VIÊN TẬP SỰ XUẤT SẮC! 🎮';
-    return 'DŨNG SĨ VƯỢT THỬ THÁCH! 💪';
-  }
-
-  btnQuizNext.addEventListener('click', e => {
+}
+checklistItems.forEach(item => {
+  item.addEventListener('click', e => {
     e.stopPropagation();
-    if (currentQuizIdx < quizQuestions.length - 1) {
-      currentQuizIdx++;
-      renderQuizQuestion();
-      return;
-    }
-    quizProgressText.textContent = 'Hoàn thành!';
-    quizQuestion.innerHTML = `🎉 Hoàn thành Đấu trường Quiz Buổi 16! Điểm của em: <strong>${quizScore} / 100</strong>`;
-    quizOptions.innerHTML = `
-      <div style="grid-column: span 2; background:#faf5ff; border:2px solid #a855f7; border-radius:14px; padding:18px; text-align:center;">
-        <div class="trophy">🏆⭐</div>
-        <h3 style="color:#7e22ce; font-size:1.2rem; margin-bottom:6px;">DANH HIỆU: ${quizTitleFor(quizScore)}</h3>
-        <p style="font-size:0.95rem; font-weight:700; color:#581c87;">Em đã làm chủ Điều kiện Nếu–Thì và Biến số điểm/thời gian. Sẵn sàng bước sang Tháng 3 với Phát tin &amp; Thu nhận tin nhắn!</p>
-      </div>`;
-    quizExplain.className = 'quiz-explain';
-    btnQuizNext.className = 'btn-quiz-next';
+    item.classList.toggle('checked');
+    updateChecklistProgress();
   });
-  renderQuizQuestion();
-
-  /* KHỞI TẠO */
-  buildDots();
-  slides.forEach((s, i) => {
-    s.setAttribute('aria-hidden', i !== 0);
-    if (i === 0) s.classList.add('active');
-    else s.classList.add('next');
-  });
-  progressBar.style.width = (1 / total) * 100 + '%';
-  btnPrev.disabled = true;
+});
+})();
 </script>
 </body>
 </html>

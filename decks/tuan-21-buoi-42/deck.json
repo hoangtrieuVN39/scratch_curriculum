@@ -1,0 +1,132 @@
+{
+  "file": "tuan-21-buoi-42.html",
+  "title": "Tuần 21 — Buổi 42: Luyện So Sánh &amp; Biến Trạng Thái",
+  "week": 21,
+  "session": 42,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "rule": "Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>",
+      "items": [
+        {
+          "emoji": "⚖️",
+          "text": "<(5) > (3)> cho kết quả đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "5 lớn hơn 3 nên phép so sánh trả lời \"đúng\"."
+        },
+        {
+          "emoji": "🔟",
+          "text": "Khi điểm = 10 thì <(điểm) > (10)> là đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "10 không lớn hơn 10. Phép \">\" chỉ đúng khi số bên trái lớn hơn hẳn."
+        },
+        {
+          "emoji": "🔤",
+          "text": "Trong Scratch, <[MEO] = [meo]> là đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Phép \"=\" của Scratch không phân biệt chữ hoa, chữ thường."
+        },
+        {
+          "emoji": "🧮",
+          "text": "Scratch có sẵn khối \"lớn hơn hoặc bằng\" (≥).",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Scratch chỉ có 3 phép so sánh: <, = và >. Không có ≥, ≤, ≠."
+        },
+        {
+          "emoji": "🪜",
+          "text": "Muốn \"điểm từ 10 trở lên\" (điểm là số nguyên), em có thể viết <(điểm) > (9)>.",
+          "sub": "Đúng hay sai? (Bật mí bài hôm nay!)",
+          "answer": true,
+          "explain": "Số nguyên lớn hơn 9 là 10, 11, 12… đúng bằng \"từ 10 trở lên\"."
+        },
+        {
+          "emoji": "🗂️",
+          "text": "Biến \"màn hiện tại\" không cần đặt lại khi bấm cờ xanh.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Biến giữ giá trị của ván trước. Phải đặt \"màn hiện tại\" về 1 ngay dưới cờ xanh."
+        },
+        {
+          "emoji": "🚦",
+          "text": "Biến trạng thái \"đèn\" giúp mọi sprite biết đèn đang màu gì.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Đèn và xe đều nhìn vào cùng một biến \"đèn\" để biết phải làm gì."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 42",
+      "questions": [
+        {
+          "q": "Biến điểm đang bằng 10. Điều kiện nào cho kết quả ĐÚNG?",
+          "opts": [
+            "<(điểm) > (10)>",
+            "<(điểm) < (10)>",
+            "<(điểm) > (9)>",
+            "<(điểm) = (11)>"
+          ],
+          "ans": 2,
+          "explain": "10 > 9 là đúng. 10 không lớn hơn 10 và cũng không nhỏ hơn 10."
+        },
+        {
+          "q": "Luật \"cao từ 120 cm trở lên\" (chiều cao là số nguyên) viết bằng khối nào?",
+          "opts": [
+            "<(trả lời) > (120)>",
+            "<(trả lời) > (119)>",
+            "<(trả lời) < (120)>",
+            "<(trả lời) = (120)>"
+          ],
+          "ans": 1,
+          "explain": "\"> 119\" đúng với 120, 121, 122… Còn \"> 120\" làm bạn cao đúng 120 bị từ chối."
+        },
+        {
+          "q": "Trong Scratch, <[MEO] = [meo]> cho kết quả gì?",
+          "opts": [
+            "Đúng — phép \"=\" không phân biệt hoa thường",
+            "Sai — vì khác chữ hoa",
+            "Scratch báo lỗi",
+            "Tùy máy tính"
+          ],
+          "ans": 0,
+          "explain": "Phép \"=\" của Scratch coi chữ hoa và chữ thường là như nhau."
+        },
+        {
+          "q": "Điểm bắt đầu 0, mỗi click +3, điều kiện lên cấp là <(điểm) = (10)>. Chuyện gì xảy ra?",
+          "opts": [
+            "Lên cấp ở click thứ 4",
+            "Lên cấp 2 lần",
+            "Lên cấp khi điểm = 9",
+            "Không bao giờ lên cấp"
+          ],
+          "ans": 3,
+          "explain": "Điểm đi 3, 6, 9, 12… nhảy qua 10 nên \"= 10\" không bao giờ đúng. Đó là bẫy nhảy cóc!"
+        },
+        {
+          "q": "Xe chỉ được chạy khi đèn xanh (đèn = 2; đỏ = 1, vàng = 3). Điều kiện nào đúng?",
+          "opts": [
+            "<(đèn) < (3)>",
+            "<(đèn) > (1)>",
+            "<(đèn) > (0)>",
+            "<(đèn) = (2)>"
+          ],
+          "ans": 3,
+          "explain": "\"< 3\" cho xe chạy cả đèn đỏ, \"> 1\" cho chạy cả đèn vàng. Chỉ \"= 2\" khớp đúng đèn xanh."
+        }
+      ],
+      "titles": {
+        "high": "🏆 Bậc thầy logic",
+        "mid": "🥈 Thám tử logic",
+        "low": "🌱 Người luyện logic"
+      },
+      "trophy": "🏆🧠",
+      "finale": "Em đã luyện tư duy logic bằng các điều kiện và biến trạng thái. Tuyệt vời!"
+    }
+  }
+}

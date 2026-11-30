@@ -1,0 +1,22 @@
+{
+  "file":"tuan-1-buoi-2.html",
+  "title":"Tuần 1 — Buổi 2: Khám phá Scratch",
+  "week":1,
+  "session":2,
+  "type":"bai-tap",
+  "arenas":{"main":{"rule":"Ôn nhanh: chọn ĐÚNG hoặc SAI, sau đó bấm Câu tiếp theo.","items":[
+    {"emoji":"🎭","text":"Stage là nhân vật trên sân khấu.","sub":"So sánh Stage và Sprite.","answer":false,"explain":"Chưa đúng. Stage là sân khấu; Sprite mới là nhân vật."},
+    {"emoji":"🏳️","text":"Cờ xanh dùng để bắt đầu chương trình.","sub":"Tín hiệu mở màn của Scratch.","answer":true,"explain":"Đúng! Cờ xanh khởi động chương trình."},
+    {"emoji":"🖼️","text":"Backdrop là phông nền phía sau.","sub":"Backdrop tạo bối cảnh cho Stage.","answer":true,"explain":"Đúng! Backdrop là phông nền."},
+    {"emoji":"💾","text":"Lưu project xong thì không mở lại được nữa.","sub":"Tệp .sb3 có thể mở lại.","answer":false,"explain":"Chưa đúng. Em có thể mở lại project .sb3."},
+    {"emoji":"🧱","text":"Khối lệnh giống mảnh lego, ghép lại thành chương trình.","sub":"Các khối nối nhau theo thứ tự.","answer":true,"explain":"Đúng! Khối lệnh ghép thành chương trình."},
+    {"emoji":"🔄","text":"Kịch bản dừng lại ngay sau khối đầu tiên dù còn khối bên dưới.","sub":"Hãy nhớ chương trình chạy theo chuỗi.","answer":false,"explain":"Chưa đúng. Kịch bản tiếp tục chạy các khối bên dưới nếu không có dừng lại."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 2","questions":[
+    {"q":"Muốn mở lại project đã lưu, em cần tệp nào?","opts":[".sb3",".png",".mp3",".txt"],"ans":0,"explain":"Project Scratch được lưu dưới dạng .sb3."},
+    {"q":"LT2 cần mèo làm gì?","opts":["Chỉ nói","Đi 50 bước và quay 360°","Đổi phông nền","Ẩn nhân vật"],"ans":1,"explain":"LT2 luyện di chuyển 50 bước rồi quay một vòng."},
+    {"q":"Khối nào mở đầu kịch bản?","opts":["nói …","đợi 1 giây","Khi bấm vào 🏳️","đổi phông nền thành"],"ans":2,"explain":"Khi bấm vào 🏳️ mở đầu kịch bản khi cờ được bấm."},
+    {"q":"Backdrop dùng để làm gì?","opts":["Đổi phông nền","Đặt tên tệp","Điều khiển âm lượng","Tạo biến"],"ans":0,"explain":"Backdrop là phông nền của sân khấu."},
+    {"q":"Khi ghép khối, điều gì quyết định hành động xảy ra trước?","opts":["Màu máy tính","Thứ tự khối từ trên xuống","Tên sprite","Kích thước Stage"],"ans":1,"explain":"Scratch thực hiện các khối theo thứ tự trong kịch bản."}
+  ],"titles":{"high":"🏆 Thợ săn lỗi Scratch","mid":"🌟 Nhà khám phá","low":"🌱 Mầm non thực hành"},"trophy":"🏆🔍","finale":"Em đã biết lưu project, kiểm tra LT2 và chọn thử thách A, B hoặc C!"}}
+}

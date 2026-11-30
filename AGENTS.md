@@ -6,10 +6,11 @@ Tài liệu này là cẩm nang bắt buộc dành cho mọi AI Agent (Antigravi
 
 ## 1. Mẫu Chuẩn Vàng (Gold Standard Template)
 
-- **MẪU CHUẨN VỀ CẤU TRÚC & ENGINE ĐIỀU HƯỚNG:** Luôn bắt đầu từ hoặc đối chiếu với file **[`tuan-13-buoi-25.html`](tuan-13-buoi-25.html)**.
-- **MẪU CHUẨN VỀ PHONG CÁCH TƯƠNG TÁC (Interactive Lab):** Đối chiếu thêm với **[`tuan-3-buoi-6.html`](tuan-3-buoi-6.html)** (buổi Bài tập) và **[`tuan-16-buoi-31.html`](tuan-16-buoi-31.html)** (buổi Học). Hai file này là nguồn copy CSS/JS cho các component ở mục 4 — không viết lại từ đầu.
-- **Quy tắc file:** File HTML tự chứa 100% (CSS inline trong `<style>`, JavaScript inline trong `<script>`), không dùng framework ngoài, không phụ thuộc internet khi trình chiếu offline.
-- **Định dạng đặt tên:** `tuan-{tuần}-buoi-{buổi}.html` ngay tại thư mục gốc repository (ví dụ: `tuan-13-buoi-26.html`).
+- **NGUỒN DECK & BUILD (bắt buộc từ nay):** Mỗi buổi có thư mục nguồn `decks/tuan-{tuần}-buoi-{buổi}/` gồm `deck.json` (meta + dữ liệu Đúng/Sai, Quiz, Máy gợi ý), `slides.html` (các `<section class="slide">`), tùy chọn `deck.css` / `deck.js` (chỉ lab riêng). Khung dùng chung nằm ở `framework/` (shell, CSS, engine điều hướng, component). **Không sửa tay file `tuan-*.html` ở gốc** — đó là bản build.
+- **Quy trình:** `node tools/build.mjs <tên>` → `node tools/lint.mjs <tên>` (0 lỗi) → `python tools/test-decks.py <tên>.html --shots <thư mục>` (Playwright 1366×768 + 1920×1080) → xem ảnh. Chi tiết contract dữ liệu và helper: [`tools/README.md`](tools/README.md).
+- **Deck tham chiếu:** [`decks/tuan-16-buoi-31/`](decks/tuan-16-buoi-31/) (buổi Học) và [`decks/tuan-3-buoi-6/`](decks/tuan-3-buoi-6/) (buổi Bài tập). Deck mới bắt đầu bằng cách chép một trong hai thư mục này.
+- **Quy tắc file build:** File HTML build ra tự chứa 100% (CSS inline trong `<style>`, JavaScript inline trong `<script>`), không dùng framework ngoài, không phụ thuộc internet khi trình chiếu offline (ngoại lệ: font Nunito).
+- **Định dạng đặt tên:** `tuan-{tuần}-buoi-{buổi}.html` ngay tại thư mục gốc repository (ví dụ: `tuan-13-buoi-26.html`); thư mục nguồn cùng tên trong `decks/`.
 
 ---
 
@@ -44,13 +45,15 @@ Tài liệu này là cẩm nang bắt buộc dành cho mọi AI Agent (Antigravi
 - Toàn bộ nội dung slide và khối lệnh Scratch mô phỏng (`.block`) phải dùng **100% tiếng Việt chuẩn Scratch cho lứa tuổi 7–10**.
 - **Tuyệt đối KHÔNG dùng song ngữ** dạng `move 10 steps / di chuyển 10 bước`.
 - **Ví dụ chuẩn tiếng Việt:**
-  - `khi bấm vào 🏳️` (Sự kiện)
+  - `Khi bấm vào 🏳️`, `Khi bấm vào nhân vật này`, `khi nhận [tin]`, `phát tin [tin]` (Sự kiện)
   - `di chuyển 10 bước`, `đi tới điểm x: 0 y: -120` (Chuyển động)
   - `nói "Xin chào!" trong 2 giây`, `trang phục kế tiếp` (Hiển thị)
-  - `liên tục`, `lặp lại 10 lần`, `nếu <...> thì` (Điều khiển)
+  - `liên tục`, `lặp lại 10` (khối thật **không** có chữ "lần"), `nếu <...> thì`, `dừng lại [tất cả / kịch bản này / các đoạn lệnh khác của nhân vật]` (Điều khiển)
   - `đặt [điểm] thành 0`, `thay đổi [mạng] một lượng -1` (Biến số)
-  - `tạo bản sao của [tôi]`, `khi tôi bắt đầu là một bản sao` (Bản sao)
+  - `tạo bản sao của [bản thân tôi]`, `khi tôi bắt đầu là một bản sao`, `xóa bản sao này` (Bản sao)
+  - `bắt đầu âm thanh`, `phát âm thanh [meo] đến hết`, `ngừng mọi âm thanh` (Âm thanh)
   - `định nghĩa [tên khối]` (Khối của tôi / My Block)
+- **Nguồn chữ chính thức:** bản dịch Scratch tiếng Việt trong `framework/l10n/vi.json` (+ `vi-ext.json` cho tiện ích Âm nhạc, Bút vẽ); từ điển tra cứu `framework/scratch-blocks-vi.json`. `node tools/lint.mjs` tự so chữ trong `.block`, `<code>` và dữ liệu `deck.json`/`deck.js`. Khối chú thích không phải khối thật thêm class `note`.
 
 ---
 
@@ -74,11 +77,11 @@ Slide kỹ thuật không được chỉ là khối lệnh tĩnh + gạch đầu
 
 ### 4.1. Quy tắc kỹ thuật cho mọi component tương tác
 
-- **Mô phỏng phải đúng với Scratch thật.** Trước khi viết lab, kiểm chứng hành vi khối lệnh (vd: `dừng lại [tất cả]` cũng tắt luôn âm thanh; `phát âm thanh … cho đến hết` làm kịch bản đứng chờ; `phát tin` đặt trong `liên tục` sẽ phát lại mỗi khung hình). Nếu giáo án markdown ghi sai hành vi, **sửa trong slide và báo cho người dùng** chứ không chép lại lỗi.
+- **Mô phỏng phải đúng với Scratch thật.** Trước khi viết lab, kiểm chứng hành vi khối lệnh (vd: `dừng lại [tất cả]` cũng tắt luôn âm thanh; `phát âm thanh … đến hết` làm kịch bản đứng chờ; `phát tin` đặt trong `liên tục` sẽ phát lại mỗi khung hình và khởi động lại kịch bản `khi nhận`). Nếu giáo án markdown ghi sai hành vi, **sửa trong slide và báo cho người dùng** chứ không chép lại lỗi.
 - **Không tự chuyển bước.** Minigame / Quiz luôn chờ giáo viên bấm "Câu tiếp theo ➡️". Không dùng `setTimeout` để tự sang câu.
 - **Lab bất đồng bộ dùng `async/await` + `runId`** (tăng `runId` khi Làm lại / bấm nút khác) để các lần chạy không chồng lên nhau; khóa (`disabled`) các nút trong lúc đang chạy nếu chúng có thể xung đột.
 - **Hằng số có tên**, không magic number: `BC_STAGGER_MS`, `END_WIN_SCORE`, `UI_SPIN_MS`…
-- **Mọi handler của component gọi `e.stopPropagation()`** và container của nó phải được thêm vào danh sách loại trừ trong listener `click` điều hướng (`e.target.closest('button, code, .quiz-arena, .arena-wrap, .anim-lab, .game-lab, .story-gen, .clinic-card, .k-card, .award-grid, .checklist.interactive …')`), nếu không bấm gần mép slide sẽ bị nhảy slide.
+- **Mọi handler của component gọi `e.stopPropagation()`** (helper `onClick` trong `framework/engine.js` đã làm sẵn). Container của component phải nằm trong danh sách `INTERACTIVE` của `framework/engine.js` (đã có `.quiz-arena, .arena-wrap, .anim-lab, .game-lab, .story-gen, .clinic-card, .k-card, .award-grid, .checklist.interactive`…); class container mới phải thêm vào đó, nếu không bấm gần mép slide sẽ bị nhảy slide.
 - **Phản hồi trực quan luôn có cặp:** đúng → `bounce` / viền xanh / glow; sai → `shake` / viền đỏ. Sai thì nói rõ đáp án đúng là gì (đừng để lời giải thích mở đầu bằng "ĐÚNG!" ngay sau nhãn "Chưa đúng").
 - **Lab phải vừa slide** ở 1366×768 (`slide-body` không cần cuộn). Dùng `.blocks-container.compact`, `.cols-60-40`, cỡ chữ ≤ 0.9rem trong lab.
 
@@ -126,7 +129,7 @@ Slide kỹ thuật không được chỉ là khối lệnh tĩnh + gạch đầu
 
 ## 6. Danh mục kiểm tra trước khi hoàn thành (Checklist)
 
-- [ ] Lấy cấu trúc & engine điều hướng từ `tuan-13-buoi-25.html`; lấy component tương tác từ `tuan-3-buoi-6.html` / `tuan-16-buoi-31.html`.
+- [ ] Deck nằm trong `decks/<tên>/`, build bằng `node tools/build.mjs`, `node tools/lint.mjs <tên>` báo OK; không sửa tay file build ở gốc.
 - [ ] Số slide khớp với `aria-valuemax` và thanh counter `counter.textContent`.
 - [ ] Khối lệnh Scratch mô phỏng dùng **100% tiếng Việt**.
 - [ ] Đã tích hợp đủ thành phần bắt buộc ở mục 4.0: Khởi động tương tác, phòng thí nghiệm mô phỏng (Học ≥ 2 / Bài tập ≥ 1), Bác sĩ Scratch có nút "Xem phương thuốc", Minigame Đúng/Sai (có nút "Câu tiếp theo", **không** tự chuyển, **không** vận động thể chất), Đấu trường Quiz có danh hiệu theo điểm. Slot Machine chỉ khi buổi học cần.

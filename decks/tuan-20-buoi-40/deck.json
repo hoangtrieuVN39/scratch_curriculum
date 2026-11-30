@@ -1,0 +1,124 @@
+{
+  "file": "tuan-20-buoi-40.html",
+  "title": "Tuần 20 — Buổi 40: Luyện Hiệu Ứng & Bút Vẽ",
+  "week": 20,
+  "session": 40,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "items": [
+        {
+          "emoji": "👻",
+          "text": "\"đặt hiệu ứng [bóng ma] bằng 100\" làm nhân vật biến mất hoàn toàn.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Bóng ma chạy từ 0 (rõ hoàn toàn) đến 100 (trong suốt hoàn toàn). Bằng 100 thì không còn nhìn thấy nhân vật."
+        },
+        {
+          "emoji": "🖊️",
+          "text": "\"đặt bút\" làm nhân vật ngừng di chuyển.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Bút xuống không làm nhân vật dừng lại. Nó chỉ bắt đầu để lại nét vẽ khi nhân vật di chuyển."
+        },
+        {
+          "emoji": "🔺",
+          "text": "Muốn vẽ tam giác đều, em cho nhân vật xoay 90 độ mỗi lần.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Tam giác đều có 3 cạnh nên mỗi lần xoay 360 ÷ 3 = 120 độ. Xoay 90 độ là của hình vuông."
+        },
+        {
+          "emoji": "🧼",
+          "text": "\"bỏ các hiệu ứng đồ họa đồ họa\" đưa các hiệu ứng hình ảnh (bóng ma, màu, xoáy...) về bình thường.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Khối này của nhóm Hiển thị, trả mọi hiệu ứng về 0 nên nhân vật hiện rõ như ban đầu."
+        },
+        {
+          "emoji": "🧹",
+          "text": "\"xóa tất cả\" của Bút vẽ cũng xóa luôn nhân vật khỏi Sân khấu.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Khối này chỉ xóa nét bút và dấu đã đóng. Nhân vật vẫn còn nguyên trên Sân khấu."
+        },
+        {
+          "emoji": "⏱️",
+          "text": "Làm nhân vật nhấp nháy mà thiếu khối \"đợi\" thì mắt em không thấy nhấp nháy.",
+          "sub": "Đúng hay sai? (Bật mí bài LT1 hôm nay!)",
+          "answer": true,
+          "explain": "Mờ rồi rõ ngay trong cùng một khung hình nên màn hình chưa kịp vẽ lúc mờ. Có \"đợi\" thì mắt mới thấy kịp."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 40",
+      "questions": [
+        {
+          "q": "Em muốn nhân vật mờ dần mượt mà rồi biến mất. Cách nào đúng?",
+          "opts": [
+            "đặt hiệu ứng bóng ma thành 100",
+            "lặp lại 1: thay đổi bóng ma một lượng 100",
+            "lặp lại 20: thay đổi bóng ma một lượng 5, rồi đợi 0.05 giây",
+            "lặp lại 20: thay đổi bóng ma một lượng 5 (không có khối đợi)"
+          ],
+          "ans": 2,
+          "explain": "Cần cả vòng lặp, thay đổi từng chút VÀ khối đợi. Thiếu đợi thì 20 bước diễn ra quá nhanh, mắt không kịp thấy."
+        },
+        {
+          "q": "Vẽ bông hoa 6 cánh (mỗi cánh là hình vuông). Khối \"xoay 60 độ\" phải đặt ở đâu?",
+          "opts": [
+            "Trong vòng lặp 4 lần (cùng với xoay 90)",
+            "Ngoài vòng lặp 4 lần nhưng trong vòng lặp 6 lần",
+            "Ngay dưới khối \"xóa tất cả\"",
+            "Ngoài cả hai vòng lặp"
+          ],
+          "ans": 1,
+          "explain": "Mỗi cánh xoay 60° một lần (360 ÷ 6). Đặt trong vòng lặp 4 lần thì mỗi cạnh xoay thêm 60° và hình vuông bị méo."
+        },
+        {
+          "q": "Vạn hoa có 12 lớp xoay đều quanh tâm. Mỗi lớp nên xoay thêm bao nhiêu độ?",
+          "opts": [
+            "12 độ",
+            "60 độ",
+            "90 độ",
+            "30 độ"
+          ],
+          "ans": 3,
+          "explain": "360 ÷ 12 = 30. Xoay 30° mỗi lớp, 12 lớp vừa đủ một vòng tròn nên họa tiết đối xứng."
+        },
+        {
+          "q": "Xe đua để lại vệt khói bằng bút vẽ. Muốn vệt khói không đọng mãi, em làm gì?",
+          "opts": [
+            "Thêm một kịch bản liên tục: đợi 2 giây rồi xóa tất cả",
+            "Dùng khối \"bỏ các hiệu ứng đồ họa đồ họa\"",
+            "nhấc bút và không đặt xuống nữa",
+            "đặt kích thước bút vẽ bằng 100"
+          ],
+          "ans": 0,
+          "explain": "\"xóa tất cả\" mới dọn được nét bút. \"bỏ các hiệu ứng đồ họa đồ họa\" chỉ dọn hiệu ứng của nhân vật, không dọn nét vẽ."
+        },
+        {
+          "q": "Nhân vật nhấp nháy xong vẫn bị mờ hẳn. Khối nào đặt ở cuối kịch bản để chữa?",
+          "opts": [
+            "xóa tất cả",
+            "in hình",
+            "bỏ các hiệu ứng đồ họa đồ họa",
+            "nhấc bút"
+          ],
+          "ans": 2,
+          "explain": "Nhân vật còn mờ là do hiệu ứng bóng ma, nên cần \"bỏ các hiệu ứng đồ họa đồ họa\". \"Xóa tất cả\" là của Bút vẽ, không động tới nhân vật."
+        }
+      ],
+      "titles": {
+        "high": "NGHỆ SĨ HIỆU ỨNG TÀI BA!",
+        "mid": "HỌA SĨ HIỆU ỨNG ĐẦY TIỀM NĂNG!",
+        "low": "TẬP SỰ HIỆU ỨNG!"
+      },
+      "trophy": "🏆🎨",
+      "finale": "Em đã hoàn thành các thử thách và sẵn sàng sáng tạo tiếp!"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "file": "tuan-8-buoi-16.html",
+  "title": "Tuần 8 — Buổi 16: Game điểm cơ bản",
+  "week": 8,
+  "session": 16,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "items": [
+        { "emoji": "📦", "text": "Biến là một chiếc \"hộp nhớ\" dùng để lưu trữ một giá trị (thường là một con số).", "sub": "Đúng hay sai?", "answer": true, "explain": "Biến số giúp máy tính ghi nhớ điểm, thời gian, mạng sống... xuyên suốt ván chơi!" },
+        { "emoji": "🔄", "text": "Khối \"đặt [điểm] thành 0\" dùng để tăng điểm lên 1 mỗi khi ăn được quà.", "sub": "Đúng hay sai?", "answer": false, "explain": "Khối \"đặt ... thành 0\" dùng để gán hoặc làm mới giá trị về 0! Muốn tăng điểm, em phải dùng khối \"thay đổi [điểm] một lượng 1\"." },
+        { "emoji": "👁️", "text": "Muốn thấy điểm số hiển thị trên Sân khấu, em chỉ cần tick vào ô vuông nhỏ cạnh tên biến.", "sub": "Đúng hay sai?", "answer": true, "explain": "Vào nhóm Các biến số, tick vào ô vuông nhỏ cạnh tên biến để mở bảng điểm cho khán giả xem!" },
+        { "emoji": "🔀", "text": "Khối \"nếu ... thì ... không thì\" chỉ chạy một nhánh cố định, không có quyền lựa chọn.", "sub": "Đúng hay sai?", "answer": false, "explain": "Khối này có 2 nhánh: nếu điều kiện ĐÚNG thì làm nhánh trên, nếu điều kiện SAI thì nhảy xuống làm nhánh \"không thì\"!" },
+        { "emoji": "🔁", "text": "Khối \"nếu <đang chạm [Sao]?> thì\" nên đặt bên trong vòng lặp \"liên tục\".", "sub": "Đúng hay sai?", "answer": true, "explain": "Vòng lặp \"liên tục\" giúp Scratch kiểm tra va chạm liên tục từng khung hình trong suốt ván chơi!" },
+        { "emoji": "🧩", "text": "Trong Scratch, khối so sánh \"=\" màu xanh lá dùng để gán số mới cho biến.", "sub": "Đúng hay sai?", "answer": false, "explain": "Khối lục giác \"=\" màu xanh lá chỉ dùng để SO SÁNH xem hai số có bằng nhau không, không phải để gán giá trị!" },
+        { "emoji": "🚩", "text": "Nếu quên khối \"đặt [điểm] thành 0\" lúc cờ xanh, điểm của ván trước sẽ vẫn còn nguyên.", "sub": "Đúng hay sai?", "answer": true, "explain": "Biến sẽ giữ nguyên số cũ nếu không được reset khi cờ xanh, làm điểm cộng dồn từ ván này sang ván khác!" }
+      ]
+    }
+  },
+  "slots": {
+    "game": {
+      "title": "🎲 Bí Ý Tưởng? Quay Guồng Sáng Tạo!",
+      "button": "🎰 QUAY Ý TƯỞNG GAME MỚI!",
+      "labels": ["Nhân vật", "Vật phẩm", "Nhiệm vụ"],
+      "reels": [
+        ["🐱 Mèo con", "🚀 Phi thuyền", "🧙 Phù thủy", "🦀 Cua biển", "🏎️ Siêu xe", "🤖 Người máy"],
+        ["⭐ Ngôi sao", "🍎 Táo đỏ", "💎 Kim cương", "🪙 Tiền vàng", "🍰 Bánh kem", "⚡ Tia chớp"],
+        ["🎯 Ăn 10 điểm", "⏳ Sống sót 20 giây", "❤️ Giữ đủ 3 mạng", "🏆 Phá kỷ lục 15đ", "👾 Né quái vật"]
+      ],
+      "banner": "<strong>Ý tưởng mới:</strong> Điều khiển <strong>{0}</strong> đi săn <strong>{1}</strong> và hoàn thành nhiệm vụ <strong>{2}</strong>!"
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 16",
+      "questions": [
+        { "q": "Khối lệnh nào dùng để đặt lại điểm số về 0 khi bắt đầu ván chơi mới?", "opts": ["thay đổi [điểm] một lượng 0", "đặt [điểm] thành 0", "nói [điểm]", "ẩn biến [điểm]"], "ans": 1, "explain": "Khối \"đặt [điểm] thành 0\" gán giá trị 0 cho biến, giúp làm mới bảng điểm cho người chơi mới!" },
+        { "q": "Trong khối \"nếu <> thì ... không thì ...\", khi nào các lệnh ở nhánh \"không thì\" (else) được chạy?", "opts": ["Khi điều kiện đúng", "Chạy liên tục cả hai nhánh", "Khi điều kiện SAI (không thỏa mãn)", "Khi bấm phím [phím trắng]"], "ans": 2, "explain": "Nhánh \"không thì\" chỉ chạy khi điều kiện kiểm tra bị SAI (ví dụ trả lời sai hoặc chưa đủ điểm)!" },
+        { "q": "Muốn số điểm hiển thị trên Sân khấu để người chơi quan sát, em cần làm gì?", "opts": ["Tick vào ô vuông nhỏ cạnh tên biến trong nhóm Các biến số", "Dùng khối \"nói [điểm] trong 2 giây\"", "Vẽ số điểm lên phông nền", "Bấm phím F để mở toàn màn hình"], "ans": 0, "explain": "Ô tick vuông cạnh tên biến là công tắc bật/tắt bảng điểm trên Sân khấu!" },
+        { "q": "Trong game bắt táo, tại sao khối \"nếu <đang chạm [Giỏ]?> thì\" phải đặt bên trong vòng lặp \"liên tục\"?", "opts": ["Để game chạy nhanh hơn", "Vì nếu không có \"liên tục\", Scratch chỉ kiểm tra đúng 1 lần lúc bấm Cờ rồi dừng lại", "Để quả táo tự đổi sang màu đỏ", "Để giỏ có thể bay lên trời"], "ans": 1, "explain": "Không có \"liên tục\", Scratch chỉ kiểm tra đúng tích tắc lúc cờ xanh vừa bấm — sau đó táo rơi qua giỏ cũng không được tính điểm!" },
+        { "q": "Bạn Nam làm game mất mạng khi chạm quái, nhưng vừa chạm 1 cái là mất sạch cả 3 mạng. Nam nên sửa thế nào?", "opts": ["Đổi biến \"mạng\" thành biến \"điểm\"", "Xóa nhân vật quái vật đi", "Bấm cờ xanh thật nhanh 5 lần", "Thêm khối \"đợi (1) giây\" ngay sau khối trừ mạng"], "ans": 3, "explain": "Khối \"đợi (1) giây\" tạo thời gian bất tử tạm thời để người chơi kịp điều khiển nhân vật né ra xa quái vật!" }
+      ],
+      "titles": { "high": "BẬC THẦY LẬP TRÌNH GAME! 🌟", "mid": "LẬP TRÌNH VIÊN TẬP SỰ XUẤT SẮC! 🎮", "low": "DŨNG SĨ VƯỢT THỬ THÁCH! 💪" },
+      "trophy": "🏆⭐",
+      "finale": "Em đã làm chủ Điều kiện Nếu–Thì và Biến số điểm/thời gian. Sẵn sàng bước sang Tháng 3 với Phát tin &amp; Thu nhận tin nhắn!"
+    }
+  }
+}

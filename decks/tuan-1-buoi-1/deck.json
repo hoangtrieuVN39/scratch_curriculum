@@ -1,0 +1,35 @@
+{
+  "file": "tuan-1-buoi-1.html",
+  "title": "Tuần 1 — Buổi 1: Làm quen Scratch",
+  "week": 1,
+  "session": 1,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "rule": "Đọc câu hỏi, chọn ĐÚNG hoặc SAI rồi bấm Câu tiếp theo.",
+      "items": [
+        {"emoji": "🎭", "text": "Stage là sân khấu nơi nhân vật biểu diễn.", "sub": "Stage không phải là nhân vật.", "answer": true, "explain": "Đúng! Stage là sân khấu."},
+        {"emoji": "🐱", "text": "Sprite là phông nền phía sau.", "sub": "Hãy nhớ tên của nhân vật.", "answer": false, "explain": "Chưa đúng. Sprite là nhân vật; Backdrop mới là phông nền."},
+        {"emoji": "🏳️", "text": "Bấm cờ xanh để bắt đầu chương trình.", "sub": "Đây là tín hiệu mở màn.", "answer": true, "explain": "Đúng! Cờ xanh khởi động các kịch bản bắt đầu bằng Khi bấm vào 🏳️."},
+        {"emoji": "🧱", "text": "Khối lệnh rời nhau vẫn tự ghép thành chương trình.", "sub": "Scratch cần các khối được nối đúng.", "answer": false, "explain": "Chưa đúng. Em phải kéo khối sát nhau như mảnh lego."},
+        {"emoji": "🖼️", "text": "Backdrop là phông nền phía sau sân khấu.", "sub": "Backdrop tạo bối cảnh.", "answer": true, "explain": "Đúng! Backdrop là phông nền của Stage."},
+        {"emoji": "🚦", "text": "Kịch bản luôn chạy ngược từ dưới lên trên.", "sub": "Hãy nhớ thứ tự khối trong kịch bản.", "answer": false, "explain": "Chưa đúng. Kịch bản chạy từ khối trên xuống khối dưới."}
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 1",
+      "questions": [
+        {"q": "Stage trong Scratch là gì?", "opts": ["Một nhân vật", "Sân khấu", "Một âm thanh", "Một khối lệnh"], "ans": 1, "explain": "Stage là sân khấu nơi sprite biểu diễn."},
+        {"q": "Khối nào bắt đầu chương trình khi bấm cờ xanh?", "opts": ["Khi bấm vào 🏳️", "di chuyển 10 bước", "nói Xin chào", "đợi 1 giây"], "ans": 0, "explain": "Khi bấm vào 🏳️ là khối Sự kiện mở đầu kịch bản."},
+        {"q": "Sprite nghĩa là gì?", "opts": ["Phông nền", "Sân khấu", "Nhân vật", "Tên dự án"], "ans": 2, "explain": "Sprite là nhân vật trên sân khấu."},
+        {"q": "Muốn mèo đi 30 bước bằng ba khối, em dùng gì?", "opts": ["di chuyển 10 bước × 3 khối", "đợi 30 giây", "nói 30 bước", "đổi phông nền"], "ans": 0, "explain": "Ba khối di chuyển 10 bước tạo tổng cộng 30 bước."},
+        {"q": "Vì sao cần nối khối theo thứ tự?", "opts": ["Để đổi màu", "Để biết việc nào xảy ra trước", "Để lưu tệp", "Để thêm phông nền"], "ans": 1, "explain": "Chương trình chạy theo thứ tự từ trên xuống."}
+      ],
+      "titles": {"high": "🏆 Nhà lập trình nhí", "mid": "🌟 Nhà khám phá Scratch", "low": "🌱 Mầm non lập trình"},
+      "trophy": "🏆🐱",
+      "finale": "Em đã biết Stage, Sprite, Backdrop, khối lệnh và cách khởi động bằng cờ xanh!"
+    }
+  }
+}

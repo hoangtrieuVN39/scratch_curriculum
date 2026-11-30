@@ -1,0 +1,19 @@
+{
+  "file":"tuan-17-buoi-34.html","title":"Tuần 17 — Buổi 34: Luyện Danh sách","week":17,"session":34,"type":"bai-tap",
+  "arenas":{"main":{"rule":"Đọc câu hỏi, chọn ĐÚNG hoặc SAI rồi bấm Câu tiếp theo ➡️","items":[
+    {"emoji":"📦","text":"Biến là một chiếc hộp, danh sách là cái tủ nhiều ngăn.","sub":"Đây là cách hình dung dễ nhớ.","answer":true,"explain":"Đúng: danh sách lưu được nhiều giá trị."},
+    {"emoji":"0️⃣","text":"Ngăn đầu tiên của danh sách là số 0.","sub":"Scratch bắt đầu từ số 1.","answer":false,"explain":"Sai: ngăn đầu tiên là số 1."},
+    {"emoji":"🍜","text":"add [Món] to [thực đơn] thêm món vào cuối.","sub":"Món mới đứng sau món cũ.","answer":true,"explain":"Đúng: add thêm vào cuối danh sách."},
+    {"emoji":"🗑️","text":"delete (1) of [thực đơn] luôn xóa món cuối.","sub":"Khối này xóa đúng ngăn được chỉ định.","answer":false,"explain":"Sai: muốn xóa cuối, dùng length of danh sách."},
+    {"emoji":"🧹","text":"Bấm r có thể delete all để dọn sạch thực đơn.","sub":"Sau đó báo Đã dọn sạch!", "answer":true,"explain":"Đúng: delete all xóa tất cả món."},
+    {"emoji":"🏆","text":"Điểm cao nhất phải cập nhật bên trong nếu khi điểm mới lớn hơn.","sub":"Nếu đặt ngoài nếu, kỷ lục có thể bị giảm.","answer":true,"explain":"Đúng: chỉ cập nhật khi điểm mới lớn hơn."},
+    {"emoji":"🔗","text":"Hai danh sách song song có thể dùng cùng số ngăn để ghép câu hỏi và đáp án.","sub":"Cùng số ngăn giữ hai dữ liệu đi cùng nhau.","answer":true,"explain":"Đúng: đây là nền tảng của Quiz bốc câu."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 34","questions":[
+    {"q":"Phím nào trong LT1 thêm món mới?","opts":["a","d","r","Space"],"ans":0,"explain":"Phím a hỏi tên món rồi add vào thực đơn."},
+    {"q":"Muốn xóa món cuối dù danh sách dài ngắn khác nhau, dùng số nào?","opts":["1","0","length of [thực đơn]","3"],"ans":2,"explain":"length luôn trỏ tới ngăn cuối hiện tại."},
+    {"q":"Khi nào cập nhật điểm cao nhất?","opts":["Mỗi lần bấm cờ","Khi điểm mới lớn hơn điểm cao nhất","Khi điểm mới nhỏ hơn","Không bao giờ"],"ans":1,"explain":"Đặt khối cập nhật bên trong nếu."},
+    {"q":"Bài B1 dùng hai danh sách song song để làm gì?","opts":["Đổi phông nền","Ghép câu hỏi với đáp án cùng số ngăn","Phát âm thanh","Ẩn nhân vật"],"ans":1,"explain":"Câu hỏi và đáp án cùng vị trí sẽ khớp nhau."},
+    {"q":"Khi bấm cờ xanh, bài danh sách nên làm gì trước?","opts":["Nói Kỷ lục mới","delete all và đặt điểm cao nhất thành 0","Xóa sprite","Phát tin"],"ans":1,"explain":"Khởi động sạch giúp kết quả không bị cộng dồn."
+  }],"titles":{"high":"🏆 Nhà vô địch Danh sách","mid":"🥈 Kỹ sư Dữ liệu nhí","low":"🌱 Người luyện tập Kiên trì"},"trophy":"📋🎯","finale":"Em đã luyện thực đơn, bảng điểm cao và sẵn sàng chọn thử thách A, B hoặc C!"}}
+}

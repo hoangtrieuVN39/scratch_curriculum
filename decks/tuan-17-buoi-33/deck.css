@@ -1,0 +1,3 @@
+.warm-slots,.list-stage{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:70px;padding:10px}.warm-slots span,.list-stage span{background:#fff;border:2px solid #4c97ff;border-radius:10px;padding:7px 10px;font-weight:900;color:#1e2a3a}.anim-stage .list-stage{background:transparent;border:0}.anim-lab .list-stage{background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px}.anim-lab .list-stage span{background:#fff;border:2px solid #4c97ff;border-radius:8px;padding:4px 8px;font-weight:800}.anim-lab{min-width:0}.blocks-container.compact .block{font-size:.78rem}
+
+.knowledge-grid{gap:6px}.knowledge-grid .k-card{padding:8px}.knowledge-grid .k-card-desc{font-size:.72rem}

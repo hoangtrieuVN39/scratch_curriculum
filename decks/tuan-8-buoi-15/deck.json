@@ -1,0 +1,35 @@
+{
+  "file": "tuan-8-buoi-15.html",
+  "title": "Tuần 8 — Buổi 15: Điều kiện &amp; Biến",
+  "week": 8,
+  "session": 15,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "items": [
+        { "emoji": "📦", "text": "Biến “điểm” giống một chiếc hộp nhớ: Scratch giữ nguyên con số cho tới khi em thay đổi nó.", "sub": "Mô tả này đúng hay sai?", "answer": true, "explain": "Biến ghi nhớ giá trị suốt ván chơi, cho đến khi có khối đặt hoặc thay đổi nó." },
+        { "emoji": "🔁", "text": "Khối “đặt [điểm] thành 0” và “thay đổi [điểm] một lượng 1” làm y hệt nhau.", "sub": "Hai khối này có giống nhau không?", "answer": false, "explain": "“Đặt” gán hẳn giá trị mới (làm lại từ đầu), còn “thay đổi” chỉ cộng thêm vào số đang có." },
+        { "emoji": "🏳️", "text": "Em đặt “đặt [điểm] thành 0” ngay dưới “khi bấm vào 🏳️” để mỗi ván đều bắt đầu từ 0.", "sub": "Cách làm này đúng hay sai?", "answer": true, "explain": "Nếu không đặt về 0, điểm của ván trước sẽ còn nguyên và cộng dồn sang ván mới." },
+        { "emoji": "👆", "text": "Chỉ cần đặt “nếu <đang chạm [Sao]?> thì” một lần dưới “khi bấm vào 🏳️” là game kiểm tra chạm sao mãi mãi.", "sub": "Game có kiểm tra liên tục không?", "answer": false, "explain": "Khối “nếu” chỉ kiểm tra đúng một lần. Muốn kiểm tra suốt ván chơi, phải đặt nó trong “liên tục”." },
+        { "emoji": "⭐", "text": "Mèo chạm sao thì điểm +1 và Sao nhảy sang chỗ khác, nên mỗi lần chạm chỉ được đúng 1 điểm.", "sub": "Thiết kế này đúng hay sai?", "answer": true, "explain": "Sao nhảy đi nên hết chạm. Nếu Sao đứng yên, điều kiện vẫn đúng mỗi khung hình và điểm tăng ào ào." },
+        { "emoji": "🧮", "text": "Biến “số lần click” đang là 5. Với “nếu <số lần click > 5> thì”, mèo sẽ nói câu ở nhánh “nếu”.", "sub": "Mèo nói câu của nhánh nào?", "answer": false, "explain": "5 chỉ bằng 5, chưa lớn hơn 5, nên điều kiện sai và mèo nói câu ở nhánh “nếu không”." },
+        { "emoji": "🏆", "text": "Muốn thấy chữ “Em thắng rồi!”, em dùng “nói … trong 2 giây” rồi mới “dừng lại [tất cả]”.", "sub": "Thứ tự này có hợp lý không?", "answer": true, "explain": "“Dừng lại [tất cả]” xóa luôn bong bóng lời nói, nên phải để mèo nói đủ 2 giây trước." }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 15",
+      "questions": [
+        { "q": "Biến trong Scratch dùng để làm gì?", "opts": ["Để đổi màu nền Sân khấu", "Để vẽ hình bằng bút", "Để phát nhạc nền", "Để nhớ một con số như điểm số hay số mạng"], "ans": 3, "explain": "Biến giống một chiếc hộp nhớ: lưu con số (điểm, mạng, giây…) suốt ván chơi." },
+        { "q": "Em muốn MỖI LẦN chạm sao điểm TĂNG THÊM 1. Em dùng khối nào?", "opts": ["đặt [điểm] thành 1", "thay đổi [điểm] một lượng 1", "nói (điểm) trong 1 giây", "đợi 1 giây"], "ans": 1, "explain": "“Thay đổi … một lượng 1” cộng thêm vào số đang có. “Đặt … thành 1” sẽ ghi đè và điểm mãi chỉ là 1." },
+        { "q": "Chạm sao thì +1 điểm, còn chưa chạm thì mèo nói “Chưa chạm sao!”. Cần khối nào?", "opts": ["lặp lại 10", "nếu <…> thì (chỉ một nhánh)", "nếu <…> thì … nếu không …", "đợi 1 giây"], "ans": 2, "explain": "Cần hai việc khác nhau cho đúng và sai nên dùng “nếu … thì … nếu không …”." },
+        { "q": "Vì sao “nếu <đang chạm [Sao]?> thì” thường được đặt trong “liên tục”?", "opts": ["Để kiểm tra chạm sao suốt ván chơi, không chỉ một lần", "Để Sao đổi màu", "Để điểm tự về 0", "Để nhân vật biến mất"], "ans": 0, "explain": "Khối “nếu” chỉ kiểm tra một lần mỗi khi chạy tới nó. Đặt trong “liên tục” thì được kiểm tra mãi." },
+        { "q": "Biến “số lần click” = 5. Với “nếu <số lần click > 5> thì … nếu không …”, mèo nói câu nào?", "opts": ["Em click giỏi quá!", "Không nói gì cả", "Click thêm 0 lần nữa!", "Scratch báo lỗi"], "ans": 2, "explain": "5 > 5 là SAI (5 chỉ bằng 5) nên chạy nhánh “nếu không”: Click thêm (5 − 5) = 0 lần nữa!" }
+      ],
+      "titles": { "high": "THÁM TỬ NẾU–THÌ &amp; THỦ KHO BIẾN!", "mid": "THỢ LẮP LUẬT CHĂM CHỈ!", "low": "NHÀ THÁM HIỂM DŨNG CẢM!" },
+      "trophy": "🏆🔀",
+      "finale": "Em đã nắm được “nếu … thì … nếu không” và biến. Em sẵn sàng làm game có luật chơi và tính điểm rồi!"
+    }
+  }
+}

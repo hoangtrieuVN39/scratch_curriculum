@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-13-buoi-26/ — KHÔNG sửa trực tiếp file này. hash:6786891a8e -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     :root {
       --scratch-orange: #ff8c1a;
       --scratch-blue: #4c97ff;
@@ -19,379 +21,131 @@
       --scratch-cyan: #00bcd4;
       --scratch-dark: #1e2a3a;
       --scratch-bg: #f0f4f8;
-      
       --slide-w: min(1120px, 95vw);
       --slide-h: min(720px, 86vh);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Nunito', 'Segoe UI', sans-serif;
       background: radial-gradient(circle at 10% 20%, #1e3a8a 0%, #0f172a 90%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--scratch-dark);
-      user-select: none;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; color: var(--scratch-dark); user-select: none;
     }
-
     body.presenting .hint { opacity: 0; pointer-events: none; }
-
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 5px; width: 0;
       background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow), var(--scratch-green), var(--scratch-cyan));
-      transition: width 0.35s ease;
-      z-index: 200;
+      transition: width 0.35s ease; z-index: 200;
       box-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
     }
-
     .deck { width: var(--slide-w); height: var(--slide-h); position: relative; margin-top: 56px; }
-
     .slide {
-      position: absolute; inset: 0;
-      background: #ffffff;
-      border-radius: 22px;
+      position: absolute; inset: 0; background: #ffffff; border-radius: 22px;
       box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
       display: flex; flex-direction: column;
-      opacity: 0; visibility: hidden;
-      transform: translateX(40px) scale(0.98);
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.32s;
+      opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98);
+      pointer-events: none; z-index: 0;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.32s;
       overflow: hidden;
     }
-
     .slide.active {
       opacity: 1; visibility: visible; transform: translateX(0) scale(1);
       pointer-events: auto; z-index: 10;
-      transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s;
     }
-
     .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
     .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slide, .progress-bar { transition: none; }
-    }
-
+    @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
     .global-topbar {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-      width: var(--slide-w);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 22px;
-      background: rgba(255,255,255,0.95);
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 16px;
-      box-shadow: 0 10px 36px rgba(0,0,0,0.25);
-      z-index: 150;
-      backdrop-filter: blur(12px);
+      width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 22px; background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 16px;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.25); z-index: 150; backdrop-filter: blur(12px);
     }
-
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--scratch-dark); white-space: nowrap; }
-    .brand-icon {
-      width: 32px; height: 32px;
-      background: linear-gradient(135deg, #ff8c1a, #9966ff);
-      border-radius: 9px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      box-shadow: 0 3px 8px rgba(153,102,255,0.35);
-    }
+    .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #ff8c1a, #00bcd4); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0,188,212,0.35); }
     .brand-sub { font-weight: 700; color: #64748b; font-size: 0.8rem; }
-
     .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #cbd5e1; border: none; cursor: pointer; padding: 0;
-      transition: transform 0.2s, background 0.2s;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; padding: 0; transition: transform 0.2s, background 0.2s; }
     .dot:hover { transform: scale(1.3); background: #94a3b8; }
-    .dot.active { background: var(--scratch-purple); transform: scale(1.3); box-shadow: 0 0 6px rgba(153,102,255,0.8); }
-
+    .dot.active { background: var(--scratch-orange); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,140,26,0.8); }
     .topbar-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      width: 36px; height: 36px;
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.18s;
-      color: var(--scratch-dark);
-    }
+    .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
     .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
-
-    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 24px 44px 20px; min-height: 0; }
+    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
     .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
-
-    .slide-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #fff; background: var(--scratch-blue);
-      padding: 5px 14px; border-radius: 20px; margin-bottom: 10px;
-      align-self: flex-start;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
+    .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .slide-tag.orange { background: var(--scratch-orange); }
     .slide-tag.purple { background: var(--scratch-purple); }
-    .slide-tag.green { background: var(--scratch-green); }
-    .slide-tag.red { background: var(--scratch-red); }
-    .slide-tag.yellow { background: #d97706; }
-    .slide-tag.cyan { background: #0284c7; }
-
-    h1 { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
-    h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 900; margin-bottom: 12px; line-height: 1.25; color: #0f172a; }
+    .slide-tag.green  { background: var(--scratch-green); }
+    .slide-tag.red    { background: var(--scratch-red); }
+    .slide-tag.cyan   { background: #0284c7; }
+    .slide-tag.yellow { background: #b45309; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
     .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
-
     .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
     .slide-body::-webkit-scrollbar { width: 6px; }
     .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-
-    .title-slide { background: radial-gradient(circle at 50% 10%, #faf5ff 0%, #ffffff 65%, #eff6ff 100%); }
-    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.8rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
-    .title-slide h1 {
-      background: linear-gradient(135deg, #7c3aed 0%, #db2777 50%, #ea580c 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-    .badge {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 8px 18px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #1e293b;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    }
-    .badge.highlight {
-      background: #faf5ff;
-      border-color: #f3e8ff;
-      color: #7c3aed;
-    }
-    .start-hint { margin-top: 26px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
-
+    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
+    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
+    .title-emoji span:nth-child(2) { animation-delay: 0.2s; }
+    .title-emoji span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .title-slide h1 { background: linear-gradient(135deg, #ea580c 0%, #d97706 40%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .badge { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 18px; font-weight: 800; font-size: 0.92rem; color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-    ul, ol { padding-left: 1.3em; line-height: 1.7; font-size: 0.96rem; font-weight: 600; color: #334155; }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
     li { margin-bottom: 5px; }
-    code {
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 0.92em; font-weight: 800;
-      background: #f1f5f9; color: #6b21a8;
-      padding: 2px 7px; border-radius: 6px;
-      border: 1px solid #e2e8f0;
-    }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
     strong { font-weight: 800; color: #0f172a; }
-
-    .highlight-box {
-      background: #eff6ff;
-      border-left: 5px solid var(--scratch-blue);
-      border-radius: 0 14px 14px 0;
-      padding: 13px 18px; margin: 10px 0;
-      font-size: 0.98rem; line-height: 1.6; font-weight: 600;
-      color: #1e3a8a;
-    }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
     .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
-    .highlight-box.green { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
+    .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
     .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
-    .highlight-box.red { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
-
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
-    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
-    .cols-60-40 { grid-template-columns: 1.2fr 0.8fr; }
-
-    @media (max-width: 768px) {
-      .cols, .cols-3, .cols-60-40 { grid-template-columns: 1fr; }
-      .slide-main { padding: 18px 22px 14px; }
-      .global-topbar { padding: 8px 14px; top: 8px; }
-      .slide-dots { display: none; }
-      .brand-sub { display: none; }
-    }
-
-    .card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 15px 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .card h3 { font-size: 1rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+    .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .card.purple h3 { color: var(--scratch-purple); }
     .card.orange h3 { color: var(--scratch-orange); }
-    .card.red h3 { color: var(--scratch-red); }
-    .card.green h3 { color: #16a34a; }
+    .card.green  h3 { color: #16a34a; }
+    .card.red    h3 { color: var(--scratch-red); }
+    .card.blue   h3 { color: #0284c7; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
 
-    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-    /* Custom Tables & Badges */
-    .table-custom {
-      width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem;
-    }
-    .table-custom th, .table-custom td {
-      border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left;
-    }
-    .table-custom th {
-      background: #f1f5f9; font-weight: 800; color: #1e293b;
-    }
-    .table-custom tr:nth-child(even) td { background: #f8fafc; }
-
-    .tip {
-      display: flex; gap: 12px; align-items: flex-start;
-      background: #fefce8; border: 2px dashed #facc15;
-      border-radius: 12px; padding: 12px 16px; margin-top: 8px;
-      font-size: 0.92rem; line-height: 1.55; font-weight: 600;
-      color: #713f12;
-    }
-    .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
-
-    .th-label {
-      display: inline-block; background: var(--scratch-green); color: #fff;
-      font-weight: 800; font-size: 0.75rem; padding: 3px 10px; border-radius: 8px;
-      margin-right: 4px; vertical-align: middle; letter-spacing: 0.03em;
-    }
-    .th-label.btvn-label { background: var(--scratch-purple); }
-    .th-label.level-a { background: #10b981; }
-    .th-label.level-b { background: #0284c7; }
-    .th-label.level-c { background: #8b5cf6; }
-
-    /* Storyboard Frame Visuals */
-    .storyboard-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .sb-frame {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-      transition: all 0.22s ease;
-      cursor: pointer;
-    }
-    .sb-frame:hover {
-      transform: translateY(-3px);
-      border-color: var(--scratch-purple);
-      box-shadow: 0 8px 18px rgba(153, 102, 255, 0.18);
-    }
-    .sb-frame.active {
-      border-color: var(--scratch-orange);
-      background: #fff7ed;
-      transform: scale(1.02);
-    }
-    .sb-screen {
-      background: #f1f5f9;
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      height: 90px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      position: relative;
-    }
-    .sb-num {
-      position: absolute;
-      top: 6px; left: 8px;
-      background: #1e293b;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .sb-caption {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #475569;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    /* Interactive Warmup: Guess Game Genre */
-    .guess-container {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .guess-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 22px 20px;
-      text-align: center;
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.25s ease;
-    }
-    .guess-options {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .btn-guess {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #1e293b;
-      cursor: pointer;
-      transition: all 0.18s;
-      text-align: center;
-    }
-    .btn-guess:hover {
-      border-color: var(--scratch-blue);
-      background: #f0f7ff;
-      transform: translateY(-2px);
-    }
-    .btn-guess.correct {
-      background: #dcfce7 !important;
-      border-color: #22c55e !important;
-      color: #15803d !important;
-    }
-    .btn-guess.wrong {
-      background: #fee2e2 !important;
-      border-color: #ef4444 !important;
-      color: #991b1b !important;
-    }
-
+    /* Điều hướng & toàn màn hình */
     .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
-    .nav button {
-      background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4);
-      color: #fff; width: 46px; height: 46px; border-radius: 50%;
-      font-size: 1.2rem; cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      backdrop-filter: blur(8px);
-    }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
     .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
     .nav button:disabled { opacity: 0.28; cursor: default; }
-
     .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
-
     .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
-
     html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
     html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
     html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
@@ -401,38 +155,249 @@
     html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
     html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
     html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
-
-    .fs-exit {
-      display: none; position: fixed; top: 12px; right: 12px; z-index: 300;
-      background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35);
-      color: #fff; width: 40px; height: 40px; border-radius: 10px;
-      cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px);
-      transition: background 0.15s;
-    }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
     .fs-exit:hover { background: rgba(0,0,0,0.75); }
-    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit {
-      display: flex; align-items: center; justify-content: center;
-    }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
 
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+    .btn-anim:disabled { opacity: 0.45; cursor: default; }
+    .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+    .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
+
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+    .clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+    .clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+    .clinic-card.cured .btn-cure { display: none; }
+
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .quiz-explain.show { display: block; }
+    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+    .btn-quiz-next.show { display: inline-flex; }
+    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
+
+    /* deck.css */
+    .table-custom {
+          width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem;
+        }
+    .table-custom th, .table-custom td {
+          border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left;
+        }
+    .table-custom th {
+          background: #f1f5f9; font-weight: 800; color: #1e293b;
+        }
+    .table-custom tr:nth-child(even) td { background: #f8fafc; }
+    .th-label {
+          display: inline-block; background: var(--scratch-green); color: #fff;
+          font-weight: 800; font-size: 0.75rem; padding: 3px 10px; border-radius: 8px;
+          margin-right: 4px; vertical-align: middle; letter-spacing: 0.03em;
+        }
+    .th-label.btvn-label { background: var(--scratch-purple); }
+    .th-label.level-a { background: #10b981; }
+    .th-label.level-b { background: #0284c7; }
+    .th-label.level-c { background: #8b5cf6; }
+    .storyboard-strip {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 12px;
+          margin-top: 10px;
+        }
+    .sb-frame {
+          background: #ffffff;
+          border: 2px solid #cbd5e1;
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+          transition: all 0.22s ease;
+          cursor: pointer;
+        }
+    .sb-frame:hover {
+          transform: translateY(-3px);
+          border-color: var(--scratch-purple);
+          box-shadow: 0 8px 18px rgba(153, 102, 255, 0.18);
+        }
+    .sb-frame.active {
+          border-color: var(--scratch-orange);
+          background: #fff7ed;
+          transform: scale(1.02);
+        }
+    .sb-screen {
+          background: #f1f5f9;
+          border: 1px dashed #94a3b8;
+          border-radius: 10px;
+          height: 90px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+          position: relative;
+        }
+    .sb-num {
+          position: absolute;
+          top: 6px; left: 8px;
+          background: #1e293b;
+          color: #fff;
+          font-size: 0.72rem;
+          font-weight: 800;
+          padding: 2px 7px;
+          border-radius: 6px;
+        }
+    .sb-caption {
+          font-size: 0.82rem;
+          font-weight: 700;
+          color: #475569;
+          line-height: 1.4;
+          text-align: center;
+        }
+    .guess-container {
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          border-radius: 18px;
+          padding: 20px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+    .guess-card {
+          background: #ffffff;
+          border-radius: 16px;
+          padding: 22px 20px;
+          text-align: center;
+          border: 2px solid #cbd5e1;
+          box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          transition: all 0.25s ease;
+        }
+    .guess-options {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 10px;
+        }
+    .btn-guess {
+          background: #ffffff;
+          border: 2px solid #cbd5e1;
+          border-radius: 12px;
+          padding: 12px 10px;
+          font-family: inherit;
+          font-size: 0.9rem;
+          font-weight: 800;
+          color: #1e293b;
+          cursor: pointer;
+          transition: all 0.18s;
+          text-align: center;
+        }
+    .btn-guess:hover {
+          border-color: var(--scratch-blue);
+          background: #f0f7ff;
+          transform: translateY(-2px);
+        }
+    .btn-guess.correct {
+          background: #dcfce7 !important;
+          border-color: #22c55e !important;
+          color: #15803d !important;
+        }
+    .btn-guess.wrong {
+          background: #fee2e2 !important;
+          border-color: #ef4444 !important;
+          color: #991b1b !important;
+        }
     @media print {
-      body { background: #fff; overflow: visible; }
-      .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
-      .deck { width: 100%; height: auto; }
-      .slide {
-        position: relative; opacity: 1 !important; transform: none !important;
-        page-break-after: always; box-shadow: none; border: 1px solid #ccc;
-        margin-bottom: 20px; min-height: 90vh;
-      }
-    }
-  </style>
+          body { background: #fff; overflow: visible; }
+          .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
+          .deck { width: 100%; height: auto; }
+          .slide {
+            position: relative; opacity: 1 !important; transform: none !important;
+            page-break-after: always; box-shadow: none; border: 1px solid #ccc;
+            margin-bottom: 20px; min-height: 90vh;
+          }
+        }
+    .slide[data-index="2"] .storyboard-strip { margin-top: 8px; }
+    .slide[data-index="2"] .sb-frame { padding: 9px; gap: 6px; }
+    .slide[data-index="2"] .sb-screen { height: 66px; }
+    .slide[data-index="2"] .lab-stage { text-align: center; font-weight: 800; color: #581c87; font-size: 0.9rem; }
+    .slide[data-index="2"] #storyLab { gap: 6px; padding: 9px 12px; }
+    .slide[data-index="12"] .cols-60-40 { align-items: start; }
+    .slide[data-index="12"] .fb-left { display: flex; flex-direction: column; gap: 8px; }
+    .slide[data-index="12"] .quiz-arena { padding: 10px 14px; gap: 6px; }
+    .slide[data-index="12"] .quiz-opt-btn { padding: 7px 10px; }
+    .slide[data-index="2"] #storyLab .anim-btns { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .slide[data-index="2"] #storyLab .btn-anim { padding: 6px 8px; font-size: 0.8rem; }
+    .slide[data-index="2"] .sb-screen { height: 56px; }
+
+</style>
 </head>
 <body>
 
-<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"></div>
 
 <header class="global-topbar">
   <div class="brand">
-    <span class="brand-icon">🎨</span>
+    <span class="brand-icon">🚀</span>
     <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
   </div>
   <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
@@ -442,9 +407,8 @@
 </header>
 
 <div class="deck" id="deck">
-
   <!-- Slide 1: Tiêu đề -->
-  <section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
     <div class="slide-main">
       <div class="title-emoji">🎬🎨</div>
       <h1>Vẽ Storyboard Game</h1>
@@ -454,7 +418,7 @@
         <span class="badge">✏️ Buổi 26 — Bài tập</span>
         <span class="badge">🎯 Độ tuổi: 7–10</span>
       </div>
-      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu buổi thực hành sáng tạo!</p>
+      <p class="start-hint">Nhấn → hoặc phím [phím trắng] để bắt đầu buổi thực hành sáng tạo!</p>
     </div>
   </section>
 
@@ -530,6 +494,16 @@
             </div>
             <div class="sb-caption"><strong>4. Kết thúc:</strong> Màn hình Thắng (Win) hoặc Game Over</div>
           </div>
+        </div>
+        <div class="anim-lab" id="storyLab">
+          <div class="anim-lab-title">🎬 Phòng thí nghiệm Storyboard</div>
+          <div class="lab-stage" id="storyStage">🎮 Khung 1: Bắt đầu</div>
+          <div class="anim-btns">
+            <button class="btn-anim" id="storyRun">▶️ Chạy đủ 4 khung</button>
+            <button class="btn-anim danger" id="storySkip">⚠️ Bỏ qua cao trào</button>
+            <button class="btn-anim" id="storyReset">🔄 Làm lại</button>
+          </div>
+          <div class="anim-feedback" id="storyFeedback">Bấm một nút để xem câu chuyện chạy như thế nào.</div>
         </div>
         <div class="cols" style="margin-top:12px;">
           <div class="card green">
@@ -889,7 +863,7 @@
                   <td>Đi sang phải (x thay đổi 10)</td>
                 </tr>
                 <tr>
-                  <td><code>Phím Space</code></td>
+                  <td><code>phím [phím trắng]</code></td>
                   <td>Nhảy lên né chướng ngại</td>
                 </tr>
               </tbody>
@@ -932,6 +906,29 @@
     </div>
   </section>
 
+  <!-- Slide 13: Clinic, Đúng/Sai và Quiz -->
+  <section class="slide" data-index="12" aria-label="Bác sĩ và Quiz">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · 🏆 Quiz</span>
+      <h2>Khám bệnh Storyboard &amp; Đấu trường kiến thức</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div class="fb-left">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh án: Câu chuyện bị hụt cảnh 🩹</span>
+              <span class="clinic-symptom">Khung 1 nhảy thẳng tới Khung 4, người chơi không biết lúc chơi đã làm gì.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm khung cao trào: nhân vật hành động, ghi điểm hoặc gặp nguy hiểm trước khi kết thúc.</div>
+            </div>
+            <div class="quiz-arena" data-quiz="main"></div>
+          </div>
+          <div class="arena-wrap" data-arena="main"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Trạm Showcase & Triển lãm Storyboard -->
   <!-- Slide 13: Trạm Showcase & Triển lãm Storyboard -->
   <section class="slide" data-index="12" aria-label="Showcase Storyboard">
     <div class="slide-main">
@@ -1027,198 +1024,324 @@
       </div>
     </div>
   </section>
-
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
   <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
-  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 16</span>
   <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
 </nav>
 <p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
+<script type="application/json" id="deckData">{"file":"tuan-13-buoi-26.html","title":"Tuần 13 — Buổi 26: Storyboard Game","week":13,"session":26,"type":"bai-tap","arenas":{"main":{"rule":"Chọn ĐÚNG nếu storyboard có đủ bắt đầu, chơi và kết thúc.","items":[{"emoji":"🎬","text":"Khung 1 có tên game và nút bắt đầu.","sub":"Storyboard cần mở đầu rõ ràng.","answer":true,"explain":"Đúng — khung đầu giới thiệu game và cách bắt đầu."},{"emoji":"🧩","text":"Storyboard chỉ cần vẽ khung thắng, không cần khung chơi.","sub":"Có bỏ qua diễn biến được không?","answer":false,"explain":"Sai — cần thấy diễn biến chơi để biết nhân vật làm gì."},{"emoji":"🏆","text":"Khung cuối có thể là thắng hoặc thua.","sub":"Kết quả phải rõ ràng.","answer":true,"explain":"Đúng — game cần một kết quả cuối để người chơi hiểu."},{"emoji":"📝","text":"Mỗi khung nên có một câu chú thích ngắn.","sub":"Chữ giúp bạn khác hiểu hình vẽ.","answer":true,"explain":"Đúng — chú thích nối hình vẽ với hành động trong game."},{"emoji":"🎨","text":"Storyboard phải vẽ thật đẹp như tranh triển lãm.","sub":"Người que có được không?","answer":false,"explain":"Sai — người que và ký hiệu đơn giản là đủ để kể chuyện."},{"emoji":"🔢","text":"Luật thắng và thua nên có con số cụ thể.","sub":"Ví dụ: 15 điểm hoặc 3 mạng.","answer":true,"explain":"Đúng — con số giúp Scratch kiểm tra điều kiện chính xác."}]}},"quizzes":{"main":{"name":"Buổi 26","questions":[{"q":"Storyboard dùng để làm gì?","opts":["Kể game bằng hình","Đổi màu máy tính","Tăng âm lượng","Xóa nhân vật"],"ans":0,"explain":"Storyboard kể diễn biến game bằng các khung hình."},{"q":"Khung đầu thường thể hiện điều gì?","opts":["Màn hình bắt đầu","Game Over","Bảng điểm cuối","Màn hình cài đặt"],"ans":0,"explain":"Khung đầu giới thiệu tên game và nút bắt đầu."},{"q":"Một storyboard tốt cần có chú thích vì sao?","opts":["Để hình dễ hiểu hơn","Để game chạy nhanh","Để đổi phông nền","Để tạo âm thanh"],"ans":0,"explain":"Chú thích nói rõ hành động trong từng khung."},{"q":"Luật thắng nên viết thế nào?","opts":["Khi chơi giỏi","Khi có nhiều điểm","Khi Điểm = 15","Khi thích"],"ans":2,"explain":"Con số cụ thể giúp lập trình điều kiện."},{"q":"Nếu game có thể kết thúc bằng hai cách, khung cuối nên có gì?","opts":["Chỉ nhân vật chính","Thắng hoặc thua","Chỉ phông nền","Một câu hỏi"],"ans":1,"explain":"Kết quả thắng hoặc thua phải được nhìn thấy rõ."}],"titles":{"high":"🏆 Đạo diễn Storyboard","mid":"⭐ Nhà kể chuyện Game","low":"🌱 Người bắt đầu sáng tạo"},"trophy":"🏆🎨","finale":"Em đã biết biến ý tưởng game thành storyboard rõ ràng để sẵn sàng code!"}},"brandSub":"· Tuần 13 · Buổi 26"}</script>
 <script>
-  /* --- Deck Navigation Core --- */
-  const slides = document.querySelectorAll('.slide');
-  const total = slides.length;
-  let current = 0;
-  let hasNavigated = false;
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
 
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
   const progressBar = document.getElementById('progressBar');
   const counter = document.getElementById('counter');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
 
-  function buildDots() {
-    const template = Array.from({ length: total }, (_, i) =>
-      `<button class="dot${i === 0 ? ' active' : ''}" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`
-    ).join('');
-    document.getElementById('dots').innerHTML = template;
-  }
-
-  function updateDots() {
-    document.querySelectorAll('.dot').forEach(dot => {
-      dot.classList.toggle('active', Number(dot.dataset.goto) === current);
-    });
-  }
-
-  function goTo(index) {
-    if (index < 0 || index >= total || index === current) return;
-    if (!hasNavigated) {
-      hasNavigated = true;
-      document.body.classList.add('presenting');
-    }
-    current = index;
+  function render() {
     slides.forEach((s, i) => {
       s.classList.remove('active', 'prev', 'next');
-      s.setAttribute('aria-hidden', i !== current);
-      if (i === current) s.classList.add('active');
-      else if (i < current) s.classList.add('prev');
-      else s.classList.add('next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
     });
-    const pct = ((current + 1) / total) * 100;
-    progressBar.style.width = pct + '%';
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
     progressBar.setAttribute('aria-valuenow', current + 1);
     counter.textContent = (current + 1) + ' / ' + total;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
-    brandSub.textContent = current === 0 || current === total - 1
-      ? '· Scratch'
-      : '· Tuần 13 Buổi 26';
-    updateDots();
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
   }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
 
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
   btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
   btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
-
   document.addEventListener('click', e => {
-    const dot = e.target.closest('.dot');
-    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); return; }
-    if (e.target.closest('button, .btn-guess, .sb-frame, code, .global-topbar, .nav, .guess-container')) return;
-    const x = e.clientX;
-    if (x < window.innerWidth * 0.2) prev();
-    else if (x > window.innerWidth * 0.8) next();
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
   });
-
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === ' ' || e.key === 'Spacebar') {
-      if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
-    }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
-  /* Fullscreen */
-  function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
-  }
-  function toggleFullscreen() {
-    if (isFullscreen()) exitFullscreen();
-    else enterFullscreen();
-  }
-  function enterFullscreen() {
-    const el = document.documentElement;
-    (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
-  }
-  function exitFullscreen() {
-    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
-  }
-  function onFullscreenChange() {
-    document.body.classList.toggle('is-fullscreen', isFullscreen());
-  }
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
   document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
   document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
 
-  /* Touch Swiping */
   let touchStartX = 0;
-  document.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
   document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
     const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 50) goTo(current + (diff < 0 ? 1 : -1));
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* --- INTERACTIVE WARMUP: Guess Genre Game --- */
-  const guessScenarios = [
-    { prompt: '"Em điều khiển Phi hành gia hứng 15 ngôi sao vàng rơi từ vũ trụ!"', genre: 'catch', emoji: '🚀⭐' },
-    { prompt: '"Chú cá nhỏ bơi né tránh đàn cá mập hung dữ trong 60 giây!"', genre: 'avoid', emoji: '🐟🦈' },
-    { prompt: '"Robot thông thái hỏi 5 câu đố toán học siêu tốc!"', genre: 'quiz', emoji: '🤖🧠' },
-    { prompt: '"Mèo Mun đuổi theo Chuột nhắt khắp căn phòng vui nhộn!"', genre: 'chase', emoji: '🐱🐭' }
-  ];
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
 
-  let currentGuessIdx = 0;
-  const guessEmoji = document.getElementById('guessEmoji');
-  const guessPrompt = document.getElementById('guessPrompt');
-  const guessFeedback = document.getElementById('guessFeedback');
-  const guessButtons = document.querySelectorAll('.btn-guess');
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
+  });
+})();
 
-  function renderGuess() {
-    const g = guessScenarios[currentGuessIdx];
-    guessEmoji.textContent = g.emoji;
-    guessPrompt.textContent = g.prompt;
-    guessFeedback.textContent = 'Game này thuộc thể loại nào trong 4 thể loại dưới đây?';
-    guessButtons.forEach(btn => {
-      btn.className = 'btn-guess';
-      btn.disabled = false;
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
+    }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
     });
-  }
+    load();
+  });
+})();
 
-  guessButtons.forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const chosen = btn.dataset.genre;
-      const target = guessScenarios[currentGuessIdx].genre;
-
-      guessButtons.forEach(b => {
-        b.disabled = true;
-        if (b.dataset.genre === target) b.classList.add('correct');
-        else if (b.dataset.genre === chosen) b.classList.add('wrong');
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
+    }
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
+    }
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
       });
-
-      if (chosen === target) {
-        guessFeedback.innerHTML = `<span style="color:#16a34a; font-weight:800;">🎉 CHÍNH XÁC! Thể loại rất rõ ràng!</span>`;
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
       } else {
-        guessFeedback.innerHTML = `<span style="color:#dc2626; font-weight:800;">💡 Chưa đúng rồi! Đáp án chính xác là nút màu xanh lá nhé!</span>`;
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
       }
-
-      setTimeout(() => {
-        currentGuessIdx = (currentGuessIdx + 1) % guessScenarios.length;
-        renderGuess();
-      }, 1500);
-    });
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
+    }
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
   });
+})();
 
-  renderGuess();
-
-  /* --- INTERACTIVE STORYBOARD FRAME HIGHLIGHT --- */
-  document.querySelectorAll('.sb-frame').forEach(f => {
-    f.addEventListener('click', e => {
-      e.stopPropagation();
-      document.querySelectorAll('.sb-frame').forEach(other => other.classList.remove('active'));
-      f.classList.add('active');
-    });
-  });
-
-  /* --- Initialization --- */
-  buildDots();
-  slides.forEach((s, i) => {
-    s.setAttribute('aria-hidden', i !== 0);
-    if (i === 0) s.classList.add('active');
-    else s.classList.add('next');
-  });
-  progressBar.style.width = (1 / total) * 100 + '%';
-  btnPrev.disabled = true;
+/* deck.js */
+(() => {
+const STORY_STEP_MS = 420;
+const STORY_FRAME_TEXT = ['🎮 Khung 1: Bắt đầu', '🏃 Khung 2: Vào trận', '⭐ Khung 3: Cao trào', '🏆 Khung 4: Kết thúc'];
+const storyStage = document.getElementById('storyStage');
+const storyFeedback = document.getElementById('storyFeedback');
+const storyButtons = ['storyRun', 'storySkip', 'storyReset'].map(id => document.getElementById(id));
+const storyGuard = createRunGuard();
+function resetStory() {
+  storyGuard.next();
+  storyStage.textContent = STORY_FRAME_TEXT[0];
+  storyFeedback.textContent = 'Bấm một nút để xem câu chuyện chạy như thế nào.';
+  storyButtons.slice(0, 2).forEach(btn => { btn.disabled = false; });
+}
+async function runStory(skipPeak) {
+  const runId = storyGuard.next();
+  storyButtons.slice(0, 2).forEach(btn => { btn.disabled = true; });
+  const frames = skipPeak ? [0, 1, 3] : [0, 1, 2, 3];
+  for (const frame of frames) {
+    if (!storyGuard.alive(runId)) return;
+    storyStage.textContent = STORY_FRAME_TEXT[frame];
+    await sleep(STORY_STEP_MS);
+  }
+  if (!storyGuard.alive(runId)) return;
+  storyFeedback.textContent = skipPeak ? '⚠️ Thiếu cao trào: người chơi chưa thấy hành động chính.' : '✅ Đủ 4 khung: bắt đầu → chơi → cao trào → kết quả.';
+  storyButtons.slice(0, 2).forEach(btn => { btn.disabled = false; });
+}
+onClick('storyRun', () => runStory(false));
+onClick('storySkip', () => runStory(true));
+onClick('storyReset', resetStory);
+resetStory();
+})();
 </script>
 </body>
 </html>

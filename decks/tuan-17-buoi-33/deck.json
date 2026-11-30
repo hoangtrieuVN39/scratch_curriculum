@@ -1,0 +1,19 @@
+{
+  "file":"tuan-17-buoi-33.html","title":"Tuần 17 — Buổi 33: Danh sách là gì?","week":17,"session":33,"type":"hoc",
+  "arenas":{"main":{"rule":"Đọc câu hỏi, chọn ĐÚNG hoặc SAI rồi bấm Câu tiếp theo ➡️","items":[
+    {"emoji":"📋","text":"Danh sách chỉ chứa được một giá trị.","sub":"Danh sách chứa được rất nhiều giá trị.","answer":false,"explain":"Sai: danh sách là cái tủ nhiều ngăn."},
+    {"emoji":"1️⃣","text":"Ngăn đầu tiên của danh sách là số 1.","sub":"Không bắt đầu từ số 0.","answer":true,"explain":"Đúng: ngăn đầu tiên mang số 1."},
+    {"emoji":"➕","text":"add thêm giá trị vào cuối danh sách.","sub":"Giá trị mới đứng sau các giá trị cũ.","answer":true,"explain":"Đúng: add luôn thêm vào cuối."},
+    {"emoji":"🧹","text":"delete all chỉ xóa một ngăn.","sub":"Khối này dọn sạch mọi ngăn.","answer":false,"explain":"Sai: delete all xóa toàn bộ danh sách."},
+    {"emoji":"↔️","text":"Xóa ngăn 1 làm các ngăn sau dồn lên.","sub":"Vị trí của các giá trị thay đổi.","answer":true,"explain":"Đúng: các ngăn phía sau dồn lên một bậc."},
+    {"emoji":"🎲","text":"Có thể bốc ngẫu nhiên bằng length of danh sách.","sub":"Dùng số ngăn từ 1 đến độ dài danh sách.","answer":true,"explain":"Đúng: số ngăn luôn nằm trong khoảng hợp lệ."},
+    {"emoji":"🔁","text":"Quên delete all ở cờ xanh có thể làm danh sách dài mãi.","sub":"Chạy lại sẽ tiếp tục thêm dữ liệu cũ.","answer":true,"explain":"Đúng: hãy dọn danh sách trước khi nạp lại."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 33","questions":[
+    {"q":"Ngăn đầu tiên của danh sách có số nào?","opts":["0","1","2","10"],"ans":1,"explain":"Scratch đánh số ngăn từ 1."},
+    {"q":"Khối nào xóa sạch danh sách?","opts":["delete (1) of [danh sách]","delete all of [danh sách]","add [x] to [danh sách]","item (1) of [danh sách]"],"ans":1,"explain":"delete all of dọn mọi ngăn."},
+    {"q":"Muốn đọc giá trị ở ngăn 2, dùng khối nào?","opts":["length of [danh sách]","[danh sách] contains [x]?","item (2) of [danh sách]","show list [danh sách]"],"ans":2,"explain":"item đọc giá trị tại ngăn đã chọn."},
+    {"q":"Vì sao cần delete all ngay đầu cờ xanh?","opts":["Để đổi phông nền","Để phát âm thanh","Để đổi trang phục","Để danh sách không bị nhân đôi khi chạy lại"],"ans":3,"explain":"Dọn cũ trước giúp mỗi lần chạy bắt đầu sạch."},
+    {"q":"Cách chọn ngăn cuối cùng linh hoạt là gì?","opts":["item (length of [danh sách]) of [danh sách]","item (1) of [danh sách]","item (0) of [danh sách]","delete all of [danh sách]"],"ans":0,"explain":"length cho biết số ngăn cuối hiện tại."
+  }],"titles":{"high":"🏆 Kiến trúc sư Danh sách","mid":"🥈 Thợ săn Ngăn dữ liệu","low":"🌱 Nhà khám phá Danh sách"},"trophy":"📋🏆","finale":"Em đã biết tạo, thêm, xóa, đọc và bốc ngẫu nhiên từ danh sách!"}}
+}

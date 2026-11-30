@@ -1,0 +1,644 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🍎</span><span>🦘</span><span>🪐</span></div>
+      <h1>Trọng Lực, Rơi &amp; Nhảy — Bí Quyết Của Game Platformer!</h1>
+      <p class="subtitle">Khám phá biến vận tốc dọc (vy), công thức gia tốc rơi tự do và cú nhảy chạm đất chuẩn xác</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 18</span>
+        <span class="badge">🎮 Buổi 35 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu khám phá vật lý game! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & Khung giờ vàng -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ vàng">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 20 Phút Khám Phá ➡️ 55 Phút Code Thật! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Hiểu bản chất biến <code>vy</code>, làm chủ công thức rơi tự do và lập trình nhân vật nhảy tiếp đất hoàn hảo!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:10px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 20 Phút Khám Phá</h3>
+            <p class="desc">So sánh rơi đều vs rơi gia tốc, tìm hiểu biến <code>vy</code>, khám phá quỹ đạo nhảy Parabol và Bác sĩ Scratch bắt lỗi.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 55 Phút Thực Chiến</h3>
+            <p class="desc"><strong>TH1:</strong> Quả táo rơi tự do chuẩn vật lý.<br><strong>TH2:</strong> Nhân vật di chuyển trái phải &amp; nhảy bằng phím Space không bị lỗi bay.</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 15 Phút Chinh Phục</h3>
+            <p class="desc">Thử thách 3 thế giới trọng lực (Mặt Trăng / Trái Đất / Sao Mộc), Đấu trường Quiz &amp; Rà soát checklist.</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Lời khuyên vàng:</strong> Mọi game nhảy huyền thoại — từ Super Mario, Flappy Bird đến Doodle Jump — đều dùng đúng <strong>công thức biến <code>vy</code> + trọng lực</strong> này! Hôm nay em nắm trọn bí quyết đó!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Khởi động — Lab 1: So sánh rơi đều vs rơi trọng lực -->
+  <section class="slide" data-index="2" aria-label="Khởi động phòng thí nghiệm rơi">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (7 phút)</span>
+      <h2>Phòng Thí Nghiệm: So Sánh Rơi Đều (Cũ) vs Rơi Trọng Lực (Mới) 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="fall-stage" id="fallStage">
+            <div class="fall-ground-line"></div>
+            <!-- Làn A: Rơi đều -->
+            <div class="fall-lane">
+              <div class="fall-lane-header">📦 Sprite A: Cách cũ (Rơi đều)</div>
+              <div class="fall-stats" id="statsA">y: 150 | Tốc độ: -4</div>
+              <div class="fall-sprite" id="spriteA" style="top: 56px;">📦</div>
+              <div class="fall-ground-text">Mặt đất (y = -120)</div>
+            </div>
+            <!-- Làn B: Trọng lực -->
+            <div class="fall-lane">
+              <div class="fall-lane-header">🍎 Sprite B: Cách mới (vy)</div>
+              <div class="fall-stats" id="statsB">y: 150 | vy: 0</div>
+              <div class="fall-sprite" id="spriteB" style="top: 56px;">🍎</div>
+              <div class="fall-ground-text">Mặt đất (y = -120)</div>
+            </div>
+          </div>
+          <div class="anim-lab">
+            <div class="anim-lab-title">🔬 Thử nghiệm &amp; Quan sát</div>
+            <p style="font-size:0.8rem; font-weight:700; color:#475569;">Dự đoán trước khi bấm: Vật nào sẽ chạm đất trước? Kiểu rơi nào trông giống đời thật hơn?</p>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnFallStart">▶️ Thả đồng thời cả 2</button>
+              <button class="btn-anim danger" id="btnFallReset">🔄 Đặt lại vị trí</button>
+            </div>
+            <div class="anim-feedback" id="fallFeedback">Bấm "Thả đồng thời cả 2" để quan sát cuộc đua rơi tự do!</div>
+            <div class="highlight-box orange" style="margin:0; font-size:0.82rem; padding:8px 10px;">
+              <strong>Nhận xét:</strong> Hộp 📦 rơi đều đều như thang máy (rất giả). Táo 🍎 rơi nhanh dần theo thời gian — giống hệt quả táo rơi từ trên cây!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Khái niệm cốt lõi — Vấn đề cách cũ & Biến vy -->
+  <section class="slide" data-index="3" aria-label="Vấn đề cách cũ và biến vy">
+    <div class="slide-main">
+      <span class="slide-tag orange">🧠 Khái niệm cốt lõi</span>
+      <h2>Bí Mật Vận Tốc Dọc (<code>vy</code>) — Trái Tim Của Trọng Lực 💡</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="card red" style="margin-bottom:8px;">
+              <h3>😕 Vấn đề của cách cũ</h3>
+              <p class="desc">Trước đây ta hay dùng <code>thay đổi y một lượng (-5)</code>. Nhân vật rơi từ đầu đến cuối với tốc độ bằng nhau chằn chặn. Ngoài đời thật <strong>không có vật gì rơi đều</strong> như vậy cả!</p>
+            </div>
+            <div class="card green">
+              <h3>🚀 Ý tưởng lớn: Thêm biến <code>vy</code></h3>
+              <table class="data-table" style="margin-top:6px;">
+                <tr>
+                  <th>Khái niệm</th>
+                  <th>Nghĩa là gì?</th>
+                  <th>Trong Scratch</th>
+                </tr>
+                <tr>
+                  <td><strong>Vị trí</strong></td>
+                  <td>Đang ở đâu trên màn hình</td>
+                  <td><code>tọa độ y</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Vận tốc <code>vy</code></strong></td>
+                  <td>Mỗi bước dịch chuyển bao nhiêu</td>
+                  <td>biến <code>vy</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Trọng lực</strong></td>
+                  <td>Kéo vận tốc xuống thêm bao nhiêu</td>
+                  <td><code>thay đổi [vy] một lượng (-1)</code></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="block-label">Vòng lặp trọng lực — Trái tim của bài học</p>
+            <div class="blocks-container">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block variable">thay đổi [vy v] một lượng <span class="block-arg">-1</span></div>
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box green" style="margin-top:8px;">
+              • <code>vy</code> mang số <strong>dương (+)</strong> ➡️ nhân vật bay lên.<br>
+              • <code>vy</code> mang số <strong>âm (−)</strong> ➡️ nhân vật rơi xuống.<br>
+              • Mỗi vòng lặp giảm 1 ➡️ rơi <strong>càng lúc càng nhanh</strong>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Quỹ đạo nhảy & Bảng theo dõi vy -->
+  <section class="slide" data-index="4" aria-label="Quỹ đạo nhảy và bảng theo dõi vy">
+    <div class="slide-main">
+      <span class="slide-tag blue">📊 Trực quan hóa toán học</span>
+      <h2>Chuyện Gì Xảy Ra Khi Nhân Vật Nhảy Lên? 🦘📈</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Bảng theo dõi <code>vy</code> khi nhân vật bật nhảy (Lực nhảy = 12, Trọng lực = -1)</p>
+            <table class="data-table">
+              <tr>
+                <th>Bước</th>
+                <th>Vận tốc <code>vy</code></th>
+                <th>Hành động của nhân vật</th>
+                <th>Cảm nhận mắt thấy</th>
+              </tr>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><span style="color:#16a34a; font-weight:900;">12 ➡️ 11</span></td>
+                <td>Bật vút lên khỏi mặt đất</td>
+                <td>Bay lên rất nhanh</td>
+              </tr>
+              <tr>
+                <td><strong>2 ➡️ 6</strong></td>
+                <td><span style="color:#16a34a; font-weight:900;">10 ➡️ 5</span></td>
+                <td>Bay lên nhưng chậm dần</td>
+                <td>Bị trọng lực níu lại</td>
+              </tr>
+              <tr>
+                <td><strong>11 ➡️ 12</strong></td>
+                <td><span style="color:#2563eb; font-weight:900;">1 ➡️ 0</span></td>
+                <td>Chậm đến mức gần như đứng yên</td>
+                <td>Tiến sát đỉnh nhảy</td>
+              </tr>
+              <tr class="highlight-peak">
+                <td><strong>ĐỈNH</strong></td>
+                <td><span style="color:#c2410c; font-weight:900;">vy = 0</span></td>
+                <td><strong>ĐỨNG YÊN TRONG 1 KHUNG HÌNH!</strong></td>
+                <td>Đạt độ cao cực đại ⭐</td>
+              </tr>
+              <tr>
+                <td><strong>13 ➡️ 15</strong></td>
+                <td><span style="color:#dc2626; font-weight:900;">-1 ➡️ -3</span></td>
+                <td>Đổi chiều, bắt đầu rơi xuống</td>
+                <td>Rơi từ từ lúc đầu</td>
+              </tr>
+              <tr>
+                <td><strong>18 ➡️ 24</strong></td>
+                <td><span style="color:#dc2626; font-weight:900;">-6 ➡️ -12</span></td>
+                <td>Lao thẳng xuống mặt đất</td>
+                <td>Rơi cực nhanh và tiếp đất</td>
+              </tr>
+            </table>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="card purple">
+              <h3>🏹 Đường cong Parabol</h3>
+              <p class="desc">Nhảy không phải là đường thẳng gãy khúc — mà là một <strong>đường vòng cung mượt mà</strong>. Vận tốc giảm dần tới 0 rồi mới đảo chiều rơi xuống!</p>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">❓</span>
+              <div><strong>Em đoán xem:</strong> Nếu nhân vật đang có <code>vy = 3</code>, sau 4 bước nữa <code>vy</code> bằng mấy? (<code>3 - 1 - 1 - 1 - 1 = -1</code>). Lúc đó nó đang bay lên hay rơi xuống? (<strong>Đang rơi xuống!</strong>).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Tiếp đất & Cú nhảy thông minh (Lab 2) -->
+  <section class="slide" data-index="5" aria-label="Tiếp đất và cú nhảy thông minh">
+    <div class="slide-main">
+      <span class="slide-tag green">🧱 Khối lệnh then chốt · Lab 2</span>
+      <h2>Tiếp Đất Thông Minh &amp; Cú Nhảy Không Thể "Phá Game" 🛬🦘</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">1. Chạm đất thì dừng lại (Không rơi xuyên đất)</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-120</span>&gt; thì</span>
+                <div class="c-body">
+                  <div class="block motion">đặt y bằng <span class="block-arg">-120</span></div>
+                  <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label" style="margin-top:6px;">2. Nhảy — Chỉ khi đang đứng trên mặt đất!</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng v</span> được bấm?&gt; và &lt;<span class="block-arg">tọa độ y</span> = <span class="block-arg">-120</span>&gt;&gt; thì</span>
+                <div class="c-body">
+                  <div class="block variable">đặt [vy v] thành <span class="block-arg">12</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🛡️</span>
+              <div>Điều kiện <code>tọa độ y = -120</code> là "chiếc khóa bảo vệ": ngăn người chơi nhấn Space liên tục để bay lơ lửng giữa trời!</div>
+            </div>
+          </div>
+          <div class="anim-lab">
+            <div class="anim-lab-title">🕹️ Mini Platform Stage</div>
+            <div class="jump-stage" id="jumpStage">
+              <div class="jump-hud">
+                <div>y: <span class="val" id="jumpPosY">-120</span></div>
+                <div>vy: <span class="val" id="jumpVelY">0</span></div>
+                <div id="jumpState">Đang trên đất</div>
+              </div>
+              <div class="jump-alert" id="jumpAlert">⚠️ Nhảy trên không! (Bay mất)</div>
+              <div class="jump-char" id="jumpChar" style="bottom: 18px;">🐱</div>
+              <div class="jump-ground-mark">Mặt đất (y = -120)</div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; background:#fff; padding:5px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+              <span style="font-size:0.75rem; font-weight:800; color:#1e293b;">Bảo vệ: Chỉ nhảy khi y = -120</span>
+              <button class="btn-anim" id="btnToggleProtect" style="padding:3px 8px; font-size:0.72rem;">Đang BẬT 🛡️</button>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnJumpAction">🦘 Nhấn Space (Nhảy)</button>
+              <button class="btn-anim danger" id="btnSpamAction">🚀 Thử spam phá game</button>
+            </div>
+            <div class="anim-feedback" id="jumpFeedback">Bấm "Nhấn Space" để chú mèo nhảy lên rồi tiếp đất mượt mà!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Bác sĩ Scratch — Gỡ lỗi 4 ca bệnh -->
+  <section class="slide" data-index="6" aria-label="Bác sĩ Scratch cấp cứu 4 ca bệnh">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · Debugging</span>
+      <h2>Phòng Khám Cấp Cứu: 4 Ca Bệnh Trọng Lực Thường Gặp Nhất! 🚑</h2>
+      <div class="slide-body">
+        <div class="clinic-grid">
+          <!-- Ca 1 -->
+          <div class="clinic-card" id="clinic1">
+            <span class="clinic-badge sick">Ca 1 · Rơi lọt hố</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bấm cờ xanh, quả táo rơi vút qua mặt đất rồi biến mất hút ở đáy màn hình.</div>
+            <div class="blocks-container compact" style="opacity:0.85;">
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block variable">thay đổi [vy v] một lượng <span class="block-arg">-1</span></div>
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+                  <div class="block looks note" style="background:#ef4444; color:#fff;">(Quên kiểm tra chạm đất!)</div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Thêm khối <code>nếu &lt;tọa độ y &lt; -120&gt; thì đặt y bằng -120 và đặt [vy] thành 0</code> vào cuối vòng lặp!</div>
+          </div>
+          <!-- Ca 2 -->
+          <div class="clinic-card" id="clinic2">
+            <span class="clinic-badge sick">Ca 2 · Trọng lực đóng băng</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Nhân vật chỉ nhúc nhích dịch xuống 1 xíu rồi đứng im lơ lửng giữa trời, không rơi tiếp.</div>
+            <div class="blocks-container compact" style="opacity:0.85;">
+              <div class="block variable" style="border:2px solid #ef4444;">thay đổi [vy v] một lượng <span class="block-arg">-1</span></div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Khối <code>thay đổi vy</code> bị kéo nhầm ra ngoài! Phải đặt nó <strong>nằm bên trong</strong> vòng lặp <code>liên tục</code>.</div>
+          </div>
+          <!-- Ca 3 -->
+          <div class="clinic-card" id="clinic3">
+            <span class="clinic-badge sick">Ca 3 · Siêu nhân bay trời</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bấm Space liên tục, nhân vật bay vút lên trần nhà như tên lửa và không chịu đáp đất.</div>
+            <div class="blocks-container compact" style="opacity:0.85;">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;phím <span class="block-arg">phím cách v</span> được bấm?&gt; thì</span>
+                <div class="c-body">
+                  <div class="block variable" style="background:#ef4444; color:#fff;">thay đổi [vy v] một lượng <span class="block-arg">12</span></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Đổi <code>thay đổi</code> thành <code>đặt [vy] thành 12</code>, và thêm điều kiện <code>và &lt;tọa độ y = -120&gt;</code>!</div>
+          </div>
+          <!-- Ca 4 -->
+          <div class="clinic-card" id="clinic4">
+            <span class="clinic-badge sick">Ca 4 · Cơn sốt rung lắc</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Tiếp đất rồi nhưng nhân vật cứ bị giật giật nhấp nhô rung lắc bần bật trên mặt đất.</div>
+            <div class="blocks-container compact" style="opacity:0.85;">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-120</span>&gt; thì</span>
+                <div class="c-body">
+                  <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+                  <div class="block looks note" style="background:#ef4444; color:#fff;">(Quên đặt y bằng -120!)</div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Thêm khối <code>đặt y bằng -120</code> để ghì chặt nhân vật đúng cao độ của mặt đất!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Minigame Đúng hay Sai -->
+  <section class="slide" data-index="7" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">⚡ Minigame phản xạ nhanh</span>
+      <h2>Đấu Trường Nhanh: Đúng Hay Sai Về Trọng Lực &amp; Vận Tốc? 🎯</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Thực hành 1 — Quả táo rơi -->
+  <section class="slide" data-index="8" aria-label="Thực hành 1: Quả táo rơi">
+    <div class="slide-main">
+      <span class="slide-tag green">🛠️ Thực hành 1 (15 phút)</span>
+      <h2>Dự Án TH1: Quả Táo Rơi Tự Do Chuẩn Vật Lý 🍎</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="highlight-box green" style="margin:0 0 8px;">
+              <strong>Nhiệm vụ:</strong> Lập trình quả táo rơi từ trên cây xuống đất: lúc đầu chậm, nhanh dần về sau, chạm đất thì dừng yên hoàn hảo!
+            </div>
+            <p class="section-label">Các bước thực hiện:</p>
+            <ol style="font-size:0.86rem; line-height:1.55;">
+              <li>Tạo project mới, chọn backdrop có mặt đất, thêm sprite <strong>Apple</strong>.</li>
+              <li>Vào nhóm Các biến số ➡️ tạo biến <code>vy</code> và <strong>tick hiển thị trên Stage</strong> để theo dõi con số thay đổi.</li>
+              <li>Lắp ráp kịch bản cờ xanh và kịch bản phím <code>phím trắng</code> để thả lại.</li>
+              <li>Bấm cờ xanh, quan sát <code>vy</code>: <code>0 ➡️ -1 ➡️ -2 ➡️ -3...</code> rồi trở về <code>0</code> khi chạm đất.</li>
+              <li>Lưu project với tên <code>TH1-qua-tao-roi</code>.</li>
+            </ol>
+          </div>
+          <div>
+            <p class="block-label">Kịch bản hoàn chỉnh của Quả Táo</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">150</span></div>
+              <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block variable">thay đổi [vy v] một lượng <span class="block-arg">-1</span></div>
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-120</span>&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block motion">đặt y bằng <span class="block-arg">-120</span></div>
+                      <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label" style="margin-top:5px;">Thả lại khi bấm Space</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">phím cách v</span></div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">150</span></div>
+              <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Thực hành 2 — Nhân vật biết nhảy -->
+  <section class="slide" data-index="9" aria-label="Thực hành 2: Nhân vật biết nhảy">
+    <div class="slide-main">
+      <span class="slide-tag green">🛠️ Thực hành 2 (15 phút)</span>
+      <h2>Dự Án TH2: Nhân Vật Chạy Trái Phải &amp; Nhảy Tiếp Đất 🦘</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <div class="highlight-box orange" style="margin:0 0 6px;">
+              <strong>Yêu cầu:</strong> Nhân vật di chuyển trái phải bằng mũi tên, bấm Space để nhảy. <strong>Không được nhảy khi đang ở giữa không trung!</strong>
+            </div>
+            <div class="card purple" style="padding:8px 10px; margin-bottom:6px;">
+              <h3 style="font-size:0.86rem;">🎮 Trọn bộ trong 1 vòng lặp duy nhất</h3>
+              <p class="desc" style="font-size:0.78rem;">Không chia thành nhiều cờ xanh riêng biệt — gộp kiểm tra phím, nhảy và trọng lực vào chung 1 vòng lặp <code>liên tục</code> để nhân vật không bị rung giật!</p>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🧪</span>
+              <div><strong>Thử phá game:</strong> Bấm Space liên tục thật nhanh — nhân vật có bay vút lên trời không? Nếu có, hãy kiểm tra lại điều kiện <code>và &lt;tọa độ y = -120&gt;</code>!</div>
+            </div>
+            <p style="font-size:0.82rem; font-weight:800; color:#334155; margin-top:6px;">💾 Lưu bài: <code>TH2-nhan-vat-biet-nhay</code></p>
+          </div>
+          <div>
+            <p class="block-label">Toàn bộ code Sprite Nhân Vật</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-120</span></div>
+              <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+              <div class="block control c-block">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;phím <span class="block-arg">mũi tên phải v</span> được bấm?&gt; thì</span>
+                    <div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">5</span></div></div>
+                  </div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;phím <span class="block-arg">mũi tên trái v</span> được bấm?&gt; thì</span>
+                    <div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-5</span></div></div>
+                  </div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng v</span> được bấm?&gt; và &lt;<span class="block-arg">tọa độ y</span> = <span class="block-arg">-120</span>&gt;&gt; thì</span>
+                    <div class="c-body"><div class="block variable">đặt [vy v] thành <span class="block-arg">12</span></div></div>
+                  </div>
+                  <div class="block variable">thay đổi [vy v] một lượng <span class="block-arg">-1</span></div>
+                  <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-120</span>&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block motion">đặt y bằng <span class="block-arg">-120</span></div>
+                      <div class="block variable">đặt [vy v] thành <span class="block-arg">0</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Thử thách sáng tạo — Lab 3: Ba thế giới trọng lực -->
+  <section class="slide" data-index="10" aria-label="Thử thách ba thế giới trọng lực">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌟 Sáng tạo &amp; Khám phá (10 phút)</span>
+      <h2>Thử Thách Nhóm: Cuộc Đua Ở Ba Thế Giới Trọng Lực Khác Nhau! 🚀</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="world-stage earth" id="worldStage">
+              <div class="world-title-tag" id="worldTitleTag">🌍 Trái Đất (Chuẩn)</div>
+              <div class="world-char" id="worldChar" style="bottom: 16px;">🐱</div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px;">
+              <button class="btn-anim" id="btnWorldMoon">🌕 Mặt Trăng</button>
+              <button class="btn-anim active" id="btnWorldEarth">🌍 Trái Đất</button>
+              <button class="btn-anim" id="btnWorldJupiter">🪐 Sao Mộc</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button class="btn-anim" id="btnWorldJump" style="flex:1; background:#fff7ed; border-color:#fdba74; color:#c2410c; font-weight:900;">🦘 Bấm Thử Nhảy</button>
+              <button class="btn-anim danger" id="btnWorldReset">🔄 Đặt lại</button>
+            </div>
+            <div class="anim-feedback" id="worldFeedback" style="min-height:30px; margin-top:4px;">Đang ở Trái Đất: Trọng lực -1, Lực nhảy 12. Bấm "Bấm Thử Nhảy" để xem!</div>
+          </div>
+          <div>
+            <p class="section-label">Bảng thông số 3 hành tinh:</p>
+            <div class="card purple" style="padding:8px 10px; margin-bottom:6px;">
+              <h3 style="font-size:0.84rem;">🌕 Mặt Trăng (Bay bổng)</h3>
+              <p class="desc">Trọng lực <code>-0.3</code>, Nhảy <code>vy = 8</code> ➡️ Lơ lửng, rơi cực chậm như nhà du hành vũ trụ!</p>
+            </div>
+            <div class="card blue" style="padding:8px 10px; margin-bottom:6px;">
+              <h3 style="font-size:0.84rem;">🌍 Trái Đất (Cân bằng)</h3>
+              <p class="desc">Trọng lực <code>-1.0</code>, Nhảy <code>vy = 12</code> ➡️ Nhịp nhảy chắc chắn, rơi tự nhiên quen thuộc.</p>
+            </div>
+            <div class="card orange" style="padding:8px 10px;">
+              <h3 style="font-size:0.84rem;">🪐 Sao Mộc (Siêu nặng)</h3>
+              <p class="desc">Trọng lực <code>-2.5</code>, Nhảy <code>vy = 12</code> ➡️ Nặng trịch, vừa nhấc chân lên đã bị kéo uỵch xuống!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Đấu trường Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường trắc nghiệm</span>
+      <h2>Đấu Trường Quiz: Trở Thành Bậc Thầy Trọng Lực &amp; Vận Tốc! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Rà soát & Lưu bài -->
+  <section class="slide" data-index="12" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag blue">📋 Rà soát cuối buổi</span>
+      <h2>Trạm Kiểm Định Chất Lượng: Hoàn Thiện &amp; Lưu Project! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label">Bấm tick từng mục để kiểm tra dự án của em đã đạt chuẩn vật lý chưa:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. Biến <code>vy</code> được tạo thành công và có hiển thị giá trị chạy trên Stage.</span></li>
+          <li><span class="check-icon">✓</span><span>2. Quả táo (TH1) rơi nhanh dần đều, không rơi đều đều như thang máy.</span></li>
+          <li><span class="check-icon">✓</span><span>3. Tiếp đất đúng mặt đất y = -120, không bị lún nửa người hay rơi mất hút.</span></li>
+          <li><span class="check-icon">✓</span><span>4. Phím Space chỉ nhảy được khi đứng trên đất — spam phím giữa trời không bị bay.</span></li>
+          <li><span class="check-icon">✓</span><span>5. Toàn bộ kịch bản di chuyển và nhảy (TH2) nằm gọn trong <strong>MỘT</strong> vòng lặp <code>liên tục</code>.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu cả 2 project: <code>TH1-qua-tao-roi</code> và <code>TH2-nhan-vat-biet-nhay</code>.</span></li>
+        </ul>
+        <div class="check-progress">
+          <div class="check-progress-fill" id="checkFill"></div>
+        </div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết & Trao huy hiệu -->
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết và trao huy hiệu">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🏆</span><span>🏅</span><span>🌟</span></div>
+      <h2 style="font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:6px;">Chúc Mừng Em Đã Chinh Phục Trọng Lực &amp; Vận Tốc!</h2>
+      <p class="subtitle" style="font-size:0.95rem; margin-bottom:10px;">Click vào các huy hiệu để trao tặng cho bản thân và bạn bè cùng bàn:</p>
+      <div class="award-grid">
+        <button class="award" id="aw1">
+          <span class="award-emoji">🍎</span>
+          <span class="award-name">Táo Newton</span>
+          <span class="award-desc">Hiểu trọn nguyên lý gia tốc rơi</span>
+        </button>
+        <button class="award" id="aw2">
+          <span class="award-emoji">🦘</span>
+          <span class="award-name">Chuột Túi Bật Nhảy</span>
+          <span class="award-desc">Lập trình cú nhảy Parabol mượt mà</span>
+        </button>
+        <button class="award" id="aw3">
+          <span class="award-emoji">🩺</span>
+          <span class="award-name">Bác Sĩ Debug</span>
+          <span class="award-desc">Trị dứt điểm lỗi lọt hố &amp; bay trời</span>
+        </button>
+        <button class="award" id="aw4">
+          <span class="award-emoji">🌕</span>
+          <span class="award-name">Phi Hành Gia</span>
+          <span class="award-desc">Chinh phục trọng lực Mặt Trăng</span>
+        </button>
+        <button class="award" id="aw5">
+          <span class="award-emoji">🎮</span>
+          <span class="award-name">Kỹ Sư Platformer</span>
+          <span class="award-desc">Nhân vật di chuyển chuẩn game đỉnh</span>
+        </button>
+        <button class="award" id="aw6">
+          <span class="award-emoji">⚡</span>
+          <span class="award-name">Code Siêu Tối Ưu</span>
+          <span class="award-desc">Gom gọn code vào một vòng lặp</span>
+        </button>
+      </div>
+      <p class="start-hint" style="margin-top:14px;">Buổi sau (Buổi 36): Luyện tập trọng lực, bóng nảy giảm dần &amp; nhảy chướng ngại vật! 🏀🚧</p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag yellow">👩‍🏫 Dành cho giáo viên</span>
+      <h2>Cẩm Nang Giảng Dạy &amp; Điều Phối Lớp Học Buổi 35 📖</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> Tập trung hoàn thành chắc chắn TH1 (Quả táo rơi) và phần nhảy cơ bản của TH2; có thể bỏ phần chạy trái/phải nếu chưa kịp.</li>
+              <li><strong>Học sinh nhanh:</strong> Thêm trang phục khi nhảy (co chân khi lên, duỗi chân khi rơi), thêm âm thanh <code>Boing</code> hoặc làm thử thách trọng lực Mặt Trăng ngay trên game của mình.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Trọng điểm gỡ lỗi (Debugging)</h3>
+            <ul style="font-size:0.82rem; line-height:1.5; margin-top:4px;">
+              <li><strong>Lọt hố:</strong> Quên kiểm tra <code>tọa độ y &lt; -120</code> hoặc dùng dấu <code>=</code> thay vì <code>&lt;</code> (khi <code>vy</code> lớn, nhân vật nhảy cóc qua mốc -120).</li>
+              <li><strong>Spam phím bay trời:</strong> Quên điều kiện <code>và tọa độ y = -120</code>. Cho học sinh tự "phá game" để tự nhận ra tầm quan trọng của điều kiện này.</li>
+              <li><strong>Tâm sprite bị lệch:</strong> Nhân vật lún nửa người xuống đất ➡️ hướng dẫn học sinh chỉnh lại tâm sprite trong tab Trang phục.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🍎 Kịch bản kết nối thực tế</h3>
+            <p class="desc">Trước khi chiếu slide kiến thức, thả rơi thật một quả bóng/tờ giấy vo tròn trên lớp và hỏi: "Lúc mới rời tay rơi nhanh hay chậm? Lúc gần chạm đất thì sao?". Nối trực giác đời thật với con số biến <code>vy</code> trên màn hình. Lưu ý: các lab trên slide đều không phát âm thanh.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 00–07p: Khởi động &amp; Lab so sánh rơi (Slide 1–3)<br>
+              • 07–20p: Khám phá vy, Quỹ đạo, Tiếp đất &amp; Bác sĩ Debug (Slide 4–7)<br>
+              • 20–27p: Minigame Đúng hay Sai (Slide 8)<br>
+              • 27–45p: TH1 Quả táo rơi tự do (Slide 9)<br>
+              • 45–65p: TH2 Nhân vật biết nhảy &amp; Thử phá game (Slide 10)<br>
+              • 65–75p: Thử thách 3 thế giới trọng lực (Slide 11)<br>
+              • 75–83p: Đấu trường Quiz (Slide 12) · 83–88p: Checklist &amp; lưu (Slide 13)<br>
+              • 88–90p: Vinh danh &amp; Dặn dò Buổi 36 (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

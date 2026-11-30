@@ -1,0 +1,35 @@
+{
+  "file": "tuan-15-buoi-29.html",
+  "title": "Tuần 15 — Buổi 29: Cơ chế tương tác &amp; Bản sao (Clone)",
+  "week": 15,
+  "session": 29,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "rule": "Đọc tình huống → bấm ĐÚNG hoặc SAI → giải thích rồi bấm Câu tiếp theo.",
+      "items": [
+        {"emoji":"🧟","text":"Bản sao chạm đáy nhưng không có khối xóa bản sao này.","sub":"Có thể làm đầy game bằng hàng trăm bản sao.","answer":true,"explain":"Đúng. Mỗi bản sao cần tự xóa khi hết nhiệm vụ."},
+        {"emoji":"👻","text":"Sprite gốc nên ẩn trước khi tạo bản sao.","sub":"Nếu không, một vật đứng yên sẽ nằm trên đỉnh sân khấu.","answer":true,"explain":"Đúng. Sprite gốc là nhà máy, còn bản sao mới xuất hiện."},
+        {"emoji":"🔤","text":"Tên sprite trong khối đang chạm có thể viết gần giống.","sub":"Ví dụ NhanVatChinh và NhanVat.","answer":false,"explain":"Sai. Tên sprite phải khớp chính xác thì cảm biến mới nhận ra va chạm."},
+        {"emoji":"🧹","text":"Đặt xóa bản sao này sau khi chạm để chỉ tính một lần.","sub":"Bản sao biến mất ngay sau khi được bắt.","answer":true,"explain":"Đúng. Xóa ngay giúp điểm không tăng lặp cho cùng một vật."},
+        {"emoji":"⏱️","text":"Có thể tạo bản sao liên tục mà không cần đợi.","sub":"Các bản sao sẽ xuất hiện dày đặc theo từng khung hình.","answer":false,"explain":"Sai. Nên đợi một khoảng ngẫu nhiên để game vừa mắt và nhẹ máy."},
+        {"emoji":"⬇️","text":"Trong vòng lặp rơi, kiểm tra chạm rồi mới thay đổi y.","sub":"Phản hồi va chạm sẽ kịp thời hơn.","answer":true,"explain":"Đúng. Kiểm tra trong vòng lặp để phản ứng ở mỗi khung hình."}
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 29",
+      "questions": [
+        {"q":"Sprite gốc của vật phẩm thường làm gì?","opts":["ẩn và tạo bản sao","chỉ đứng yên","xóa nhân vật chính","đổi phông nền"],"ans":0,"explain":"Sprite gốc ẩn đi và liên tục tạo bản sao."},
+        {"q":"Khối nào kết thúc hành trình của bản sao?","opts":["ẩn","xóa bản sao này","hiện","đợi 1 giây"],"ans":1,"explain":"Bản sao phải dùng xóa bản sao này."},
+        {"q":"Vì sao cần lặp lại cho đến khi?","opts":["để nói chuyện","để rơi đến đáy","để đổi tên","để phát nhạc"],"ans":2,"explain":"Vòng lặp giữ cho bản sao rơi từng bước đến khi chạm điều kiện."},
+        {"q":"Tên sprite trong cảm biến chạm cần thế nào?","opts":["gần đúng","khớp chính xác","viết bằng số","bỏ trống"],"ans":3,"explain":"Tên phải khớp chính xác với sprite đích."},
+        {"q":"Khối tạo bản sao đúng là gì?","opts":["tạo bản sao của [bản thân tôi]","tạo bản sao [sai]","nhân vật mới","tạo bản sao [không đúng]"],"ans":0,"explain":"Đây là chữ Scratch tiếng Việt chính thức."}
+      ],
+      "titles":{"high":"🏆 Kỹ sư Bản sao","mid":"🥈 Thợ săn Clone","low":"🌱 Nhà thám hiểm game"},
+      "trophy":"🍎🚀",
+      "finale":"Em đã biết tạo, điều khiển và dọn dẹp bản sao trong game!"
+    }
+  }
+}

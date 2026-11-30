@@ -21,7 +21,8 @@
 .block.pen, .block.music { background: #0fbd8c; }
 .block.operator { background: #59c059; }
 .block.list { background: #ff661a; }
-.block.myblock, .block.define { background: #ff6680; }
+.block.variables { background: #ff8c1a; }
+.block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
 .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
 .block.indent { margin-left: 16px; }
 .block.indent-2 { margin-left: 32px; }

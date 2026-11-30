@@ -1,0 +1,624 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🎮</span><span>🗺️</span><span>🚀</span></div>
+      <h1>Ý Tưởng Game Lớn Nhiều Màn!</h1>
+      <p class="subtitle">Dự án lớn cuối khóa: thiết kế 2–3 màn chơi, độ khó tăng dần &amp; kỹ thuật nâng cao</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 21 · Tháng 6</span>
+        <span class="badge">🎮 Buổi 41 — Học (Lý thuyết &amp; Thiết kế)</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu dự án lớn cuối khóa! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & Khung giờ -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 25 Phút Khám Phá ➡️ 55 Phút Thiết Kế Game! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Chọn được <strong>1 ý tưởng game nhiều màn</strong> + <strong>1 kỹ thuật nâng cao</strong> tháng 5, và lập xong <strong>bảng thiết kế 2–3 màn</strong> có độ khó tăng dần!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:10px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 25 Phút Khám Phá</h3>
+            <p class="desc">Game nhiều màn khác gì game 1 màn? Biến <code>màn hiện tại</code>, chuyển cảnh bằng <code>phát tin</code>, cách tăng độ khó, Bác sĩ Scratch và minigame Đúng/Sai.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 40 Phút Thực Chiến</h3>
+            <p class="desc"><strong>TH1 (20p):</strong> Brainstorm 2 ý tưởng, chọn 1 ý tưởng + kỹ thuật nâng cao.<br><strong>TH2 (20p):</strong> Lập bảng thiết kế 3 màn độ khó tăng dần.</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 25 Phút Phản Biện &amp; Quiz</h3>
+            <p class="desc">Ghép cặp <strong>"Phản biện ý tưởng"</strong>, tự kiểm tra checklist, chinh phục Đấu trường Quiz và nhận huy hiệu Kiến trúc sư game!</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Bí quyết vàng của Tháng 6:</strong> Đừng thiết kế quá 3 màn — <strong>3 màn hoàn chỉnh tốt hơn nhiều so với 5 màn dở dang!</strong> Mỗi màn chỉ nên thay đổi <strong>1–2 thứ</strong> so với màn trước để vừa thú vị vừa dễ code.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Quiz Ôn tập bài cũ (Tháng 5: Hiệu ứng & Bút vẽ, Trọng lực, Danh sách) -->
+  <section class="slide" data-index="2" aria-label="Quiz ôn tập bài cũ">
+    <div class="slide-main">
+      <span class="slide-tag purple">🔁 Quiz khởi động · Ôn bài cũ (5 phút)</span>
+      <h2>Ôn Nhanh Vũ Khí Tháng 5: Hiệu Ứng, Bút Vẽ, Trọng Lực &amp; Danh Sách! 🧠⚡</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" id="warmupQuizArena">
+          <div class="quiz-header">
+            <span id="wqProgressText">Câu hỏi ôn tập 1 / 5</span>
+            <span id="wqScoreText" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm ôn bài: 0</span>
+          </div>
+          <div class="quiz-question-box" id="wqQuestion">1. Đang tải câu hỏi ôn tập...</div>
+          <div class="quiz-options" id="wqOptions"></div>
+          <div class="quiz-explain" id="wqExplain"></div>
+          <div class="quiz-nav-row">
+            <button class="btn-quiz-next" id="btnWqNext">Câu tiếp theo ➡️</button>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <span class="tip-icon">🎯</span>
+          <div><strong>Vì sao ôn lại Tháng 5?</strong> Vì hôm nay em sẽ chọn <strong>ít nhất 1 kỹ thuật nâng cao của Tháng 5</strong> để đưa vào Game Lớn Nhiều Màn của mình!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Khởi động tương tác — Game Lab -->
+  <section class="slide" data-index="3" aria-label="Khởi động Game Lab nhiều màn">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (5–10 phút)</span>
+      <h2>Game Em Thích Chơi Có Mấy Màn? Bí Quyết "Giữ Chân" Người Chơi! 🕹️</h2>
+      <div class="slide-body">
+        <div class="game-lab" id="gameLab">
+          <div class="cap-stage" id="capStage">
+            <div class="cap-hud">
+              <span>🗺️ Màn: <b id="capLevelText">1 / 1</b></span>
+              <span>⚡ Thử thách: <b id="capDiffText">Cố định</b></span>
+              <span>🛠️ Kỹ thuật: <b id="capTechText">Cơ bản</b></span>
+            </div>
+            <div class="cap-fx" id="capFxBadge">✨ Kỹ thuật Tháng 5!</div>
+            <div class="cap-plat" id="capPlat1" style="left:28%; bottom:44%; width:20%;"></div>
+            <div class="cap-plat" id="capPlat2" style="left:56%; bottom:56%; width:20%; display:none;"></div>
+            <div class="cap-hero" id="capHero">🤖</div>
+            <div class="cap-enemy" id="capEnemy">👾</div>
+            <div class="cap-flag" id="capFlag">🏁</div>
+            <div class="cap-tag" id="capTag">Bật từng mảnh ghép bên phải rồi bấm "▶️ Chạy thử hành trình"!</div>
+          </div>
+          <div class="game-controls">
+            <p class="section-label" style="margin:0;">Bật / tắt 4 mảnh ghép của game lớn Tháng 6:</p>
+            <button class="sw" data-feature="levels"><span class="sw-knob"></span>🗺️ Nhiều màn chơi (biến <code>màn hiện tại</code> 1 ➡️ 3)</button>
+            <button class="sw" data-feature="scaling"><span class="sw-knob"></span>📈 Độ khó tăng dần (thêm bệ cao &amp; kẻ địch)</button>
+            <button class="sw" data-feature="broadcast"><span class="sw-knob"></span>📢 Chuyển cảnh bằng <code>phát tin [QuaMan]</code></button>
+            <button class="sw" data-feature="advtech"><span class="sw-knob"></span>🚀 Thêm 1 kỹ thuật nâng cao Tháng 5</button>
+            <button class="btn-play-scene" id="btnCapPlay">▶️ Chạy thử hành trình</button>
+            <div>
+              <div class="meter-label"><span>🔥 Độ cuốn hút giữ chân người chơi</span><span id="meterValue">15%</span></div>
+              <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+            </div>
+            <div class="anim-feedback" id="gameFeedback">Game 1 màn (Tháng 4): độ khó cố định, chơi 1 ván là hết. Hãy bật thử từng mảnh ghép!</div>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <span class="tip-icon">🗣️</span>
+          <div><strong>Chia sẻ nhanh (1 câu/em):</strong> Kể tên 1 game em thích chơi và đoán xem game đó có mấy màn? Màn sau thường khó hơn màn đầu ở điểm nào?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Kiến thức mới — 4 thẻ bấm để xem -->
+  <section class="slide" id="slKcards" data-index="4" aria-label="Kiến thức mới so sánh và chọn kỹ thuật">
+    <div class="slide-main">
+      <span class="slide-tag cyan">💡 Kiến thức mới (bấm từng thẻ)</span>
+      <h2>Game Nhiều Màn Khác Gì Game 1 Màn? Chọn Kỹ Thuật Nào? 🧩</h2>
+      <div class="slide-body">
+        <div class="k-grid">
+          <div class="k-card">
+            <div class="k-emoji">🆚</div>
+            <div class="k-title">1. Game 1 màn (Tháng 4) vs Game nhiều màn (Tháng 6)</div>
+            <div class="k-desc">Từ 1 màn chơi ngắn nâng cấp thành hành trình 2–3 màn có biến theo dõi và chuyển cảnh.</div>
+            <button class="btn-reveal" data-show="👀 Xem bảng so sánh" data-hide="🙈 Ẩn bảng so sánh">👀 Xem bảng so sánh</button>
+            <div class="k-reveal">
+              <table class="fx-table">
+                <tr><th>Tiêu chí</th><th>Game 1 màn (Tháng 4)</th><th>Game nhiều màn (Tháng 6)</th></tr>
+                <tr><td>Độ khó</td><td>Cố định suốt game</td><td><strong>Tăng dần</strong> qua từng màn</td></tr>
+                <tr><td><code>màn hiện tại</code></td><td>Không cần</td><td><strong>Cần</strong> — biết đang ở màn nào</td></tr>
+                <tr><td>Chuyển cảnh</td><td>Không có</td><td>Có — dùng <code>phát tin</code></td></tr>
+                <tr><td>Kỹ thuật</td><td>Cơ bản (di chuyển, biến, if)</td><td>Thêm <strong>1 kỹ thuật nâng cao</strong></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">📋</div>
+            <div class="k-title">2. Kỹ thuật Tháng 5 #1: Danh sách (List)</div>
+            <div class="k-desc">Hợp với: <strong>Quiz nhiều câu hỏi</strong>, game thu thập <strong>kho đồ (balo)</strong>, hoặc lưu <strong>bảng xếp hạng</strong>.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block list">Xóa hết tất cả trong liệt kê <span class="block-arg">kho đồ ▾</span></div>
+              <div class="block list">thêm phần tử <span class="block-arg">Chìa khóa vàng</span> vào trong <span class="block-arg">kho đồ ▾</span></div>
+              <div class="block list"><span class="block-arg">kho đồ ▾</span> chứa phần tử <span class="block-arg">Chìa khóa vàng</span>?</div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🏃</div>
+            <div class="k-title">3. Kỹ thuật Tháng 5 #2: Trọng lực &amp; Platformer</div>
+            <div class="k-desc">Hợp với: <strong>Game nhảy bệ</strong>, leo tháp, vượt chướng ngại vật, nhảy qua vực sâu.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block variable">thay đổi <span class="block-arg">tốc độ y ▾</span> một lượng <span class="block-arg">-1</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">tốc độ y</span></div>
+              <div class="block variable">đặt <span class="block-arg">tốc độ y ▾</span> thành <span class="block-arg">12</span></div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🎨</div>
+            <div class="k-title">4. Kỹ thuật Tháng 5 #3: Hiệu ứng &amp; Bút vẽ (Pen)</div>
+            <div class="k-desc">Hợp với: <strong>Game vẽ</strong>, game nghệ thuật, nhân vật tàng hình <code>bóng ma</code>, hiệu ứng ăn mừng đẹp.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">5</span></div>
+              <div class="block pen">đặt bút</div>
+              <div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">5</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box green" style="margin-top:8px;">
+          👉 <strong>Lời khuyên chọn kỹ thuật:</strong> Em chỉ cần chọn <strong>1 kỹ thuật nâng cao mà em tự tin nhất</strong> ở tháng 5 — dự án lớn là lúc tỏa sáng với kỹ năng em đã nắm chắc!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Kỹ thuật cốt lõi 1 + Phòng thí nghiệm chuyển màn -->
+  <section class="slide" data-index="5" aria-label="Biến màn hiện tại và phát tin chuyển màn">
+    <div class="slide-main">
+      <span class="slide-tag blue">📘 Kỹ thuật cốt lõi 1 · Lab</span>
+      <h2>Biến <code>màn hiện tại</code> &amp; Chuyển Màn Bằng <code>phát tin</code> 📢🗺️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">1. Khi bấm cờ xanh 🏳️ — khởi tạo cả game (chỉ chạy 1 lần)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable">đặt <span class="block-arg">màn hiện tại ▾</span> thành <span class="block-arg">1</span></div>
+              <div class="block variable">đặt <span class="block-arg">mạng ▾</span> thành <span class="block-arg">3</span></div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">-180</span> y: <span class="block-arg">-80</span></div>
+            </div>
+            <p class="block-label" style="margin-top:5px;">2. Khi chạm Cờ đích — tăng màn, về vạch xuất phát &amp; phát tin</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;đang chạm <span class="block-arg">CoDich ▾</span>?&gt; thì</span>
+                <div class="c-body">
+                  <div class="block variable">thay đổi <span class="block-arg">màn hiện tại ▾</span> một lượng <span class="block-arg">1</span></div>
+                  <div class="block motion">đi tới điểm x: <span class="block-arg">-180</span> y: <span class="block-arg">-80</span></div>
+                  <div class="block event">phát tin <span class="block-arg">QuaMan ▾</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box purple" style="margin-top:5px; font-size:0.82rem; padding:8px 12px;">
+              🔑 <strong>Vì sao phải <code>đi tới điểm x: -180 y: -80</code> ngay?</strong> Vì vòng lặp kiểm tra 30 lần/giây! Nếu không đưa nhân vật rời khỏi Cờ đích ngay, <code>màn hiện tại</code> sẽ nhảy vọt từ 1 lên 10 chỉ trong chớp mắt!
+            </div>
+          </div>
+          <div class="anim-lab" id="lvlLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: Vòng đời chuyển màn</div>
+            <div class="lvl-stage" id="lvlStage">
+              <div class="lvl-hud">
+                <span>màn hiện tại: <b id="lvlNum">1</b></span>
+                <span>điểm: <b id="lvlScore" class="ok">0</b></span>
+                <span>phông: <b id="lvlBg">man1</b></span>
+              </div>
+              <div class="lvl-wave" id="lvlWave">📢 phát tin QuaMan</div>
+              <div class="lvl-hero" id="lvlHero">🤖</div>
+              <div class="lvl-flag" id="lvlFlag">🏁</div>
+              <div class="lvl-start-mark">📍 Xuất phát (-180, -80)</div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnLvlOk">✅ Chạm cờ: Đúng chuẩn</button>
+              <button class="btn-anim danger" id="btnLvlNoMove">🐞 Quên "đi tới x: -180"</button>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim danger" id="btnLvlResetScore">🐞 Đặt điểm = 0 trong QuaMan</button>
+              <button class="btn-anim" id="btnLvlFlag">🏳️ Bấm cờ xanh (Chơi lại)</button>
+            </div>
+            <div class="anim-feedback" id="lvlFeedback">Bấm "✅ Chạm cờ: Đúng chuẩn" để xem Robot qua Màn 2, rồi thử 2 nút 🐞 để thấy lỗi thật!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Kỹ thuật cốt lõi 2 — Thiết kế độ khó tăng dần + Lab -->
+  <section class="slide" data-index="6" aria-label="Thiết kế độ khó tăng dần">
+    <div class="slide-main">
+      <span class="slide-tag green">📘 Kỹ thuật cốt lõi 2 · Lab</span>
+      <h2>Thiết Kế Độ Khó Tăng Dần: Khó Hơn Ở "Con Số" Nào? 📈🎯</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Kẻ địch &amp; Bệ nhảy tự thay đổi theo <code>màn hiện tại</code></p>
+            <div class="blocks-container compact">
+              <div class="block event">khi nhận <span class="block-arg">QuaMan ▾</span></div>
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;<span class="block-arg">màn hiện tại</span> = <span class="block-arg">2</span>&gt; thì</span>
+                <div class="c-body">
+                  <div class="block looks">hiện</div>
+                  <div class="block variable">đặt <span class="block-arg">tốc độ địch ▾</span> thành <span class="block-arg">3</span></div>
+                </div>
+              </div>
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;<span class="block-arg">màn hiện tại</span> = <span class="block-arg">3</span>&gt; thì</span>
+                <div class="c-body">
+                  <div class="block variable">đặt <span class="block-arg">tốc độ địch ▾</span> thành <span class="block-arg">6</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box green" style="margin-top:6px; font-size:0.83rem; padding:8px 12px;">
+              📐 <strong>3 bậc độ khó chuẩn:</strong><br>
+              • <strong>Màn 1 (Dễ):</strong> Ít chướng ngại, tốc độ chậm, luật đơn giản — làm quen.<br>
+              • <strong>Màn 2 (Vừa):</strong> Thêm <strong>1–2 thử thách</strong> (thêm 1 vực, hoặc 1 địch tốc độ 3).<br>
+              • <strong>Màn 3 (Khó):</strong> Kết hợp thử thách màn 1 &amp; 2 (địch tốc 6 + giới hạn 60 giây).
+            </div>
+            <div class="tip">
+              <span class="tip-icon">⚠️</span>
+              <div><strong>Nhớ kỹ:</strong> Khi viết bảng thiết kế, hãy ghi <strong>CON SỐ cụ thể</strong> (mấy bệ, mấy địch, bao nhiêu giây) chứ đừng chỉ ghi <em>"khó hơn nhiều"</em>!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="diffLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: Cân bằng 3 màn chơi</div>
+            <div class="diff-stage" id="diffStage">
+              <div class="diff-hud">
+                <span>Bệ nhảy: <b id="diffPlats">2 bệ gần</b></span>
+                <span>Kẻ địch: <b id="diffEnemies">0 con</b></span>
+                <span>Luật thêm: <b id="diffRule">Không</b></span>
+              </div>
+              <div class="diff-b1" id="diffB1"></div>
+              <div class="diff-b2" id="diffB2"></div>
+              <div class="diff-b3" id="diffB3"></div>
+              <div class="diff-b4" id="diffB4"></div>
+              <div class="diff-pit" id="diffPit">VỰC SÂU</div>
+              <div class="diff-hero">🤖</div>
+              <div class="diff-enemies" id="diffEnemySprite"></div>
+              <div class="diff-flag">🏁</div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim pick active" data-diff="m1">🌱 Màn 1: Dễ (Làm quen)</button>
+              <button class="btn-anim pick" data-diff="m2">⚡ Màn 2: Vừa (+1 vực, +1 địch)</button>
+              <button class="btn-anim pick" data-diff="m3">🔥 Màn 3: Khó (4 bệ + 60 giây)</button>
+              <button class="btn-anim pick danger" data-diff="bad">❌ Lỗi: Màn 2 tăng 8 địch!</button>
+            </div>
+            <div class="anim-feedback" id="diffFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Ví dụ mẫu hoàn chỉnh — Cuộc phiêu lưu 3 màn -->
+  <section class="slide" data-index="7" aria-label="Ví dụ mẫu Robot vượt chướng ngại vật">
+    <div class="slide-main">
+      <span class="slide-tag red">📋 Ví dụ mẫu trong giáo án · Lab</span>
+      <h2>Ví Dụ Mẫu: "Robot Vượt Chướng Ngại Vật" (3 Màn) 🤖🏁</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Hồ sơ thiết kế mẫu (Kỹ thuật nâng cao: Trọng lực &amp; Platformer)</p>
+            <table class="data-table">
+              <thead>
+                <tr><th>Màn</th><th>Độ khó</th><th>Thiết kế &amp; Thay đổi cụ thể</th><th>Điều kiện qua màn</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Màn 1</strong></td><td>🌱 Dễ</td><td>2 bệ gần nhau, <strong>0 kẻ địch</strong></td><td>Chạm cờ đích 🏁</td></tr>
+                <tr><td><strong>Màn 2</strong></td><td>⚡ Vừa</td><td>3 bệ xa hơn, thêm <strong>1 vực sâu</strong></td><td>Tới đích, rơi ≤ 2 lần</td></tr>
+                <tr><td><strong>Màn 3</strong></td><td>🔥 Khó</td><td>4 bệ + <strong>1 kẻ địch di chuyển</strong></td><td>Tới đích trong <strong>60 giây</strong></td></tr>
+              </tbody>
+            </table>
+            <p class="block-label" style="margin-top:6px;">Luật thắng chung &amp; Luật thua chung (3 mạng dùng chung cả game)</p>
+            <div class="blocks-container compact">
+              <div class="block control c-block">
+                <span class="block-head">nếu &lt;<span class="block-arg">mạng</span> = <span class="block-arg">0</span>&gt; thì</span>
+                <div class="c-body">
+                  <div class="block event">phát tin <span class="block-arg">ThuaCuoc ▾</span></div>
+                  <div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="highlight-box orange" style="margin-top:6px; font-size:0.82rem; padding:7px 12px;">
+              🏆 <strong>Luật thắng chung:</strong> Vượt qua cả 3 màn. · 💀 <strong>Luật thua chung:</strong> Hết <strong>3 mạng</strong> (dùng chung xuyên suốt cả 3 màn) hoặc hết 60 giây ở Màn 3!
+            </div>
+          </div>
+          <div class="anim-lab" id="robotLab">
+            <div class="anim-lab-title">🕹️ Chơi thử "Robot vượt chướng ngại vật"</div>
+            <div class="rob-stage">
+              <div class="rob-stats">
+                <span>🗺️ Màn: <span id="robLvl">1</span> / 3</span>
+                <span>❤️ Mạng chung: <span id="robLives">3</span></span>
+                <span>⏱️ Mục tiêu: <span id="robGoalText">Tới cờ 🏁</span></span>
+              </div>
+              <div class="rob-track" id="robTrack">
+                <div class="rob-bot" id="robBot">🤖</div>
+                <div class="rob-hazard" id="robHazard">🧱</div>
+                <div class="rob-goal">🏁</div>
+              </div>
+              <div class="rob-banner" id="robBanner"></div>
+              <div class="rob-log" id="robLog">📮 Đang ở Màn 1 (Dễ): 2 bệ gần, không có địch.</div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnRobPass">🏁 Vượt qua màn này!</button>
+              <button class="btn-anim danger" id="btnRobFail">💥 Rơi vực / Chạm địch (−1 mạng)</button>
+            </div>
+            <button class="btn-anim" id="btnRobReset">🔄 Chơi lại từ Màn 1 (3 mạng)</button>
+            <div class="anim-feedback" id="robFeedback">Thử vượt cả 3 màn để Thắng chung cuộc, hoặc thử mất hết 3 mạng xem chuyện gì xảy ra!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Bác sĩ Scratch -->
+  <section class="slide" data-index="8" aria-label="Bác sĩ Scratch 4 ca bệnh game nhiều màn">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · Debugging</span>
+      <h2>Phòng Khám Game Nhiều Màn: 4 Ca Bệnh Hay Gặp Nhất! 🚑</h2>
+      <div class="slide-body">
+        <div class="clinic-grid">
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 1 · Nhảy vọt từ Màn 1 lên Màn 10 🐸</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Nhân vật vừa chạm Cờ đích ở Màn 1 thì biến <code>màn hiện tại</code> nhảy vèo lên 8, 9, 10!</div>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">CoDich ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">màn hiện tại ▾</span> một lượng <span class="block-arg">1</span></div><div class="block event">phát tin <span class="block-arg">QuaMan ▾</span></div></div></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Nhân vật vẫn đè lên cờ nên vòng lặp cộng mãi! Thêm <code>đi tới điểm x: -180 y: -80</code> ngay trước <code>phát tin [QuaMan]</code>.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 2 · Qua màn 2 bị mất sạch điểm &amp; mạng 💸</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Màn 1 vất vả nhặt 50 điểm, vừa qua Màn 2 thì <code>điểm</code> bị xóa về 0!</div>
+            <div class="blocks-container compact"><div class="block event">khi nhận <span class="block-arg">QuaMan ▾</span></div><div class="block variable">đặt <span class="block-arg">điểm ▾</span> thành <span class="block-arg">0</span></div><div class="block looks">đổi phông nền thành <span class="block-arg">màn hiện tại ▾</span></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> <code>điểm</code> và <code>mạng</code> là biến dùng chung cả game! Chỉ đặt <code>đặt [điểm] thành 0</code> ở <code>khi bấm vào 🏳️</code>, bỏ khỏi <code>QuaMan</code>.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 3 · Bệ đá Màn 1 vẫn lù lù ở Màn 2 👻</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Sang Màn 2 rồi mà bệ nhảy và chướng ngại của Màn 1 vẫn đứng trơ trơ trên Sân khấu.</div>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Sprite riêng của màn nào phải kiểm tra <code>màn hiện tại</code>: <code>khi nhận [QuaMan]</code> ➡️ <code>nếu &lt;(màn hiện tại) = 1&gt; thì [hiện] nếu không [ẩn]</code>.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 4 · Kế hoạch "khó hơn chung chung" 📋</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bảng thiết kế ghi <em>"Màn 2: khó hơn nhiều, Màn 3: siêu khó"</em> nên lúc ngồi vào máy không biết phải code cái gì!</div>
+            <div class="blocks-container compact"><div class="block myblocks">định nghĩa Màn 2: "khó hơn nhiều" (???)</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Đổi thành <strong>CON SỐ cụ thể</strong>: thêm mấy bệ, thêm mấy kẻ địch, tốc độ tăng từ 3 lên 5, hay thêm đồng hồ 60 giây!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Minigame Đúng hay Sai -->
+  <section class="slide" data-index="9" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag green">⚡ Minigame tương tác</span>
+      <h2>Đúng Hay Sai? Thử Tài Kiến Trúc Sư Game Nhiều Màn! 🎯</h2>
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: TH1 — Chọn ý tưởng + kỹ thuật nâng cao -->
+  <section class="slide" data-index="10" aria-label="Thực hành 1 chọn ý tưởng và kỹ thuật nâng cao">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 1 (20 phút)</span>
+      <h2><span class="th-badge">TH1</span> Chọn Ý Tưởng Game Nhiều Màn &amp; Kỹ Thuật Nâng Cao 💡</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu &amp; Các bước thực hiện (20 phút)</p>
+            <ol style="font-size:0.86rem; line-height:1.55;">
+              <li><strong>Brainstorm 2 ý tưởng:</strong> Viết ra giấy/vở 2 ý tưởng game nhiều màn, mỗi ý có: <strong>tên tạm</strong> + <strong>thể loại</strong> + <strong>kỹ thuật nâng cao dự kiến</strong> (Danh sách / Trọng lực-Platformer / Hiệu ứng-Pen).</li>
+              <li><strong>Nhớ lại game Tháng 4:</strong> Em hoàn toàn có thể <strong>phát triển tiếp</strong> game tháng 4 của mình thành 2–3 màn!</li>
+              <li><strong>Khoanh tròn 1 ý tưởng</strong> thú vị nhất và làm được trong 4 tuần.</li>
+              <li><strong>Viết 1 câu giải thích:</strong> Vì sao game này <strong>cần nhiều màn</strong> (chứ không phải 1 màn là đủ)?</li>
+            </ol>
+            <p class="section-label" style="margin-top:8px;">Checklist tự kiểm TH1</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có 2 ý tưởng, mỗi ý đủ: tên tạm + thể loại + kỹ thuật</li>
+              <li><span class="check-icon">✓</span> Đã khoanh tròn chọn 1 ý tưởng tâm đắc nhất</li>
+              <li><span class="check-icon">✓</span> Viết được 1 câu giải thích vì sao cần nhiều màn</li>
+            </ul>
+          </div>
+          <div class="story-gen" id="ideaGen">
+            <div class="anim-lab-title" style="color:#9a3412;">🎲 Bí ý tưởng? Quay máy gợi ý 3 guồng!</div>
+            <div class="story-reels">
+              <div class="story-reel" id="ideaReel0"><span class="story-reel-label">Chủ đề &amp; Nhân vật</span><span class="story-reel-val">🤖 Robot vượt bệ</span></div>
+              <div class="story-reel" id="ideaReel1"><span class="story-reel-label">Kỹ thuật Tháng 5</span><span class="story-reel-val">🏃 Trọng lực &amp; Bệ</span></div>
+              <div class="story-reel" id="ideaReel2"><span class="story-reel-label">Độ khó tăng dần</span><span class="story-reel-val">🕳️ Thêm vực &amp; địch</span></div>
+            </div>
+            <button class="btn-spin" id="btnIdeaSpin">🎰 QUAY Ý TƯỞNG GAME MỚI!</button>
+            <div class="story-banner" id="ideaBanner">
+              <strong>Gợi ý:</strong> 🤖 Robot vượt bệ · <strong>Kỹ thuật:</strong> 🏃 Trọng lực &amp; Bệ · <strong>Tăng độ khó:</strong> 🕳️ Thêm vực &amp; địch qua 3 màn!
+            </div>
+            <div class="tip" style="margin-top:0; font-size:0.78rem;">
+              <span class="tip-icon">🤸</span>
+              <div>Xong TH1 cả lớp đứng dậy 5 phút chơi trò <strong>"Độ khó tăng dần"</strong> (vỗ tay nhịp Màn 1 chậm ➡️ Màn 2 nhanh ➡️ Màn 3 siêu tốc)!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: TH2 — Thiết kế 3 màn (độ khó tăng dần) -->
+  <section class="slide" data-index="11" aria-label="Thực hành 2 thiết kế 3 màn độ khó tăng dần">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 2 (20 phút)</span>
+      <h2><span class="th-badge">TH2</span> Thiết Kế Bảng 3 Màn Chơi (Độ Khó Tăng Dần) 📋</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Kẻ và điền bảng thiết kế 2–3 màn cho ý tưởng đã chọn</p>
+            <table class="data-table">
+              <thead>
+                <tr><th>Màn</th><th>Độ khó</th><th>Thay đổi so với màn trước (Ghi con số!)</th><th>Điều kiện qua màn</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Màn 1</strong></td><td>🌱 Dễ</td><td><em>(Màn đầu làm quen: ít địch, tốc độ chậm...)</em></td><td><em>VD: Chạm cờ / 5 điểm</em></td></tr>
+                <tr><td><strong>Màn 2</strong></td><td>⚡ Vừa</td><td><em>(Thêm đúng 1–2 thứ: +1 địch, tốc độ 5...)</em></td><td><em>VD: Chạm cờ, rơi ≤ 2 lần</em></td></tr>
+                <tr><td><strong>Màn 3</strong></td><td>🔥 Khó</td><td><em>(Kết hợp thử thách màn 1 &amp; 2 + 60 giây...)</em></td><td><em>VD: Tới đích trong 60s</em></td></tr>
+              </tbody>
+            </table>
+            <p class="section-label" style="margin-top:8px;">Gợi ý từng bước</p>
+            <ol style="font-size:0.84rem; line-height:1.5;">
+              <li>Điền <strong>Màn 1</strong> trước — màn dễ nhất để người chơi làm quen điều khiển.</li>
+              <li>Điền <strong>Màn 2</strong> — chỉ thêm <strong>đúng 1–2 thứ</strong> khó hơn (đừng đổi hết mọi thứ cùng lúc).</li>
+              <li>Điền <strong>Màn 3</strong> (nếu làm) — kết hợp thử thách của màn 1 và màn 2.</li>
+              <li>Ghi rõ <strong>Luật thắng chung</strong> (qua hết các màn) và <strong>Luật thua chung</strong> (hết 3 mạng / hết giờ).</li>
+            </ol>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Có bảng thiết kế ≥ 2 màn (khuyến khích 3 màn)</li>
+              <li><span class="check-icon">✓</span> Mỗi màn có độ khó khác nhau rõ rệt bằng con số</li>
+              <li><span class="check-icon">✓</span> Có điều kiện cụ thể để qua từng màn</li>
+              <li><span class="check-icon">✓</span> Có luật thắng chung và luật thua chung cho cả game</li>
+            </ul>
+            <div class="tip" style="margin-top:8px;">
+              <span class="tip-icon">💡</span>
+              <div><strong>Mẹo nhỏ:</strong> Em làm 2 màn thật mượt vẫn đạt yêu cầu xuất sắc! Không bắt buộc phải cố làm 3 màn nếu game của em có nhiều chi tiết.</div>
+            </div>
+            <div class="highlight-box green" style="margin-top:8px; font-size:0.84rem;">
+              🎯 <strong>Kiểm tra nhanh:</strong> Nhìn vào cột "Thay đổi so với màn trước", bạn cùng bàn đọc vào có thấy ngay <strong>con số cụ thể</strong> chưa?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Thử thách nhóm "Phản biện ý tưởng" & Checklist rà soát -->
+  <section class="slide" data-index="12" aria-label="Phản biện ý tưởng và rà soát">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🤝 Thử thách nhóm &amp; Rà soát (15 phút)</span>
+      <h2>"Phản Biện Ý Tưởng" Cùng Bạn &amp; Tự Kiểm Tra Kế Hoạch! 🤝✅</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="card orange">
+              <h3>🕵️ Hoạt động cặp đôi: "Phản biện ý tưởng" (10 phút)</h3>
+              <p class="desc">1. Ghép cặp 2 bạn, đổi bảng thiết kế 3 màn cho nhau đọc trong 3 phút.<br>2. Mỗi bạn hỏi bạn kia <strong>1 câu hỏi khó</strong>.<br>3. Ghi lại <strong>1 điều cần chỉnh sửa</strong> sau khi nghe bạn góp ý!</p>
+            </div>
+            <div class="anim-lab" id="peerLab" style="margin-top:8px;">
+              <div class="anim-lab-title">💬 Bấm chọn 1 câu hỏi khó để hỏi bạn cùng bàn</div>
+              <div class="anim-btns three">
+                <button class="btn-anim active" data-peer="0">❓ Câu 1: Độ khó</button>
+                <button class="btn-anim" data-peer="1">❓ Câu 2: Khi thua</button>
+                <button class="btn-anim" data-peer="2">❓ Câu 3: Kịp 4 tuần?</button>
+              </div>
+              <div class="anim-feedback" id="peerFeedback" style="min-height:66px; background:#fff; border-radius:10px; padding:8px 10px; border:1px solid #e2e8f0;"></div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Bấm tick từng mục khi em đã hoàn tất bản thiết kế:</p>
+            <ul class="checklist interactive" id="finalChecklist">
+              <li><span class="check-icon">✓</span><span>1. Đã viết 2 ý tưởng và <strong>chọn 1 ý tưởng</strong> tâm đắc nhất.</span></li>
+              <li><span class="check-icon">✓</span><span>2. Đã chọn <strong>1 kỹ thuật nâng cao</strong> Tháng 5 (List / Platformer / Pen).</span></li>
+              <li><span class="check-icon">✓</span><span>3. Giải thích được 1 câu vì sao game <strong>cần nhiều màn</strong>.</span></li>
+              <li><span class="check-icon">✓</span><span>4. Bảng thiết kế có <strong>≥ 2–3 màn</strong> với con số độ khó rõ rệt.</span></li>
+              <li><span class="check-icon">✓</span><span>5. Có <strong>điều kiện qua màn</strong> + <strong>luật thắng/thua chung</strong>.</span></li>
+              <li><span class="check-icon">✓</span><span>6. Đã nghe bạn phản biện và <strong>ghi 1 điểm cải tiến</strong>.</span></li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+            <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Đấu trường Quiz -->
+  <section class="slide" data-index="13" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường trắc nghiệm (10 phút)</span>
+      <h2>Đấu Trường Quiz: Trở Thành Kiến Trúc Sư Game Nhiều Màn! 🧠</h2>
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 15: Tổng kết & Trao huy hiệu -->
+  <section class="slide title-slide" data-index="14" aria-label="Tổng kết và trao huy hiệu">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🎉</span><span>🗺️</span><span>🏆</span></div>
+      <h2 style="font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:6px;">Chúc Mừng Kiến Trúc Sư Game Nhiều Màn!</h2>
+      <p class="subtitle" style="font-size:0.95rem; margin-bottom:10px;">Click vào các huy hiệu để trao tặng cho bản thân và bạn cùng bàn:</p>
+      <div class="award-grid">
+        <button class="award" id="aw1"><span class="award-emoji">💡</span><span class="award-name">Nhà Sáng Tạo Ý Tưởng</span><span class="award-desc">Chọn được ý tưởng game nhiều màn</span></button>
+        <button class="award" id="aw2"><span class="award-emoji">📈</span><span class="award-name">Bậc Thầy Độ Khó</span><span class="award-desc">Thiết kế 3 màn tăng dần hợp lý</span></button>
+        <button class="award" id="aw3"><span class="award-emoji">📢</span><span class="award-name">Kỹ Sư Chuyển Cảnh</span><span class="award-desc">Hiểu biến màn hiện tại &amp; phát tin</span></button>
+        <button class="award" id="aw4"><span class="award-emoji">🚀</span><span class="award-name">Cao Thủ Kỹ Thuật T5</span><span class="award-desc">Kết hợp List / Platformer / Pen</span></button>
+        <button class="award" id="aw5"><span class="award-emoji">🕵️</span><span class="award-name">Chuyên Gia Phản Biện</span><span class="award-desc">Đặt câu hỏi hay giúp bạn sửa bài</span></button>
+        <button class="award" id="aw6"><span class="award-emoji">🩺</span><span class="award-name">Bác Sĩ Kế Hoạch</span><span class="award-desc">Tránh bẫy nhảy màn &amp; mất điểm</span></button>
+      </div>
+      <div class="highlight-box purple" style="margin-top:12px; max-width:760px; text-align:left;">
+        <strong>🔮 Bật mí Buổi 42 (Bài tập — Luyện So sánh &amp; Biến trạng thái):</strong> Em sẽ luyện cho máy tự <strong>so sánh</strong> (lớn hơn, nhỏ hơn, bằng) và tự đổi <strong>biến trạng thái</strong> như <code>màn hiện tại</code>: cổng soát vé, lên cấp khi đủ sao, đèn giao thông! ✨
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 16: Ghi chú giáo viên -->
+  <section class="slide" data-index="15" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho giáo viên</span>
+      <h2>Cẩm Nang Giảng Dạy &amp; Điều Phối Lớp Học Buổi 41 📖</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Hỗ trợ nhóm khác tốc độ (Phân hóa)</h3>
+            <ul style="font-size:0.8rem; line-height:1.48; margin-top:4px;">
+              <li><strong>Học sinh xong nhanh:</strong> Khuyến khích thiết kế đầy đủ <strong>màn thứ 3</strong>, chi tiết hóa điều kiện qua màn hoặc tính năng thưởng khi giữ đủ 3 mạng.</li>
+              <li><strong>Học sinh còn chậm:</strong> Cho phép chỉ thiết kế <strong>2 màn</strong> thay vì 3 màn, miễn là Màn 1 (Dễ) và Màn 2 (Vừa) có độ khó khác nhau rõ rệt.</li>
+              <li><strong>Kế thừa Tháng 4:</strong> Nhắc học sinh có thể nâng cấp game 1 màn ở tháng 4 thành nhiều màn.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi lập kế hoạch thường gặp</h3>
+            <ul style="font-size:0.8rem; line-height:1.48; margin-top:4px;">
+              <li>Học sinh ghi Màn 2, 3 <em>"khó hơn nhiều"</em> chung chung mà không có số liệu ➡️ Hỏi lại ngay tại chỗ: <strong>"Khó hơn ở CON SỐ nào?"</strong> (nhanh hơn bao nhiêu, thêm mấy địch, mấy bệ).</li>
+              <li>Ôm đồm 5–10 màn hoặc đổi toàn bộ luật chơi ở mỗi màn ➡️ Nhắc giữ nguyên luật cốt lõi, mỗi màn chỉ đổi <strong>1–2 thông số</strong>.</li>
+              <li>Quên phân biệt biến dùng chung (<code>màn hiện tại</code>, <code>điểm</code>, <code>mạng</code>) với thông số riêng từng màn.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🎯 Tư vấn kỹ thuật &amp; Lưu ý âm thanh</h3>
+            <ul style="font-size:0.78rem; line-height:1.45; margin-top:4px;">
+              <li><strong>Chọn kỹ thuật nâng cao:</strong> Nếu học sinh phân vân, gợi ý chọn kỹ thuật em <strong>tự tin nhất ở tháng 5</strong> — dự án lớn không phải lúc học kỹ thuật mới từ đầu.</li>
+              <li><strong>Giải lao vận động (5p giữa TH1 &amp; TH2):</strong> Trò vỗ tay <em>"Độ khó tăng dần"</em> (Màn 1 chậm ➡️ Màn 2 nhanh ➡️ Màn 3 nhanh nhất).</li>
+              <li><strong>Không phát âm thanh:</strong> Mọi lab và minigame trên slide đều mô phỏng trực quan, <strong>không phát âm thanh</strong> để giữ trật tự lớp.</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95; font-size:0.78rem; line-height:1.48;">
+              • 00–10p: Quiz ôn bài cũ &amp; Khởi động Game Lab (Slide 1–4)<br>
+              • 10–25p: Kiến thức mới, Lab chuyển màn &amp; độ khó, Ví dụ mẫu, Bác sĩ (Slide 5–9)<br>
+              • 25–30p: Minigame Đúng/Sai (Slide 10)<br>
+              • 30–50p: TH1 Chọn ý tưởng &amp; kỹ thuật (Slide 11) + Giải lao 5p<br>
+              • 55–75p: TH2 Bảng thiết kế 3 màn (Slide 12)<br>
+              • 75–83p: Phản biện cặp đôi &amp; Checklist (Slide 13)<br>
+              • 83–90p: Quiz cuối bài, trao huy hiệu &amp; dặn Buổi 42 (Slide 14–16)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

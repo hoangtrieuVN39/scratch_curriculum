@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-9-buoi-18-5/ — KHÔNG sửa trực tiếp file này. hash:b6d5536be3 -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     :root {
       --scratch-orange: #ff8c1a;
       --scratch-blue: #4c97ff;
@@ -19,466 +21,131 @@
       --scratch-cyan: #00bcd4;
       --scratch-dark: #1e2a3a;
       --scratch-bg: #f0f4f8;
-      
       --slide-w: min(1120px, 95vw);
       --slide-h: min(720px, 86vh);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Nunito', 'Segoe UI', sans-serif;
       background: radial-gradient(circle at 10% 20%, #1e3a8a 0%, #0f172a 90%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--scratch-dark);
-      user-select: none;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; color: var(--scratch-dark); user-select: none;
     }
-
     body.presenting .hint { opacity: 0; pointer-events: none; }
-
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 5px; width: 0;
       background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow), var(--scratch-green), var(--scratch-cyan));
-      transition: width 0.35s ease;
-      z-index: 200;
+      transition: width 0.35s ease; z-index: 200;
       box-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
     }
-
     .deck { width: var(--slide-w); height: var(--slide-h); position: relative; margin-top: 56px; }
-
     .slide {
-      position: absolute; inset: 0;
-      background: #ffffff;
-      border-radius: 22px;
+      position: absolute; inset: 0; background: #ffffff; border-radius: 22px;
       box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
       display: flex; flex-direction: column;
-      opacity: 0; visibility: hidden;
-      transform: translateX(40px) scale(0.98);
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.32s;
+      opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98);
+      pointer-events: none; z-index: 0;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.32s;
       overflow: hidden;
     }
-
     .slide.active {
       opacity: 1; visibility: visible; transform: translateX(0) scale(1);
       pointer-events: auto; z-index: 10;
-      transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s;
     }
-
     .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
     .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slide, .progress-bar { transition: none; }
-    }
-
+    @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
     .global-topbar {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-      width: var(--slide-w);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 22px;
-      background: rgba(255,255,255,0.95);
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 16px;
-      box-shadow: 0 10px 36px rgba(0,0,0,0.25);
-      z-index: 150;
-      backdrop-filter: blur(12px);
+      width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 22px; background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 16px;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.25); z-index: 150; backdrop-filter: blur(12px);
     }
-
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--scratch-dark); white-space: nowrap; }
-    .brand-icon {
-      width: 32px; height: 32px;
-      background: linear-gradient(135deg, #10b981, #0284c7);
-      border-radius: 9px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      box-shadow: 0 3px 8px rgba(2,132,199,0.35);
-    }
+    .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #ff8c1a, #00bcd4); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0,188,212,0.35); }
     .brand-sub { font-weight: 700; color: #64748b; font-size: 0.8rem; }
-
     .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #cbd5e1; border: none; cursor: pointer; padding: 0;
-      transition: transform 0.2s, background 0.2s;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; padding: 0; transition: transform 0.2s, background 0.2s; }
     .dot:hover { transform: scale(1.3); background: #94a3b8; }
-    .dot.active { background: var(--scratch-green); transform: scale(1.3); box-shadow: 0 0 6px rgba(89,192,89,0.8); }
-
+    .dot.active { background: var(--scratch-orange); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,140,26,0.8); }
     .topbar-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      width: 36px; height: 36px;
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.18s;
-      color: var(--scratch-dark);
-    }
+    .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
     .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
-
-    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 24px 44px 20px; min-height: 0; }
+    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
     .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
-
-    .slide-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #fff; background: var(--scratch-blue);
-      padding: 5px 14px; border-radius: 20px; margin-bottom: 10px;
-      align-self: flex-start;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
+    .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .slide-tag.orange { background: var(--scratch-orange); }
     .slide-tag.purple { background: var(--scratch-purple); }
-    .slide-tag.green { background: var(--scratch-green); }
-    .slide-tag.red { background: var(--scratch-red); }
-    .slide-tag.yellow { background: #d97706; }
-    .slide-tag.cyan { background: #0284c7; }
-
-    h1 { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
-    h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 900; margin-bottom: 12px; line-height: 1.25; color: #0f172a; }
+    .slide-tag.green  { background: var(--scratch-green); }
+    .slide-tag.red    { background: var(--scratch-red); }
+    .slide-tag.cyan   { background: #0284c7; }
+    .slide-tag.yellow { background: #b45309; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
     .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
-
     .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
     .slide-body::-webkit-scrollbar { width: 6px; }
     .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-
-    .title-slide { background: radial-gradient(circle at 50% 10%, #f0fdf4 0%, #ffffff 65%, #eff6ff 100%); }
-    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.8rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
-    .title-slide h1 {
-      background: linear-gradient(135deg, #10b981 0%, #0284c7 50%, #ea580c 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-    .badge {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 8px 18px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #1e293b;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    }
-    .badge.highlight {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #047857;
-    }
-    .start-hint { margin-top: 26px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
-
+    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
+    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
+    .title-emoji span:nth-child(2) { animation-delay: 0.2s; }
+    .title-emoji span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .title-slide h1 { background: linear-gradient(135deg, #ea580c 0%, #d97706 40%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .badge { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 18px; font-weight: 800; font-size: 0.92rem; color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-    ul, ol { padding-left: 1.3em; line-height: 1.7; font-size: 0.96rem; font-weight: 600; color: #334155; }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
     li { margin-bottom: 5px; }
-    code {
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 0.92em; font-weight: 800;
-      background: #f1f5f9; color: #6b21a8;
-      padding: 2px 7px; border-radius: 6px;
-      border: 1px solid #e2e8f0;
-    }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
     strong { font-weight: 800; color: #0f172a; }
-
-    .highlight-box {
-      background: #eff6ff;
-      border-left: 5px solid var(--scratch-blue);
-      border-radius: 0 14px 14px 0;
-      padding: 13px 18px; margin: 10px 0;
-      font-size: 0.98rem; line-height: 1.6; font-weight: 600;
-      color: #1e3a8a;
-    }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
     .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
-    .highlight-box.green { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
+    .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
     .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
-    .highlight-box.red { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
-
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
-    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
-    .cols-60-40 { grid-template-columns: 1.2fr 0.8fr; }
-
-    @media (max-width: 768px) {
-      .cols, .cols-3, .cols-60-40 { grid-template-columns: 1fr; }
-      .slide-main { padding: 18px 22px 14px; }
-      .global-topbar { padding: 8px 14px; top: 8px; }
-      .slide-dots { display: none; }
-      .brand-sub { display: none; }
-    }
-
-    .card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 15px 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .card h3 { font-size: 1rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+    .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .card.purple h3 { color: var(--scratch-purple); }
     .card.orange h3 { color: var(--scratch-orange); }
-    .card.red h3 { color: var(--scratch-red); }
-    .card.green h3 { color: #16a34a; }
+    .card.green  h3 { color: #16a34a; }
+    .card.red    h3 { color: var(--scratch-red); }
+    .card.blue   h3 { color: #0284c7; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
 
-    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-    /* Custom Tables & Badges */
-    .table-custom {
-      width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem;
-    }
-    .table-custom th, .table-custom td {
-      border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left;
-    }
-    .table-custom th {
-      background: #f1f5f9; font-weight: 800; color: #1e293b;
-    }
-    .table-custom tr:nth-child(even) td { background: #f8fafc; }
-
-    .tip {
-      display: flex; gap: 12px; align-items: flex-start;
-      background: #fefce8; border: 2px dashed #facc15;
-      border-radius: 12px; padding: 12px 16px; margin-top: 8px;
-      font-size: 0.92rem; line-height: 1.55; font-weight: 600;
-      color: #713f12;
-    }
-    .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
-
-    .th-label {
-      display: inline-block; background: var(--scratch-green); color: #fff;
-      font-weight: 800; font-size: 0.75rem; padding: 3px 10px; border-radius: 8px;
-      margin-right: 4px; vertical-align: middle; letter-spacing: 0.03em;
-    }
-    .th-label.level-easy { background: #10b981; }
-    .th-label.level-med { background: #0284c7; }
-    .th-label.level-hard { background: #8b5cf6; }
-
-    /* Scratch block mockups */
-    .blocks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: 8px 0; font-size: 0.86rem; font-weight: 700; }
-    .block {
-      position: relative; display: inline-block;
-      padding: 6px 13px 6px 11px;
-      border-radius: 6px; color: #fff;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.18);
-      white-space: normal; line-height: 1.35; max-width: 100%;
-    }
-    .block::before {
-      content: ''; position: absolute; top: -3px; left: 10px;
-      width: 12px; height: 6px; background: inherit;
-      border-radius: 3px 3px 0 0; filter: brightness(0.92);
-    }
-    .block:first-child::before, .block.event::before, .block.define::before, .block.c-block::before { display: none; }
-
-    .block.event { background: #ffbf00; color: #422c00; border-radius: 14px 6px 6px 6px; padding-top: 8px; }
-    .block.define { background: #ff6680; color: #fff; border-radius: 14px 6px 6px 6px; padding-top: 8px; font-weight: 800; }
-    .block.looks { background: #9966ff; }
-    .block.control { background: #ffab19; color: #422c00; }
-    .block.motion { background: #4c97ff; }
-    .block.sound { background: #cf63cf; }
-    .block.sensing { background: #5cb1d6; }
-    .block.variable { background: #ff8c1a; }
-    .block.operator { background: #59c059; }
-
-    .block.indent { margin-left: 18px; }
-    .block.indent-2 { margin-left: 36px; }
-
-    .block.c-block { border-radius: 6px 6px 4px 4px; padding-bottom: 4px; }
-    .c-body { display: flex; flex-direction: column; gap: 2px; margin: 3px 0 2px 7px; padding-left: 7px; border-left: 3px solid rgba(0,0,0,0.12); }
-
-    /* 6-Game Showcase Grid */
-    .arcade-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .game-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 13px 15px;
-      border: 2px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: all 0.22s ease;
-      cursor: pointer;
-    }
-    .game-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-      border-color: var(--scratch-blue);
-    }
-    .game-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .game-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .badge-easy { background: #dcfce7; color: #15803d; }
-    .badge-med { background: #e0f2fe; color: #0369a1; }
-    .badge-hard { background: #f3e8ff; color: #7e22ce; }
-
-    /* Interactive Warmup: Operators Reflex */
-    .reflex-container {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .reflex-status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #64748b;
-    }
-    .reflex-streak {
-      background: #fef3c7;
-      color: #b45309;
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 900;
-      border: 1px solid #fde68a;
-    }
-    .reflex-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      border: 2px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.25s ease;
-    }
-    .reflex-card.correct { border-color: #22c55e; background: #f0fdf4; transform: scale(1.02); }
-    .reflex-card.wrong { border-color: #ef4444; background: #fef2f2; animation: shake 0.3s ease-in-out; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    .reflex-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .btn-reflex {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.16s;
-    }
-    .btn-reflex:hover { border-color: var(--scratch-blue); background: #eff6ff; transform: translateY(-2px); }
-
-    /* Interactive Arcade Picker Wheel */
-    .wheel-container {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #022c22 100%);
-      border-radius: 18px;
-      padding: 20px 24px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      border: 2px solid rgba(255,255,255,0.15);
-      box-shadow: 0 16px 36px rgba(6, 78, 59, 0.35);
-    }
-    .wheel-filter-tabs {
-      display: flex;
-      gap: 8px;
-    }
-    .btn-filter {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .btn-filter.active { background: #10b981; border-color: #34d399; }
-    .wheel-screen {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 16px 20px;
-      color: #0f172a;
-      width: 100%;
-      text-align: center;
-      min-height: 105px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 3px solid #34d399;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.1), 0 4px 14px rgba(0,0,0,0.15);
-    }
-    .wheel-screen.spinning .wheel-title { animation: slotSpin 0.12s linear infinite; }
-    @keyframes slotSpin {
-      0% { transform: translateY(-12px); opacity: 0.4; }
-      50% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(12px); opacity: 0.4; }
-    }
-    .wheel-title { font-size: 1.35rem; font-weight: 900; color: #065f46; display: flex; align-items: center; gap: 8px; }
-    .wheel-sub { font-size: 0.88rem; font-weight: 700; color: #475569; margin-top: 4px; }
-    .btn-spin-wheel {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 1.05rem;
-      padding: 11px 26px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
-      transition: all 0.18s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-spin-wheel:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.55); }
-
+    /* Điều hướng & toàn màn hình */
     .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
-    .nav button {
-      background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4);
-      color: #fff; width: 46px; height: 46px; border-radius: 50%;
-      font-size: 1.2rem; cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      backdrop-filter: blur(8px);
-    }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
     .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
     .nav button:disabled { opacity: 0.28; cursor: default; }
-
     .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
-
     .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
-
     html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
     html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
     html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
@@ -488,30 +155,301 @@
     html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
     html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
     html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
-
-    .fs-exit {
-      display: none; position: fixed; top: 12px; right: 12px; z-index: 300;
-      background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35);
-      color: #fff; width: 40px; height: 40px; border-radius: 10px;
-      cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px);
-      transition: background 0.15s;
-    }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
     .fs-exit:hover { background: rgba(0,0,0,0.75); }
-    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit {
-      display: flex; align-items: center; justify-content: center;
-    }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
 
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+    .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
+    .blocks-container + .blocks-container { margin-top: 8px; }
+    .block { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
+    .blocks-container.compact .block { padding: 4px 10px; }
+    .block.event   { background: #ffbf00; color: #5c3b00; }
+    .block.motion  { background: #4c97ff; }
+    .block.looks   { background: #9966ff; }
+    .block.control { background: #ffab19; color: #402300; }
+    .block.sensing { background: #5cb1d6; }
+    .block.variable{ background: #ff8c1a; }
+    .block.sound   { background: #d65cd6; }
+    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 8px; width: 100%; }
+    /* Header .c-block trộn text + .block-arg phải bọc trong ĐÚNG MỘT .block-head, nếu không flex-column tách từng đoạn thành một dòng. */
+    .block-head { display: block; }
+    .c-body { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 4px solid rgba(0,0,0,0.15); margin: 4px 0; width: 100%; }
+    .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
+    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
+    .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.variables { background: #ff8c1a; }
+    .block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
+
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
+    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
+    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
+    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
+    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; transition: all 0.16s; }
+    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
+    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
+    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
+    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
+    .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
+
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
+    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
+    .award-emoji { font-size: 1.6rem; display: block; }
+    .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
+    .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
+
+    /* deck.css */
+    .table-custom {
+          width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem;
+        }
+    .table-custom th, .table-custom td {
+          border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left;
+        }
+    .table-custom th {
+          background: #f1f5f9; font-weight: 800; color: #1e293b;
+        }
+    .table-custom tr:nth-child(even) td { background: #f8fafc; }
+    .th-label {
+          display: inline-block; background: var(--scratch-green); color: #fff;
+          font-weight: 800; font-size: 0.75rem; padding: 3px 10px; border-radius: 8px;
+          margin-right: 4px; vertical-align: middle; letter-spacing: 0.03em;
+        }
+    .th-label.level-easy { background: #10b981; }
+    .th-label.level-med { background: #0284c7; }
+    .th-label.level-hard { background: #8b5cf6; }
+    .blocks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: 8px 0; font-size: 0.86rem; font-weight: 700; }
+    .block::before {
+          content: ''; position: absolute; top: -3px; left: 10px;
+          width: 12px; height: 6px; background: inherit;
+          border-radius: 3px 3px 0 0; filter: brightness(0.92);
+        }
+    .block:first-child::before, .block.event::before, .block.define::before, .block.c-block::before { display: none; }
+    .arcade-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin-top: 8px;
+        }
+    .game-card {
+          background: #ffffff;
+          border-radius: 14px;
+          padding: 13px 15px;
+          border: 2px solid #e2e8f0;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          transition: all 0.22s ease;
+          cursor: pointer;
+        }
+    .game-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+          border-color: var(--scratch-blue);
+        }
+    .game-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+    .game-badge {
+          font-size: 0.72rem;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 6px;
+        }
+    .badge-easy { background: #dcfce7; color: #15803d; }
+    .badge-med { background: #e0f2fe; color: #0369a1; }
+    .badge-hard { background: #f3e8ff; color: #7e22ce; }
+    .reflex-container {
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          border-radius: 18px;
+          padding: 18px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+    .reflex-status-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 0.88rem;
+          font-weight: 800;
+          color: #64748b;
+        }
+    .reflex-streak {
+          background: #fef3c7;
+          color: #b45309;
+          padding: 3px 12px;
+          border-radius: 20px;
+          font-size: 0.85rem;
+          font-weight: 900;
+          border: 1px solid #fde68a;
+        }
+    .reflex-card {
+          background: #ffffff;
+          border-radius: 14px;
+          padding: 20px;
+          text-align: center;
+          border: 2px solid #cbd5e1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          transition: all 0.25s ease;
+        }
+    .reflex-card.correct { border-color: #22c55e; background: #f0fdf4; transform: scale(1.02); }
+    .reflex-card.wrong { border-color: #ef4444; background: #fef2f2; animation: shake 0.3s ease-in-out; }
+    .reflex-options {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+    .btn-reflex {
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: 2px solid #cbd5e1;
+          background: #ffffff;
+          font-family: inherit;
+          font-size: 0.95rem;
+          font-weight: 800;
+          cursor: pointer;
+          transition: all 0.16s;
+        }
+    .btn-reflex:hover { border-color: var(--scratch-blue); background: #eff6ff; transform: translateY(-2px); }
+    .wheel-container {
+          background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #022c22 100%);
+          border-radius: 18px;
+          padding: 20px 24px;
+          color: #fff;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
+          border: 2px solid rgba(255,255,255,0.15);
+          box-shadow: 0 16px 36px rgba(6, 78, 59, 0.35);
+        }
+    .wheel-filter-tabs {
+          display: flex;
+          gap: 8px;
+        }
+    .btn-filter {
+          background: rgba(255,255,255,0.15);
+          border: 1px solid rgba(255,255,255,0.3);
+          color: #fff;
+          padding: 6px 14px;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 800;
+          cursor: pointer;
+          transition: all 0.18s;
+        }
+    .btn-filter.active { background: #10b981; border-color: #34d399; }
+    .wheel-screen {
+          background: #ffffff;
+          border-radius: 14px;
+          padding: 16px 20px;
+          color: #0f172a;
+          width: 100%;
+          text-align: center;
+          min-height: 105px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          border: 3px solid #34d399;
+          box-shadow: inset 0 2px 6px rgba(0,0,0,0.1), 0 4px 14px rgba(0,0,0,0.15);
+        }
+    .wheel-screen.spinning .wheel-title { animation: slotSpin 0.12s linear infinite; }
+    .wheel-title { font-size: 1.35rem; font-weight: 900; color: #065f46; display: flex; align-items: center; gap: 8px; }
+    .wheel-sub { font-size: 0.88rem; font-weight: 700; color: #475569; margin-top: 4px; }
+    .btn-spin-wheel {
+          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          color: #fff;
+          font-family: inherit;
+          font-weight: 900;
+          font-size: 1.05rem;
+          padding: 11px 26px;
+          border: none;
+          border-radius: 12px;
+          cursor: pointer;
+          box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+          transition: all 0.18s;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+    .btn-spin-wheel:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.55); }
     @media print {
-      body { background: #fff; overflow: visible; }
-      .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
-      .deck { width: 100%; height: auto; }
-      .slide {
-        position: relative; opacity: 1 !important; transform: none !important;
-        page-break-after: always; box-shadow: none; border: 1px solid #ccc;
-        margin-bottom: 20px; min-height: 90vh;
-      }
-    }
-  </style>
+          body { background: #fff; overflow: visible; }
+          .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
+          .deck { width: 100%; height: auto; }
+          .slide {
+            position: relative; opacity: 1 !important; transform: none !important;
+            page-break-after: always; box-shadow: none; border: 1px solid #ccc;
+            margin-bottom: 20px; min-height: 90vh;
+          }
+        }
+    .slide[data-index="1"] .reflex-container{padding:8px 10px;gap:6px}
+    .slide[data-index="1"] .reflex-status-bar{font-size:.7rem;gap:4px}
+    .slide[data-index="1"] .reflex-streak{padding:2px 7px;font-size:.68rem}
+    .slide[data-index="1"] .reflex-card{padding:9px;gap:3px;min-height:68px}
+    .slide[data-index="1"] .reflex-card>div:first-child{font-size:1.35rem!important}
+    .slide[data-index="1"] .reflex-card>div:nth-child(2){font-size:.84rem!important;line-height:1.2}
+    .slide[data-index="1"] .reflex-card>div:nth-child(3){font-size:.68rem!important;line-height:1.2}
+    .slide[data-index="1"] .reflex-options{gap:6px}
+    .slide[data-index="1"] .btn-reflex{padding:6px 8px;font-size:.74rem}
+    .slide[data-index="1"] .tip{font-size:.7rem;line-height:1.2;padding:6px 8px;margin-top:5px!important}
+    .slide[data-index="1"] .arena-wrap{padding:6px 8px;gap:4px}
+    .slide[data-index="1"] .arena-scenario{min-height:58px;padding:5px 8px;gap:2px}
+    .slide[data-index="1"] .arena-scenario-emoji{font-size:1.35rem}
+    .slide[data-index="1"] .arena-scenario-text{font-size:.74rem;line-height:1.15}
+    .slide[data-index="1"] .arena-scenario-sub,.slide[data-index="1"] .arena-feedback-msg{font-size:.64rem;line-height:1.15}
+    .slide[data-index="1"] .btn-arena{padding:5px 7px;font-size:.72rem}
+    .slide[data-index="1"] .btn-arena-next{font-size:.7rem;padding:4px 10px}
+
+</style>
 </head>
 <body>
 
@@ -519,7 +457,7 @@
 
 <header class="global-topbar">
   <div class="brand">
-    <span class="brand-icon">🕹️</span>
+    <span class="brand-icon">🚀</span>
     <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
   </div>
   <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
@@ -529,9 +467,8 @@
 </header>
 
 <div class="deck" id="deck">
-
   <!-- Slide 1: Tiêu đề -->
-  <section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
     <div class="slide-main">
       <div class="title-emoji">🕹️🚀</div>
       <h1>Đấu Trường Arcade 6 Game Đỉnh Cao</h1>
@@ -574,6 +511,7 @@
           <span class="tip-icon">💡</span>
           <div>Số ngẫu nhiên <code>pick random</code> và biến số chính là <strong>"trái tim"</strong> tạo nên sự bất ngờ cho mọi tựa game Arcade!</div>
         </div>
+        <div class="arena-wrap" data-arena="main"></div>
       </div>
     </div>
   </section>
@@ -704,12 +642,12 @@
               <div class="block variable indent">đặt [số bí mật] thành (lấy ngẫu nhiên từ (1) đến (100))</div>
               <div class="block variable indent">đặt [số lần đoán] thành (0)</div>
               <div class="block control c-block indent">
-                lặp lại cho đến khi &lt;(câu trả lời) = (số bí mật)&gt;
+                <span class="block-head">lặp lại cho đến khi &lt;(câu trả lời) = (số bí mật)&gt;</span>
                 <div class="c-body">
                   <div class="block sensing">hỏi [Em đoán số mấy?] và đợi</div>
                   <div class="block variable">thay đổi [số lần đoán] một lượng (1)</div>
                   <div class="block control c-block">
-                    nếu &lt;(câu trả lời) &gt; (số bí mật)&gt; thì
+                    <span class="block-head">nếu &lt;(câu trả lời) &gt; (số bí mật)&gt; thì</span>
                     <div class="c-body">
                       <div class="block looks">nói [Số bí mật NHỎ hơn!] trong (1.5) giây</div>
                     </div>
@@ -733,7 +671,7 @@
           <div>
             <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
             <ul>
-              <li><strong>Người chơi:</strong> Giỏ đựng di chuyển theo chuột <code>đặt x thành (tọa độ x của con trỏ chuột)</code>.</li>
+              <li><strong>Người chơi:</strong> Giỏ đựng di chuyển theo chuột <code>đặt x bằng (tọa độ x của con trỏ chuột)</code>.</li>
               <li><strong>Vật phẩm rơi:</strong> Xuất hiện ngẫu nhiên trên đỉnh màn hình <code>đi tới điểm x: (lấy ngẫu nhiên -220 đến 220) y: (170)</code>.</li>
               <li><strong>Hứng Táo:</strong> Chạm giỏ ➡️ <code>thay đổi [điểm] một lượng (1)</code>.</li>
               <li><strong>Chạm Bom:</strong> Chạm giỏ ➡️ <code>thay đổi [mạng] một lượng (-1)</code> và nổ tung!</li>
@@ -745,15 +683,15 @@
             <div class="blocks">
               <div class="block event">khi bấm vào 🏳️</div>
               <div class="block control c-block indent">
-                liên tục
+                <span class="block-head">liên tục</span>
                 <div class="c-body">
                   <div class="block motion">đi tới điểm x: (lấy ngẫu nhiên từ (-220) đến (220)) y: (170)</div>
                   <div class="block control c-block">
-                    lặp lại cho đến khi &lt;(tọa độ y) &lt; (-160)&gt;
+                    <span class="block-head">lặp lại cho đến khi &lt;(tọa độ y) &lt; (-160)&gt;</span>
                     <div class="c-body">
                       <div class="block motion">thay đổi y một lượng (-6)</div>
                       <div class="block control c-block">
-                        nếu &lt;đang chạm [Giỏ v]?&gt; thì
+                        <span class="block-head">nếu &lt;đang chạm [Giỏ v]?&gt; thì</span>
                         <div class="c-body">
                           <div class="block variable">thay đổi [điểm] một lượng (1)</div>
                         </div>
@@ -797,11 +735,11 @@
               <div class="block variable indent">đặt [điểm] thành (0)</div>
               <div class="block variable indent">đặt [tốc độ] thành (4)</div>
               <div class="block control c-block indent">
-                liên tục
+                <span class="block-head">liên tục</span>
                 <div class="c-body">
                   <div class="block motion">di chuyển (tốc độ) bước</div>
                   <div class="block control c-block">
-                    nếu &lt;đang chạm [Phi thuyền v]?&gt; thì
+                    <span class="block-head">nếu &lt;đang chạm [Phi thuyền v]?&gt; thì</span>
                     <div class="c-body">
                       <div class="block looks">nói [Game Over!] trong (2) giây</div>
                       <div class="block control">dừng lại [tất cả v]</div>
@@ -841,14 +779,14 @@
             <div class="blocks">
               <div class="block event">khi bấm vào 🏳️</div>
               <div class="block control c-block indent">
-                lặp lại (5) lần
+                <span class="block-head">lặp lại 5</span>
                 <div class="c-body">
                   <div class="block variable">đặt [số A] thành (lấy ngẫu nhiên từ (1) đến (20))</div>
                   <div class="block variable">đặt [số B] thành (lấy ngẫu nhiên từ (1) đến (20))</div>
                   <div class="block variable">đặt [kết quả] thành ((số A) + (số B))</div>
                   <div class="block sensing">hỏi (kết hợp (kết hợp (số A) [ + ]) (số B)) và đợi</div>
                   <div class="block control c-block">
-                    nếu &lt;(câu trả lời) = (kết quả)&gt; thì
+                    <span class="block-head">nếu &lt;(câu trả lời) = (kết quả)&gt; thì</span>
                     <div class="c-body">
                       <div class="block variable">thay đổi [điểm] một lượng (10)</div>
                     </div>
@@ -889,12 +827,12 @@
               <div class="block motion indent">đi tới điểm x: (0) y: (120)</div>
               <div class="block motion indent">đặt hướng bằng (135)</div>
               <div class="block control c-block indent">
-                liên tục
+                <span class="block-head">liên tục</span>
                 <div class="c-body">
                   <div class="block motion">di chuyển (8) bước</div>
                   <div class="block motion">bật lại nếu chạm cạnh</div>
                   <div class="block control c-block">
-                    nếu &lt;đang chạm [Thanh đỡ v]?&gt; thì
+                    <span class="block-head">nếu &lt;đang chạm [Thanh đỡ v]?&gt; thì</span>
                     <div class="c-body">
                       <div class="block motion">đặt hướng bằng (lấy ngẫu nhiên từ (-45) đến (45))</div>
                       <div class="block variable">thay đổi [điểm] một lượng (1)</div>
@@ -920,7 +858,7 @@
             <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
             <ul>
               <li>Lấy cảm hứng từ game Dino T-Rex huyền thoại trên trình duyệt!</li>
-              <li><strong>Khủng long:</strong> Đứng cố định ở x: -160, bấm <code>Phím Space</code> để nhảy lên rồi hạ xuống sàn cát.</li>
+              <li><strong>Khủng long:</strong> Đứng cố định ở x: -160, bấm <code>phím [phím trắng]</code> để nhảy lên rồi hạ xuống sàn cát.</li>
               <li><strong>Cây Xương Rồng:</strong> Chạy lướt từ phải sang trái <code>thay đổi x một lượng (-8)</code>.</li>
               <li><strong>Khoảng cách ngẫu nhiên:</strong> Cây xương rồng xuất hiện cách nhau một khoảng thời gian bất ngờ:
                 <div style="background:#fff7ed; padding:6px 10px; border-radius:8px; margin-top:4px;">
@@ -935,13 +873,13 @@
             <div class="blocks">
               <div class="block event">khi bấm phím [khoảng trắng v]</div>
               <div class="block control c-block indent">
-                lặp lại (10) lần
+                <span class="block-head">lặp lại 10</span>
                 <div class="c-body">
                   <div class="block motion">thay đổi y một lượng (10)</div>
                 </div>
               </div>
               <div class="block control c-block indent">
-                lặp lại (10) lần
+                <span class="block-head">lặp lại 10</span>
                 <div class="c-body">
                   <div class="block motion">thay đổi y một lượng (-10)</div>
                 </div>
@@ -1007,6 +945,8 @@
           </div>
         </div>
       </div>
+        <ul class="checklist interactive" id="jamChecklist" data-checklist data-done="Sẵn sàng Jam!"><li>Chọn 1 trong 6 game</li><li>Viết biến Điểm và Mạng</li><li>Ghi luật thắng / thua có số</li></ul>
+        <div class="award-grid"><div class="award" data-award="arcade">🏆 Arcade Master</div></div>
     </div>
   </section>
 
@@ -1099,7 +1039,6 @@
       </div>
     </div>
   </section>
-
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
@@ -1110,280 +1049,374 @@
 <p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
+<script type="application/json" id="deckData">{"file":"tuan-9-buoi-18-5.html","title":"Tuần 9 — Buổi 18.5: Đấu trường Arcade 6 Game Đỉnh Cao","week":9,"session":18,"type":"dac-biet","arenas":{"main":{"rule":"Đọc tình huống rồi bấm ĐÚNG hoặc SAI.","items":[{"emoji":"🎲","text":"Lấy ngẫu nhiên từ 1 đến 6 có thể cho số 3.","sub":"","answer":true,"explain":"Đúng: mọi số nguyên từ 1 đến 6 đều có thể xuất hiện."},{"emoji":"❤️","text":"Đặt Mạng thành 3 dưới Cờ xanh giúp reset mỗi ván.","sub":"","answer":true,"explain":"Đúng: biến cần được khởi tạo."},{"emoji":"🏆","text":"Game không cần điều kiện kết thúc.","sub":"","answer":false,"explain":"Sai: cần luật thắng hoặc thua rõ ràng."},{"emoji":"📈","text":"Điểm tăng có thể làm tốc độ tăng theo công thức.","sub":"","answer":true,"explain":"Đúng: toán tử tạo độ khó tăng dần."},{"emoji":"🔁","text":"Đặt điểm thành 0 và thay đổi điểm một lượng 1 là giống nhau.","sub":"","answer":false,"explain":"Sai: đặt là gán tuyệt đối, thay đổi là cộng thêm."},{"emoji":"🎮","text":"Playtest giúp tìm lỗi trước khi showcase.","sub":"","answer":true,"explain":"Đúng: bạn chơi thử sẽ phát hiện lỗi."}]}},"quizzes":{"main":{"name":"Game Jam 18.5","questions":[{"q":"Khối nào tạo bất ngờ cho vị trí vật phẩm?","opts":["lấy ngẫu nhiên từ 1 đến 10","nói","đợi","ẩn"],"ans":0,"explain":"Ngẫu nhiên làm mỗi ván khác nhau."},{"q":"Biến nào thường ghi số điểm?","opts":["Điểm","Màu","Tên","Trang phục"],"ans":0,"explain":"Điểm là biến số."},{"q":"Điều kiện thua nên có gì?","opts":["Con số rõ ràng","Một cảm giác","Không có gì","Một âm thanh"],"ans":0,"explain":"Scratch cần điều kiện kiểm tra được."},{"q":"Playtest là gì?","opts":["Chơi thử để tìm lỗi","Xóa code","Đổi nền","Vẽ nhân vật"],"ans":0,"explain":"Chơi thử giúp sửa lỗi."},{"q":"Muốn chơi lại công bằng cần làm gì?","opts":["Reset biến","Xóa sprite","Tắt máy","Đổi tên"],"ans":0,"explain":"Reset điểm và mạng."}],"titles":{"high":"🏆 Arcade Master","mid":"🌟 Nhà làm game triển vọng","low":"🎮 Tập sự Game Jam"},"trophy":"🏆🕹️","finale":"Em đã sẵn sàng tạo game Arcade của riêng mình!"}},"brandSub":"· Tuần 9 · Buổi 18"}</script>
 <script>
-  /* --- Deck Navigation Core --- */
-  const slides = document.querySelectorAll('.slide');
-  const total = slides.length;
-  let current = 0;
-  let hasNavigated = false;
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
 
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
   const progressBar = document.getElementById('progressBar');
   const counter = document.getElementById('counter');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
 
-  function buildDots() {
-    const template = Array.from({ length: total }, (_, i) =>
-      `<button class="dot${i === 0 ? ' active' : ''}" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`
-    ).join('');
-    document.getElementById('dots').innerHTML = template;
-  }
-
-  function updateDots() {
-    document.querySelectorAll('.dot').forEach(dot => {
-      dot.classList.toggle('active', Number(dot.dataset.goto) === current);
-    });
-  }
-
-  function goTo(index) {
-    if (index < 0 || index >= total || index === current) return;
-    if (!hasNavigated) {
-      hasNavigated = true;
-      document.body.classList.add('presenting');
-    }
-    current = index;
+  function render() {
     slides.forEach((s, i) => {
       s.classList.remove('active', 'prev', 'next');
-      s.setAttribute('aria-hidden', i !== current);
-      if (i === current) s.classList.add('active');
-      else if (i < current) s.classList.add('prev');
-      else s.classList.add('next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
     });
-    const pct = ((current + 1) / total) * 100;
-    progressBar.style.width = pct + '%';
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
     progressBar.setAttribute('aria-valuenow', current + 1);
     counter.textContent = (current + 1) + ' / ' + total;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
-    brandSub.textContent = current === 0 || current === total - 1
-      ? '· Scratch'
-      : '· Tuần 9 Buổi 18.5';
-    updateDots();
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
   }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
 
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
   btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
   btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
-
   document.addEventListener('click', e => {
-    const dot = e.target.closest('.dot');
-    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); return; }
-    if (e.target.closest('button, .btn-reflex, .game-card, code, .global-topbar, .nav, .wheel-container, .reflex-container')) return;
-    const x = e.clientX;
-    if (x < window.innerWidth * 0.2) prev();
-    else if (x > window.innerWidth * 0.8) next();
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
   });
-
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === ' ' || e.key === 'Spacebar') {
-      if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
-    }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
     else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
-  /* Fullscreen */
-  function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
-  }
-  function toggleFullscreen() {
-    if (isFullscreen()) exitFullscreen();
-    else enterFullscreen();
-  }
-  function enterFullscreen() {
-    const el = document.documentElement;
-    (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
-  }
-  function exitFullscreen() {
-    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
-  }
-  function onFullscreenChange() {
-    document.body.classList.toggle('is-fullscreen', isFullscreen());
-  }
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
   document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
   document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
 
-  /* Touch Swiping */
   let touchStartX = 0;
-  document.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
   document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
     const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 50) goTo(current + (diff < 0 ? 1 : -1));
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* --- INTERACTIVE COMPONENT 1: Reflex Minigame --- */
-  const reflexQuestions = [
-    {
-      emoji: "🎲",
-      q: "Khối [lấy ngẫu nhiên từ (1) đến (6)] có thể tạo ra những số nào?",
-      opts: [
-        { text: "Các số nguyên: 1, 2, 3, 4, 5, 6", correct: true },
-        { text: "Chỉ có thể ra số 1 hoặc số 6", correct: false }
-      ]
-    },
-    {
-      emoji: "⏳",
-      q: "Để đồng hồ đếm ngược từ 60 về 0, em dùng khối nào?",
-      opts: [
-        { text: "thay đổi [thời gian] một lượng (-1)", correct: true },
-        { text: "đặt [thời gian] thành (-1)", correct: false }
-      ]
-    },
-    {
-      emoji: "⚖️",
-      q: "Điều kiện để kiểm tra điểm lớn hơn 10 VÀ thời gian còn lớn hơn 0 là gì?",
-      opts: [
-        { text: "<(điểm > 10) và (thời gian > 0)>", correct: true },
-        { text: "<(điểm > 10) hoặc (thời gian = 0)>", correct: false }
-      ]
-    },
-    {
-      emoji: "🔤",
-      q: "Khối [kết hợp [Điểm số: ] (điểm)] dùng để làm gì?",
-      opts: [
-        { text: "Nối chữ và giá trị biến thành 1 câu nói", correct: true },
-        { text: "Cộng 2 số lại với nhau", correct: false }
-      ]
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
+
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
     }
-  ];
-
-  let currentReflexIdx = 0;
-  let reflexStreakCount = 0;
-  const reflexCard = document.getElementById('reflexCard');
-  const reflexEmoji = document.getElementById('reflexEmoji');
-  const reflexQuestion = document.getElementById('reflexQuestion');
-  const reflexFeedback = document.getElementById('reflexFeedback');
-  const reflexStreak = document.getElementById('reflexStreak');
-  const reflexOptions = document.getElementById('reflexOptions');
-
-  function renderReflex() {
-    const rq = reflexQuestions[currentReflexIdx];
-    reflexEmoji.textContent = rq.emoji;
-    reflexQuestion.textContent = rq.q;
-    reflexFeedback.textContent = "Cả lớp cùng biểu quyết nhanh trước khi click!";
-    reflexCard.className = "reflex-card";
-
-    reflexOptions.innerHTML = rq.opts.map(opt => `
-      <button class="btn-reflex" data-ans="${opt.correct}">${opt.text}</button>
-    `).join('');
-
-    reflexOptions.querySelectorAll('.btn-reflex').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const isCorrect = (btn.dataset.ans === 'true');
-        if (isCorrect) {
-          reflexStreakCount++;
-          reflexCard.className = "reflex-card correct";
-          reflexFeedback.innerHTML = `<span style="color:#16a34a; font-weight:800;">🎉 CHÍNH XÁC! Phản xạ xuất sắc!</span>`;
-        } else {
-          reflexStreakCount = 0;
-          reflexCard.className = "reflex-card wrong";
-          reflexFeedback.innerHTML = `<span style="color:#dc2626; font-weight:800;">💡 Chưa chuẩn rồi, đáp án đúng là phương án kia nhé!</span>`;
-        }
-        reflexStreak.textContent = `🔥 Chuỗi đúng: ${reflexStreakCount}`;
-
-        setTimeout(() => {
-          currentReflexIdx = (currentReflexIdx + 1) % reflexQuestions.length;
-          renderReflex();
-        }, 1300);
-      });
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
     });
+    load();
+  });
+})();
+
+/* checklist.js — <ul class="checklist interactive" id="X" data-checklist data-done="câu chúc">;
+   thanh tiến độ tùy chọn: [data-check-fill="X"], dòng trạng thái: [data-check-status="X"]. */
+(() => {
+  document.querySelectorAll('.checklist.interactive[data-checklist]').forEach(list => {
+    const items = Array.from(list.querySelectorAll('li'));
+    const fill = list.id ? document.querySelector(`[data-check-fill="${list.id}"]`) : null;
+    const status = list.id ? document.querySelector(`[data-check-status="${list.id}"]`) : null;
+    const doneText = list.dataset.done || '🎉 Tuyệt vời! Em đã hoàn thành tất cả!';
+    function render() {
+      const done = items.filter(li => li.classList.contains('checked')).length;
+      if (fill) fill.style.width = (done / items.length) * 100 + '%';
+      if (status) status.textContent = done === items.length ? doneText : `${done} / ${items.length} mục hoàn thành`;
+    }
+    items.forEach(li => onClick(li, () => { li.classList.toggle('checked'); render(); }));
+    render();
+  });
+})();
+
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
+/* deck.js */
+(() => {
+/* --- INTERACTIVE COMPONENT 1: Reflex Minigame --- */
+const reflexQuestions = [
+  {
+    emoji: "🎲",
+    q: "Khối [lấy ngẫu nhiên từ (1) đến (6)] có thể tạo ra những số nào?",
+    opts: [
+      { text: "Các số nguyên: 1, 2, 3, 4, 5, 6", correct: true },
+      { text: "Chỉ có thể ra số 1 hoặc số 6", correct: false }
+    ]
+  },
+  {
+    emoji: "⏳",
+    q: "Để đồng hồ đếm ngược từ 60 về 0, em dùng khối nào?",
+    opts: [
+      { text: "thay đổi [thời gian] một lượng (-1)", correct: true },
+      { text: "đặt [thời gian] thành (-1)", correct: false }
+    ]
+  },
+  {
+    emoji: "⚖️",
+    q: "Điều kiện để kiểm tra điểm lớn hơn 10 VÀ thời gian còn lớn hơn 0 là gì?",
+    opts: [
+      { text: "<(điểm > 10) và (thời gian > 0)>", correct: true },
+      { text: "<(điểm > 10) hoặc (thời gian = 0)>", correct: false }
+    ]
+  },
+  {
+    emoji: "🔤",
+    q: "Khối [kết hợp [Điểm số: ] (điểm)] dùng để làm gì?",
+    opts: [
+      { text: "Nối chữ và giá trị biến thành 1 câu nói", correct: true },
+      { text: "Cộng 2 số lại với nhau", correct: false }
+    ]
   }
-  renderReflex();
+];
+let currentReflexIdx = 0;
+let reflexStreakCount = 0;
+const reflexCard = document.getElementById('reflexCard');
+const reflexEmoji = document.getElementById('reflexEmoji');
+const reflexQuestion = document.getElementById('reflexQuestion');
+const reflexFeedback = document.getElementById('reflexFeedback');
+const reflexStreak = document.getElementById('reflexStreak');
+const reflexOptions = document.getElementById('reflexOptions');
+function renderReflex() {
+  const rq = reflexQuestions[currentReflexIdx];
+  reflexEmoji.textContent = rq.emoji;
+  reflexQuestion.textContent = rq.q;
+  reflexFeedback.textContent = "Cả lớp cùng biểu quyết nhanh trước khi click!";
+  reflexCard.className = "reflex-card";
 
-  /* --- INTERACTIVE COMPONENT 2: Arcade Game Picker Wheel --- */
-  const arcadeGames = [
-    { title: "🎯 1. Đoán Số Thần Tài", sub: "Thể loại: Logic / Số học · Độ khó: ⭐ Dễ", level: "easy", slideGo: 4 },
-    { title: "🍎💣 2. Hứng Táo & Tránh Bom", sub: "Thể loại: Thu thập / Phản xạ · Độ khó: ⭐ Dễ", level: "easy", slideGo: 5 },
-    { title: "🚀☄️ 3. Né Thiên Thạch Vũ Trụ", sub: "Thể loại: Sinh tồn / Tăng tốc · Độ khó: ⭐⭐ Vừa", level: "med", slideGo: 6 },
-    { title: "🧠⚡ 4. Thần Tính Siêu Tốc", sub: "Thể loại: Math Battle / Trí tuệ · Độ khó: ⭐⭐ Vừa", level: "med", slideGo: 7 },
-    { title: "🏓🌈 5. Pong Tâng Bóng Cầu Vồng", sub: "Thể loại: Arcade cổ điển · Độ khó: ⭐⭐⭐ Thử thách", level: "hard", slideGo: 8 },
-    { title: "🦖🌵 6. Khủng Long Vượt Sa Mạc", sub: "Thể loại: Runner vô tận · Độ khó: ⭐⭐⭐ Thử thách", level: "hard", slideGo: 9 }
-  ];
+  reflexOptions.innerHTML = rq.opts.map(opt => `
+    <button class="btn-reflex" data-ans="${opt.correct}">${opt.text}</button>
+  `).join('');
 
-  let currentFilter = "all";
-  const wheelScreen = document.getElementById('wheelScreen');
-  const wheelTitle = document.getElementById('wheelTitle');
-  const wheelSub = document.getElementById('wheelSub');
-  const btnSpinWheel = document.getElementById('btnSpinWheel');
-  const filterButtons = document.querySelectorAll('.btn-filter');
-
-  let isWheelSpinning = false;
-
-  filterButtons.forEach(btn => {
+  reflexOptions.querySelectorAll('.btn-reflex').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
+      const isCorrect = (btn.dataset.ans === 'true');
+      if (isCorrect) {
+        reflexStreakCount++;
+        reflexCard.className = "reflex-card correct";
+        reflexFeedback.innerHTML = `<span style="color:#16a34a; font-weight:800;">🎉 CHÍNH XÁC! Phản xạ xuất sắc!</span>`;
+      } else {
+        reflexStreakCount = 0;
+        reflexCard.className = "reflex-card wrong";
+        reflexFeedback.innerHTML = `<span style="color:#dc2626; font-weight:800;">💡 Chưa chuẩn rồi, đáp án đúng là phương án kia nhé!</span>`;
+      }
+      reflexStreak.textContent = `🔥 Chuỗi đúng: ${reflexStreakCount}`;
 
-      const filtered = (currentFilter === "all")
-        ? arcadeGames
-        : arcadeGames.filter(g => g.level === currentFilter);
-
-      const pick = filtered[0];
-      wheelTitle.textContent = pick.title;
-      wheelSub.textContent = pick.sub;
+      setTimeout(() => {
+        currentReflexIdx = (currentReflexIdx + 1) % reflexQuestions.length;
+        renderReflex();
+      }, 1300);
     });
   });
-
-  btnSpinWheel.addEventListener('click', e => {
+}
+renderReflex();
+/* --- INTERACTIVE COMPONENT 2: Arcade Game Picker Wheel --- */
+const arcadeGames = [
+  { title: "🎯 1. Đoán Số Thần Tài", sub: "Thể loại: Logic / Số học · Độ khó: ⭐ Dễ", level: "easy", slideGo: 4 },
+  { title: "🍎💣 2. Hứng Táo & Tránh Bom", sub: "Thể loại: Thu thập / Phản xạ · Độ khó: ⭐ Dễ", level: "easy", slideGo: 5 },
+  { title: "🚀☄️ 3. Né Thiên Thạch Vũ Trụ", sub: "Thể loại: Sinh tồn / Tăng tốc · Độ khó: ⭐⭐ Vừa", level: "med", slideGo: 6 },
+  { title: "🧠⚡ 4. Thần Tính Siêu Tốc", sub: "Thể loại: Math Battle / Trí tuệ · Độ khó: ⭐⭐ Vừa", level: "med", slideGo: 7 },
+  { title: "🏓🌈 5. Pong Tâng Bóng Cầu Vồng", sub: "Thể loại: Arcade cổ điển · Độ khó: ⭐⭐⭐ Thử thách", level: "hard", slideGo: 8 },
+  { title: "🦖🌵 6. Khủng Long Vượt Sa Mạc", sub: "Thể loại: Runner vô tận · Độ khó: ⭐⭐⭐ Thử thách", level: "hard", slideGo: 9 }
+];
+let currentFilter = "all";
+const wheelScreen = document.getElementById('wheelScreen');
+const wheelTitle = document.getElementById('wheelTitle');
+const wheelSub = document.getElementById('wheelSub');
+const btnSpinWheel = document.getElementById('btnSpinWheel');
+const filterButtons = document.querySelectorAll('.btn-filter');
+let isWheelSpinning = false;
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', e => {
     e.stopPropagation();
-    if (isWheelSpinning) return;
-    isWheelSpinning = true;
-    wheelScreen.classList.add('spinning');
-    btnSpinWheel.disabled = true;
+    filterButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
 
     const filtered = (currentFilter === "all")
       ? arcadeGames
       : arcadeGames.filter(g => g.level === currentFilter);
 
-    let counter = 0;
-    const interval = setInterval(() => {
-      const tempPick = filtered[Math.floor(Math.random() * filtered.length)];
-      wheelTitle.textContent = tempPick.title;
-      wheelSub.textContent = tempPick.sub;
-      counter++;
-      if (counter > 14) {
-        clearInterval(interval);
-        wheelScreen.classList.remove('spinning');
-        btnSpinWheel.disabled = false;
-        isWheelSpinning = false;
-
-        const finalPick = filtered[Math.floor(Math.random() * filtered.length)];
-        wheelTitle.textContent = finalPick.title;
-        wheelSub.innerHTML = `${finalPick.sub} &nbsp;|&nbsp; <strong style="color:#059669; cursor:pointer;" onclick="goTo(${finalPick.slideGo})">👉 Bấm để xem Slide hướng dẫn</strong>`;
-      }
-    }, 80);
+    const pick = filtered[0];
+    wheelTitle.textContent = pick.title;
+    wheelSub.textContent = pick.sub;
   });
+});
+btnSpinWheel.addEventListener('click', e => {
+  e.stopPropagation();
+  if (isWheelSpinning) return;
+  isWheelSpinning = true;
+  wheelScreen.classList.add('spinning');
+  btnSpinWheel.disabled = true;
 
-  /* Click game card on slide 4 to jump to detail slide */
-  document.querySelectorAll('.game-card').forEach((gc, idx) => {
-    gc.addEventListener('click', e => {
-      e.stopPropagation();
-      goTo(idx + 4);
-    });
-  });
+  const filtered = (currentFilter === "all")
+    ? arcadeGames
+    : arcadeGames.filter(g => g.level === currentFilter);
 
-  /* --- Slide Initialization --- */
-  buildDots();
-  slides.forEach((s, i) => {
-    s.setAttribute('aria-hidden', i !== 0);
-    if (i === 0) s.classList.add('active');
-    else s.classList.add('next');
+  let counter = 0;
+  const interval = setInterval(() => {
+    const tempPick = filtered[Math.floor(Math.random() * filtered.length)];
+    wheelTitle.textContent = tempPick.title;
+    wheelSub.textContent = tempPick.sub;
+    counter++;
+    if (counter > 14) {
+      clearInterval(interval);
+      wheelScreen.classList.remove('spinning');
+      btnSpinWheel.disabled = false;
+      isWheelSpinning = false;
+
+      const finalPick = filtered[Math.floor(Math.random() * filtered.length)];
+      wheelTitle.textContent = finalPick.title;
+      wheelSub.innerHTML = `${finalPick.sub} &nbsp;|&nbsp; <strong style="color:#059669; cursor:pointer;" onclick="goTo(${finalPick.slideGo})">👉 Bấm để xem Slide hướng dẫn</strong>`;
+    }
+  }, 80);
+});
+/* Click game card on slide 4 to jump to detail slide */
+document.querySelectorAll('.game-card').forEach((gc, idx) => {
+  gc.addEventListener('click', e => {
+    e.stopPropagation();
+    goTo(idx + 4);
   });
-  progressBar.style.width = (1 / total) * 100 + '%';
-  btnPrev.disabled = true;
+});
+})();
 </script>
 </body>
 </html>

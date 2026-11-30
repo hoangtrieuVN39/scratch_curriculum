@@ -1,0 +1,1 @@
+.touch-stage{position:relative;height:120px;border:2px solid #67e8f9;border-radius:14px;background:#ecfeff;padding:10px;display:flex;align-items:center;justify-content:space-between;font-size:2rem;overflow:hidden}.touch-stage.large{height:150px}.touch-stage [data-touch-sprite],.touch-stage [data-touch-sprite2]{transition:transform .3s ease}

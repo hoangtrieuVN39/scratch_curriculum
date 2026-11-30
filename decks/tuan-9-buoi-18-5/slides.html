@@ -1,0 +1,572 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji">🕹️🚀</div>
+      <h1>Đấu Trường Arcade 6 Game Đỉnh Cao</h1>
+      <p class="subtitle">Tháng 3 — Logic Nâng Cao · Mini Game Jam với Toán tử &amp; Biến số!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 9</span>
+        <span class="badge">🎮 Buổi 18.5 — Game Jam</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để tiến vào đấu trường Arcade!</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động tương tác - Vũ khí Toán tử & Biến số -->
+  <section class="slide" data-index="1" aria-label="Khởi động phản xạ">
+    <div class="slide-main">
+      <span class="slide-tag green">🎬 Khởi động phản xạ (5–10 phút)</span>
+      <h2>Minigame: "Vũ Khí Toán Tử &amp; Biến Số" ⚡</h2>
+      <div class="slide-body">
+        <div class="reflex-container">
+          <div class="reflex-status-bar">
+            <span>Đọc tình huống code Scratch ➡️ Click chọn đáp án đúng nhất!</span>
+            <span class="reflex-streak" id="reflexStreak">🔥 Chuỗi đúng: 0</span>
+          </div>
+          <div class="reflex-card" id="reflexCard">
+            <div style="font-size:2rem;" id="reflexEmoji">🎲</div>
+            <div style="font-size:1.25rem; font-weight:900; color:#0f172a;" id="reflexQuestion">
+              Khối <code>lấy ngẫu nhiên từ (1) đến (6)</code> có thể tạo ra số nào?
+            </div>
+            <div style="font-size:0.88rem; font-weight:700; color:#64748b;" id="reflexFeedback">
+              Cả lớp cùng biểu quyết nhanh trước khi click!
+            </div>
+          </div>
+          <div class="reflex-options" id="reflexOptions">
+            <button class="btn-reflex" data-ans="true">Các số nguyên: 1, 2, 3, 4, 5, 6</button>
+            <button class="btn-reflex" data-ans="false">Chỉ có số 1 hoặc số 6</button>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:10px;">
+          <span class="tip-icon">💡</span>
+          <div>Số ngẫu nhiên <code>pick random</code> và biến số chính là <strong>"trái tim"</strong> tạo nên sự bất ngờ cho mọi tựa game Arcade!</div>
+        </div>
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng - Cốt lõi của Game Arcade -->
+  <section class="slide" data-index="2" aria-label="Cốt lõi Game Arcade">
+    <div class="slide-main">
+      <span class="slide-tag orange">💡 Trạm kỹ năng cốt lõi</span>
+      <h2>3 Bí Quyết Tạo Game Arcade Gây Nghiện 🏆</h2>
+      <div class="slide-body">
+        <div class="highlight-box orange" style="margin-top:0;">
+          Game Arcade là thể loại game chơi nhanh, cuốn hút, thử thách phản xạ và người chơi luôn muốn bấm <em>"Chơi lại ván nữa!"</em>.
+        </div>
+        <div class="cols-3" style="margin-top:12px;">
+          <div class="card green" style="border-top: 4px solid #10b981;">
+            <div style="font-size:2.2rem; margin-bottom:4px;">🎲</div>
+            <h3>1. Yếu tố Ngẫu nhiên</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Dùng <code>lấy ngẫu nhiên</code> để vị trí vật rơi, tốc độ xuất hiện và câu hỏi đố thay đổi liên tục — không ván nào giống ván nào!
+            </p>
+          </div>
+          <div class="card" style="border-top: 4px solid #0284c7;">
+            <div style="font-size:2.2rem; margin-bottom:4px;">⏱️❤️</div>
+            <h3>2. Mạng &amp; Thời gian</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Hệ thống 3 mạng sống hoặc đồng hồ đếm ngược 60s tạo cảm giác hồi hộp, kịch tính từng giây khi né chướng ngại vật!
+            </p>
+          </div>
+          <div class="card purple" style="border-top: 4px solid #8b5cf6;">
+            <div style="font-size:2.2rem; margin-bottom:4px;">📈🔥</div>
+            <h3>3. Tăng tốc độ theo điểm</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Càng đạt điểm cao, game chạy càng nhanh: Dùng công thức toán tử <code>tốc độ = (5) + (điểm / 10)</code> để tạo thử thách đỉnh cao.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Tổng quan 6 Vũ trụ Arcade Game -->
+  <section class="slide" data-index="3" aria-label="Tổng quan 6 Game">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌟 Kho game sáng tạo</span>
+      <h2>Tổng Quan 6 Siêu Phẩm Arcade Hôm Nay 🎮</h2>
+      <div class="slide-body">
+        <p style="font-size:0.9rem; font-weight:700; color:#64748b; margin-bottom:6px;">
+          Được phân tầng theo 3 cấp độ: Dễ (⭐), Vừa (⭐⭐), Thử thách (⭐⭐⭐) để em tự do lựa chọn thử sức:
+        </p>
+        <div class="arcade-grid">
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🎯</span>
+              <span class="game-badge badge-easy">⭐ Dễ</span>
+            </div>
+            <strong>1. Đoán Số Thần Tài</strong>
+            <p style="font-size:0.82rem; color:#475569;">Máy bốc số bí mật 1–100, so sánh lớn hơn/nhỏ hơn để săn thưởng.</p>
+          </div>
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🍎💣</span>
+              <span class="game-badge badge-easy">⭐ Dễ</span>
+            </div>
+            <strong>2. Hứng Táo &amp; Tránh Bom</strong>
+            <p style="font-size:0.82rem; color:#475569;">Hứng táo đỏ tích điểm, nhanh tay né bom nổ rơi ngẫu nhiên.</p>
+          </div>
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🚀☄️</span>
+              <span class="game-badge badge-med">⭐⭐ Vừa</span>
+            </div>
+            <strong>3. Né Thiên Thạch Vũ Trụ</strong>
+            <p style="font-size:0.82rem; color:#475569;">Phi thuyền lượn sóng né bão đá, tốc độ tăng dần theo thời gian.</p>
+          </div>
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🧠⚡</span>
+              <span class="game-badge badge-med">⭐⭐ Vừa</span>
+            </div>
+            <strong>4. Thần Tính Siêu Tốc</strong>
+            <p style="font-size:0.82rem; color:#475569;">Máy tự sinh 2 số ngẫu nhiên đố toán, trả lời trong 5 giây.</p>
+          </div>
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🏓🌈</span>
+              <span class="game-badge badge-hard">⭐⭐⭐ Thử thách</span>
+            </div>
+            <strong>5. Pong Tâng Bóng Cầu Vồng</strong>
+            <p style="font-size:0.82rem; color:#475569;">Thanh trượt đón bóng nảy góc ngẫu nhiên, không để rơi chạm đáy.</p>
+          </div>
+          <div class="game-card">
+            <div class="game-card-header">
+              <span style="font-size:1.4rem;">🦖🌵</span>
+              <span class="game-badge badge-hard">⭐⭐⭐ Thử thách</span>
+            </div>
+            <strong>6. Khủng Long Vượt Sa Mạc</strong>
+            <p style="font-size:0.82rem; color:#475569;">Phím Space nhảy né xương rồng trôi vô tận, săn điểm kỷ lục.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Game 1 - Đoán Số Thần Tài -->
+  <section class="slide" data-index="4" aria-label="Game 1">
+    <div class="slide-main">
+      <span class="slide-tag green">Game 1 · Cấp độ Dễ (⭐)</span>
+      <h2><span class="th-label level-easy">Game 1</span> Đoán Số Thần Tài 🎯</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li>Máy tính tự chọn 1 số bí mật: <code>đặt [số bí mật] thành (lấy ngẫu nhiên từ 1 đến 100)</code>.</li>
+              <li>Người chơi dùng khối <code>hỏi [Em đoán số mấy?] và đợi</code>.</li>
+              <li>So sánh bằng khối toán tử:
+                <div style="margin-top:4px;">• Nếu <code>&lt;câu trả lời &gt; số bí mật&gt;</code> ➡️ Nói <em>"Số bí mật nhỏ hơn!"</em></div>
+                <div>• Nếu <code>&lt;câu trả lời &lt; số bí mật&gt;</code> ➡️ Nói <em>"Số bí mật lớn hơn!"</em></div>
+                <div>• Nếu <code>&lt;câu trả lời = số bí mật&gt;</code> ➡️ Nói <em>"Chúc mừng em đoán trúng!"</em></div>
+              </li>
+              <li>Dùng biến <code>số lần đoán</code> để ghi nhận thành tích!</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Scratch</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable indent">đặt [số bí mật] thành (lấy ngẫu nhiên từ (1) đến (100))</div>
+              <div class="block variable indent">đặt [số lần đoán] thành (0)</div>
+              <div class="block control c-block indent">
+                <span class="block-head">lặp lại cho đến khi &lt;(câu trả lời) = (số bí mật)&gt;</span>
+                <div class="c-body">
+                  <div class="block sensing">hỏi [Em đoán số mấy?] và đợi</div>
+                  <div class="block variable">thay đổi [số lần đoán] một lượng (1)</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;(câu trả lời) &gt; (số bí mật)&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block looks">nói [Số bí mật NHỎ hơn!] trong (1.5) giây</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Game 2 - Hứng Táo & Tránh Bom -->
+  <section class="slide" data-index="5" aria-label="Game 2">
+    <div class="slide-main">
+      <span class="slide-tag green">Game 2 · Cấp độ Dễ (⭐)</span>
+      <h2><span class="th-label level-easy">Game 2</span> Hứng Táo &amp; Tránh Bom Nổ 🍎💣</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li><strong>Người chơi:</strong> Giỏ đựng di chuyển theo chuột <code>đặt x bằng (tọa độ x của con trỏ chuột)</code>.</li>
+              <li><strong>Vật phẩm rơi:</strong> Xuất hiện ngẫu nhiên trên đỉnh màn hình <code>đi tới điểm x: (lấy ngẫu nhiên -220 đến 220) y: (170)</code>.</li>
+              <li><strong>Hứng Táo:</strong> Chạm giỏ ➡️ <code>thay đổi [điểm] một lượng (1)</code>.</li>
+              <li><strong>Chạm Bom:</strong> Chạm giỏ ➡️ <code>thay đổi [mạng] một lượng (-1)</code> và nổ tung!</li>
+              <li><strong>Kết thúc:</strong> Hết 60 giây hoặc mạng = 0 thì dừng game.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Scratch (Táo rơi)</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control c-block indent">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">đi tới điểm x: (lấy ngẫu nhiên từ (-220) đến (220)) y: (170)</div>
+                  <div class="block control c-block">
+                    <span class="block-head">lặp lại cho đến khi &lt;(tọa độ y) &lt; (-160)&gt;</span>
+                    <div class="c-body">
+                      <div class="block motion">thay đổi y một lượng (-6)</div>
+                      <div class="block control c-block">
+                        <span class="block-head">nếu &lt;đang chạm [Giỏ v]?&gt; thì</span>
+                        <div class="c-body">
+                          <div class="block variable">thay đổi [điểm] một lượng (1)</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Game 3 - Phi Thuyền Né Thiên Thạch -->
+  <section class="slide" data-index="6" aria-label="Game 3">
+    <div class="slide-main">
+      <span class="slide-tag cyan">Game 3 · Cấp độ Vừa (⭐⭐)</span>
+      <h2><span class="th-label level-med">Game 3</span> Phi Thuyền Né Thiên Thạch Vũ Trụ 🚀☄️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li><strong>Phi thuyền:</strong> 4 phím mũi tên di chuyển tự do trong không gian.</li>
+              <li><strong>Thiên thạch:</strong> Bay từ cạnh màn hình hướng về phía phi thuyền.</li>
+              <li><strong>Điểm sinh tồn:</strong> Cứ sống sót mỗi 1 giây ➡️ <code>thay đổi [điểm] một lượng (1)</code>.</li>
+              <li><strong>Cơ chế Tăng Tốc Độ:</strong> Dùng toán tử tăng dần độ khó:
+                <div style="background:#eff6ff; padding:6px 10px; border-radius:8px; margin-top:4px;">
+                  <code>đặt [tốc độ] thành ((4) + ([điểm] / (10)))</code>
+                </div>
+              </li>
+              <li>Chạm thiên thạch 3 lần ➡️ Báo Game Over.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Scratch</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block variable indent">đặt [điểm] thành (0)</div>
+              <div class="block variable indent">đặt [tốc độ] thành (4)</div>
+              <div class="block control c-block indent">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">di chuyển (tốc độ) bước</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm [Phi thuyền v]?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block looks">nói [Game Over!] trong (2) giây</div>
+                      <div class="block control">dừng lại [tất cả v]</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Game 4 - Thần Tính Siêu Tốc -->
+  <section class="slide" data-index="7" aria-label="Game 4">
+    <div class="slide-main">
+      <span class="slide-tag cyan">Game 4 · Cấp độ Vừa (⭐⭐)</span>
+      <h2><span class="th-label level-med">Game 4</span> Đấu Trường: Thần Tính Siêu Tốc 🧠⚡</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li>Máy tính tự bốc 2 số: <code>đặt [số A] thành (pick random 1 to 20)</code> và <code>đặt [số B] thành (pick random 1 to 20)</code>.</li>
+              <li>Máy tính tính sẵn đáp án chuẩn: <code>đặt [đáp án đúng] thành ((số A) + (số B))</code>.</li>
+              <li>Khối <code>kết hợp (join)</code> tạo câu hỏi:
+                <div style="background:#faf5ff; padding:6px 10px; border-radius:8px; margin-top:4px;">
+                  <code>hỏi (kết hợp (kết hợp (số A) [ + ]) (số B)) và đợi</code>
+                </div>
+              </li>
+              <li>Nhập đúng trong 5 giây ➡️ Cộng 10 điểm! Trả lời sai hoặc quá giờ ➡️ Trừ 1 mạng.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Scratch</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control c-block indent">
+                <span class="block-head">lặp lại 5</span>
+                <div class="c-body">
+                  <div class="block variable">đặt [số A] thành (lấy ngẫu nhiên từ (1) đến (20))</div>
+                  <div class="block variable">đặt [số B] thành (lấy ngẫu nhiên từ (1) đến (20))</div>
+                  <div class="block variable">đặt [kết quả] thành ((số A) + (số B))</div>
+                  <div class="block sensing">hỏi (kết hợp (kết hợp (số A) [ + ]) (số B)) và đợi</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;(câu trả lời) = (kết quả)&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block variable">thay đổi [điểm] một lượng (10)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Game 5 - Pong Tâng Bóng Cầu Vồng -->
+  <section class="slide" data-index="8" aria-label="Game 5">
+    <div class="slide-main">
+      <span class="slide-tag purple">Game 5 · Thử thách (⭐⭐⭐)</span>
+      <h2><span class="th-label level-hard">Game 5</span> Pong Tâng Bóng Cầu Vồng 🏓🌈</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li><strong>Thanh đỡ:</strong> Di chuyển theo chuột ngang ở đáy màn hình (y: -140).</li>
+              <li><strong>Quả bóng nảy:</strong> Di chuyển liên tục, chạm cạnh thì bật lại.</li>
+              <li><strong>Góc nảy ngẫu nhiên:</strong> Chạm thanh đỡ ➡️ quay hướng ngẫu nhiên:
+                <div style="background:#f0fdf4; padding:6px 10px; border-radius:8px; margin-top:4px;">
+                  <code>đặt hướng bằng (lấy ngẫu nhiên từ -45 đến 45)</code>
+                </div>
+              </li>
+              <li><strong>Bẫy thua cuộc:</strong> Nếu <code>&lt;(tọa độ y) &lt; (-160)&gt;</code> (bóng rơi qua thanh đỡ) ➡️ Báo Game Over.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Scratch</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion indent">đi tới điểm x: (0) y: (120)</div>
+              <div class="block motion indent">đặt hướng bằng (135)</div>
+              <div class="block control c-block indent">
+                <span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block motion">di chuyển (8) bước</div>
+                  <div class="block motion">bật lại nếu chạm cạnh</div>
+                  <div class="block control c-block">
+                    <span class="block-head">nếu &lt;đang chạm [Thanh đỡ v]?&gt; thì</span>
+                    <div class="c-body">
+                      <div class="block motion">đặt hướng bằng (lấy ngẫu nhiên từ (-45) đến (45))</div>
+                      <div class="block variable">thay đổi [điểm] một lượng (1)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Game 6 - Khủng Long Vượt Sa Mạc -->
+  <section class="slide" data-index="9" aria-label="Game 6">
+    <div class="slide-main">
+      <span class="slide-tag purple">Game 6 · Thử thách (⭐⭐⭐)</span>
+      <h2><span class="th-label level-hard">Game 6</span> Khủng Long Vượt Sa Mạc 🦖🌵</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Luật chơi &amp; Cơ chế chính</p>
+            <ul>
+              <li>Lấy cảm hứng từ game Dino T-Rex huyền thoại trên trình duyệt!</li>
+              <li><strong>Khủng long:</strong> Đứng cố định ở x: -160, bấm <code>phím [phím trắng]</code> để nhảy lên rồi hạ xuống sàn cát.</li>
+              <li><strong>Cây Xương Rồng:</strong> Chạy lướt từ phải sang trái <code>thay đổi x một lượng (-8)</code>.</li>
+              <li><strong>Khoảng cách ngẫu nhiên:</strong> Cây xương rồng xuất hiện cách nhau một khoảng thời gian bất ngờ:
+                <div style="background:#fff7ed; padding:6px 10px; border-radius:8px; margin-top:4px;">
+                  <code>đợi (lấy ngẫu nhiên từ (1.5) đến (3.0)) giây</code>
+                </div>
+              </li>
+              <li>Nhảy qua an toàn ➡️ Cộng 1 điểm!</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khối Nhảy Khủng Long</p>
+            <div class="blocks">
+              <div class="block event">khi bấm phím [khoảng trắng v]</div>
+              <div class="block control c-block indent">
+                <span class="block-head">lặp lại 10</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng (10)</div>
+                </div>
+              </div>
+              <div class="block control c-block indent">
+                <span class="block-head">lặp lại 10</span>
+                <div class="c-body">
+                  <div class="block motion">thay đổi y một lượng (-10)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: TƯƠNG TÁC - Vòng quay Bốc thăm Game Arcade -->
+  <section class="slide" data-index="10" aria-label="Vòng quay Arcade">
+    <div class="slide-main">
+      <span class="slide-tag orange">🎰 Bốc thăm thử thách</span>
+      <h2>Máy Chọn Game Arcade Ngẫu Nhiên 🎲</h2>
+      <div class="slide-body">
+        <div class="wheel-container">
+          <div class="wheel-filter-tabs">
+            <button class="btn-filter active" data-filter="all">🌟 Tất cả 6 Game</button>
+            <button class="btn-filter" data-filter="easy">⭐ Dễ (Game 1 &amp; 2)</button>
+            <button class="btn-filter" data-filter="med">⭐⭐ Vừa (Game 3 &amp; 4)</button>
+            <button class="btn-filter" data-filter="hard">⭐⭐⭐ Thử thách (Game 5 &amp; 6)</button>
+          </div>
+          <div class="wheel-screen" id="wheelScreen">
+            <div class="wheel-title" id="wheelTitle">🎯 1. Đoán Số Thần Tài</div>
+            <div class="wheel-sub" id="wheelSub">Thể loại: Logic / Số học · Độ khó: ⭐ Dễ</div>
+          </div>
+          <button class="btn-spin-wheel" id="btnSpinWheel">🎰 QUAY NGẪU NHIÊN THỬ THÁCH!</button>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">✨</span>
+          <div>Em có thể tự chọn tựa game em yêu thích nhất, hoặc bấm quay ngẫu nhiên để đón nhận thử thách bất ngờ hôm nay!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Kế hoạch Game Jam 35–45 phút -->
+  <section class="slide" data-index="11" aria-label="Kế hoạch Game Jam">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Game Jam tại lớp (35–45 phút)</span>
+      <h2>Kế Hoạch 4 Bước Xây Dựng Game Arcade 🧱</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <div class="card">
+            <h3>📋 4 Bước lập trình thần tốc</h3>
+            <ol style="line-height:1.8; font-size:0.9rem;">
+              <li><strong>Bước 1: Chuẩn bị Sprite</strong> — Chọn 1 nhân vật chính, 1 vật tương tác và 1 phông nền phù hợp.</li>
+              <li><strong>Bước 2: Lập trình di chuyển</strong> — Gắn phím mũi tên hoặc chuột cho nhân vật mượt mà.</li>
+              <li><strong>Bước 3: Gắn Toán tử &amp; Biến số</strong> — Dùng <code>pick random</code> cho vật rơi/đoán số và biến <code>Điểm</code>, <code>Mạng</code>.</li>
+              <li><strong>Bước 4: Thử nghiệm &amp; Bắt lỗi</strong> — Nhờ bạn bên cạnh chơi thử 1 phút xem có mượt không!</li>
+            </ol>
+          </div>
+          <div class="card green">
+            <h3>🏆 Tiêu chí Đạt Danh Hiệu Arcade Master</h3>
+            <ul style="line-height:1.8; font-size:0.9rem;">
+              <li>✅ Game có tính điểm và có thể chơi lại từ đầu (Reset điểm về 0).</li>
+              <li>✅ Có ít nhất 1 khối <code>lấy ngẫu nhiên (pick random)</code> tạo sự bất ngờ.</li>
+              <li>✅ Có điều kiện Thắng hoặc Thua rõ ràng khi chơi.</li>
+              <li>🌟 <em>Điểm cộng:</em> Có hiệu ứng âm thanh hoặc đổi trang phục khi ăn điểm!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+        <ul class="checklist interactive" id="jamChecklist" data-checklist data-done="Sẵn sàng Jam!"><li>Chọn 1 trong 6 game</li><li>Viết biến Điểm và Mạng</li><li>Ghi luật thắng / thua có số</li></ul>
+        <div class="award-grid"><div class="award" data-award="arcade">🏆 Arcade Master</div></div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Mẹo nâng cấp Game Pro -->
+  <section class="slide" data-index="12" aria-label="Mẹo nâng cấp Game">
+    <div class="slide-main">
+      <span class="slide-tag yellow">⚠️ Bí kíp lập trình</span>
+      <h2>3 Chiêu Thức Nâng Tầm Game Arcade Cực Đỉnh 🛡️</h2>
+      <div class="slide-body">
+        <div class="cols-3">
+          <div class="card orange">
+            <h3>💥 1. Hiệu ứng Va chạm</h3>
+            <p style="font-size:0.86rem; color:#334155; line-height:1.5;">
+              Khi ăn điểm hoặc va chạm, hãy cho nhân vật đổi trang phục sang mặt cười 😄 hoặc giật mình 😱 trong 0.2 giây rồi trở lại bình thường!
+            </p>
+          </div>
+          <div class="card green">
+            <h3>🌈 2. Đổi màu trang phục</h3>
+            <p style="font-size:0.86rem; color:#334155; line-height:1.5;">
+              Khối <code>thay đổi hiệu ứng [màu v] một lượng (25)</code> sẽ biến quả bóng Pong hoặc quả táo thành vật phẩm cầu vồng siêu lấp lánh!
+            </p>
+          </div>
+          <div class="card purple">
+            <h3>🔊 3. Âm thanh phản hồi</h3>
+            <p style="font-size:0.86rem; color:#334155; line-height:1.5;">
+              Gắn khối <code>bắt đầu âm thanh [Collect v]</code> khi ăn điểm và âm thanh <code>[Boing v]</code> khi nảy giúp người chơi phấn khích gấp đôi!
+            </p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:14px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Nhớ quy tắc reset:</strong> Luôn đặt <code>đặt [điểm] thành (0)</code> ngay dưới khối <code>khi bấm vào 🏳️</code> để mỗi ván chơi mới đều công bằng!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Showcase & Đấu trường Arcade -->
+  <section class="slide title-slide" data-index="13" aria-label="Showcase Arcade">
+    <div class="slide-main">
+      <div class="title-emoji">🏆🎉</div>
+      <h2 style="font-size:1.9rem; margin-bottom:12px;">Showcase: Đấu Trường Arcade Master! 👏</h2>
+      <div class="highlight-box green" style="max-width:720px; text-align:left; margin-bottom:12px;">
+        🕹️ <strong>Đổi máy chơi thử (5 phút):</strong>
+        <ul style="margin-top:6px;">
+          <li>Cả lớp đổi chỗ sang máy bạn bên cạnh, bấm cờ xanh chơi thử game của bạn 1 ván!</li>
+          <li>Khen ngợi 1 điểm độc đáo nhất trong game của bạn (Nhân vật đẹp / Cách chơi hay / Nhạc vui).</li>
+          <li>Cùng bình chọn <strong>"Tựa game sáng tạo nhất"</strong> và <strong>"Tựa game gay cấn nhất"</strong> của buổi học! 🌟</li>
+        </ul>
+      </div>
+      <p style="margin-top:12px; font-size:1.05rem; color:var(--scratch-orange); font-weight:900;">
+        Chúc mừng tất cả các bạn đã làm chủ sức mạnh Toán tử &amp; Biến số hôm nay! 🚀
+      </p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Hướng dẫn Sư phạm &amp; Phân Hóa Lớp Buổi 18.5 🍎</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <div class="card">
+            <h3>⚡ Chiến thuật phân hóa học sinh</h3>
+            <ul style="font-size:0.86rem; line-height:1.65; margin-top:4px;">
+              <li><strong>Nhóm cần hỗ trợ:</strong> Định hướng các em chọn <strong>Game 1 (Đoán số)</strong> hoặc <strong>Game 2 (Hứng táo)</strong> vì logic rất ngắn gọn (dưới 10 khối lệnh), dễ thấy thành quả ngay.</li>
+              <li><strong>Nhóm khá - giỏi:</strong> Thử thách làm <strong>Game 5 (Pong tâng bóng)</strong> hoặc <strong>Game 6 (Khủng long nhảy)</strong>, khuyến khích các em tự thêm cơ chế tăng tốc độ khi điểm cao.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🎯 3 Lỗi học sinh hay gặp nhất</h3>
+            <ul style="font-size:0.86rem; line-height:1.65; margin-top:4px;">
+              <li><strong>Lỗi 1:</strong> Quên đặt lại biến về 0 khi bấm cờ xanh ➡️ Nhắc các em thêm <code>set điểm to 0</code>.</li>
+              <li><strong>Lỗi 2:</strong> Vật rơi ra ngoài màn hình không quay lại ➡️ Kiểm tra điều kiện <code>tọa độ y &lt; -160</code>.</li>
+              <li><strong>Lỗi 3:</strong> Nhầm lẫn giữa <code>đặt thành (set)</code> và <code>thay đổi (change)</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card purple" style="margin-top:12px;">
+          <h3 style="margin-bottom:4px;">⏱️ Phân bổ thời lượng gợi ý (90 phút):</h3>
+          <p style="font-size:0.86rem; line-height:1.6; color:#4c1d95; font-weight:600;">
+            • 00–10p: Khởi động phản xạ &amp; Giới thiệu 6 Game Arcade (Slide 1–4)<br>
+            • 10–25p: Phân tích cơ chế các game &amp; Quay bốc thăm thử thách (Slide 5–11)<br>
+            • 25–70p: Thực hành Game Jam — Code &amp; Kiểm thử (Slide 12–13)<br>
+            • 70–85p: Showcase Đấu trường Arcade — Đổi máy chơi thử (Slide 14)<br>
+            • 85–90p: Tổng kết, trao danh hiệu Arcade Master (Slide 15)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>

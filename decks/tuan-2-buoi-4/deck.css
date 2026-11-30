@@ -1,0 +1,8 @@
+/* Lab tọa độ: sân khấu mini, nhân vật dịch chuyển bằng transform. */
+.anim-stage { position: relative; height: 150px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 70%, #bbf7d0 70%, #86efac 100%); border-radius: 12px; border: 2px solid #cbd5e1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.anim-sprite { font-size: 3.4rem; line-height: 1; margin-bottom: 18px; }
+/* Chỉ khối "lướt" có chuyển động mượt; "đi tới" dịch chuyển tức thời như Scratch. */
+.anim-sprite.glide { transition: transform 1s linear; }
+.anim-tag { position: absolute; top: 8px; left: 10px; background: #9966ff; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+.slide-tag.blue { background: var(--scratch-blue); }
+.highlight-box.blue { background: #eff6ff; border-color: var(--scratch-blue); color: #1e3a8a; }

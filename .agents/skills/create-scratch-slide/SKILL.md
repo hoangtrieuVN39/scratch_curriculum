@@ -15,8 +15,7 @@ description: >-
 
 ## Tóm tắt bắt buộc
 
-- **Nguồn copy:** engine/khung → `tuan-13-buoi-25.html`; buổi **Học** → `tuan-16-buoi-31.html`; buổi **Bài tập** → `tuan-3-buoi-6.html`. Không viết lại từ đầu.
-- Tên file `tuan-{tuần}-buoi-{buổi}.html` ở thư mục gốc; HTML tự chứa 100% (chỉ Google Font Nunito).
+- **Nguồn & build:** deck nằm ở `decks/tuan-{tuần}-buoi-{buổi}/` (`deck.json` + `slides.html` + tùy chọn `deck.css`/`deck.js`); khung + component ở `framework/`. Deck mới chép từ `decks/tuan-16-buoi-31/` (Học) hoặc `decks/tuan-3-buoi-6/` (Bài tập). Build `node tools/build.mjs <tên>` → `tuan-{tuần}-buoi-{buổi}.html` ở gốc (tự chứa 100%, chỉ Google Font Nunito); không sửa tay file build. `node tools/lint.mjs <tên>` phải 0 lỗi. Chi tiết: `tools/README.md`.
 - **100% tiếng Việt chuẩn Scratch**, không song ngữ; header `.c-block` có điều kiện phải bọc trong đúng một `<span class="block-head">`.
 - **Học sinh phải bấm để hiểu:** mỗi khái niệm mới có phòng thí nghiệm mô phỏng `.anim-lab` (Học ≥ 2, Bài tập ≥ 1), mô phỏng **đúng Scratch thật**.
 - **Bác sĩ Scratch:** thẻ ca bệnh chỉ hiện triệu chứng, bấm "💊 Xem phương thuốc" mới hiện cách sửa.

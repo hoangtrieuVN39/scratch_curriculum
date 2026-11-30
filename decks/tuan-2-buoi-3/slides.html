@@ -1,0 +1,477 @@
+  <!-- SLIDE 1: Title -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji">📍🚀</div>
+      <h1>Di chuyển &amp; Tọa độ</h1>
+      <p class="subtitle">Lập trình Scratch — Dự án Game: "Thám Hiểm Tọa Độ Sân Khấu"</p>
+      <div class="title-meta">
+        <span class="badge">📅 Tuần 2</span>
+        <span class="badge highlight">📖 Buổi 3 — Học</span>
+        <span class="badge">🎯 7–10 tuổi</span>
+        <span class="badge">⏱️ 90 phút</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu bài học</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: Mục tiêu & Dự án Game -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu bài học">
+    <div class="slide-main">
+      <span class="slide-tag orange">🎯 Dự án Game Ứng dụng</span>
+      <h2>Mục tiêu: Xây dựng Game "Thám Hiểm Tọa Độ Vũ Trụ" 🚀</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+        <div class="highlight-box orange">
+          Hôm nay em sẽ đóng vai <strong>Kỹ sư Lập trình GPS Game</strong>: Làm chủ hệ tọa độ Sân khấu và các khối lệnh di chuyển để lập trình cho phi thuyền lướt qua các trạm không gian, thu thập ngọc quý và cập bến an toàn!
+        </div>
+        <div class="cols cols-60-40" style="margin-top:14px;">
+          <div>
+            <p class="section-label">Hôm nay em sẽ làm được gì?</p>
+            <ul>
+              <li>🗺️ <strong>Đọc bản đồ Sân khấu:</strong> Hiểu trục ngang (X), trục dọc (Y) và gốc tọa độ (0, 0).</li>
+              <li>🕹️ <strong>Làm chủ 4 khối lệnh di chuyển:</strong> <code>di chuyển</code>, <code>xoay</code>, <code>đi tới điểm</code> và <code>lướt trong () giây</code>.</li>
+              <li>🏁 <strong>Khởi tạo vị trí Game chuẩn xác:</strong> Đặt vị trí xuất phát cho nhân vật ngay khi bấm Cờ xanh 🏳️.</li>
+              <li>💎 <strong>Lập trình lộ trình đa trạm:</strong> Đưa nhân vật vượt qua 3 trạm tọa độ để chiến thắng.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card purple">
+              <h3>🎮 Kịch bản Game Hôm Nay</h3>
+              <p style="font-size:0.92rem; line-height:1.55; color:#334155; font-weight:600;">
+                Phi thuyền xuất phát từ góc dưới màn hình ➡️ Bay lượn tuần tra qua 3 Trạm năng lượng ➡️ Về đích tại Trạm Vàng và phát hiệu ứng chiến thắng!
+              </p>
+              <div style="margin-top:10px; font-size:1.6rem; text-align:center;">
+                🚀 ➔ 🪐 ➔ 🛰️ ➔ 🌟
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: Bản đồ Sân khấu & Tọa độ X-Y -->
+  <section class="slide" data-index="2" aria-label="Bản đồ Sân khấu">
+    <div class="slide-main">
+      <span class="slide-tag blue">🗺️ Bản đồ Game</span>
+      <h2>Sân Khấu Scratch — Hệ Tọa Độ GPS Trong Lòng Bàn Tay 📐</h2>
+      <div class="slide-body">
+        <div class="anim-lab" id="coordLabTeleport">
+          <h3>🧪 Lab 1: Đi tới hay lướt tới?</h3>
+          <div class="lab-stage" id="teleportStage"><span class="lab-sprite" id="teleportSprite">🚀</span><span class="lab-target">🎯</span></div>
+          <div class="lab-actions"><button class="btn-lab" id="btnTeleport">⚡ Đi tới điểm (150, 70)</button><button class="btn-lab" id="btnGlide">🌊 Lướt 1 giây tới (150, 70)</button><button class="btn-lab" id="btnTeleportReset">↺ Làm lại</button></div>
+          <p class="lab-feedback" id="teleportFeedback">Bấm một nút để quan sát đường đi của sprite.</p>
+        </div>
+        <div class="cols cols-40-60">
+          <div>
+            <p class="section-label">Hệ quy chiếu Sân khấu</p>
+            <div class="card" style="margin-bottom:10px;">
+              <h3 style="color:#0284c7;">↔️ Trục X (Trục Hoành - Ngang)</h3>
+              <p style="font-size:0.9rem; font-weight:600; line-height:1.5;">
+                Đo chiều ngang sân khấu từ <strong>-240</strong> (tận cùng bên Trái) đến <strong>+240</strong> (tận cùng bên Phải).
+                <br>👉 Sang phải = <strong>X tăng (+)</strong> | 👈 Sang trái = <strong>X giảm (-)</strong>
+              </p>
+            </div>
+            <div class="card">
+              <h3 style="color:#e11d48;">↕️ Trục Y (Trục Tung - Dọc)</h3>
+              <p style="font-size:0.9rem; font-weight:600; line-height:1.5;">
+                Đo chiều dọc sân khấu từ <strong>-180</strong> (tận cùng bên Dưới) đến <strong>+180</strong> (tận cùng bên Trên).
+                <br>👆 Lên trên = <strong>Y tăng (+)</strong> | 👇 Xuống dưới = <strong>Y giảm (-)</strong>
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="coord-grid-box">
+              <div class="coord-axis-x"></div>
+              <div class="coord-axis-y"></div>
+              <div class="coord-origin" title="Gốc tọa độ (0, 0)"></div>
+              <span class="coord-label" style="top:8px; left:8px; color:#38bdf8;">Tây Bắc: (-200, 140)</span>
+              <span class="coord-label" style="top:8px; right:8px; color:#38bdf8;">Đông Bắc: (200, 140)</span>
+              <span class="coord-label" style="bottom:8px; left:8px; color:#f43f5e;">Tây Nam: (-200, -140)</span>
+              <span class="coord-label" style="bottom:8px; right:8px; color:#f43f5e;">Đông Nam: (200, -140)</span>
+              <span class="coord-label" style="top:54%; left:53%; color:#fbbf24; font-size:0.82rem;">Tâm: (0, 0)</span>
+              <span style="position:absolute; right:12px; top:40%; color:#38bdf8; font-weight:900; font-size:0.85rem;">+X ➡️</span>
+              <span style="position:absolute; left:12px; top:40%; color:#38bdf8; font-weight:900; font-size:0.85rem;">⬅️ -X</span>
+              <span style="position:absolute; top:8px; left:52%; color:#f43f5e; font-weight:900; font-size:0.85rem;">+Y ⬆️</span>
+              <span style="position:absolute; bottom:8px; left:52%; color:#f43f5e; font-weight:900; font-size:0.85rem;">-Y ⬇️</span>
+            </div>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">💡</span>
+              <div>
+                <strong>Mẹo soi tọa độ siêu tốc:</strong> Em chỉ cần di chuột khắp Sân khấu — Scratch sẽ lập tức hiện số <code>x: ...</code> và <code>y: ...</code> chuẩn xác ngay góc dưới màn hình!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: Bộ công cụ Lập trình Chuyển động Game -->
+  <section class="slide" data-index="3" aria-label="Bộ công cụ Di chuyển">
+    <div class="slide-main">
+      <span class="slide-tag purple">🕹️ Bộ công cụ Lập trình</span>
+      <h2>Bộ Tứ Khối Lệnh Di Chuyển Cốt Lõi Trong Game 🚀</h2>
+      <div class="slide-body">
+        <div class="anim-lab" id="coordLabChange">
+          <h3>🧪 Lab 2: Thay đổi x một lượng</h3>
+          <div class="lab-stage" id="changeStage"><span class="lab-sprite" id="changeSprite">🛰️</span><span class="lab-axis">x = 0</span></div>
+          <div class="lab-actions"><button class="btn-lab" id="btnChangePlus">➡️ thay đổi x một lượng 80</button><button class="btn-lab" id="btnChangeMinus">⬅️ thay đổi x một lượng -80</button><button class="btn-lab" id="btnChangeReset">↺ Làm lại</button></div>
+          <p class="lab-feedback" id="changeFeedback">Thay đổi x cộng/trừ vào vị trí hiện tại, không nhảy thẳng tới một điểm cố định.</p>
+        </div>
+        <div class="cols" style="gap:14px;">
+          <div class="card orange">
+            <h3>1. Đi thẳng theo hướng mặt</h3>
+            <div class="blocks">
+              <div class="block motion">di chuyển (10) bước</div>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; line-height:1.5; margin-top:6px;">
+              Nhân vật tiến về phía trước theo hướng mắt đang nhìn. Phù hợp làm nhân vật chạy bộ, xe đua tiến lên.
+            </p>
+          </div>
+          <div class="card green">
+            <h3>2. Xoay góc đổi hướng</h3>
+            <div class="blocks">
+              <div class="block motion">xoay 90 độ</div>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; line-height:1.5; margin-top:6px;">
+              Xoay người theo chiều kim đồng hồ. <strong>90 độ</strong> là tạo thành một góc vuông chuẩn mực khi rẽ đường!
+            </p>
+          </div>
+          <div class="card blue">
+            <h3>3. "Dịch chuyển tức thời" (Teleport)</h3>
+            <div class="blocks">
+              <div class="block motion">đi tới điểm x: (0) y: (0)</div>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; line-height:1.5; margin-top:6px;">
+              Biến mất ở vị trí cũ và xuất hiện <strong>ngay lập tức trong chớp mắt</strong> tại tọa độ mới. Dùng làm điểm hồi sinh (Respawn) đầu game.
+            </p>
+          </div>
+          <div class="card purple">
+            <h3>4. "Bay lượn mượt mà" (Glide)</h3>
+            <div class="blocks">
+              <div class="block motion">lướt trong 1 giây tới điểm x: 100 y: 50</div>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; line-height:1.5; margin-top:6px;">
+              Trượt từ từ và êm ái tới điểm đích trong khoảng thời gian định trước. Mắt người chơi nhìn thấy rõ toàn bộ đường bay!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: Kỹ thuật Game: "Dịch chuyển" vs "Bay mượt" + "Em đoán xem?" -->
+  <section class="slide" data-index="4" aria-label="So sánh Kỹ thuật">
+    <div class="slide-main">
+      <span class="slide-tag yellow">⚖️ Kỹ thuật Game</span>
+      <h2>"Dịch Chuyển Tức Thời" Hay "Bay Lượn Mượt Mà"? 🏎️✨</h2>
+      <div class="slide-body">
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th style="width:22%;">Đặc điểm</th>
+              <th style="width:39%;">Khối <code>đi tới điểm x: _ y: _</code></th>
+              <th style="width:39%;">Khối <code>lướt trong () giây tới x: _ y: _</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thời gian</strong></td>
+              <td>0 giây (ngay tức khắc)</td>
+              <td>Em tự chỉnh: 1 giây, 2 giây, 0.5 giây...</td>
+            </tr>
+            <tr>
+              <td><strong>Hiệu ứng thị giác</strong></td>
+              <td>Nhảy cóc, không thấy đường đi</td>
+              <td>Trượt êm ái, nhìn rõ đường bay lượn</td>
+            </tr>
+            <tr>
+              <td><strong>Ứng dụng trong Game</strong></td>
+              <td>🎯 Đặt vị trí xuất phát, cổng Teleport</td>
+              <td>🚀 Phi thuyền bay qua các trạm, sao băng rơi</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card red" style="margin-top:16px;">
+          <h3>🤔 Thử tài suy luận: "Em đoán xem?"</h3>
+          <div class="cols cols-60-40" style="align-items:center;">
+            <div>
+              <p style="font-size:0.95rem; font-weight:700; line-height:1.6; color:#1e293b;">
+                Giả sử Phi thuyền đang đứng ở gốc tọa độ <strong>(x: 0, y: 0)</strong>.<br>
+                Nếu em chạy khối lệnh: <code>đi tới điểm x: (120) y: (-80)</code><br>
+                Phi thuyền sẽ nhảy sang <strong>TRÁI hay PHẢI</strong>? Lên <strong>TRÊN hay DƯỚI</strong>?
+              </p>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:12px 14px; border:2px dashed #ff6680; text-align:center;">
+              <div style="font-size:0.85rem; font-weight:800; color:#9f1239; margin-bottom:4px;">ĐÁP ÁN CHÍNH XÁC:</div>
+              <div style="font-size:1.05rem; font-weight:900; color:#15803d;">👉 Sang PHẢI (x: +120)</div>
+              <div style="font-size:1.05rem; font-weight:900; color:#dc2626;">👇 Xuống DƯỚI (y: -80)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: TH1 Tuần tra góc vuông -->
+  <section class="slide" data-index="5" aria-label="TH1: Tuần tra góc vuông">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Thực hành 1 (15 phút)</span>
+      <h2><span class="th-badge">TH1</span> Lập Trình Tuần Tra Góc Vuông 50 Bước 📐</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <div class="highlight-box green" style="margin-top:0;">
+              Lập trình cho Phi thuyền xuất phát, đi thẳng <strong>50 bước</strong>, rẽ một góc vuông <strong>90°</strong> sang phải, rồi đi tiếp <strong>30 bước</strong> để né chướng ngại vật!
+            </div>
+            <p class="section-label">Nhiệm vụ cần đạt</p>
+            <ul class="checklist" data-checklist>
+              <li>Đặt vị trí xuất phát bằng <code>đi tới điểm</code></li>
+              <li>Đi thẳng đoạn đầu: 50 bước</li>
+              <li>Rẽ góc vuông chuẩn: <code>xoay ↻ (90) độ</code></li>
+              <li>Đi tiếp đoạn sau: 30 bước</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label">Khối lệnh gợi ý</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion indent">đi tới điểm x: (-100) y: (50)</div>
+              <div class="block motion indent">đặt hướng bằng (90)</div>
+              <div class="block motion indent">di chuyển (50) bước</div>
+              <div class="block motion">xoay 90 độ</div>
+              <div class="block motion indent">di chuyển (30) bước</div>
+            </div>
+            <p style="font-size:0.82rem; font-weight:700; color:#64748b; margin-top:8px;">
+              💡 <em>Em có thể ghép 5 khối <code>di chuyển (10) bước</code> để đủ 50 bước!</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: TH2 Vượt 3 Trạm Tọa độ -->
+  <section class="slide" data-index="6" aria-label="TH2: GPS Vượt 3 trạm">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Thực hành 2 (15 phút)</span>
+      <h2><span class="th-badge">TH2</span> "GPS Sân Khấu: Vượt 3 Trạm Tọa Độ Vũ Trụ" 📍📍📍</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <div class="highlight-box green" style="margin-top:0;">
+              Dùng khối <code>lướt trong 1 giây tới điểm x: y:</code> đưa Phi thuyền lướt mượt qua <strong>3 trạm không gian</strong>, xen kẽ là lệnh <code>đợi 0.5 giây</code> để nạp năng lượng!
+            </div>
+            <p class="section-label">Checklist tự kiểm tra</p>
+            <ul class="checklist" data-checklist>
+              <li>Lướt qua đủ 3 trạm tọa độ khác nhau</li>
+              <li>Có khối <code>đợi 0.5 giây</code> giữa các lần lướt</li>
+              <li>Có lời nói thông báo chiến thắng ở trạm Đích</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label">Khối lệnh mẫu hoàn chỉnh</p>
+            <div class="blocks">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion indent">đi tới điểm x: (-180) y: (-120)</div>
+              <div class="block control indent">đợi 0.5 giây</div>
+              <div class="block motion indent">lướt trong 1 giây tới điểm x: -80 y: 100</div>
+              <div class="block control indent">đợi 0.5 giây</div>
+              <div class="block motion indent">lướt trong 1 giây tới điểm x: 50 y: 0</div>
+              <div class="block control indent">đợi 0.5 giây</div>
+              <div class="block motion indent">lướt trong 1 giây tới điểm x: 180 y: -100</div>
+              <div class="block looks indent">nói [Về đích an toàn!] trong (2) giây</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: Phân tầng Thử thách Game -->
+  <section class="slide" data-index="7" aria-label="Phân tầng Thử thách">
+    <div class="slide-main">
+      <span class="slide-tag orange">🚀 Nâng cấp Dự án Game</span>
+      <h2>3 Nấc Thang Nâng Cấp Tính Năng Cho Game Thám Hiểm 🌟</h2>
+      <div class="slide-body">
+        <p style="font-weight:600; margin-bottom:12px;">
+          Em đã hoàn thành khung game cơ bản! Bây giờ hãy chọn <strong>1 trong 3 mức thử thách</strong> để biến game của mình thành siêu phẩm độc nhất vô nhị:
+        </p>
+        <div class="cols-3">
+          <div class="card green">
+            <h3><span class="th-badge level-a">Mức A</span> Cơ Bản</h3>
+            <p style="font-weight:800; color:#15803d; font-size:0.92rem;">Lộ trình 4 Trạm &amp; Thu Thập Ngọc</p>
+            <ul style="font-size:0.85rem; margin-top:8px;">
+              <li>Thêm trạm thứ 4 tại góc Đông Bắc: <code>(160, 120)</code>.</li>
+              <li>Đổi trang phục (Costume) phi thuyền mỗi lần ghé trạm.</li>
+              <li>Đảm bảo đường bay không va vào viền sân khấu.</li>
+            </ul>
+          </div>
+          <div class="card blue">
+            <h3><span class="th-badge level-b">Mức B</span> Nâng Cao</h3>
+            <p style="font-weight:800; color:#1d4ed8; font-size:0.92rem;">Né Thiên Thạch Bằng Tọa Độ</p>
+            <ul style="font-size:0.85rem; margin-top:8px;">
+              <li>Thêm Sprite phụ: ☄️ Thiên thạch đứng canh gác tại tọa độ <code>(0, 50)</code>.</li>
+              <li>Tính toán tọa độ lộ trình bay đi vòng để không chạm vào Thiên thạch.</li>
+              <li>Thêm âm thanh phát ra khi cập bến an toàn.</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3><span class="th-badge level-c">Mức C</span> Thử Thách</h3>
+            <p style="font-weight:800; color:#7e22ce; font-size:0.92rem;">Cổng Teleport &amp; Tuần Tra Vô Tận</p>
+            <ul style="font-size:0.85rem; margin-top:8px;">
+              <li>Tạo Cổng Dịch Chuyển Teleport: Chạm cổng bên trái ➡️ Lập tức <code>đi tới điểm</code> cổng bên phải!</li>
+              <li>Dùng vòng lặp <code>liên tục</code> để nhân vật bay tuần tra lặp lại.</li>
+              <li>Hiệu ứng chiến thắng tỏa sáng đổi màu đồ họa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: Chi tiết Mức A & Mức B -->
+  <section class="slide" data-index="8" aria-label="Chi tiết Mức A và B">
+    <div class="slide-main">
+      <span class="slide-tag blue">🛠️ Hướng Dẫn Kỹ Thuật</span>
+      <h2>Chi Tiết Thử Thách: Nâng Cấp Mức A &amp; Mức B 🎮</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <!-- Mức A -->
+          <div class="card green">
+            <h3><span class="th-badge level-a">Mức A</span> Lộ Trình 4 Trạm Thu Thập</h3>
+            <p style="font-size:0.86rem; font-weight:600; margin-bottom:8px;">
+              👉 Thêm trạm thứ 4 tại góc Đông Bắc và đổi màu trang phục:
+            </p>
+            <div class="blocks">
+              <div class="block motion">lướt trong 1 giây tới điểm x: 160 y: 120</div>
+              <div class="block looks">trang phục kế tiếp</div>
+              <div class="block sound">bắt đầu âm thanh [Collect v]</div>
+            </div>
+            <ul class="checklist" data-checklist style="margin-top:10px;">
+              <li>Có ít nhất 4 trạm tọa độ khác nhau</li>
+              <li>Phi thuyền đổi hình dạng/trang phục khi bay</li>
+              <li>Lướt mượt mà, thời gian từ 1–1.5 giây</li>
+            </ul>
+          </div>
+
+          <!-- Mức B -->
+          <div class="card blue">
+            <h3><span class="th-badge level-b">Mức B</span> Né Thiên Thạch Bằng Tọa Độ</h3>
+            <p style="font-size:0.86rem; font-weight:600; margin-bottom:8px;">
+              👉 Thêm Sprite Thiên Thạch tại <code>(0, 50)</code>. Phi thuyền phải bay né qua tọa độ <code>(0, -60)</code>:
+            </p>
+            <div class="blocks">
+              <div class="block motion">lướt trong 1 giây tới điểm x: -120 y: 0</div>
+              <div class="block motion">lướt trong 1 giây tới điểm x: 0 y: -80</div>
+              <div class="block looks">nói [Đã né được đá ngầm!] trong (1) giây</div>
+              <div class="block motion">lướt trong 1 giây tới điểm x: 140 y: 60</div>
+            </div>
+            <ul class="checklist" data-checklist style="margin-top:10px;">
+              <li>Đã thêm Sprite Thiên thạch ở tọa độ cố định</li>
+              <li>Lộ trình bay đi vòng không bị đè lên thiên thạch</li>
+              <li>Có hiệu ứng âm thanh hoặc câu thoại sinh động</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: Chi tiết Mức C & Triển lãm Showcase -->
+  <section class="slide" data-index="9" aria-label="Chi tiết Mức C và Showcase">
+    <div class="slide-main">
+      <span class="slide-tag purple">💎 Đỉnh Cao Sáng Tạo</span>
+      <h2>Mức C: Cổng Teleport &amp; Triển Lãm Game Lớp Học 🏆</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <div class="card purple">
+              <h3><span class="th-badge level-c">Mức C</span> Kỹ Thuật Tạo Cổng Dịch Chuyển Teleport</h3>
+              <p style="font-size:0.88rem; font-weight:600; line-height:1.5;">
+                Phi thuyền lướt đến Cổng đen ở bên Trái <code>x: -200, y: 0</code> ➡️ Lập tức dùng <code>đi tới điểm</code> để dịch chuyển sang Cổng bên Phải <code>x: 200, y: 0</code>!
+              </p>
+              <div class="blocks" style="margin-top:8px;">
+              <div class="block motion">lướt trong 1 giây tới điểm x: -200 y: 0</div>
+              <div class="block looks">nói [Đang xuyên không gian!] trong (0.5) giây</div>
+              <div class="block motion">đi tới điểm x: 200 y: 0</div>
+              <div class="block motion">lướt trong 1 giây tới điểm x: 0 y: -100</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card orange" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+              <h3>🖼️ Triển Lãm Game (Showcase)</h3>
+              <p style="font-size:0.9rem; font-weight:700; line-height:1.6; color:#9a3412;">
+                🎉 <strong>Đổi máy trải nghiệm:</strong><br>
+                Em để project chạy trên màn hình, mời bạn bên cạnh đóng vai "Cơ trưởng" bấm Cờ xanh lái thử phi thuyền của em trong 2 phút!
+              </p>
+              <div style="text-align:center; font-size:2.2rem; margin-top:10px;">
+                🎮 🤝 🚀
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SLIDE 11: Đấu trường Quiz Tương tác -->
+  <section class="slide" data-index="10" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (10 phút)</span>
+      <h2>Thử Tài Kỹ Sư Lập Trình Tọa Độ Game 🧠⚡</h2>
+      <div class="slide-body"><div class="quiz-arena" data-quiz="main"></div></div>
+    </div>
+  </section>
+  <section class="slide" data-index="11" aria-label="Bác sĩ Scratch">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch</span>
+      <h2>Phòng khám lỗi tọa độ</h2>
+      <div class="slide-body"><div class="clinic-card">
+        <h3>🤒 Triệu chứng: Phi thuyền không về đúng trạm</h3>
+        <p>Em dùng <code>thay đổi x một lượng</code> để đi tới một tọa độ tuyệt đối nên vị trí bị lệch sau mỗi lần chơi.</p>
+        <button class="btn-cure">💊 Xem phương thuốc</button>
+        <div class="cure-content"><div class="blocks"><div class="block event">khi bấm vào 🏳️</div><div class="block motion indent">đi tới điểm x: (0) y: (0)</div><div class="block motion indent">lướt trong 1 giây tới điểm x: (150) y: (70)</div></div><p>Đặt vị trí bằng <code>đi tới điểm</code>, rồi dùng <code>thay đổi x một lượng</code> cho bước tiếp theo.</p></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="slide" data-index="12" aria-label="Ghi chú cho giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag green">🎉 Tổng kết &amp; Sư phạm</span>
+      <h2>Tổng Kết Buổi Học &amp; Ghi Chú Giảng Dạy 👩‍🏫🌟</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <!-- Cột học sinh -->
+          <div>
+            <div class="card green" style="margin-bottom:12px;">
+              <h3>🌟 5 Từ Khóa Vàng Buổi Học</h3>
+              <ul>
+                <li><strong>Trục X:</strong> Chiều ngang (-240 đến +240).</li>
+                <li><strong>Trục Y:</strong> Chiều dọc (-180 đến +180).</li>
+                <li><strong>Gốc (0, 0):</strong> Trung tâm sân khấu.</li>
+                <li><strong>Đi tới điểm:</strong> Nhảy tức thời, đặt vị trí xuất phát game.</li>
+                <li><strong>Lướt trong () giây:</strong> Bay lượn mượt mà có thời gian.</li>
+              </ul>
+            </div>
+            <div class="highlight-box orange">
+              👋 <strong>Buổi 4 tuần này:</strong> Chúng mình sẽ bước vào buổi Luyện tập thực chiến — Code hoạt hình bước chân và Vượt mê cung ma thuật!
+            </div>
+          </div>
+
+          <!-- Cột giáo viên -->
+          <div>
+            <div class="card purple">
+              <h3>👩‍🏫 Dành cho Giáo viên &amp; Trợ giảng</h3>
+              <ul style="font-size:0.86rem; line-height:1.55;">
+                <li><strong>Kịch bản demo mở màn:</strong> Mở Scratch, di chuột quanh sân khấu để học sinh đọc to tọa độ hiện ở góc dưới. Demo ngay sự khác biệt giữa <code>đi tới điểm</code> và <code>lướt</code>.</li>
+                <li><strong>Hỗ trợ học sinh làm chậm:</strong> Hướng dẫn em dùng chuột kéo sprite đến góc sân khấu để lấy tọa độ tự động điền sẵn trong khối lệnh, tránh gõ nhầm số âm.</li>
+                <li><strong>Thử thách học sinh làm nhanh:</strong> Khuyến khích các em làm Mức C, thêm cổng Teleport hoặc làm vòng lặp <code>liên tục</code> tuần tra 4 góc sân khấu.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,526 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🕹️</span><span>⌨️</span><span>🖱️</span></div>
+      <h1>Sự Kiện &amp; Điều Khiển — Em Là Game Thủ!</h1>
+      <p class="subtitle">Điều khiển nhân vật bằng phím bấm và click chuột — không chỉ bấm cờ xanh!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 4</span>
+        <span class="badge">🕹️ Buổi 7 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Mục tiêu & khung giờ -->
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ">
+    <div class="slide-main">
+      <span class="slide-tag orange">🎯 Mục tiêu &amp; khung giờ</span>
+      <h2>Hôm Nay Em Chính Thức Trở Thành "Game Thủ" Đầu Tiên! 🕹️</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎮 <strong>Mục tiêu:</strong> Điều khiển nhân vật do chính em lập trình bằng <strong>phím</strong> và <strong>click chuột</strong>.</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:10px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 30 phút đầu</h3>
+            <p class="desc"><strong>Khởi động</strong> "Điều khiển từ xa" (10p) rồi học <strong>Events</strong> kèm 3 phòng thí nghiệm bấm thử (20p).</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 35 phút thực hành</h3>
+            <p class="desc"><strong>TH1</strong> Phi thuyền lên xuống (15p) · Minigame Đúng/Sai (5p) · <strong>TH2</strong> Điều khiển 4 hướng (15p).</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 25 phút cuối</h3>
+            <p class="desc"><strong>Thử thách nhóm</strong> "Điệp viên đoán phím" (15p) · Quiz &amp; tổng kết (10p).</p>
+          </div>
+        </div>
+        <ul style="margin-top:10px; font-size:0.9rem;">
+          <li>Dùng <code>khi bấm phím</code> để sprite phản ứng khi nhấn phím</li>
+          <li>Dùng <code>Khi bấm vào nhân vật này</code> khi click vào sprite</li>
+          <li>Mỗi khối Events bắt đầu một <strong>chuỗi lệnh riêng</strong> · Di chuyển bằng <code>thay đổi x / y một lượng</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Khởi động — Điều khiển từ xa -->
+  <section class="slide" data-index="2" aria-label="Khởi động Điều khiển từ xa">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
+      <h2>Trò Chơi "Điều Khiển Từ Xa" — Người Máy Nghe Lệnh! 🤖</h2>
+      <div class="slide-body">
+        <div class="rm-lab">
+          <div class="rm-stage">
+            <div class="rm-action" id="rmAction">…</div>
+            <div class="rm-robot" id="rmRobot">🤖</div>
+          </div>
+          <div class="rm-side">
+            <div class="arena-rule-bar">
+              <span>Đọc lệnh trên màn hình → cả lớp hô → bấm đúng nút trên <strong>điều khiển</strong></span>
+              <span class="arena-streak-badge" id="rmStreak">🔥 Chuỗi đúng: 0</span>
+            </div>
+            <div class="rm-command" id="rmCommand">Đang tải lệnh…</div>
+            <div class="rm-keys" id="rmKeys">
+              <button class="btn-key" data-key="up">⬆️ Mũi tên lên</button>
+              <button class="btn-key" data-key="down">⬇️ Mũi tên xuống</button>
+              <button class="btn-key" data-key="space">␣ Space</button>
+              <button class="btn-key" data-key="click">🖱️ Click</button>
+            </div>
+            <div class="arena-feedback-msg" id="rmFeedback">Người máy làm theo nút em bấm. Bấm đúng lệnh thì chuỗi tăng lên!</div>
+            <button class="btn-arena-next" id="btnRmNext" style="display:none;">Lệnh tiếp theo ➡️</button>
+          </div>
+        </div>
+        <div class="highlight-box orange" style="margin-top:10px; font-size:0.88rem;">
+          👉 <strong>Dẫn vào bài:</strong> Hôm nay Scratch cũng phản ứng y như người máy — mỗi khi em nhấn phím hoặc click, sprite làm một việc khác nhau! Buổi trước sprite chỉ chạy theo cờ xanh, hôm nay em tự tay điều khiển nó.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Kiến thức mới -->
+  <section class="slide" data-index="3" aria-label="Kiến thức mới Events">
+    <div class="slide-main">
+      <span class="slide-tag cyan">🌌 Kiến thức mới (20 phút)</span>
+      <h2>Events — "Khi… Thì…" Biến Sprite Thành Nhân Vật Game! ⚡</h2>
+      <div class="slide-body">
+        <div class="cols-4">
+          <div class="k-card">
+            <span class="k-emoji">🚩</span>
+            <span class="k-title">Khi bấm cờ xanh</span>
+            <span class="k-desc">Bắt đầu khi bấm cờ xanh — chạy <strong>một lần</strong> lúc khởi động.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><span class="block event">khi bấm vào 🏳️</span></div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">⌨️</span>
+            <span class="k-title">Khi bấm phím</span>
+            <span class="k-desc">Chạy <strong>mỗi lần</strong> em nhấn phím (mũi tên, Space…).</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><span class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></span></div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">🖱️</span>
+            <span class="k-title">Khi click sprite</span>
+            <span class="k-desc">Khi click vào sprite — dùng cho nút bấm, chào hỏi.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><span class="block event">Khi bấm vào nhân vật này</span></div>
+          </div>
+          <div class="k-card">
+            <span class="k-emoji">📋</span>
+            <span class="k-title">Nhiều chuỗi lệnh</span>
+            <span class="k-desc">Mỗi khối Events bắt đầu <strong>chuỗi lệnh riêng</strong>, chạy độc lập.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><span class="block motion">thay đổi y một lượng <span class="block-arg">10</span></span><span class="block motion">thay đổi x một lượng <span class="block-arg">-10</span></span></div>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:12px;">
+          💡 <strong>Ví dụ:</strong> Phím ↑ → <code>thay đổi y một lượng 10</code> (lên). Phím ↓ → <code>thay đổi y một lượng -10</code> (xuống).
+        </div>
+        <div class="highlight-box orange">
+          <strong>Vì sao quan trọng?</strong> Từ giờ sprite không chỉ tự chạy theo cờ xanh — em <strong>ĐIỀU KHIỂN</strong> nó trực tiếp bằng phím và chuột, giống hệt cách chơi game thật. Đây là bước đầu để làm ra một trò chơi do chính em điều khiển!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Demo 1 — Đi lên/xuống + Phòng thí nghiệm Phi thuyền -->
+  <section class="slide" data-index="4" aria-label="Ví dụ mẫu 1 Đi lên xuống">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Ví dụ mẫu 1</span>
+      <h2>Đi Lên / Xuống Bằng Phím ⬆️⬇️ — Mỗi Phím Một Khối Riêng!</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Hai khối Events <strong>tách riêng</strong></p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">10</span></div>
+            </div>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên xuống v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">-10</span></div>
+            </div>
+            <div class="highlight-box purple" style="font-size:0.84rem;">
+              🤔 <strong>Em đoán xem?</strong> Nhấn <strong>CẢ HAI</strong> phím ↑ và ↓ cùng lúc, sprite sẽ ra sao? Đoán trước rồi bấm nút 🤯 trong phòng thí nghiệm nhé!
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🎯</span>
+              <div>Muốn dùng bàn phím thật: <strong>click vào Sân khấu</strong> trước (Scratch cần "focus"), rồi nhấn ↑ ↓. Chưa click mà nhấn mũi tên thì… slide sẽ bị lật đấy!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="shipLab">
+            <div class="anim-lab-title">🚀 Phòng thí nghiệm Phi thuyền</div>
+            <div class="mini-stage focusable" id="shipStage" tabindex="0" aria-label="Sân khấu phi thuyền">
+              <div class="mini-sprite" id="shipSprite">🚀</div>
+              <div class="mini-xy" id="shipXY">x: 0 y: 0</div>
+              <div class="mini-tag" id="shipTag">😴 Chưa focus — click vào Sân khấu rồi nhấn phím</div>
+            </div>
+            <div class="dpad">
+              <button class="btn-anim up" data-key="ArrowUp">⬆️</button>
+              <button class="btn-anim left" data-key="ArrowLeft">⬅️</button>
+              <button class="btn-anim down" data-key="ArrowDown">⬇️</button>
+              <button class="btn-anim right" data-key="ArrowRight">➡️</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim danger" id="btnShipBoth">🤯 ↑ + ↓ cùng lúc</button>
+              <button class="btn-anim" id="btnShipLR">🧩 Thêm khối ← →</button>
+              <button class="btn-anim" id="btnShipReset">🔄 Về giữa</button>
+            </div>
+            <div class="anim-feedback" id="shipFeedback">Bấm nút ⬆️⬇️ (hoặc click Sân khấu rồi nhấn phím). Thử cả ⬅️➡️ xem sao!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Demo 2 — Click + Ai nghe sự kiện nào -->
+  <section class="slide" data-index="5" aria-label="Ví dụ mẫu 2 Click để chào">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧱 Ví dụ mẫu 2</span>
+      <h2>Click Để Chào 👋 — Mỗi Khối Events Lắng Nghe Một Sự Kiện!</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Khác ví dụ 1 (dùng phím) — đây là <strong>click chuột</strong> vào sprite</p>
+            <div class="blocks-container compact">
+              <div class="block event">Khi bấm vào nhân vật này</div>
+              <div class="block looks">nói <span class="block-arg">Chào bạn!</span> trong <span class="block-arg">1</span> giây</div>
+            </div>
+            <p class="block-label">Cả 3 chuỗi lệnh cùng nằm trong một sprite</p>
+            <div class="evt-rows" id="evtRows">
+              <div class="evt-row" data-evt="flag"><span class="block event">khi bấm vào 🏳️</span><span class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></span><span class="badge-ran">✅ vừa chạy!</span></div>
+              <div class="evt-row" data-evt="space"><span class="block event">khi bấm phím <span class="block-arg">phím trắng v</span></span><span class="block motion">thay đổi y một lượng <span class="block-arg">10</span></span><span class="badge-ran">✅ vừa chạy!</span></div>
+              <div class="evt-row" data-evt="click"><span class="block event">Khi bấm vào nhân vật này</span><span class="block looks">nói <span class="block-arg">Chào bạn!</span> trong <span class="block-arg">1</span> giây</span><span class="badge-ran">✅ vừa chạy!</span></div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <div>Events không chỉ có phím — <strong>click chuột</strong> cũng là một sự kiện! Mỗi chuỗi chỉ chạy khi <strong>đúng sự kiện của nó</strong> xảy ra.</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="evtLab">
+            <div class="anim-lab-title">🐱 Ai nghe sự kiện nào?</div>
+            <div class="mini-stage" id="evtStage">
+              <div class="mini-bubble" id="evtBubble">Chào bạn!</div>
+              <button class="mini-sprite" id="evtSprite" aria-label="Click vào sprite">🐱</button>
+              <div class="mini-xy" id="evtXY">x: 0 y: 0</div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnEvtFlag">🏳️ Bấm cờ xanh</button>
+              <button class="btn-anim" id="btnEvtSpace">␣ Nhấn Space</button>
+            </div>
+            <div class="anim-feedback" id="evtFeedback">Thử 3 cách: bấm cờ xanh, nhấn Space, hoặc <strong>click thẳng vào chú mèo 🐱</strong>. Xem chuỗi nào sáng lên!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Bác sĩ Scratch -->
+  <section class="slide" data-index="6" aria-label="Bác sĩ Scratch sửa lỗi">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch sửa lỗi</span>
+      <h2>Phòng Khám Điều Khiển: Chữa Bệnh Cho Phi Thuyền! 🚑</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="block-label">🤒 Bệnh nhân — chuỗi lệnh cho phím ↑</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">10</span></div>
+            </div>
+            <p class="block-label">🤒 Bệnh nhân — chuỗi lệnh cho phím ↓</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên xuống v</span></div>
+              <div class="block motion">thay đổi x một lượng <span class="block-arg">-10</span></div>
+            </div>
+            <div class="highlight-box red" style="font-size:0.84rem;">
+              🔎 <strong>Triệu chứng:</strong> Nhấn ↑ chẳng thấy gì, nhấn ↓ phi thuyền lại trượt sang trái, và đôi khi nhấn phím mà không phản ứng!<br>
+              👉 Cả lớp tìm xem có mấy bệnh?
+            </div>
+          </div>
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Nhầm cờ xanh 🚩</span>
+              <span class="clinic-symptom">Phải bấm cờ xanh sprite mới nhúc nhích 1 lần, nhấn ↑ thì im re.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Đổi <code>khi bấm vào 🏳️</code> thành <code>khi bấm phím [mũi tên lên]</code>. Mỗi phím cần một khối Events riêng.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Đi sai hướng ↔️</span>
+              <span class="clinic-symptom">Nhấn ↓ mà phi thuyền đi sang trái thay vì xuống.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure"><code>y</code> = lên/xuống, <code>x</code> = trái/phải; số âm = ngược chiều. Xuống là <code>thay đổi y một lượng -10</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 3: Phím "điếc" 🎯</span>
+              <span class="clinic-symptom">Nhấn phím mà sprite không phản ứng dù code đúng.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Click vào vùng <strong>Sân khấu</strong> trước để Scratch "focus", rồi nhấn phím lại.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 4: Bay quá nhanh 🏃</span>
+              <span class="clinic-symptom">Chạm phím một cái, phi thuyền vọt đi mất.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Giảm số bước: dùng <code>5</code> thay vì <code>10</code> trong <code>thay đổi … một lượng</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: TH1 -->
+  <section class="slide" data-index="7" aria-label="Thực hành 1">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 1 (15 phút)</span>
+      <h2><span class="th-badge">TH1</span> 🚀 Phi Thuyền Lên Xuống</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="highlight-box green" style="margin-top:0;">
+              Em là phi công điều khiển phi thuyền — nhấn phím ↑ phi thuyền bay lên, phím ↓ hạ xuống.
+            </div>
+            <p class="section-label">Yêu cầu</p>
+            <ul style="margin-bottom:6px;">
+              <li><strong>2 khối Events</strong> riêng (lên và xuống)</li>
+              <li>Dùng <code>thay đổi y một lượng</code></li>
+            </ul>
+            <p class="section-label">Checklist tự kiểm TH1</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> Phím ↑ hoạt động</li>
+              <li><span class="check-icon">✓</span> Phím ↓ hoạt động</li>
+              <li><span class="check-icon">✓</span> Hai khối Events tách riêng</li>
+            </ul>
+          </div>
+          <div>
+            <p class="block-label">Gợi ý từng bước</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">10</span></div>
+            </div>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên xuống v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">-10</span></div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🙋</span>
+              <div>Xong TH1? Giơ tay báo cô một cái rồi sang trò chơi Đúng/Sai nhé! (Chưa chạy? Click vào Sân khấu trước.)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Minigame Đúng hay Sai -->
+  <section class="slide" data-index="8" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag green">⚡ Giải lao trí tuệ (5 phút)</span>
+      <h2>Đúng Hay Sai? "Người Máy Nghe Phím" Phiên Bản Lập Trình! 🧠</h2>
+      <div class="slide-body"><div class="arena-wrap" data-arena="main"></div></div>
+    </div>
+  </section>
+
+  <!-- Slide 10: TH2 -->
+  <section class="slide" data-index="9" aria-label="Thực hành 2">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Bắt tay vào làm · Phần 2 (15 phút)</span>
+      <h2><span class="th-badge">TH2</span> 🕹️ Điều Khiển Như Game Thủ</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <div class="highlight-box green" style="margin-top:0;">
+              Nâng cấp phi thuyền lên bản đầy đủ — dùng cả 4 phím mũi tên để bay tự do khắp bốn phương, y hệt một game thủ thực thụ!
+            </div>
+            <p class="section-label">Yêu cầu</p>
+            <ul style="margin-bottom:6px;">
+              <li>↑ ↓ ← → đều hoạt động</li>
+              <li>Dùng <code>thay đổi x một lượng</code> / <code>thay đổi y một lượng</code></li>
+            </ul>
+            <p class="section-label">Checklist tự kiểm TH2</p>
+            <ul class="checklist">
+              <li><span class="check-icon">✓</span> 4 phím đều điều khiển được</li>
+              <li><span class="check-icon">✓</span> 4 khối Events riêng</li>
+              <li><span class="check-icon">✓</span> Sprite không đi ra ngoài Stage (tùy chọn)</li>
+            </ul>
+            <div class="tip">
+              <span class="tip-icon">🎨</span>
+              <div><strong>Gợi ý sáng tạo:</strong> giảm bước xuống 5 cho chậm lại · thêm <code>nói</code> khi chạm mép · đổi phông nền khi tới góc.</div>
+            </div>
+          </div>
+          <div>
+            <p class="block-label">Gợi ý từng bước</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên lên v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">10</span></div>
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên xuống v</span></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">-10</span></div>
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên phải v</span></div>
+              <div class="block motion">thay đổi x một lượng <span class="block-arg">10</span></div>
+              <div class="block event">khi bấm phím <span class="block-arg">mũi tên trái v</span></div>
+              <div class="block motion">thay đổi x một lượng <span class="block-arg">-10</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Thử thách nhóm — Điệp viên đoán phím -->
+  <section class="slide" data-index="10" aria-label="Thử thách nhóm Điệp viên đoán phím">
+    <div class="slide-main">
+      <span class="slide-tag orange">🤝 Thử thách nhóm / sáng tạo (15 phút)</span>
+      <h2>🕵️ Điệp Viên Đoán Phím — Chơi Cặp Rồi Luyện Một Mình!</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Cách chơi cặp trên máy của bạn A</p>
+            <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:center; font-size:0.88rem; font-weight:700; color:#334155;"><span class="step-pill">1</span> Ghép cặp. Bạn A <strong>&nbsp;nhắm mắt&nbsp;</strong> (hoặc quay đi).</div>
+              <div style="display:flex; align-items:center; font-size:0.88rem; font-weight:700; color:#334155;"><span class="step-pill">2</span> Bạn B bấm <strong>&nbsp;1 trong 4 phím mũi tên&nbsp;</strong> trên project của A.</div>
+              <div style="display:flex; align-items:center; font-size:0.88rem; font-weight:700; color:#334155;"><span class="step-pill">3</span> Bạn A mở mắt, nhìn vị trí mới và <strong>&nbsp;đoán phím&nbsp;</strong> B vừa bấm!</div>
+              <div style="display:flex; align-items:center; font-size:0.88rem; font-weight:700; color:#334155;"><span class="step-pill">4</span> Đổi vai, chơi vài lượt. Cô mời 1–2 cặp thi đố trước lớp.</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">⚖️</span>
+              <div>Bạn A phải <strong>thật sự</strong> nhắm mắt để trò chơi công bằng nhé!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="spyLab">
+            <div class="anim-lab-title">🕵️ Luyện một mình: Điệp viên máy tính</div>
+            <div class="mini-stage" id="spyStage">
+              <div class="spy-cover" id="spyCover">🙈 Bạn A nhắm mắt… bạn B đang bấm phím bí mật!</div>
+              <div class="mini-sprite ghost" id="spyGhost" style="display:none;">🚀</div>
+              <div class="mini-sprite" id="spySprite">🚀</div>
+              <div class="mini-xy" id="spyXY">x: 0 y: 0</div>
+              <div class="mini-tag" id="spyTag">Bấm "Bắt đầu lượt" để máy bấm một phím bí mật</div>
+            </div>
+            <button class="btn-anim" id="btnSpyRun">🙈 Bắt đầu lượt (máy bấm phím bí mật)</button>
+            <div class="spy-guess" id="spyGuess">
+              <button class="btn-anim" data-key="ArrowUp" disabled>⬆️</button>
+              <button class="btn-anim" data-key="ArrowDown" disabled>⬇️</button>
+              <button class="btn-anim" data-key="ArrowLeft" disabled>⬅️</button>
+              <button class="btn-anim" data-key="ArrowRight" disabled>➡️</button>
+            </div>
+            <div class="spy-score"><span>🔍 Em đoán phím nào?</span><span id="spyScore">Đúng 0 / 0 lượt</span></div>
+            <div class="anim-feedback" id="spyFeedback" style="min-height:34px;">Nhìn bóng mờ (vị trí cũ) và phi thuyền (vị trí mới) để đoán hướng đi!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Game Thủ — Ôn Nhanh Events! 🧠</h2>
+      <div class="slide-body"><div class="quiz-arena" data-quiz="main"></div></div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Rà soát & chiếu màn hình -->
+  <section class="slide" data-index="12" aria-label="Rà soát và chiếu màn hình">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🖼️ Rà soát &amp; chiếu màn hình (3 phút)</span>
+      <h2>Tự Kiểm Tra Rồi Lên Chiếu Màn Hình Trước Lớp! ✅💾</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">Bấm vào từng mục khi em đã kiểm tra xong</p>
+            <ul class="checklist interactive" id="finalChecklist" data-checklist data-done="🎉 Tuyệt vời! Game của em đã sẵn sàng!">
+              <li><span class="check-icon">✓</span> Phím ↑ đưa phi thuyền lên, phím ↓ đưa xuống</li>
+              <li><span class="check-icon">✓</span> Phím ← và → đưa sang trái / phải</li>
+              <li><span class="check-icon">✓</span> Mỗi phím có một khối <code>khi bấm phím</code> riêng</li>
+              <li><span class="check-icon">✓</span> Phi thuyền không bay quá nhanh (dùng 5 hoặc 10)</li>
+              <li><span class="check-icon">✓</span> Đã lưu project (Tập tin ➡️ Lưu về máy tính)</li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" data-check-fill="finalChecklist"></div></div>
+            <div class="check-status" data-check-status="finalChecklist">0 / 5 mục hoàn thành</div>
+            <div class="tip" style="margin-top:12px;">
+              <span class="tip-icon">🙋</span>
+              <div>Cô mời <strong>1–2 em</strong> chiếu màn hình, điều khiển phi thuyền bằng 4 phím trước lớp!</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🎯</span>
+              <div>Phím không phản ứng? <strong>Click vào Sân khấu</strong> trước khi nhấn nhé!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết -->
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <div class="title-emoji" style="font-size:3.4rem;"><span>🎉</span><span>🕹️</span></div>
+      <h2 style="font-size:1.75rem; margin-bottom:8px;">Tổng Kết Buổi 7 — Em Là Game Thủ Rồi! 🚀</h2>
+      <div class="highlight-box green" style="max-width:740px; text-align:left; margin-bottom:8px; padding:9px 14px;">
+        🌟 <strong>Hôm nay em đã học được:</strong>
+        <ul style="margin-top:2px; line-height:1.5;">
+          <li>✅ Events = <strong>khi… thì…</strong>: <code>khi bấm vào 🏳️</code>, <code>khi bấm phím</code>, <code>Khi bấm vào nhân vật này</code></li>
+          <li>✅ Mỗi khối Events bắt đầu một <strong>chuỗi lệnh riêng</strong></li>
+          <li>✅ <code>thay đổi x / y một lượng</code> = di chuyển từng bước</li>
+        </ul>
+      </div>
+      <p class="section-label" style="margin:2px 0 0;">🏅 Bấm để nhận huy hiệu hôm nay</p>
+      <div class="award-grid">
+        <button class="award"><span class="award-emoji">🕹️</span><span class="award-name">Game thủ 4 hướng</span><span class="award-desc">Điều khiển bằng 4 phím</span></button>
+        <button class="award"><span class="award-emoji">⌨️</span><span class="award-name">Bậc thầy bàn phím</span><span class="award-desc">Mỗi phím một khối riêng</span></button>
+        <button class="award"><span class="award-emoji">🖱️</span><span class="award-name">Phù thủy click</span><span class="award-desc">Click sprite để chào</span></button>
+      </div>
+      <div class="card" style="max-width:740px; text-align:left; background:#fff; border:2px solid var(--scratch-orange); margin-top:10px; padding:10px 14px;">
+        <h3 style="color:var(--scratch-orange); margin-bottom:2px;">🔮 Bật mí Buổi 8:</h3>
+        <p class="desc">Buổi Bài tập tuần này: <strong>Luyện tập 1, 2</strong> và <strong>bài mở rộng</strong> theo mức em chọn để luyện Events thật điêu luyện!</p>
+      </div>
+      <p style="margin-top:8px; font-size:0.95rem; color:var(--scratch-blue); font-weight:900;">💾 Nhớ bấm "Tập tin ➡️ Lưu về máy tính" để bảo vệ thành quả nhé!</p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm &amp; Quản Trị Lớp Buổi 7 🕹️</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>🎬 Kịch bản demo nhanh</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li><strong>Ví dụ 1:</strong> nhấn ↑ và ↓ trước lớp, chỉ rõ mỗi phím có một khối Events riêng, không gộp chung. Dùng Phòng thí nghiệm Phi thuyền để cả lớp đoán "↑ + ↓ cùng lúc".</li>
+              <li><strong>Ví dụ 2:</strong> click trực tiếp vào sprite để cả lớp thấy <code>Khi bấm vào nhân vật này</code> khác <code>khi bấm phím</code> thế nào (lab "Ai nghe sự kiện nào?").</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.84rem; line-height:1.55; margin-top:4px;">
+              <li>Gắn nhiều phím vào chung một khối — nhắc: mỗi phím cần một khối Events riêng.</li>
+              <li>Quên click vào Sân khấu trước khi nhấn phím rồi tưởng chương trình lỗi — <strong>nhắc lại nhiều lần</strong>.</li>
+              <li>Nhầm dấu <code>+</code>/<code>-</code> hoặc nhầm <code>x</code>/<code>y</code> khiến sprite đi ngược hướng.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:10px;">
+          <div class="card orange">
+            <h3>🔇 Quản lý lớp học</h3>
+            <p class="desc">Slide đã thay các trò vận động (Điều khiển từ xa, Người máy nghe phím) bằng bản <strong>click trên màn hình</strong> để lớp đỡ ồn; các lab không phát âm thanh. Thử thách nhóm: nhắc bạn A nhắm mắt thật, đi vòng hỗ trợ các cặp gặp khó.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 00–10p: Khởi động Điều khiển từ xa (Slide 1–3)<br>
+              • 10–30p: Events, Ví dụ 1–2, Bác sĩ (Slide 4–7)<br>
+              • 30–45p: TH1 (Slide 8) · 45–50p: Đúng/Sai (Slide 9)<br>
+              • 50–65p: TH2 (Slide 10) · 65–80p: Điệp viên (Slide 11)<br>
+              • 80–85p: Quiz (Slide 12) · 85–88p: Rà soát &amp; chiếu máy (Slide 13)<br>
+              • 88–90p: Tổng kết (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

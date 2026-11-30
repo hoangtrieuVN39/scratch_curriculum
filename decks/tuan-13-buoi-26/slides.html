@@ -1,0 +1,617 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji">🎬🎨</div>
+      <h1>Vẽ Storyboard Game</h1>
+      <p class="subtitle">Kể câu chuyện Game bằng hình vẽ — Trước khi bắt tay vào lập trình!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 13</span>
+        <span class="badge">✏️ Buổi 26 — Bài tập</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc phím [phím trắng] để bắt đầu buổi thực hành sáng tạo!</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động ôn tập -->
+  <section class="slide" data-index="1" aria-label="Khởi động ôn tập">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động ôn tập (5–10 phút)</span>
+      <h2>Trò chơi: "Đoán Thể Loại Game!" 🕹️</h2>
+      <div class="slide-body">
+        <div class="highlight-box purple" style="margin-top:0;">
+          Từng bạn hãy nói thật nhanh <strong>1 câu</strong>: Ý tưởng game của em + 1 luật thắng hoặc thua. Cả lớp cùng click vào nút thể loại phù hợp dưới đây để kiểm tra phản xạ!
+        </div>
+        <div class="guess-container" style="margin-top:10px;">
+          <div class="guess-card" id="guessCard">
+            <div style="font-size:2.2rem;" id="guessEmoji">🚀⭐</div>
+            <div style="font-size:1.3rem; font-weight:900; color:#0f172a;" id="guessPrompt">
+              "Em điều khiển Phi hành gia hứng 15 ngôi sao vàng rơi từ vũ trụ!"
+            </div>
+            <div style="font-size:0.9rem; font-weight:700; color:#64748b;" id="guessFeedback">
+              Game này thuộc thể loại nào trong 4 thể loại dưới đây?
+            </div>
+          </div>
+          <div class="guess-options">
+            <button class="btn-guess" data-genre="catch">🍎 Bắt / Thu thập</button>
+            <button class="btn-guess" data-genre="avoid">☄️ Tránh né / Sinh tồn</button>
+            <button class="btn-guess" data-genre="chase">🐱🐭 Đuổi bắt</button>
+            <button class="btn-guess" data-genre="quiz">🧠 Quiz / Trắc nghiệm</button>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:10px;">
+          <span class="tip-icon">💡</span>
+          <div>Xác định đúng thể loại giúp em chọn đúng các khung hình hành động cần vẽ trong Storyboard hôm nay!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Trạm kỹ năng cốt lõi - Storyboard là gì? -->
+  <section class="slide" data-index="2" aria-label="Storyboard là gì?">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Trạm kỹ năng cốt lõi</span>
+      <h2>Storyboard là gì? Kể chuyện Game bằng hình 📽️</h2>
+      <div class="slide-body">
+        <div class="highlight-box orange" style="margin-top:0;">
+          <strong>Storyboard (Kịch bản phân cảnh)</strong> là một chuỗi các <strong>khung hình vẽ liên tiếp</strong> (như truyện tranh), kể lại toàn bộ diễn biến game từ lúc <strong>Bắt đầu ➡️ Chơi ➡️ Thắng hoặc Thua</strong>!
+        </div>
+        <div class="storyboard-strip">
+          <div class="sb-frame">
+            <div class="sb-screen">
+              <span class="sb-num">Khung 1</span>
+              <span>🎮▶️</span>
+            </div>
+            <div class="sb-caption"><strong>1. Bắt đầu:</strong> Tên game, nút Play, màn chào đón</div>
+          </div>
+          <div class="sb-frame">
+            <div class="sb-screen">
+              <span class="sb-num">Khung 2</span>
+              <span>🏃‍♂️💨</span>
+            </div>
+            <div class="sb-caption"><strong>2. Vào trận:</strong> Nhân vật xuất hiện, bắt đầu di chuyển</div>
+          </div>
+          <div class="sb-frame">
+            <div class="sb-screen">
+              <span class="sb-num">Khung 3</span>
+              <span>⭐💥</span>
+            </div>
+            <div class="sb-caption"><strong>3. Cao trào:</strong> Ăn điểm, gặp chướng ngại, mất mạng</div>
+          </div>
+          <div class="sb-frame">
+            <div class="sb-screen">
+              <span class="sb-num">Khung 4</span>
+              <span>🏆🎉</span>
+            </div>
+            <div class="sb-caption"><strong>4. Kết thúc:</strong> Màn hình Thắng (Win) hoặc Game Over</div>
+          </div>
+        </div>
+        <div class="anim-lab" id="storyLab">
+          <div class="anim-lab-title">🎬 Phòng thí nghiệm Storyboard</div>
+          <div class="lab-stage" id="storyStage">🎮 Khung 1: Bắt đầu</div>
+          <div class="anim-btns">
+            <button class="btn-anim" id="storyRun">▶️ Chạy đủ 4 khung</button>
+            <button class="btn-anim danger" id="storySkip">⚠️ Bỏ qua cao trào</button>
+            <button class="btn-anim" id="storyReset">🔄 Làm lại</button>
+          </div>
+          <div class="anim-feedback" id="storyFeedback">Bấm một nút để xem câu chuyện chạy như thế nào.</div>
+        </div>
+        <div class="cols" style="margin-top:12px;">
+          <div class="card green">
+            <h3>🌟 Vì sao phải vẽ Storyboard trước khi code?</h3>
+            <ul>
+              <li><strong>Hình dung trước kết quả:</strong> Giúp em biết rõ mình sẽ vẽ sprite nào, lập trình ra sao.</li>
+              <li><strong>Không lo bí ý tưởng:</strong> Cứ nhìn vào từng khung hình vẽ sẵn là code được ngay!</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>🎨 Em có cần vẽ thật đẹp không?</h3>
+            <p style="font-size:0.9rem; font-weight:700; color:#4c1d95; line-height:1.6;">
+              <strong>Không cần hoàn hảo!</strong> Chỉ cần vẽ hình người que (stick figure), hình tròn, hình vuông đơn giản + 1 câu chú thích ngắn gọn là đã đạt điểm 10 rồi! 👍
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: LT1 - Đặt tên game & Slogan -->
+  <section class="slide" data-index="3" aria-label="Luyện tập 1">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp (15–20 phút)</span>
+      <h2><span class="th-label btvn-label">LT1</span> Đặt tên Game &amp; Slogan Siêu Cuốn! 🏷️</h2>
+      <div class="slide-body">
+        <div class="highlight-box red" style="margin-top:0;">
+          Hôm nay em sẽ chia tay "tên tạm thời" để đặt một <strong>Tên game chính thức</strong> thật kêu, dễ nhớ và viết 1 câu slogan lôi cuốn người chơi!
+        </div>
+        <div class="cols cols-60-40" style="margin-top:10px;">
+          <div>
+            <p class="section-label" style="margin-top:0;">📋 4 Tiêu chí tên game hay</p>
+            <ul>
+              <li><strong>Độ dài vàng:</strong> Chỉ từ <strong>2 đến 5 từ</strong> (Ví dụ: <em>"Bắt Sao Không Gian"</em>, <em>"Cá Nhỏ Vượt Sóng"</em>).</li>
+              <li><strong>Gợi hành động:</strong> Có từ ngữ kích thích (Vượt, Thoát, Bắt, Giải cứu, Siêu tốc...).</li>
+              <li><strong>Khớp thể loại:</strong> Nghe tên là đoán được ngay bối cảnh và lối chơi.</li>
+              <li><strong>Slogan 1 câu:</strong> <em>"Trong game này, em sẽ điều khiển... để..."</em></li>
+            </ul>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">✨</span>
+              <div>Thử viết 3 tên khác nhau ra nháp, rồi chọn 1 tên em thấy tự hào nhất khi giới thiệu trước lớp!</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Ví dụ mẫu đặt tên</p>
+            <div class="card" style="background:#fff; border:2px solid #cbd5e1;">
+              <div style="margin-bottom:8px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;">
+                <div style="font-size:0.75rem; color:#64748b; font-weight:800;">❌ TÊN CHƯA HAY</div>
+                <div style="font-weight:700; color:#ef4444;">"Trò chơi con mèo đi bắt đồ vật rơi từ trên trời xuống"</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:#64748b; font-weight:800;">✅ TÊN CHUẨN XỊN</div>
+                <div style="font-weight:900; color:#16a34a; font-size:1.05rem;">"Mèo Con Hứng Kẹo" 🍭</div>
+                <div style="font-size:0.82rem; color:#475569; font-weight:700; margin-top:4px;">
+                  💬 <em>Slogan: "Trong game này, em sẽ giúp Mèo Mun hứng trọn mưa kẹo ngọt và né bom nổ!"</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: LT2 - Liệt kê nhân vật -->
+  <section class="slide" data-index="4" aria-label="Luyện tập 2">
+    <div class="slide-main">
+      <span class="slide-tag red">✍️ Luyện tập tại lớp</span>
+      <h2><span class="th-label btvn-label">LT2</span> Lập Danh Sách Nhân Vật (Character List) 👥</h2>
+      <div class="slide-body">
+        <div class="highlight-box blue" style="margin-top:0;">
+          Trước khi vẽ khung tranh, em cần biết trong game có <strong>những ai xuất hiện</strong>. Hãy liệt kê <strong>ít nhất 3 nhân vật/vật thể</strong> vào bảng dự án!
+        </div>
+        <table class="table-custom" style="margin-top:10px;">
+          <thead>
+            <tr>
+              <th style="width: 12%;">STT</th>
+              <th style="width: 25%;">Tên Sprite</th>
+              <th style="width: 28%;">Vai trò trong game</th>
+              <th style="width: 35%;">Mô tả hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 👤</strong></td>
+              <td><strong>Nhân vật chính</strong> (Cat / Phi hành gia / Xe)</td>
+              <td><span style="color:#0284c7; font-weight:800;">Người chơi điều khiển</span></td>
+              <td>Di chuyển bằng phím mũi tên hoặc chuột để bắt đồ / né đòn.</td>
+            </tr>
+            <tr>
+              <td><strong>2 🍎</strong></td>
+              <td><strong>Vật tương tác</strong> (Sao / Táo / Kẹo)</td>
+              <td><span style="color:#16a34a; font-weight:800;">Vật thu thập (+điểm)</span></td>
+              <td>Rơi từ trên xuống ngẫu nhiên, chạm người chơi thì biến mất.</td>
+            </tr>
+            <tr>
+              <td><strong>3 ☄️</strong></td>
+              <td><strong>Chướng ngại vật</strong> (Thiên thạch / Bom)</td>
+              <td><span style="color:#dc2626; font-weight:800;">Vật nguy hiểm (-mạng)</span></td>
+              <td>Bay cắt ngang màn hình, chạm vào thì trừ 1 mạng.</td>
+            </tr>
+            <tr>
+              <td><strong>4 🔘</strong></td>
+              <td><strong>Giao diện UI</strong> (Nút Play / Chữ Win)</td>
+              <td><span style="color:#7c3aed; font-weight:800;">Nút bấm / Báo kết quả</span></td>
+              <td>Bấm vào để bắt đầu chơi hoặc hiện cúp chúc mừng.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">🔍</span>
+          <div><strong>Kiểm tra khớp luật:</strong> Nếu luật của em là <em>"Bắt 15 sao"</em> thì bắt buộc trong danh sách phải có sprite <code>Ngôi sao</code> nhé!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Giới thiệu 3 Mức Thử Thách Storyboard -->
+  <section class="slide" data-index="5" aria-label="Chọn mức thử thách">
+    <div class="slide-main">
+      <span class="slide-tag green">🎯 Thử thách phân tầng (35–40 phút)</span>
+      <h2>Em tự chọn 1 mức Thử Thách Storyboard 🎨</h2>
+      <div class="slide-body">
+        <div class="highlight-box green" style="margin-top:0;">
+          Lớp mình sẽ lấy giấy vẽ (hoặc phiếu mẫu in sẵn). Em hãy chọn <strong>1 trong 3 mức thử thách</strong> (A, B hoặc C) phù hợp với độ dài kịch bản game của em!
+        </div>
+        <div class="cols-3" style="margin-top:14px;">
+          <div class="card green" style="border-top: 4px solid #10b981;">
+            <div style="font-size:1.8rem; margin-bottom:4px;">🅰️</div>
+            <h3>Mức A — 4 Khung Hình</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Kịch bản cơ bản, tinh gọn: Bắt đầu ➡️ Chơi ➡️ Cao trào ➡️ Kết thúc.<br>
+              <strong>A1:</strong> Luồng game cơ bản<br>
+              <strong>A2:</strong> Thể loại Tránh né
+            </p>
+          </div>
+          <div class="card" style="border-top: 4px solid #0284c7;">
+            <div style="font-size:1.8rem; margin-bottom:4px;">🅱️</div>
+            <h3>Mức B — 5 Khung + Luật</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Có khung ghi rõ Luật Thắng &amp; Thua hoặc chuyên sâu cơ chế:<br>
+              <strong>B1:</strong> Storyboard + Luật chơi<br>
+              <strong>B2:</strong> Thể loại Bắn / Bắt
+            </p>
+          </div>
+          <div class="card purple" style="border-top: 4px solid #8b5cf6;">
+            <div style="font-size:1.8rem; margin-bottom:4px;">🅲</div>
+            <h3>Mức C — 6 Khung Nâng Cao</h3>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.5;">
+              Chi tiết trọn vẹn kèm Bảng điều khiển phím hoặc Game Quiz:<br>
+              <strong>C1:</strong> 6 Khung + Bảng phím<br>
+              <strong>C2:</strong> Thể loại Quiz trắc nghiệm
+            </p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <div>Bấm các chấm tròn phía trên hoặc dùng phím mũi tên để xem chi tiết hướng dẫn của từng bài!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Bài A1 -->
+  <section class="slide" data-index="6" aria-label="Bài A1">
+    <div class="slide-main">
+      <span class="slide-tag green">Thử thách · Mức A (4 Khung)</span>
+      <h2><span class="th-label level-a">Bài A1</span> Storyboard 4 Khung: Luồng Game Cơ Bản 🖼️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Kẻ <strong>4 ô vuông lớn</strong> có đánh số thứ tự từ 1 đến 4.</li>
+              <li><strong>Khung 1:</strong> Màn hình bắt đầu (Tên game + Nút Start).</li>
+              <li><strong>Khung 2:</strong> Người chơi xuất hiện + bắt đầu di chuyển.</li>
+              <li><strong>Khung 3:</strong> Tình huống gay cấn (Vật rơi xuống / chướng ngại xuất hiện).</li>
+              <li><strong>Khung 4:</strong> Màn hình kết thúc (Thắng hoặc Game Over).</li>
+              <li>Mỗi khung viết <strong>1 câu chú thích</strong> ngắn bên dưới.</li>
+            </ul>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">✨</span>
+              <div><strong>Thử thêm:</strong> Dùng bút màu tô điểm cho nhân vật chính thêm nổi bật!</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Minh họa 4 khung mẫu</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="sb-frame" style="padding:8px;">
+                <div class="sb-screen" style="height:65px; font-size:1.5rem;"><span class="sb-num">1</span>▶️🎮</div>
+                <div class="sb-caption" style="font-size:0.75rem;">Màn hình Play</div>
+              </div>
+              <div class="sb-frame" style="padding:8px;">
+                <div class="sb-screen" style="height:65px; font-size:1.5rem;"><span class="sb-num">2</span>🏃💨</div>
+                <div class="sb-caption" style="font-size:0.75rem;">Di chuyển hứng vật</div>
+              </div>
+              <div class="sb-frame" style="padding:8px;">
+                <div class="sb-screen" style="height:65px; font-size:1.5rem;"><span class="sb-num">3</span>⭐➕1</div>
+                <div class="sb-caption" style="font-size:0.75rem;">Chạm vật +điểm</div>
+              </div>
+              <div class="sb-frame" style="padding:8px;">
+                <div class="sb-screen" style="height:65px; font-size:1.5rem;"><span class="sb-num">4</span>🏆🎉</div>
+                <div class="sb-caption" style="font-size:0.75rem;">Đủ điểm: Chiến thắng!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Bài A2 -->
+  <section class="slide" data-index="7" aria-label="Bài A2">
+    <div class="slide-main">
+      <span class="slide-tag green">Thử thách · Mức A (4 Khung)</span>
+      <h2><span class="th-label level-a">Bài A2</span> Storyboard 4 Khung: Thể loại Tránh Né ☄️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Dành riêng cho game né chướng ngại vật (thiên thạch, quái, cá mập...).</li>
+              <li><strong>Khung 1:</strong> Màn hình Start + nhân vật đứng ở vị trí an toàn ban đầu.</li>
+              <li><strong>Khung 2:</strong> Chướng ngại vật xuất hiện và lao tới ➡️ Nhân vật né sang một bên.</li>
+              <li><strong>Khung 3:</strong> Tình huống nguy cấp: Chướng ngại bay sát nút hoặc mạng chỉ còn 1!</li>
+              <li><strong>Khung 4:</strong> Kết quả: Sống sót đủ thời gian (Thắng) HOẶC Chạm quái 3 lần (Thua).</li>
+            </ul>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">🏹</span>
+              <div><strong>Thử thêm:</strong> Vẽ thêm mũi tên chỉ hướng né tránh (trái ⬅️ / phải ➡️ / nhảy ⬆️).</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý khung tình huống</p>
+            <div class="card red" style="background:#fff;">
+              <div style="font-weight:800; font-size:0.9rem; color:#dc2626; margin-bottom:4px;">💥 Điểm nhấn Khung 3:</div>
+              <p style="font-size:0.85rem; line-height:1.5;">
+                Vẽ biểu cảm nhân vật hốt hoảng toát mồ hôi khi né viên thiên thạch khổng lồ! Ghi chú rõ: <em>"Mạng còn 1 - né gấp!"</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Bài B1 -->
+  <section class="slide" data-index="8" aria-label="Bài B1">
+    <div class="slide-main">
+      <span class="slide-tag" style="background:#0284c7;">Thử thách · Mức B (5 Khung)</span>
+      <h2><span class="th-label level-b">Bài B1</span> Storyboard 5 Khung + Luật Thắng Thua ⚖️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Vẽ **5 khung hình** liên kết chặt chẽ.</li>
+              <li><strong>Khung 1–3:</strong> Màn Play ➡️ Bắt đầu chơi ➡️ Hành động cao trào.</li>
+              <li><strong>Khung 4 (ĐẶC BIỆT):</strong> Dành trọn ô để ghi rõ <strong>Luật Thắng</strong> (ví dụ: `Điểm = 15`) và <strong>Luật Thua</strong> (ví dụ: `Mạng = 0`).</li>
+              <li><strong>Khung 5:</strong> Chia đôi khung: Nửa trên vẽ màn hình THẮNG 🏆 | Nửa dưới vẽ màn hình THUA 💥.</li>
+            </ul>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">📝</span>
+              <div>Tận dụng ngay các con số cụ thể em đã chốt ở buổi 25 tuần trước!</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Mẫu Khung 4 &amp; 5</p>
+            <div class="card" style="background:#fff; border:2px solid #0284c7;">
+              <div style="font-weight:800; color:#0284c7; font-size:0.92rem; margin-bottom:6px;">📋 Ô LUẬT CHƠI (Khung 4)</div>
+              <div style="font-size:0.84rem; line-height:1.6;">
+                🟢 <strong>THẮNG:</strong> Đủ 15 điểm ➡️ Hiện "You Win"<br>
+                🔴 <strong>THUA:</strong> Hết 3 mạng ➡️ Hiện "Game Over"
+              </div>
+              <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1; font-weight:800; font-size:0.85rem; color:#64748b;">
+                🖼️ <strong>Khung 5:</strong> Vẽ cả 2 phông nền kết thúc để chuẩn bị lập trình đổi Backdrop.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Bài B2 -->
+  <section class="slide" data-index="9" aria-label="Bài B2">
+    <div class="slide-main">
+      <span class="slide-tag" style="background:#0284c7;">Thử thách · Mức B (5 Khung)</span>
+      <h2><span class="th-label level-b">Bài B2</span> Storyboard 5 Khung: Thể loại Bắn / Bắt 🎯</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Chọn 1 trong 2 thể loại con: <strong>Bắn mục tiêu</strong> hoặc <strong>Hứng / Bắt vật</strong>.</li>
+              <li><strong>Khung 1:</strong> Màn hình chào + Nút Play.</li>
+              <li><strong>Khung 2:</strong> Vị trí nhân vật chính + Mục tiêu xuất hiện.</li>
+              <li><strong>Khung 3:</strong> Hành động: Tia đạn bắn trúng HOẶC giỏ hứng được vật phẩm.</li>
+              <li><strong>Khung 4:</strong> Luật thắng cụ thể (ví dụ: Bắn trúng 10 quái / Hứng đủ 20 quả táo).</li>
+              <li><strong>Khung 5:</strong> Màn hình ăn mừng chiến thắng rực rỡ!</li>
+            </ul>
+            <div class="tip" style="margin-top:10px;">
+              <span class="tip-icon">🚀</span>
+              <div>Vẽ đường bay của tia đạn hoặc vật phẩm rơi bằng nét đứt kèm mũi tên chỉ hướng!</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý góc nhìn</p>
+            <div class="card" style="background:#fff;">
+              <p style="font-size:0.86rem; line-height:1.6; color:#334155;">
+                • <strong>Game Bắn:</strong> Nhân vật đứng đáy màn hình, bắn hướng lên trên ⬆️.<br>
+                • <strong>Game Hứng táo:</strong> Nhân vật chạy ngang trục X ở đáy, táo rơi dọc trục Y từ trên xuống ⬇️.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Bài C1 -->
+  <section class="slide" data-index="10" aria-label="Bài C1">
+    <div class="slide-main">
+      <span class="slide-tag purple">Thử thách · Mức C (6 Khung)</span>
+      <h2><span class="th-label level-c">Bài C1</span> Storyboard 6 Khung + Bảng Phím Điều Khiển ⌨️</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Vẽ **6 khung hình** hoàn chỉnh từ A đến Z (Start ➡️ Gameplay ➡️ Thử thách ➡️ Luật ➡️ Thắng ➡️ Thua &amp; Chơi lại).</li>
+              <li>Bên cạnh Storyboard, kẻ **Bảng điều khiển (ít nhất 3 thao tác)**:
+                <div style="background:#f1f5f9; padding:6px 10px; border-radius:8px; font-size:0.84rem; margin-top:4px;">
+                  • <strong>Phím / Thao tác:</strong> Mũi tên trái / phải / Space / Click chuột<br>
+                  • <strong>Nhân vật làm gì:</strong> Di chuyển trái / phải / Nhảy / Bắn đạn
+                </div>
+              </li>
+              <li>Kiểm tra: Mọi hành động trong khung tranh đều có phím điều khiển tương ứng!</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Mẫu bảng điều khiển</p>
+            <table class="table-custom" style="font-size:0.82rem;">
+              <thead>
+                <tr>
+                  <th>Nút bấm</th>
+                  <th>Hành động của Sprite</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>⬅️ Phím Trái</code></td>
+                  <td>Đi sang trái (x thay đổi -10)</td>
+                </tr>
+                <tr>
+                  <td><code>➡️ Phím Phải</code></td>
+                  <td>Đi sang phải (x thay đổi 10)</td>
+                </tr>
+                <tr>
+                  <td><code>phím [phím trắng]</code></td>
+                  <td>Nhảy lên né chướng ngại</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Bài C2 -->
+  <section class="slide" data-index="11" aria-label="Bài C2">
+    <div class="slide-main">
+      <span class="slide-tag purple">Thử thách · Mức C (6 Khung)</span>
+      <h2><span class="th-label level-c">Bài C2</span> Storyboard 6 Khung: Game Quiz Đố Vui 🧠</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div>
+            <p class="section-label" style="margin-top:0;">Yêu cầu thực hiện</p>
+            <ul>
+              <li>Dành cho bạn làm game hỏi đáp, đố vui trí tuệ với Robot / Thầy giáo Scratch.</li>
+              <li><strong>Khung 1:</strong> Màn chào đón + Nút "Bắt đầu Quiz".</li>
+              <li><strong>Khung 2:</strong> Robot đặt Câu hỏi 1 + Hiện 3 đáp án (A / B / C).</li>
+              <li><strong>Khung 3:</strong> Người chơi chọn ĐÚNG ➡️ Âm thanh vui + Cộng 10 điểm.</li>
+              <li><strong>Khung 4:</strong> Người chơi chọn SAI ➡️ Âm thanh cảnh báo + Trừ 1 mạng.</li>
+              <li><strong>Khung 5:</strong> Khung ghi Luật: Đúng 5/5 thì Thắng | Sai quá 2 câu thì Thua.</li>
+              <li><strong>Khung 6:</strong> Màn trao Cúp chiến thắng hoặc Bảng điểm cuối cùng.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="section-label" style="margin-top:0;">Gợi ý chi tiết</p>
+            <div class="card purple" style="background:#fff;">
+              <p style="font-size:0.85rem; line-height:1.6; color:#4c1d95;">
+                Viết sẵn 1 câu hỏi thật vui vào Khung 2 (Ví dụ: <em>"Đố em loài cá nào bơi nhanh nhất?"</em>) để tuần sau nhập code câu hỏi vào Scratch cực nhanh!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Clinic, Đúng/Sai và Quiz -->
+  <section class="slide" data-index="12" aria-label="Bác sĩ và Quiz">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · 🏆 Quiz</span>
+      <h2>Khám bệnh Storyboard &amp; Đấu trường kiến thức</h2>
+      <div class="slide-body">
+        <div class="cols cols-60-40">
+          <div class="fb-left">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh án: Câu chuyện bị hụt cảnh 🩹</span>
+              <span class="clinic-symptom">Khung 1 nhảy thẳng tới Khung 4, người chơi không biết lúc chơi đã làm gì.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm khung cao trào: nhân vật hành động, ghi điểm hoặc gặp nguy hiểm trước khi kết thúc.</div>
+            </div>
+            <div class="quiz-arena" data-quiz="main"></div>
+          </div>
+          <div class="arena-wrap" data-arena="main"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Trạm Showcase & Triển lãm Storyboard -->
+  <!-- Slide 13: Trạm Showcase & Triển lãm Storyboard -->
+  <section class="slide" data-index="12" aria-label="Showcase Storyboard">
+    <div class="slide-main">
+      <span class="slide-tag orange">🖼️ Triển lãm tranh (5–10 phút)</span>
+      <h2>Showcase: "Triển Lãm Kịch Bản Game Nhí!" 🎨👏</h2>
+      <div class="slide-body">
+        <div class="highlight-box orange" style="margin-top:0;">
+          Đã hết giờ vẽ kịch bản! Tất cả các bạn cùng đặt tác phẩm của mình ngay ngắn trên bàn để mở <strong>Triển lãm Storyboard</strong> toàn lớp!
+        </div>
+        <div class="cols" style="margin-top:12px;">
+          <div class="card">
+            <h3>🚶 Hoạt động 1: Đi tham quan (2 phút)</h3>
+            <p style="font-size:0.88rem; line-height:1.6; color:#334155;">
+              Cả lớp đứng dậy, đi nhẹ nhàng vòng quanh xem bản vẽ của <strong>2–3 bạn gần nhất</strong>:
+            </p>
+            <ul style="margin-top:6px; font-size:0.85rem;">
+              <li>Tên game của bạn có cuốn hút không?</li>
+              <li>Khung hình của bạn vẽ nhân vật gì ngộ nghĩnh?</li>
+              <li>Khen ngợi 1 điểm độc đáo nhất của bạn! 👏</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>🎤 Hoạt động 2: Thuyết trình nhí (3 phút)</h3>
+            <p style="font-size:0.88rem; line-height:1.6; color:#4c1d95;">
+              Thầy/Cô mời <strong>2–3 bạn xung phong</strong> cầm storyboard lên trước lớp và kể nhanh câu chuyện game trong 1 phút:
+            </p>
+            <div style="background:#f5f3ff; padding:8px 12px; border-radius:8px; font-size:0.84rem; margin-top:6px;">
+              💬 <em>"Game của tớ tên là... Nhân vật chính là... Người chơi sẽ bấm phím... để thắng khi...!"</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Tổng kết & Chuẩn bị Buổi 27 -->
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <div class="title-emoji">🎉🏆</div>
+      <h2 style="font-size:1.9rem; margin-bottom:12px;">Hoàn thành Xuất sắc Tuần 13! 🚀</h2>
+      <div class="highlight-box green" style="max-width:720px; text-align:left; margin-bottom:12px;">
+        🌟 <strong>Chúc mừng các Game Designer nhí đã hoàn thành:</strong>
+        <ul style="margin-top:6px;">
+          <li>✅ Đặt xong <strong>Tên game chính thức</strong> và câu Slogan đầy cảm hứng.</li>
+          <li>✅ Liệt kê chi tiết <strong>Danh sách nhân vật</strong> &amp; các sprite cần có.</li>
+          <li>✅ Vẽ xong <strong>Storyboard kịch bản</strong> từng khung hình sống động.</li>
+        </ul>
+      </div>
+      <div class="card" style="max-width:720px; text-align:left; background:#fff; border:2px solid var(--scratch-blue); margin-bottom:10px;">
+        <h3 style="color:var(--scratch-blue);">🔮 Đón chờ Tuần 14 (Buổi 27) — Kế hoạch Kỹ thuật:</h3>
+        <p style="font-size:0.92rem; font-weight:700; color:#1e293b; line-height:1.6;">
+          Em sẽ chuyển toàn bộ hình vẽ hôm nay thành <strong>Kế hoạch lập trình Scratch</strong>: Liệt kê chính xác tên các Sprite, Backdrop và danh sách các khối lệnh Scratch cần lắp ráp! 🧱⚡
+        </p>
+      </div>
+      <p style="margin-top:8px; font-size:1.05rem; color:var(--scratch-orange); font-weight:900;">
+        Kẹp cẩn thận Storyboard vào cặp mang về khoe bố mẹ nhé! ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Hướng dẫn Sư phạm &amp; Quản lý Lớp Buổi 26 🍎</h2>
+      <div class="slide-body">
+        <div class="cols">
+          <div class="card">
+            <h3>⚡ Hỗ trợ học sinh vẽ chậm hoặc cầu toàn</h3>
+            <ul style="font-size:0.86rem; line-height:1.65; margin-top:4px;">
+              <li>Một số học sinh dành quá nhiều thời gian để vẽ tỉ mỉ từng chi tiết hình người hoặc xóa đi vẽ lại nhiều lần.</li>
+              <li><strong>Nhắc nhở nhẹ nhàng:</strong> <em>"Storyboard là bản nháp kể chuyện, không phải tranh triển lãm mỹ thuật. Em chỉ cần vẽ người que đơn giản hoặc ký hiệu tròn/vuông là tuyệt vời rồi!"</em></li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🎯 Hướng dẫn học sinh xong sớm</h3>
+            <ul style="font-size:0.86rem; line-height:1.65; margin-top:4px;">
+              <li>Khuyến khích các em hoàn thành mức A/B thử thách thêm bảng phím điều khiển (Mức C) hoặc tô màu trang trí.</li>
+              <li>Cho phép em hỗ trợ bạn cạnh bàn: Xem tranh của bạn và đóng vai người chơi nhận xét xem câu chuyện có dễ hiểu không.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card purple" style="margin-top:12px;">
+          <h3 style="margin-bottom:4px;">⏱️ Phân bổ thời gian gợi ý (90 phút):</h3>
+          <p style="font-size:0.86rem; line-height:1.6; color:#4c1d95; font-weight:600;">
+            • 00–10p: Khởi động ôn tập &amp; Giới thiệu Storyboard (Slide 1–3)<br>
+            • 10–25p: Thực hành LT1 (Tên game) &amp; LT2 (Danh sách nhân vật) (Slide 4–5)<br>
+            • 25–65p: Vẽ Storyboard theo mức A/B/C đã chọn (Slide 6–12)<br>
+            • 65–80p: Triển lãm tranh &amp; Thuyết trình nhí (Slide 13)<br>
+            • 80–90p: Tổng kết, dặn dò &amp; Đánh giá (Slide 14–15)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>

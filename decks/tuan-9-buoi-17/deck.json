@@ -1,0 +1,23 @@
+{
+  "file": "tuan-9-buoi-17.html",
+  "title": "Tuần 9 — Buổi 17: Biến &amp; Toán tử",
+  "week": 9,
+  "session": 17,
+  "type": "hoc",
+  "arenas": {"main": {"items": [
+    {"emoji":"🎲","text":"Khối \"lấy ngẫu nhiên từ 1 đến 6\" có thể cho ra số 1, và cũng có thể cho ra số 6.","sub":"Hai đầu 1 và 6 có được tính không?","answer":true,"explain":"Khối này bốc một số nguyên bất kỳ trong khoảng, tính cả hai đầu — xúc xắc có đủ 6 mặt!"},
+    {"emoji":"📌","text":"Điểm đang là 5. Chạy khối \"đặt [điểm] thành 1\" thì điểm trở thành 6.","sub":"Điểm sau đó là bao nhiêu?","answer":false,"explain":"\"đặt\" ghi đè nên điểm thành 1. Muốn thành 6 phải dùng \"thay đổi [điểm] một lượng 1\"."},
+    {"emoji":"➕","text":"Điểm đang là 5. Chạy liên tiếp hai khối \"thay đổi [điểm] một lượng 1\" thì điểm thành 7.","sub":"Mỗi khối cộng thêm vào số cũ — đúng không?","answer":true,"explain":"5 + 1 = 6, rồi 6 + 1 = 7. \"thay đổi\" luôn cộng dồn vào giá trị cũ."},
+    {"emoji":"📊","text":"Một game chỉ được tạo đúng 1 biến, tạo thêm là Scratch báo lỗi.","sub":"Game có cả điểm lẫn thời gian được không?","answer":false,"explain":"Em tạo được nhiều biến. Mỗi biến là một hộp nhớ riêng: điểm, thời gian, mạng…"},
+    {"emoji":"🏳️","text":"Khi bấm cờ xanh nên có \"đặt [điểm] thành 0\" và \"đặt [thời gian] thành 30\" để ván mới bắt đầu sạch sẽ.","sub":"Thiết kế này đúng hay sai?","answer":true,"explain":"Biến nhớ số của ván trước, nên mỗi ván phải đặt lại ngay đầu kịch bản."},
+    {"emoji":"✏️","text":"Em gõ tay số 4 vào \"đặt [số xúc xắc] thành 4\" — xúc xắc vẫn ngẫu nhiên như dùng \"lấy ngẫu nhiên từ\".","sub":"Tung 10 lần sẽ ra những số nào?","answer":false,"explain":"Số gõ tay lần nào cũng là 4. Chỉ khối \"lấy ngẫu nhiên từ\" mới bốc số khác nhau mỗi lần."},
+    {"emoji":"🧮","text":"(7) chia lấy dư (2) cho kết quả là 1.","sub":"7 chia 2 được mấy, dư mấy?","answer":true,"explain":"7 chia 2 được 3 và dư 1. Khối \"chia lấy dư\" chỉ lấy phần dư."}
+  ]}},
+  "quizzes": {"main": {"name":"Buổi 17","questions":[
+    {"q":"Muốn mỗi lần nhấn phím trắng ra một số xúc xắc khác nhau từ 1 đến 6, em dùng khối nào?","opts":["đặt [số xúc xắc] thành 4","đặt [số xúc xắc] thành (lấy ngẫu nhiên từ 1 đến 6)","thay đổi [số xúc xắc] một lượng 6","đi tới điểm x: 1 y: 6"],"ans":1,"explain":"\"lấy ngẫu nhiên từ 1 đến 6\" bốc một số khác nhau mỗi lần, đúng như tung xúc xắc."},
+    {"q":"Điểm đang là 5. Em chạy liên tiếp 2 khối \"thay đổi [điểm] một lượng 1\". Điểm sẽ là bao nhiêu?","opts":["5","6","1","7"],"ans":3,"explain":"\"thay đổi\" cộng dồn vào số cũ: 5 + 1 = 6, rồi 6 + 1 = 7."},
+    {"q":"Điểm đang là 5. Em chạy 1 khối \"đặt [điểm] thành 1\". Điểm sẽ là bao nhiêu?","opts":["1","6","5","0"],"ans":0,"explain":"\"đặt\" ghi đè giá trị cũ nên điểm thành 1, dù trước đó là bao nhiêu."},
+    {"q":"Vì sao khi bấm cờ xanh nên có \"đặt [điểm] thành 0\" và \"đặt [thời gian] thành 30\"?","opts":["Để nhân vật đổi màu","Để game chạy nhanh hơn","Để mỗi ván bắt đầu lại từ đầu, không bị giữ số của ván trước","Để biến biến mất khỏi Sân khấu"],"ans":2,"explain":"Biến nhớ số cũ. Không đặt lại thì điểm cộng dồn từ ván trước, còn thời gian vẫn là 0 nên hết giờ liền."},
+    {"q":"Để mèo nói \"Hết giờ! Điểm: 12\" (12 là giá trị biến điểm), em ghép bằng khối nào?","opts":["nói [Hết giờ! Điểm: điểm]","nói (nối [Hết giờ! Điểm: ] (điểm))","nói (lấy ngẫu nhiên từ [Hết giờ] đến (điểm))","đặt [điểm] thành [Hết giờ!]"],"ans":1,"explain":"\"nối\" ghép chữ với giá trị của biến. Phải kéo biến điểm vào ô thứ hai, đừng gõ tên biến như chữ."}
+  ],"titles":{"high":"THẦN XÚC XẮC &amp; QUẢN LÝ BIẾN!","mid":"THỢ LÀM GAME NGẪU NHIÊN!","low":"NHÀ THÁM HIỂM CON SỐ!"},"trophy":"🏆🎲","finale":"Em đã nắm được số ngẫu nhiên, khác nhau giữa đặt và thay đổi, và cách dùng nhiều biến."}}
+}

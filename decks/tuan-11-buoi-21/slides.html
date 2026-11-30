@@ -1,0 +1,538 @@
+  <!-- Slide 1: Tiêu đề -->
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>👥</span><span>🌧️</span><span>🎈</span></div>
+      <h1>Clone — Nhân Bản Sprite</h1>
+      <p class="subtitle">Viết code một lần, nhiều bản sao cùng chạy: mưa rơi, bong bóng bay, sao lấp lánh!</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 11</span>
+        <span class="badge">🎓 Buổi 21 — Học</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu nào! 🚀</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Khởi động bình chọn -->
+  <section class="slide" data-index="1" aria-label="Khởi động bình chọn">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động (10 phút)</span>
+      <h2>Có 20 Giọt Mưa — Em Làm Thế Nào? 🌧️</h2>
+      <div class="slide-body">
+        <div class="poll-wrap">
+          <p class="section-label" style="margin:0;">Bấm một đáp án em nghĩ là hay nhất, rồi xem giải thích:</p>
+          <div class="poll-opts">
+            <button class="btn-poll" data-poll="0">🅰️ Kéo tay 20 sprite giống hệt nhau</button>
+            <button class="btn-poll" data-poll="1">🅱️ Viết code một lần rồi tạo bản sao</button>
+            <button class="btn-poll" data-poll="2">🅲 Vẽ 20 hình khác nhau cho 20 giọt</button>
+          </div>
+          <div class="arena-feedback-msg" id="pollFeedback">Chọn một đáp án để bắt đầu bình chọn! (Bấm đáp án khác để đổi ý.)</div>
+        </div>
+        <div class="highlight-box" style="margin-top:12px;">
+          🎯 Câu hỏi này dẫn tới bài hôm nay: <strong>làm sao để có thật nhiều sprite giống nhau mà không tốn công?</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Kiến thức mới -->
+  <section class="slide" data-index="2" aria-label="Kiến thức mới về clone">
+    <div class="slide-main">
+      <span class="slide-tag orange">🔁 Kiến thức mới (20 phút)</span>
+      <h2>Clone Là Gì? Bấm Để Xem Khối Lệnh 👥</h2>
+      <div class="slide-body">
+        <div class="knowledge-grid">
+          <div class="k-card">
+            <span class="k-card-title">🧬 Tạo bản sao</span>
+            <span class="k-card-desc">Bản gốc dùng khối này để nhân bản chính nó.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">🚀 Code riêng của clone</span>
+            <span class="k-card-desc">Khối này chạy ngay khi clone vừa ra đời.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block event">khi tôi bắt đầu là một bản sao</div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">🗑️ Xóa bản sao</span>
+            <span class="k-card-desc">Xóa đúng clone đang chạy, không xóa bản gốc.</span>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal"><div class="block control">xóa bản sao này</div></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">🫧 Clone giống gì, khác gì?</span>
+            <span class="k-card-desc">Giống hình và âm thanh của bản gốc, nhưng có <strong>vị trí riêng</strong>.</span>
+            <button class="btn-reveal">👀 Xem ví dụ</button>
+            <div class="k-reveal"><span class="k-note">Khuôn bánh = bản gốc · Mỗi chiếc bánh ra khỏi khuôn = một clone</span></div>
+          </div>
+          <div class="k-card wide">
+            <span class="k-card-title">⚠️ Hai quy tắc vàng</span>
+            <span class="k-card-desc">① Clone <strong>không</strong> chạy lại khối <code>khi bấm vào 🏳️</code> của bản gốc. ② Mỗi bản sao phải có đường về: luôn có <code>xóa bản sao này</code>, nếu không clone sẽ tích tụ và game chậm dần.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Phòng thí nghiệm 1 — Ai chạy đoạn code nào? -->
+  <section class="slide" data-index="3" aria-label="Phòng thí nghiệm 1 Quy tắc vàng">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Phòng thí nghiệm 1 · Demo khái niệm</span>
+      <h2>Chuyển Động Đặt Ở Đâu Thì Clone Mới Rơi? 🧪</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="anim-lab">
+            <div class="anim-lab-title">🧪 Bấm một cách rồi xem ai rơi xuống</div>
+            <div class="clone-stage" id="ruleStage">
+              <div class="clone-floor"></div>
+              <span class="clone-orig" id="ruleOrig" style="left:12%;">🐸<span class="drop-x">bản gốc</span></span>
+            </div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnRuleOk">✅ Đặt chuyển động trong "khi tôi bắt đầu là một bản sao"</button>
+              <button class="btn-anim danger" id="btnRuleBad">❌ Đặt chuyển động trong "khi bấm vào 🏳️"</button>
+            </div>
+            <div class="anim-feedback" id="ruleFeedback">Em đoán: ai sẽ rơi xuống? Bấm một cách để kiểm tra.</div>
+          </div>
+          <div>
+            <p class="block-label">Bản gốc (🐸)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+              <div class="muted-row">↑ lặp 3 lần trong lab (mỗi lần một clone mới)</div>
+            </div>
+            <p class="block-label" style="margin-top:8px;">Clone (💧)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-150</span>&gt;</span>
+                <div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">-6</span></div></div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Phòng thí nghiệm 2 — Một giọt mưa -->
+  <section class="slide" data-index="4" aria-label="Phòng thí nghiệm 2 Một giọt mưa">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Phòng thí nghiệm 2 · Mưa rơi</span>
+      <h2>Một Giọt Mưa: Tạo — Rơi — Xóa 🌧️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="anim-lab">
+            <div class="anim-lab-title">🌧️ Bấm một cách để xem mưa rơi thế nào</div>
+            <div class="clone-stage" id="cloneStage">
+              <div class="clone-floor"></div>
+              <span class="clone-orig" id="cloneOrig" style="left:50%;">🐸</span>
+            </div>
+            <div class="lab-hud">
+              <span>Bản sao đang có: <b id="cloneCount">0</b></span>
+              <span id="cloneStatus">Chưa chạy</span>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnCloneGood">✅ Cách đúng</button>
+              <button class="btn-anim danger" id="btnCloneNoDel">❌ Quên xóa bản sao</button>
+              <button class="btn-anim danger" id="btnCloneNoHide">❌ Quên ẩn bản gốc</button>
+            </div>
+            <div class="anim-feedback" id="cloneFeedback">Bấm một cách để xem chuyện gì xảy ra với mưa.</div>
+          </div>
+          <div>
+            <p class="block-label">Bản gốc</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block looks">ẩn</div>
+              <div class="block control c-block"><span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+                  <div class="block control">đợi <span class="block-arg">0.3</span> giây</div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label" style="margin-top:8px;">Clone</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block looks">hiện</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -240 đến 240</span> y: <span class="block-arg">180</span></div>
+              <div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-150</span>&gt;</span>
+                <div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">-8</span></div></div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Phòng thí nghiệm 3 — Ba giọt, ba vị trí -->
+  <section class="slide" data-index="5" aria-label="Phòng thí nghiệm 3 Ba giọt, ba vị trí">
+    <div class="slide-main">
+      <span class="slide-tag blue">🧪 Phòng thí nghiệm 3 · Đoán trước</span>
+      <h2>Ba Giọt Mưa — Ba Vị Trí Khác Nhau? 🎲</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="anim-lab">
+            <div class="anim-lab-title">🎲 Em đoán trước, rồi bấm chạy để kiểm tra</div>
+            <div class="clone-stage" id="randStage"><div class="clone-floor"></div></div>
+            <div class="anim-btns two">
+              <button class="btn-anim" id="btnGuessSame" data-guess="same">🤔 Em đoán: cùng một chỗ</button>
+              <button class="btn-anim" id="btnGuessDiff" data-guess="diff">🤔 Em đoán: khác chỗ</button>
+            </div>
+            <button class="btn-anim" id="btnRandRun" disabled style="width:100%;">▶ Tạo 3 bản sao</button>
+            <div class="anim-feedback" id="randFeedback">Chọn một dự đoán trước, rồi mới bấm ▶.</div>
+          </div>
+          <div>
+            <p class="block-label">Bản gốc (chạy khi bấm cờ xanh)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+              <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+              <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+            </div>
+            <p class="block-label" style="margin-top:8px;">Clone</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -240 đến 240</span> y: <span class="block-arg">180</span></div>
+            </div>
+            <div class="highlight-box purple" style="font-size:0.84rem; margin-top:8px;">
+              🔑 Mỗi clone tự chạy dòng <code>chọn số ngẫu nhiên</code> của riêng nó, nên mỗi giọt có một số x khác nhau.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Bác sĩ Scratch -->
+  <section class="slide" data-index="6" aria-label="Bác sĩ Scratch">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch (bấm để xem phương thuốc)</span>
+      <h2>Script Này Bị Bệnh Gì? 🩺</h2>
+      <div class="slide-body">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🧾 Bệnh nhân: script của em</p>
+            <div class="blocks-container compact compact-code">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block control c-block"><span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+                  <div class="block control">đợi <span class="block-arg">0.3</span> giây</div>
+                </div>
+              </div>
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -240 đến 240</span> y: <span class="block-arg">180</span></div>
+              <div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-150</span>&gt;</span>
+                <div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">-6</span></div></div>
+              </div>
+            </div>
+            <div class="highlight-box red" style="font-size:0.84rem; margin-top:8px;">
+              🔍 Cả lớp tìm xem script này có mấy bệnh? (Gợi ý: nhìn đầu khối cờ xanh và cuối khối clone.)
+            </div>
+          </div>
+          <div class="clinic-stack">
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 1: Bản gốc vẫn hiện 👻</span>
+              <span class="clinic-symptom">Mưa rơi xong rồi mà con 🐸 vẫn đứng yên trên sân khấu.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm khối <code>ẩn</code> ngay dưới <code>khi bấm vào 🏳️</code> của bản gốc.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Bệnh 2: Game càng chơi càng giật 🐌</span>
+              <span class="clinic-symptom">Clone tích tụ mãi vì không có khối xóa.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Thêm <code>xóa bản sao này</code> vào cuối khối <code>khi tôi bắt đầu là một bản sao</code>.</div>
+            </div>
+            <div class="clinic-card">
+              <span class="clinic-badge sick">Ca khác: Chỉ bản gốc chuyển động 🐸</span>
+              <span class="clinic-symptom">Em để <code>thay đổi y một lượng</code> trong khối cờ xanh, nên clone đứng im.</span>
+              <button class="btn-cure">💊 Xem phương thuốc</button>
+              <div class="clinic-cure">Chuyển khối chuyển động sang <code>khi tôi bắt đầu là một bản sao</code> của clone.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Minigame Đúng / Sai -->
+  <section class="slide" data-index="7" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">⚡ Minigame Đúng hay Sai (5 phút)</span>
+      <h2>Đúng Hay Sai Về Clone? ⚡</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Thực hành 1 -->
+  <section class="slide" data-index="8" aria-label="Thực hành 1 Mưa đơn giản">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Thực hành 1 (15 phút)</span>
+      <h2>TH1: Mưa Đơn Giản 🌧️</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Bản gốc (sprite Giọt mưa, đã thu nhỏ)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block looks">ẩn</div>
+              <div class="block control c-block"><span class="block-head">liên tục</span>
+                <div class="c-body">
+                  <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+                  <div class="block control">đợi <span class="block-arg">0.2</span> giây</div>
+                </div>
+              </div>
+            </div>
+            <p class="block-label" style="margin-top:8px;">Clone</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block looks">hiện</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -240 đến 240</span> y: <span class="block-arg">180</span></div>
+              <div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-180</span>&gt;</span>
+                <div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">-6</span></div></div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>🎯 Yêu cầu</h3>
+              <p class="desc">Bản gốc tạo clone liên tục. Mỗi clone xuất hiện ở vị trí ngẫu nhiên phía trên, rơi xuống, rồi tự xóa khi chạm đáy.</p>
+            </div>
+            <div class="card orange" style="margin-top:8px;">
+              <h3>💡 Gợi ý từng bước</h3>
+              <ol class="trial-list">
+                <li>Chọn sprite Giọt mưa, thu nhỏ còn khoảng 30–50%.</li>
+                <li>Viết code bản gốc trước: <code>ẩn</code> rồi <code>liên tục</code>.</li>
+                <li>Viết code clone: <code>hiện</code>, đi tới vị trí ngẫu nhiên, rơi, rồi <code>xóa bản sao này</code>.</li>
+                <li>Thử đổi <code>đợi</code> thành 0.1 (mưa dày) hoặc 0.5 (mưa thưa).</li>
+                <li>Lưu với tên <code>TH1-mua-don-gian</code>.</li>
+              </ol>
+            </div>
+            <div class="card green" style="margin-top:8px;">
+              <h3>✅ Tự kiểm</h3>
+              <ul class="checklist" style="margin-top:2px;">
+                <li><span class="check-icon">✓</span><span>Bản gốc có <code>ẩn</code> và tạo clone liên tục</span></li>
+                <li><span class="check-icon">✓</span><span>Clone rơi xuống và tự <code>xóa bản sao này</code></span></li>
+                <li><span class="check-icon">✓</span><span>Em đã lưu project</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Thực hành 2 -->
+  <section class="slide" data-index="9" aria-label="Thực hành 2 Clone khi nhấn phím">
+    <div class="slide-main">
+      <span class="slide-tag green">✍️ Thực hành 2 (15 phút)</span>
+      <h2>TH2: Clone Khi Nhấn Phím 🎈</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Bản gốc (sprite Bong bóng, đặt ở dưới màn hình)</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi bấm vào 🏳️</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-150</span></div>
+              <div class="block event" style="margin-top:4px;">khi bấm phím <span class="block-arg">phím trắng v</span></div>
+              <div class="block control">tạo bản sao của <span class="block-arg">tôi v</span></div>
+            </div>
+            <p class="block-label" style="margin-top:8px;">Clone</p>
+            <div class="blocks-container compact">
+              <div class="block event">khi tôi bắt đầu là một bản sao</div>
+              <div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -200 đến 200</span> y: <span class="block-arg">-150</span></div>
+              <div class="block control c-block"><span class="block-head">lặp lại cho đến khi &lt;<span class="block-arg">tọa độ y</span> &gt; <span class="block-arg">180</span>&gt;</span>
+                <div class="c-body"><div class="block motion">thay đổi y một lượng <span class="block-arg">4</span></div></div>
+              </div>
+              <div class="block control">xóa bản sao này</div>
+            </div>
+          </div>
+          <div>
+            <div class="card purple">
+              <h3>🎯 Yêu cầu</h3>
+              <p class="desc">Mỗi lần nhấn Space tạo <strong>một</strong> bong bóng bay lên. Bong bóng bay tới đỉnh thì tự xóa.</p>
+            </div>
+            <div class="card orange" style="margin-top:8px;">
+              <h3>💡 Gợi ý từng bước</h3>
+              <ol class="trial-list">
+                <li>Chọn sprite Balloon hoặc Star, đặt tên <code>Bong bóng</code>.</li>
+                <li>Bản gốc: đặt vị trí ở dưới rồi chờ phím Space.</li>
+                <li>Clone: chọn vị trí x ngẫu nhiên rồi bay lên.</li>
+                <li>Nhấn Space nhiều lần để thấy nhiều bong bóng.</li>
+                <li>Lưu với tên <code>TH2-clone-phim</code>.</li>
+              </ol>
+            </div>
+            <div class="card green" style="margin-top:8px;">
+              <h3>✅ Tự kiểm</h3>
+              <ul class="checklist" style="margin-top:2px;">
+                <li><span class="check-icon">✓</span><span>Space tạo một clone mới mỗi lần</span></li>
+                <li><span class="check-icon">✓</span><span>Clone bay lên rồi tự xóa</span></li>
+                <li><span class="check-icon">✓</span><span>Em đã nhấn Space ít nhất 5 lần và lưu project</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Thử thách nhóm -->
+  <section class="slide" data-index="10" aria-label="Thử thách nhóm">
+    <div class="slide-main">
+      <span class="slide-tag green">🤝 Thử thách nhóm (10–15 phút)</span>
+      <h2>Đố Bạn Đoán Số Clone! 🤝</h2>
+      <div class="slide-body">
+        <div class="knowledge-grid">
+          <div class="k-card">
+            <span class="k-card-title">🤝 Đố bạn đoán</span>
+            <span class="k-card-desc">Bạn A nhấn Space bí mật 4 lần trên project TH2. Bạn B chỉ được nhìn màn hình rồi đoán số lần.</span>
+            <button class="btn-reveal">👀 Xem gợi ý</button>
+            <div class="k-reveal"><span class="k-note">Đếm số bong bóng đang bay. Đổi vai rồi làm lại.</span></div>
+          </div>
+          <div class="k-card">
+            <span class="k-card-title">⚡ Nhấn thật nhanh</span>
+            <span class="k-card-desc">Nhấn Space 5–6 lần trong 2 giây và quan sát game.</span>
+            <button class="btn-reveal">👀 Xem gợi ý</button>
+            <div class="k-reveal"><span class="k-note">Nếu game giật, đó là lý do phải xóa clone. Hẹn gặp lại ở buổi sau!</span></div>
+          </div>
+          <div class="k-card wide">
+            <span class="k-card-title">💡 Mẹo nhỏ của hôm nay</span>
+            <ul class="trial-list" style="margin:0; padding-left:1.2em;">
+              <li>Bản gốc nên <code>ẩn</code> nếu em chỉ muốn thấy clone (như mưa).</li>
+              <li>Nếu game chậm dần, kiểm tra đã có <code>xóa bản sao này</code> chưa.</li>
+              <li><code>đợi</code> giữa các lần tạo clone điều chỉnh mật độ: dày hay thưa.</li>
+              <li>Clone kế thừa hình và âm thanh của bản gốc: đổi hình bản gốc thì clone đổi theo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Đấu trường Quiz -->
+  <section class="slide" data-index="11" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường Quiz (5 phút củng cố)</span>
+      <h2>Thử Tài Thợ Nhân Bản! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13: Rà soát & lưu bài -->
+  <section class="slide" data-index="12" aria-label="Rà soát và lưu bài">
+    <div class="slide-main">
+      <span class="slide-tag yellow">📋 Rà soát &amp; lưu bài</span>
+      <h2>Kiểm Tra Lần Cuối Rồi Lưu Dự Án! 💾</h2>
+      <div class="slide-body">
+        <p class="section-label" style="margin-top:0;">Bấm vào từng mục để tick khi em đã làm xong:</p>
+        <ul class="checklist interactive" id="finalChecklist">
+          <li><span class="check-icon">✓</span><span>1. Em đặt chuyển động trong khối <code>khi tôi bắt đầu là một bản sao</code>, không phải khối cờ xanh.</span></li>
+          <li><span class="check-icon">✓</span><span>2. Em nói được vì sao cần <code>ẩn</code> bản gốc và <code>xóa bản sao này</code>.</span></li>
+          <li><span class="check-icon">✓</span><span>3. Em đoán trước ở Phòng thí nghiệm 3 và giải thích được vì sao ba giọt khác chỗ.</span></li>
+          <li><span class="check-icon">✓</span><span>4. TH1 mưa rơi liên tục, clone tự xóa khi chạm đáy.</span></li>
+          <li><span class="check-icon">✓</span><span>5. TH2: mỗi lần nhấn Space tạo một bong bóng bay.</span></li>
+          <li><span class="check-icon">✓</span><span>6. Đã lưu <code>TH1-mua-don-gian</code> và <code>TH2-clone-phim</code>.</span></li>
+        </ul>
+        <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+        <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 14: Showcase & Tổng kết -->
+  <section class="slide" data-index="13" aria-label="Tổng kết">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🏁 Tiếp sức &amp; Tổng kết (10 phút)</span>
+      <h2>Trạm Tiếp Sức Clone! 🏁</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="section-label" style="margin-top:0;">🏃 Trạm tiếp sức trả lời nhanh (chia 2 đội)</p>
+            <div class="card">
+              <ol class="trial-list">
+                <li>Clone khác sprite gốc ở điểm nào?</li>
+                <li>Khối <code>khi tôi bắt đầu là một bản sao</code> dùng để làm gì?</li>
+                <li>Vì sao phải có <code>xóa bản sao này</code>?</li>
+                <li>Làm sao để mưa rơi liên tục?</li>
+                <li><code>tạo bản sao của [bản thân tôi]</code> nên đặt ở bản gốc hay ở clone?</li>
+              </ol>
+            </div>
+            <p class="section-label">🏅 Bình chọn danh hiệu (bấm để trao)</p>
+            <div class="award-grid">
+              <button class="award"><span class="award-emoji">🌧️</span><span class="award-name">Thợ mưa đều</span><span class="award-desc">Mưa rơi liên tục, không giật</span></button>
+              <button class="award"><span class="award-emoji">🎈</span><span class="award-name">Thợ bong bóng</span><span class="award-desc">Nhấn Space tạo đúng số bong bóng</span></button>
+              <button class="award"><span class="award-emoji">🧹</span><span class="award-name">Thợ dọn sạch</span><span class="award-desc">Clone nào cũng có đường về</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="highlight-box green" style="margin-top:0; font-size:0.88rem;">
+              ✅ <strong>Hôm nay em đã:</strong><br>
+              • Tạo bản sao bằng <code>tạo bản sao của [bản thân tôi]</code><br>
+              • Viết code riêng cho clone bằng <code>khi tôi bắt đầu là một bản sao</code><br>
+              • Dọn clone bằng <code>xóa bản sao này</code>
+            </div>
+            <div class="card purple" style="margin-top:10px;">
+              <h3>🔮 Bật mí buổi sau (Buổi 22):</h3>
+              <p class="desc">Buổi Bài tập: <strong>Luyện Clone</strong>. Em sẽ làm pháo hoa, bắn đạn và mưa sao, rồi tự thiết kế một hiệu ứng clone của riêng mình! ✨</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.95rem; color:#16a34a; font-weight:900; text-align:center;">💾 Nhớ lưu dự án trước khi ra về!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 15: Ghi chú cho giáo viên -->
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+      <h2>Chiến Lược Sư Phạm Buổi 21 ✨</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>🎬 Demo trước khi giảng</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li>Demo một giọt mưa (Slide 5, "Cách đúng") rồi ba giọt (Slide 6) để học sinh thấy mỗi clone chạy độc lập.</li>
+              <li>Nhấn mạnh: <em>bản gốc giống khuôn bánh, clone là từng chiếc bánh ra khỏi khuôn</em>.</li>
+              <li>Học sinh đoán trước ở Slide 6 rồi mới bấm chạy.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.8rem; line-height:1.5; margin-top:4px;">
+              <li>Đặt chuyển động trong khối cờ xanh của bản gốc: clone đứng im (Slide 4).</li>
+              <li>Quên <code>ẩn</code> bản gốc: thấy một sprite đứng yên lẫn trong đám clone.</li>
+              <li>Không có <code>xóa bản sao này</code>: sau một phút game bị giật (Slide 5).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>🔇 Âm thanh &amp; lưu ý lớp học</h3>
+            <p class="desc">Lab và minigame trên slide đều <strong>không phát âm thanh</strong>; muốn nghe thì bật project Scratch mẫu. Trò chơi khởi động là bình chọn bằng click, không vận động thể chất.</p>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95;">
+              • 0–10p: Khởi động bình chọn (Slide 2)<br>
+              • 10–30p: Kiến thức + 3 phòng thí nghiệm (Slide 3–6)<br>
+              • 30–40p: Bác sĩ Scratch + Đúng/Sai (Slide 7–8)<br>
+              • 40–70p: TH1, TH2 (Slide 9–10)<br>
+              • 70–80p: Thử thách nhóm (Slide 11)<br>
+              • 80–90p: Quiz, rà soát, tổng kết (Slide 12–14)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

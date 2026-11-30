@@ -1,0 +1,22 @@
+{
+  "file": "tuan-15-buoi-30.html",
+  "title": "Tuần 15 — Buổi 30: Làm Game (~50% hoàn thành)",
+  "week": 15,
+  "session": 30,
+  "type": "bai-tap",
+  "arenas": {"main": {"rule":"Đọc tình huống → bấm ĐÚNG hoặc SAI → giải thích rồi bấm Câu tiếp theo.","items":[
+    {"emoji":"⭐","text":"Đặt Điểm thành 0 ở cờ xanh để bắt đầu ván mới.","sub":"Điểm không bị cộng dồn từ ván trước.","answer":true,"explain":"Đúng. Reset biến ở cờ xanh giúp mỗi ván công bằng."},
+    {"emoji":"🚀","text":"Bắt một vật nhưng Điểm tăng 5 lần vì bản sao chưa xóa.","sub":"Một va chạm có thể bị tính lại nhiều khung hình.","answer":true,"explain":"Đúng. Cần xóa bản sao ngay sau khi cộng Điểm."},
+    {"emoji":"🏆","text":"Đủ điểm mà không cần dừng lại tất cả, game vẫn tự biết đã thắng.","sub":"Các vật vẫn tiếp tục rơi.","answer":false,"explain":"Sai. Thêm dừng lại [tất cả] sau thông báo thắng."},
+    {"emoji":"❤️","text":"Mạng về 0 thì có thể phát tin Game Over và dừng game.","sub":"Đây là một luật thua rõ ràng.","answer":true,"explain":"Đúng. Điều kiện Mạng = 0 nên dẫn đến màn hình kết thúc."},
+    {"emoji":"🔁","text":"Quên đặt Điểm thành 0 vẫn không ảnh hưởng nếu game chạy lại.","sub":"Điểm cũ sẽ còn nguyên.","answer":false,"explain":"Sai. Nếu không reset, điểm ván trước bị giữ lại."},
+    {"emoji":"🧪","text":"Test đặt Điểm thành 9 rồi bắt một vật để kiểm tra mốc thắng.","sub":"Xong test thì xóa dòng test.","answer":true,"explain":"Đúng. Đây là cách test nhanh điều kiện thắng."}
+  ]}},
+  "quizzes":{"main":{"name":"Buổi 30","questions":[
+    {"q":"Khi bắt đầu ván mới, Điểm nên được đặt thành bao nhiêu?","opts":["0","1","10","-1"],"ans":0,"explain":"Đặt Điểm thành 0 để reset."},
+    {"q":"Sau khi cộng điểm vì chạm vật, cần làm gì?","opts":["hiện","xóa bản sao này","đợi mãi","đổi phông nền"],"ans":1,"explain":"Xóa bản sao để không cộng lặp."},
+    {"q":"Khối nào dừng toàn bộ game?","opts":["ẩn","phát tin","đợi 1 giây","dừng lại [tất cả]"],"ans":3,"explain":"Khối dừng lại [tất cả] dừng mọi kịch bản."},
+    {"q":"Luật thua thường kiểm tra biến nào?","opts":["Điểm = 10","x = 0","tên sprite","Mạng = 0"],"ans":3,"explain":"Mạng về 0 là điều kiện Game Over phổ biến."},
+    {"q":"Test mốc thắng nhanh nhất là gì?","opts":["xóa hết sprite","đặt Điểm thành 9 rồi bắt 1 vật","tắt máy","đổi tên game"],"ans":1,"explain":"Đặt 9 rồi bắt thêm 1 vật để kiểm tra đạt mốc."}
+  ],"titles":{"high":"🏆 Kỹ sư Luật chơi","mid":"🥈 Thợ săn Điểm","low":"🌱 Nhà phát triển mới"},"trophy":"🎮⭐","finale":"Em đã thêm biến Điểm và luật thắng/thua cho game!"}}
+}

@@ -1,0 +1,1672 @@
+<!doctype html>
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-19-buoi-37/ — KHÔNG sửa trực tiếp file này. hash:91f94c8777 -->
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a2744">
+  <title>Tuần 19 — Buổi 37: Platformer, Chạy Nhảy Trên Bệ Đá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+    /* base.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    :root {
+      --scratch-orange: #ff8c1a;
+      --scratch-blue: #4c97ff;
+      --scratch-purple: #9966ff;
+      --scratch-green: #59c059;
+      --scratch-yellow: #ffbf00;
+      --scratch-red: #ff6680;
+      --scratch-cyan: #00bcd4;
+      --scratch-dark: #1e2a3a;
+      --scratch-bg: #f0f4f8;
+      --slide-w: min(1120px, 95vw);
+      --slide-h: min(720px, 86vh);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #1e3a8a 0%, #0f172a 90%);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden; color: var(--scratch-dark); user-select: none;
+    }
+    body.presenting .hint { opacity: 0; pointer-events: none; }
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 5px; width: 0;
+      background: linear-gradient(90deg, var(--scratch-orange), var(--scratch-yellow), var(--scratch-green), var(--scratch-cyan));
+      transition: width 0.35s ease; z-index: 200;
+      box-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
+    }
+    .deck { width: var(--slide-w); height: var(--slide-h); position: relative; margin-top: 56px; }
+    .slide {
+      position: absolute; inset: 0; background: #ffffff; border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98);
+      pointer-events: none; z-index: 0;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.32s;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1; visibility: visible; transform: translateX(0) scale(1);
+      pointer-events: auto; z-index: 10;
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1), visibility 0s;
+    }
+    .slide.prev { opacity: 0; visibility: hidden; transform: translateX(-40px) scale(0.98); pointer-events: none; z-index: 0; }
+    .slide.next { opacity: 0; visibility: hidden; transform: translateX(40px) scale(0.98); pointer-events: none; z-index: 0; }
+    @media (prefers-reduced-motion: reduce) { .slide, .progress-bar { transition: none; } }
+    .global-topbar {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      width: var(--slide-w); display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 22px; background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 16px;
+      box-shadow: 0 10px 36px rgba(0,0,0,0.25); z-index: 150; backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--scratch-dark); white-space: nowrap; }
+    .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #ff8c1a, #00bcd4); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0,188,212,0.35); }
+    .brand-sub { font-weight: 700; color: #64748b; font-size: 0.8rem; }
+    .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; padding: 0; transition: transform 0.2s, background 0.2s; }
+    .dot:hover { transform: scale(1.3); background: #94a3b8; }
+    .dot.active { background: var(--scratch-orange); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,140,26,0.8); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border: 1px solid #e2e8f0; background: #fff; border-radius: 9px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.18s; color: var(--scratch-dark); }
+    .icon-btn:hover { background: #f1f5f9; transform: translateY(-1px); }
+    .slide-main { flex: 1; display: flex; flex-direction: column; padding: 22px 42px 18px; min-height: 0; }
+    .title-slide .slide-main { justify-content: center; align-items: center; text-align: center; padding: 36px; }
+    .slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--scratch-blue); padding: 5px 14px; border-radius: 20px; margin-bottom: 8px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .slide-tag.orange { background: var(--scratch-orange); }
+    .slide-tag.purple { background: var(--scratch-purple); }
+    .slide-tag.green  { background: var(--scratch-green); }
+    .slide-tag.red    { background: var(--scratch-red); }
+    .slide-tag.cyan   { background: #0284c7; }
+    .slide-tag.yellow { background: #b45309; }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.7rem); line-height: 1.2; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; margin-bottom: 10px; line-height: 1.25; color: #0f172a; }
+    .subtitle { font-size: 1.1rem; color: #475569; font-weight: 700; }
+    .slide-body { flex: 1; overflow-y: auto; padding-right: 6px; min-height: 0; }
+    .slide-body::-webkit-scrollbar { width: 6px; }
+    .slide-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .section-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 8px 0 5px; }
+    .title-slide { background: radial-gradient(circle at 50% 10%, #fff7ed 0%, #ffffff 65%, #eff6ff 100%); }
+    .title-emoji { font-size: clamp(3.2rem, 7.5vw, 4.6rem); margin-bottom: 8px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .title-emoji span { display: inline-block; animation: bounceY 1.6s ease-in-out infinite; }
+    .title-emoji span:nth-child(2) { animation-delay: 0.2s; }
+    .title-emoji span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .title-slide h1 { background: linear-gradient(135deg, #ea580c 0%, #d97706 40%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .title-meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .badge { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 18px; font-weight: 800; font-size: 0.92rem; color: #1e293b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .badge.highlight { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .start-hint { margin-top: 24px; color: #64748b; font-size: 0.9rem; font-weight: 700; animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    ul, ol { padding-left: 1.3em; line-height: 1.65; font-size: 0.94rem; font-weight: 600; color: #334155; }
+    li { margin-bottom: 5px; }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.92em; font-weight: 800; background: #f1f5f9; color: #c2410c; padding: 2px 7px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    strong { font-weight: 800; color: #0f172a; }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--scratch-blue); border-radius: 0 14px 14px 0; padding: 12px 16px; margin: 8px 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; color: #1e3a8a; }
+    .highlight-box.orange { background: #fff7ed; border-color: var(--scratch-orange); color: #9a3412; }
+    .highlight-box.green  { background: #f0fdf4; border-color: var(--scratch-green); color: #166534; }
+    .highlight-box.purple { background: #faf5ff; border-color: var(--scratch-purple); color: #581c87; }
+    .highlight-box.red    { background: #fff1f2; border-color: var(--scratch-red); color: #9f1239; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .cols-60-40 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+    .cols-40-60 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 768px) { .cols, .cols-3, .cols-60-40, .cols-40-60, .clinic-grid, .game-lab { grid-template-columns: 1fr; } .slide-main { padding: 16px 20px 12px; } .global-topbar { padding: 8px 14px; top: 8px; } .slide-dots { display: none; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--scratch-blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .card.purple h3 { color: var(--scratch-purple); }
+    .card.orange h3 { color: var(--scratch-orange); }
+    .card.green  h3 { color: #16a34a; }
+    .card.red    h3 { color: var(--scratch-red); }
+    .card.blue   h3 { color: #0284c7; }
+    .card p.desc { font-size: 0.84rem; color: #334155; line-height: 1.5; font-weight: 600; }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--scratch-orange); color: #fff; font-size: 0.78rem; font-weight: 900; margin-right: 6px; flex-shrink: 0; }
+    .tip { display: flex; gap: 10px; align-items: flex-start; background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 0.88rem; line-height: 1.5; font-weight: 600; color: #713f12; }
+    .tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .time-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #eff6ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 18px; margin-bottom: 10px; font-weight: 800; font-size: 0.92rem; }
+    .time-tag { background: #1e293b; color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .th-badge { display: inline-block; background: var(--scratch-red); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-right: 4px; vertical-align: middle; }
+    .muted { color: #64748b; }
+
+    /* Hiệu ứng dùng chung: đúng → bounce / glow, sai → shake */
+    @keyframes popIn { 0%{transform:scale(0.93);opacity:0.5} 100%{transform:scale(1);opacity:1} }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.06)} 70%{transform:scale(0.98)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* Điều hướng & toàn màn hình */
+    .nav { position: fixed; bottom: 20px; display: flex; align-items: center; gap: 14px; z-index: 100; }
+    .nav button { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
+    .nav button:hover:not(:disabled) { background: rgba(255,255,255,0.32); transform: scale(1.08); }
+    .nav button:disabled { opacity: 0.28; cursor: default; }
+    .slide-counter { color: rgba(255,255,255,0.92); font-size: 0.9rem; font-weight: 800; min-width: 56px; text-align: center; }
+    .hint { position: fixed; bottom: 76px; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 600; transition: opacity 0.4s; }
+    html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; }
+    html:fullscreen body, html:-webkit-full-screen body { width: 100%; height: 100%; min-height: 100%; background: #0f172a; padding: 0; }
+    html:fullscreen .deck, html:-webkit-full-screen .deck { width: 100vw; height: 100dvh; height: 100vh; max-width: none; margin: 0; }
+    html:fullscreen .slide, html:-webkit-full-screen .slide { border-radius: 0; box-shadow: none; }
+    html:fullscreen .global-topbar, html:-webkit-full-screen .global-topbar { display: none; }
+    html:fullscreen .hint, html:-webkit-full-screen .hint { display: none; }
+    html:fullscreen .nav, html:-webkit-full-screen .nav { bottom: 16px; opacity: 0.35; transition: opacity 0.25s; }
+    html:fullscreen .nav:hover, html:-webkit-full-screen .nav:hover { opacity: 1; }
+    html:fullscreen .progress-bar, html:-webkit-full-screen .progress-bar { height: 3px; }
+    .fs-exit { display: none; position: fixed; top: 12px; right: 12px; z-index: 300; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); color: #fff; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1rem; backdrop-filter: blur(6px); transition: background 0.15s; }
+    .fs-exit:hover { background: rgba(0,0,0,0.75); }
+    html:fullscreen .fs-exit, html:-webkit-full-screen .fs-exit { display: flex; align-items: center; justify-content: center; }
+
+    /* blocks.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .blocks-container { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-family: 'Nunito', 'Segoe UI', sans-serif; font-size: 0.86rem; font-weight: 800; color: #fff; display: flex; flex-direction: column; gap: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+    .blocks-container.compact { padding: 9px 12px; font-size: 0.78rem; gap: 3px; }
+    .blocks-container + .blocks-container { margin-top: 8px; }
+    .block { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.2); width: fit-content; line-height: 1.3; flex-wrap: wrap; }
+    .blocks-container.compact .block { padding: 4px 10px; }
+    .block.event   { background: #ffbf00; color: #5c3b00; }
+    .block.motion  { background: #4c97ff; }
+    .block.looks   { background: #9966ff; }
+    .block.control { background: #ffab19; color: #402300; }
+    .block.sensing { background: #5cb1d6; }
+    .block.variable{ background: #ff8c1a; }
+    .block.sound   { background: #d65cd6; }
+    .block.c-block { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 8px; width: 100%; }
+    /* Header .c-block trộn text + .block-arg phải bọc trong ĐÚNG MỘT .block-head, nếu không flex-column tách từng đoạn thành một dòng. */
+    .block-head { display: block; }
+    .c-body { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 4px solid rgba(0,0,0,0.15); margin: 4px 0; width: 100%; }
+    .block-arg { background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1px 8px; font-size: 0.85em; font-weight: 800; }
+    .block-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; margin: 0 0 4px; }
+    .block-label:not(:first-child) { margin-top: 8px; }
+    .block.pen, .block.music { background: #0fbd8c; }
+    .block.operator { background: #59c059; }
+    .block.list { background: #ff661a; }
+    .block.variables { background: #ff8c1a; }
+    .block.myblock, .block.myblocks, .block.custom, .block.define { background: #ff6680; }
+    .block.define { border-radius: 14px 6px 6px 6px; padding-top: 8px; }
+    .block.indent { margin-left: 16px; }
+    .block.indent-2 { margin-left: 32px; }
+    .block.optional { outline: 2px dashed rgba(15,23,42,0.45); outline-offset: 2px; }
+    .blocks-container.compact .block.oval, .block.oval { border-radius: 14px; }
+    /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
+    .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
+
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
+
+    /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
+    .anim-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .anim-btns.three { grid-template-columns: repeat(3, 1fr); }
+    .btn-anim { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.78rem; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.16s; }
+    .btn-anim:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--scratch-purple); background: #faf5ff; }
+    .btn-anim.danger:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+    .btn-anim:disabled { opacity: 0.45; cursor: default; }
+    .btn-anim.on { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+    .anim-feedback { font-size: 0.8rem; font-weight: 800; color: #475569; text-align: center; min-height: 40px; line-height: 1.4; }
+
+    /* clinic.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clinic-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .clinic-card:hover { transform: translateY(-2px); border-color: var(--scratch-red); box-shadow: 0 6px 18px rgba(255,102,128,0.15); }
+    .clinic-card.cured { border-color: #22c55e; background: #f0fdf4; }
+    .clinic-badge { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .clinic-badge.sick { background: #fee2e2; color: #b91c1c; }
+    .clinic-symptom { font-size: 0.82rem; color: #475569; line-height: 1.4; font-weight: 700; }
+    .clinic-cure { display: none; font-size: 0.82rem; font-weight: 800; color: #15803d; line-height: 1.45; }
+    .clinic-card.cured .clinic-cure { display: block; animation: popIn 0.3s ease; }
+    .btn-cure { align-self: flex-start; background: #fff1f2; border: 2px solid #fda4af; color: #be123c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-cure:hover { background: #ffe4e6; transform: translateY(-1px); }
+    .clinic-card.cured .btn-cure { display: none; }
+
+    /* arena.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .arena-wrap { background: linear-gradient(135deg, #faf5ff, #f0fdf4); border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .arena-rule-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #475569; background: #ffffff; border-radius: 10px; padding: 7px 14px; border: 1px solid #e2e8f0; }
+    .arena-streak-badge { background: linear-gradient(135deg,#ff8c1a,#ffbf00); color:#fff; font-size:0.82rem; font-weight:900; padding: 3px 10px; border-radius: 8px; }
+    .arena-streak-badge.bump { animation: bounce 0.45s ease; }
+    .arena-scenario { background: #ffffff; border-radius: 14px; border: 2px solid #cbd5e1; padding: 16px 20px; text-align: center; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.25s, box-shadow 0.25s; }
+    .arena-scenario.pop { animation: popIn 0.3s ease; }
+    .arena-scenario.right  { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25); animation: bounce 0.45s ease; }
+    .arena-scenario.wrongc { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); animation: shake 0.4s ease; }
+    .arena-scenario-emoji { font-size: 2.4rem; }
+    .arena-scenario-text { font-size: 1.1rem; font-weight: 900; color: #0f172a; line-height: 1.4; }
+    .arena-scenario-sub  { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+    .arena-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-arena { padding: 12px 10px; border-radius: 12px; border: 2.5px solid; font-family: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-arena:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-arena:disabled { cursor: default; }
+    .btn-arena.win  { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .btn-arena.lose { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .btn-arena.correct-glow { box-shadow: 0 0 0 4px rgba(34,197,94,0.45); }
+    .btn-arena.wrong-glow   { animation: shake 0.4s ease; }
+    .arena-feedback-msg { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 24px; color: #475569; line-height: 1.45; }
+    .btn-arena-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.9rem; padding: 9px 20px; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.16s; }
+    .btn-arena-next:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* quiz.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .quiz-arena { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px 18px; border: 1px solid #e2e8f0; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .quiz-question-box { font-size: 1.08rem; font-weight: 800; color: #0f172a; line-height: 1.4; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quiz-opt-btn { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; font-weight: 700; color: #1e293b; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--scratch-purple); background: #faf5ff; transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 800; animation: bounce 0.45s ease; }
+    .quiz-opt-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; animation: shake 0.4s ease; }
+    .quiz-opt-badge { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0; color: #475569; }
+    .quiz-opt-btn.correct .quiz-opt-badge { background: #22c55e; color: #fff; }
+    .quiz-opt-btn.wrong .quiz-opt-badge   { background: #ef4444; color: #fff; }
+    .quiz-explain { display: none; background: #ffffff; border-radius: 10px; padding: 8px 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .quiz-explain.show { display: block; }
+    .quiz-nav-row { display: flex; justify-content: flex-end; align-items: center; }
+    .btn-quiz-next { background: var(--scratch-purple); color: #fff; border: none; font-family: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 10px; cursor: pointer; display: none; transition: all 0.16s; }
+    .btn-quiz-next.show { display: inline-flex; }
+    .btn-quiz-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .trophy { font-size: 2.8rem; margin-bottom: 6px; display: inline-block; animation: bounceY 1.4s ease-in-out infinite; }
+    .quiz-finale { grid-column: span 2; background: #fff7ed; border: 2px solid #fb923c; border-radius: 14px; padding: 16px; text-align: center; }
+    .quiz-finale h3 { color: #c2410c; font-size: 1.2rem; margin-bottom: 6px; }
+    .quiz-finale p { font-size: 0.95rem; font-weight: 700; color: #9a3412; }
+    .quiz-finale .quiz-restart { margin-top: 10px; }
+
+    /* checklist.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-left: 0; }
+    .checklist li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: #334155; margin: 0; }
+    .check-icon { width: 20px; height: 20px; border-radius: 6px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #0f172a; flex-shrink: 0; }
+    .checklist li.checked .check-icon, .checklist:not(.interactive) .check-icon { background: var(--scratch-green); color: #ffffff; }
+    .checklist.interactive li { cursor: pointer; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; transition: all 0.16s; }
+    .checklist.interactive li:hover { border-color: var(--scratch-blue); transform: translateX(3px); }
+    .checklist.interactive li.checked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .checklist.interactive li.checked .check-icon { animation: bounce 0.35s ease; }
+    .check-progress { margin-top: 10px; background: #e2e8f0; height: 12px; border-radius: 8px; overflow: hidden; }
+    .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
+    .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
+
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
+    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
+    .award-emoji { font-size: 1.6rem; display: block; }
+    .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
+    .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
+
+    /* deck.css */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; }
+    .data-table th { background: #f1f5f9; color: #0f172a; font-weight: 900; padding: 6px 10px; text-align: left; border-bottom: 2px solid #cbd5e1; }
+    .data-table td { padding: 5px 10px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #334155; }
+    .data-table tr.highlight-peak { background: #fef9c3; font-weight: 900; color: #854d0e; }
+    .btn-anim.active { border-color: #22c55e; background: #f0fdf4; color: #166534; box-shadow: 0 0 0 2px rgba(34,197,94,0.3); }
+    .fall-stage { position: relative; height: 230px; background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 70%, #dcfce7 70%, #bbf7d0 100%); border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+    .fall-lane { position: relative; border-right: 1px dashed #94a3b8; height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .fall-lane:last-child { border-right: none; }
+    .fall-lane-header { background: rgba(255,255,255,0.85); border-radius: 8px; padding: 3px 8px; font-size: 0.72rem; font-weight: 900; margin-top: 6px; z-index: 5; }
+    .fall-sprite { position: absolute; font-size: 2.2rem; line-height: 1; transform: translateX(-50%); transition: top 0.05s linear; z-index: 10; }
+    .fall-ground-line { position: absolute; bottom: 30%; left: 0; right: 0; border-top: 2px dashed #15803d; z-index: 2; }
+    .fall-ground-text { position: absolute; bottom: 8px; font-size: 0.72rem; font-weight: 900; color: #166534; z-index: 5; }
+    .fall-stats { position: absolute; top: 32px; background: rgba(255,255,255,0.95); border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 7px; font-size: 0.7rem; font-weight: 800; color: #1e293b; z-index: 12; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .jump-stage { position: relative; height: 210px; background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 75%, #86efac 75%, #4ade80 100%); border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; }
+    .jump-char { position: absolute; left: 50%; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; z-index: 10; transition: bottom 0.04s linear; }
+    .jump-hud { position: absolute; top: 6px; left: 10px; background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; color: #1e293b; display: flex; gap: 8px; z-index: 15; }
+    .jump-hud span.val { color: #c2410c; font-weight: 900; }
+    .jump-alert { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); background: #fee2e2; border: 2px solid #ef4444; color: #991b1b; padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 900; opacity: 0; transition: opacity 0.2s; z-index: 20; pointer-events: none; }
+    .jump-alert.show { opacity: 1; animation: shake 0.4s ease; }
+    .jump-ground-mark { position: absolute; bottom: 6px; width: 100%; text-align: center; font-size: 0.72rem; font-weight: 900; color: #166534; z-index: 5; }
+    .world-stage { position: relative; height: 180px; border-radius: 14px; border: 2px solid #cbd5e1; overflow: hidden; transition: background 0.3s; }
+    .world-stage.moon { background: radial-gradient(circle at 80% 20%, #475569 0%, #0f172a 80%); color: #fff; }
+    .world-stage.earth { background: linear-gradient(180deg, #7dd3fc 0%, #f0fdf4 75%, #4ade80 75%, #22c55e 100%); }
+    .world-stage.jupiter { background: linear-gradient(180deg, #fed7aa 0%, #ea580c 75%, #7c2d12 75%, #431407 100%); }
+    .world-char { position: absolute; left: 50%; transform: translateX(-50%); font-size: 2.4rem; line-height: 1; z-index: 10; transition: bottom 0.04s linear; }
+    .world-title-tag { position: absolute; top: 6px; left: 10px; background: rgba(0,0,0,0.6); color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 900; z-index: 15; }
+    .world-ground { position: absolute; bottom: 0; left: 0; right: 0; height: 25%; z-index: 4; }
+    .slide-tag.blue { background: var(--scratch-blue); }
+    .block.control.optional { border-color: rgba(64,35,0,0.55); }
+    .k-note { font-size: 0.76rem; font-weight: 800; color: #334155; background: #f1f5f9; border-radius: 8px; padding: 3px 9px; }
+    .k-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    .muted-row { color: #64748b; font-size: 0.74rem; font-weight: 800; padding-left: 4px; }
+    .c-body .muted-row { color: rgba(30,41,59,0.75); }
+    .btn-anim.bug-on { border-color: #ef4444; background: #fef2f2; color: #991b1b; box-shadow: 0 0 0 2px rgba(239,68,68,0.25); }
+    .btn-anim[data-hold], .btn-anim[data-jump], .btn-anim[data-jump-run] { touch-action: none; -webkit-user-select: none; user-select: none; }
+    .anim-lab-hint { font-size: 0.74rem; font-weight: 700; color: #64748b; text-align: center; line-height: 1.35; }
+    .anim-lab-hint kbd { background: #fff; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; font-family: inherit; font-weight: 900; color: #1e293b; }
+    .river-stage { position: relative; aspect-ratio: 2.1 / 1; border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 52%, #38bdf8 52%, #0369a1 100%); }
+    .river-water-wave { position: absolute; left: 0; right: 0; top: 52%; height: 6px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 14px, transparent 14px 28px); animation: waveSlide 2.4s linear infinite; z-index: 1; }
+    @keyframes waveSlide { from { background-position-x: 0; } to { background-position-x: 28px; } }
+    .river-hud { position: absolute; top: 6px; left: 8px; z-index: 10; display: flex; gap: 10px; background: rgba(255,255,255,0.93); border: 1px solid #cbd5e1; border-radius: 8px; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; color: #1e293b; }
+    .river-hud b.ok { color: #15803d; }
+    .river-hud b.no { color: #b91c1c; }
+    .river-stone { position: absolute; bottom: 38%; width: 12%; height: 11%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 30%, #d6d3d1, #78716c); border: 2px solid #57534e; border-radius: 50% 50% 38% 38%; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; color: #fff; transition: box-shadow 0.15s; }
+    .river-stone.here { box-shadow: 0 0 0 3px rgba(34,197,94,0.6), 0 0 14px rgba(34,197,94,0.6); }
+    .river-char { position: absolute; bottom: 46%; width: 9%; transform: translateX(-50%); text-align: center; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1; z-index: 6; transition: left 0.45s linear, bottom 0.5s ease-in, opacity 0.5s ease-in; }
+    .river-char span { display: inline-block; }
+    .river-char.hop span { animation: hopArc 0.45s ease-out; }
+    .river-char.sink { bottom: 24%; opacity: 0; }
+    @keyframes hopArc { 0% { transform: translateY(0); } 50% { transform: translateY(-85%); } 100% { transform: translateY(0); } }
+    .river-splash { position: absolute; bottom: 42%; transform: translateX(-50%); font-size: 1.7rem; z-index: 7; opacity: 0; pointer-events: none; }
+    .river-splash.show { animation: splashUp 0.7s ease-out; }
+    @keyframes splashUp { 0% { opacity: 0; transform: translate(-50%, 20%) scale(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1.3); } }
+    .river-flag { position: absolute; bottom: 49%; z-index: 3; font-size: 1.2rem; transform: translateX(-50%); }
+    .plat-stage { position: relative; aspect-ratio: 2 / 1; container-type: inline-size; background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 62%, #fef9c3 100%); border: 2px solid #cbd5e1; border-radius: 14px; overflow: hidden; outline: none; }
+    .plat-stage:focus-visible { border-color: var(--scratch-blue); box-shadow: 0 0 0 3px rgba(76,151,255,0.35); }
+    .plat-pit { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; background: linear-gradient(180deg, #7f1d1d, #1c0a0a); z-index: 1; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 900; color: #fecaca; letter-spacing: 0.06em; }
+    .plat { position: absolute; transform: translate(-50%, 50%); background: repeating-linear-gradient(90deg, #a8a29e 0 15px, #8f8a85 15px 17px); border: 2px solid #57534e; border-radius: 6px; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.7); transition: box-shadow 0.12s, border-color 0.12s; }
+    .plat.ground { background: repeating-linear-gradient(90deg, #4ade80 0 15px, #22c55e 15px 17px); border-color: #15803d; }
+    .plat.touch { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(34,197,94,0.5), 0 0 14px rgba(34,197,94,0.6); }
+    .plat.ghost { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.45); }
+    .plat-old-ground { position: absolute; left: 0; right: 0; border-top: 3px dashed #dc2626; z-index: 1; display: none; }
+    .plat-old-ground span { position: absolute; left: 6px; bottom: 3px; font-size: 0.62rem; font-weight: 900; color: #b91c1c; background: rgba(255,255,255,0.85); border-radius: 5px; padding: 0 5px; }
+    .plat-char { position: absolute; transform: translate(-50%, 50%); display: flex; align-items: center; justify-content: center; z-index: 5; font-size: 1.4rem; line-height: 1; }
+    @supports (font-size: 1cqw) { .plat-char { font-size: 5.4cqw; } }
+    .plat-hud { position: absolute; top: 5px; left: 6px; z-index: 9; display: flex; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.93); border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px 8px; font-size: 0.68rem; font-weight: 800; color: #1e293b; }
+    .plat-hud b { color: #c2410c; font-weight: 900; }
+    .plat-hud b.ok { color: #15803d; }
+    .plat-hud b.no { color: #b91c1c; }
+    .clinic-card .blocks-container.compact { font-size: 0.7rem; padding: 5px 8px; gap: 2px; }
+    .clinic-card .blocks-container.compact .block { padding: 2px 7px; }
+    .clinic-card .blocks-container.compact .block.c-block { padding: 3px 7px; }
+    .clinic-card .c-body { gap: 2px; margin: 2px 0; }
+    .th-code .blocks-container.compact { font-size: 0.72rem; padding: 6px 9px; gap: 2px; }
+    .th-code .blocks-container.compact .block { padding: 2px 7px; }
+    .th-code .blocks-container.compact .block.c-block { padding: 3px 7px; }
+    .th-code .c-body { gap: 2px; margin: 2px 0; }
+    .th-code .blocks-container + .blocks-container { margin-top: 4px; }
+    .th-code .block-label { margin: 2px 0; }
+    .th-steps { font-size: 0.82rem; line-height: 1.42; }
+    .th-steps li { margin-bottom: 2px; }
+    .mini-list { font-size: 0.8rem; line-height: 1.42; }
+    .mini-list li { margin-bottom: 2px; }
+    .slide[data-index="3"] .k-grid { gap: 6px; }
+    .slide[data-index="3"] .k-card { padding: 8px 10px; }
+    .slide[data-index="3"] .k-card .k-desc { font-size: 0.74rem; margin-bottom: 4px; }
+    .slide[data-index="3"] .k-reveal .block { font-size: 0.7rem; padding: 2px 8px; }
+    .slide[data-index="3"] .k-reveal .block .block-arg { font-size: 0.66rem; }
+    .slide[data-index="5"] .blocks-container.compact { font-size: 0.68rem; padding: 5px 8px; gap: 2px; }
+    .slide[data-index="5"] .blocks-container.compact .block { padding: 2px 7px; }
+    .slide[data-index="5"] .blocks-container.compact .block.c-block { padding: 2px 7px; }
+    .slide[data-index="5"] .c-body { gap: 2px; margin: 2px 0; }
+    .slide[data-index="6"] .blocks-container.compact { font-size: 0.68rem; padding: 5px 8px; gap: 2px; }
+    .slide[data-index="6"] .blocks-container.compact .block { padding: 2px 7px; }
+    .slide[data-index="6"] .blocks-container.compact .block.c-block { padding: 2px 7px; }
+    .slide[data-index="6"] .c-body { gap: 2px; margin: 2px 0; }
+    .slide[data-index="6"] .highlight-box { padding: 6px 10px; margin-top: 6px; }
+    .slide[data-index="3"] .k-reveal { gap: 2px; }
+    .slide[data-index="3"] .k-note { font-size: 0.7rem; padding: 2px 8px; }
+    .slide[data-index="3"] .k-title { font-size: 0.86rem; }
+    .slide[data-index="3"] .btn-reveal { padding: 3px 10px; font-size: 0.72rem; }
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
+
+<header class="global-topbar">
+  <div class="brand">
+    <span class="brand-icon">🚀</span>
+    <span>InnoMind <span class="brand-sub" id="brandSub">· Scratch</span></span>
+  </div>
+  <div class="slide-dots" id="dots" aria-label="Chọn slide"></div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btnFullscreen" title="Toàn màn hình (F)">⛶</button>
+  </div>
+</header>
+
+<div class="deck" id="deck">
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+
+      <div class="title-emoji"><span>🏃</span><span>🧱</span><span>⭐</span></div>
+      <h1>Platformer — Chạy Nhảy Trên Bệ Đá!</h1>
+      <p class="subtitle">Làm nhân vật đứng vững trên nhiều bệ ở các độ cao khác nhau, giống hệt Mario</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 19</span>
+        <span class="badge">🎮 Buổi 37 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu leo bệ đá! 🚀</p>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ vàng">
+    <div class="slide-main">
+
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 28 Phút Khám Phá ➡️ 50 Phút Code Thật! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Cho nhân vật <strong>đứng vững trên nhiều bệ</strong> bằng <code>đang chạm [bệ]?</code> và dựng một màn chơi nhỏ có sao, có cờ đích!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:10px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 28 Phút Khám Phá</h3>
+            <p class="desc">Đá qua sông, <code>đang chạm [bệ]?</code>, điều kiện <code>vy &lt; 1</code> chống "dính trần", Bác sĩ Scratch và minigame Đúng/Sai.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 50 Phút Thực Chiến</h3>
+            <p class="desc"><strong>TH1:</strong> Đứng vững trên 3 bệ.<br><strong>TH2:</strong> Màn chơi mini: nhảy qua các bệ, ăn sao, chạm cờ đích thì thắng.</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 12 Phút Chinh Phục</h3>
+            <p class="desc">Thử thách đôi "Thiết kế màn chơi cho bạn", rà soát dự án và Đấu trường Quiz.</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Lời khuyên vàng:</strong> Đây là bài <strong>khó nhất từ đầu khóa</strong> vì gom lại trọng lực, va chạm, điều kiện và biến. Chưa xong hết TH2 cũng không sao — quan trọng là hiểu ý tưởng <code>đang chạm bệ</code> + trọng lực!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2" aria-label="Khởi động đá qua sông">
+    <div class="slide-main">
+
+      <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
+      <h2>Trò Chơi "Đá Qua Sông": Máy Tính Phải Biết Mình Đang Chạm Đá Nào 🌊</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div class="anim-lab" id="riverLab">
+            <div class="anim-lab-title">🌊 Dòng sông có 5 hòn đá — dẫn bạn nhỏ qua sông nhé!</div>
+            <div class="river-stage" id="riverStage">
+              <div class="river-hud">đang chạm đá? <b id="riverTouch" class="ok">✅ hòn số 1</b> · Số bước nhảy: <b id="riverSteps">0</b></div>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnRiverNext">🦘 Nhảy sang hòn kế</button>
+              <button class="btn-anim danger" id="btnRiverMid">🚶 Bước ra giữa hai hòn</button>
+              <button class="btn-anim danger" id="btnRiverFar">🚀 Nhảy quá tay</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim" id="btnRiverReset">🔄 Làm lại từ đầu</button>
+            </div>
+            <div class="anim-feedback" id="riverFeedback"></div>
+          </div>
+          <div>
+            <div class="highlight-box purple" style="margin-top:0;">
+              <strong>🤔 Cả lớp đoán trước khi bấm:</strong><br>
+              • Bạn nhỏ đứng giữa hai hòn đá có bị rơi xuống nước không?<br>
+              • Nhảy quá xa thì sao?
+            </div>
+            <div class="highlight-box green">
+              <strong>✅ Chốt lại:</strong> Chỉ khi <strong>chạm một hòn đá</strong> thì mới đứng vững. Máy tính cũng vậy: phải biết nhân vật đang <strong>chạm bệ nào</strong> — đó là bài toán "nhiều bệ" của hôm nay!
+            </div>
+            <div class="tip">
+              <span class="tip-icon">👩‍🏫</span>
+              <div>Có thể trải 5–6 tờ giấy làm "đá" thật cho 1–2 bạn chơi trước. Lab trên slide không phát âm thanh.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3" aria-label="Kiến thức mới về platformer">
+    <div class="slide-main">
+
+      <span class="slide-tag cyan">💡 Kiến thức mới (bấm từng thẻ)</span>
+      <h2>Từ Một Mặt Đất ➡️ Nhiều Bệ Đá: 4 Ý Tưởng Cốt Lõi 🧱</h2>
+      <div class="slide-body">
+        <div class="k-grid">
+          <div class="k-card">
+            <div class="k-emoji">🧱</div>
+            <div class="k-title">1. Chạm bệ thì đứng, không chạm thì rơi</div>
+            <div class="k-desc">Tuần trước chỉ có một mặt đất (<code>tọa độ y &lt; -120</code>). Platformer có nhiều bệ nên em hỏi <code>đang chạm [bệ]?</code> thay vì so tọa độ y.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div>
+              <div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🪂</div>
+            <div class="k-title">2. Chỉ dừng khi đang rơi hoặc đứng yên</div>
+            <div class="k-desc">Chỉ hỏi "đang chạm bệ?" thì nhảy từ dưới lên, đầu vừa chạm bệ là <strong>dính trần</strong>. Thêm điều kiện <code>vy &lt; 1</code> (nghĩa là vy ≤ 0).</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block control c-block"><span class="block-head">nếu &lt;&lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div>
+              <div class="k-note">Scratch không có khối "≤", nên dùng <code>vy &lt; 1</code>.</div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🔗</div>
+            <div class="k-title">3. Nhiều bệ: nối bằng "hoặc"</div>
+            <div class="k-desc">Chạm <strong>một trong các bệ</strong> là đứng được. Bệ càng nhiều thì điều kiện càng dài — sau này dùng bản sao cho gọn.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block control c-block"><span class="block-head">nếu &lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;&lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ3 ▾</span>?&gt;&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🗺️</div>
+            <div class="k-title">4. Màn chơi có 4 yếu tố</div>
+            <div class="k-desc">Một màn platformer hoàn chỉnh cần đủ bốn thứ dưới đây.</div>
+            <button class="btn-reveal" data-show="👀 Xem 4 yếu tố" data-hide="🙈 Ẩn 4 yếu tố">👀 Xem 4 yếu tố</button>
+            <div class="k-reveal">
+              <div class="k-note">🧱 <strong>Bệ</strong> — nơi nhân vật đứng và nhảy lên</div>
+              <div class="k-note">🕳️ <strong>Vực</strong> (không có bệ) — rơi xuống là thua hoặc mất mạng</div>
+              <div class="k-note">⭐ <strong>Vật thu thập</strong> — chạm vào thì cộng điểm</div>
+              <div class="k-note">🚩 <strong>Đích</strong> — chạm vào thì thắng màn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4" aria-label="Ví dụ mẫu 1 đứng vững trên một bệ">
+    <div class="slide-main">
+
+      <span class="slide-tag blue">📘 Ví dụ mẫu 1 · Lab</span>
+      <h2>Đứng Vững Trên Một Bệ: "Đang Chạm Bệ?" Thắng "Chỉ So Tọa Độ Y" 🧱</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Sprite bệ (hình chữ nhật dài) — đặt cố định ở cờ xanh</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-100</span></div></div>
+            <p class="block-label" style="margin-top:6px;">Sprite nhân vật</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-10</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+            <div class="highlight-box green" style="margin-top:8px;">
+              Bấm cờ xanh: nhân vật rơi xuống rồi <strong>dừng đúng trên mặt bệ</strong>, không rơi xuyên qua.
+            </div>
+            <div class="tip">
+              <span class="tip-icon">❓</span>
+              <div><strong>Em đoán xem:</strong> nếu bước ra khỏi mép bệ mà không nhảy, <code>đang chạm bệ?</code> lúc đó là gì và chuyện gì xảy ra? Thử ở sân khấu bên phải!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labB">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: nhân vật rơi xuống bệ</div>
+            <div class="plat-stage" id="platStageB" aria-label="Sân khấu mini: nhân vật rơi xuống một bệ"></div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnBTouch">✅ Cách mới: đang chạm bệ?</button>
+              <button class="btn-anim danger" id="btnBOld">❌ Cách cũ: y &lt; -150</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-hold="left">◀ Đi trái</button>
+              <button class="btn-anim" id="btnBReset">🔄 Thả lại</button>
+              <button class="btn-anim" data-hold="right">Đi phải ▶</button>
+            </div>
+            <div class="anim-lab-hint">Bấm vào sân khấu rồi dùng <kbd>←</kbd> <kbd>→</kbd> <kbd>Phím cách</kbd> cũng được. Bấm <kbd>Esc</kbd> để quay lại lật slide.</div>
+            <div class="anim-feedback" id="platFeedbackB"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5" aria-label="Ví dụ mẫu 2 nhảy giữa hai bệ">
+    <div class="slide-main">
+
+      <span class="slide-tag green">📘 Ví dụ mẫu 2 · Lab</span>
+      <h2>Nhảy Từ Bệ Này Sang Bệ Kia: Đừng Quên "Hoặc" Bệ Thứ Hai! 🦘</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Hai sprite bệ — mỗi bệ một kịch bản ở cờ xanh</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <div class="blocks-container compact"><div class="muted-row">Sprite bệ1:</div><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-135</span> y: <span class="block-arg">-120</span></div></div>
+              <div class="blocks-container compact"><div class="muted-row">Sprite bệ2:</div><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">70</span> y: <span class="block-arg">-70</span></div></div>
+            </div>
+            <p class="block-label" style="margin-top:6px;">Sprite nhân vật</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-150</span> y: <span class="block-arg">-96</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="muted-row">(đi trái / phải bằng mũi tên như TH1)</div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt;&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; và &lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt;&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+            <div class="highlight-box orange" style="margin-top:8px;">
+              Khối nhảy chỉ chạy khi <strong>đang chạm một bệ nào đó</strong> — nên không bay giữa trời được.
+            </div>
+          </div>
+          <div class="anim-lab" id="labC">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: qua khoảng trống giữa hai bệ</div>
+            <div class="plat-stage" id="platStageC" aria-label="Sân khấu mini: hai bệ ở độ cao khác nhau"></div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnCBoth">✅ Hỏi cả bệ1 hoặc bệ2</button>
+              <button class="btn-anim danger" id="btnCOnly1">❌ Quên bệ2 (chỉ hỏi bệ1)</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-hold="right">Chạy ▶</button>
+              <button class="btn-anim" data-jump-run="right">🦘▶ Nhảy sang phải</button>
+              <button class="btn-anim" data-jump>⬆️ Nhảy tại chỗ</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-hold="left">◀ Chạy</button>
+              <button class="btn-anim" id="btnCReset">🔄 Làm lại</button>
+              <button class="btn-anim" data-jump-run="left">◀🦘 Nhảy sang trái</button>
+            </div>
+            <div class="anim-lab-hint">Bấm vào sân khấu rồi dùng <kbd>←</kbd> <kbd>→</kbd> <kbd>Phím cách</kbd> cũng được. Bấm <kbd>Esc</kbd> để quay lại lật slide.</div>
+            <div class="anim-feedback" id="platFeedbackC"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6" aria-label="Ví dụ mẫu 3 dính trần và điều kiện vy nhỏ hơn 1">
+    <div class="slide-main">
+
+      <span class="slide-tag red">📘 Ví dụ mẫu 3 · Lab</span>
+      <h2>Vì Sao Nhân Vật Bị "Dính Trần"? Thêm Điều Kiện <code>vy &lt; 1</code> 🤕</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">❌ Chưa có điều kiện (trong <code>liên tục</code>) — nhảy từ dưới lên bị dính trần</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div>
+            <p class="block-label" style="margin-top:6px;">✅ Thêm <code>và &lt;vy &lt; 1&gt;</code> — đang bay lên thì cho đi xuyên</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;&lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block motion optional">đặt y bằng <span class="block-arg">(tọa độ y ▾ của bệ ▾) + 24</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div>
+            <div class="highlight-box purple" style="margin-top:8px;">
+              • <code>vy &gt; 0</code> ➡️ đang bay lên: <strong>chưa</strong> bị chặn, đi xuyên qua bệ.<br>
+              • <code>vy &lt; 1</code> ➡️ đang rơi hoặc đứng yên: chạm bệ thì <strong>dừng lại</strong>.
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🧩</span>
+              <div>Khối nét đứt là <strong>thử thêm</strong>: ghì chân nhân vật đúng mặt bệ (lab không mô phỏng). Trong lab, mặt đất cũng được tính là một bệ.</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="labD">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: nhảy từ dưới bệ lên</div>
+            <div class="plat-stage" id="platStageD" aria-label="Sân khấu mini: nhân vật nhảy từ mặt đất lên một bệ"></div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnDGuard">✅ Có điều kiện vy &lt; 1</button>
+              <button class="btn-anim danger" id="btnDNoGuard">❌ Chưa có điều kiện</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" data-hold="left">◀ Đi trái</button>
+              <button class="btn-anim" data-jump>⬆️ Nhảy</button>
+              <button class="btn-anim" data-hold="right">Đi phải ▶</button>
+            </div>
+            <div class="anim-btns" style="grid-template-columns:1fr;">
+              <button class="btn-anim" id="btnDReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="platFeedbackD"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7" aria-label="Bác sĩ Scratch cấp cứu 4 ca bệnh">
+    <div class="slide-main">
+
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · Debugging</span>
+      <h2>Phòng Khám Cấp Cứu: 4 Ca Bệnh Platformer Thường Gặp! 🚑</h2>
+      <div class="slide-body">
+        <div class="clinic-grid">
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 1 · Rơi xuyên bệ</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Nhân vật rơi xuyên qua bệ rồi nằm dưới đáy màn hình.</div>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">tọa độ y</span> &lt; <span class="block-arg">-150</span>&gt; thì</span><div class="c-body"><div class="block motion">đặt y bằng <span class="block-arg">-150</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div></div></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Đổi sang <code>nếu &lt;đang chạm [bệ]?&gt; thì đặt [vy] thành 0</code>, nếu không thì <code>thay đổi [vy] một lượng -1</code>. Máy tính phải hỏi "đang chạm bệ?", đâu có biết bệ ở đâu.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 2 · Dính trần</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Nhảy từ dưới lên, đầu vừa chạm bệ là khựng lại, lơ lửng dưới bệ mãi.</div>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Ghép thêm <code>và &lt;vy &lt; 1&gt;</code> vào điều kiện: chỉ dừng khi đang rơi hoặc đứng yên, còn đang bay lên thì cho đi xuyên.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 3 · Bay giữa trời</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bấm Space liên tục giữa không trung, nhân vật cứ bay lên mãi không chịu đáp xuống.</div>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Ghép thêm <code>và &lt;đang chạm [bệ]?&gt;</code> vào điều kiện nhảy: chỉ nhảy được khi đang đứng trên bệ.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 4 · Quên bệ thứ hai</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Đứng được trên bệ1 nhưng đáp xuống bệ2 thì chui qua rồi rơi mất.</div>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div></div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Ghép thêm <code>hoặc &lt;đang chạm [bệ2]?&gt;</code>. Có bao nhiêu bệ thì phải hỏi đủ bấy nhiêu bệ.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="8" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+
+      <span class="slide-tag purple">⚡ Minigame phản xạ nhanh</span>
+      <h2>Đấu Trường Nhanh: Đúng Hay Sai Về Bệ Đá &amp; Platformer? 🎯</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="9" aria-label="Thực hành 1: Đứng vững trên 3 bệ">
+    <div class="slide-main">
+
+      <span class="slide-tag green">🛠️ Thực hành 1 (15 phút)</span>
+      <h2>Dự Án TH1: Nhân Vật Đứng Vững Trên 3 Bệ Đá 🧱</h2>
+      <div class="slide-body th-code">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <div class="highlight-box green" style="margin:0 0 6px;">
+              <strong>Nhiệm vụ:</strong> Nhân vật rơi xuống, đứng vững trên <strong>bất kỳ bệ nào</strong> đang chạm, đi trái/phải bằng mũi tên và <strong>rơi tự do</strong> khi bước ra khoảng trống.
+            </div>
+            <ol class="th-steps">
+              <li>Vẽ 3 sprite bệ (hình chữ nhật dài, dày vừa): <code>bệ1</code>, <code>bệ2</code>, <code>bệ3</code>.</li>
+              <li>Mỗi bệ một kịch bản: <code>khi bấm vào 🏳️</code> ➡️ <code>đi tới điểm x: … y: …</code> với <code>bệ1</code> (-150, -100), <code>bệ2</code> (0, -40), <code>bệ3</code> (150, 20).</li>
+              <li>Tạo biến <code>vy</code> cho nhân vật, lắp kịch bản bên phải.</li>
+              <li>Bấm cờ xanh: nhân vật đứng trên <code>bệ1</code>. Đi qua khoảng trống để xem nó rơi.</li>
+              <li>Lưu project: <code>TH1-dung-vung-tren-be</code>.</li>
+            </ol>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <div>TH1 chưa có nhảy nên chưa lên được bệ cao hơn. Đừng lo, TH2 sẽ thêm cú nhảy!</div>
+            </div>
+          </div>
+          <div>
+            <p class="block-label">Kịch bản Sprite nhân vật</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-150</span> y: <span class="block-arg">150</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;phím <span class="block-arg">mũi tên phải ▾</span> được bấm?&gt; thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">4</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;phím <span class="block-arg">mũi tên trái ▾</span> được bấm?&gt; thì</span><div class="c-body"><div class="block motion">thay đổi x một lượng <span class="block-arg">-4</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;&lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ3 ▾</span>?&gt;&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="10" aria-label="Thực hành 2: Màn chơi mini nhảy và ăn sao">
+    <div class="slide-main">
+
+      <span class="slide-tag green">🛠️ Thực hành 2 (15 phút)</span>
+      <h2>Dự Án TH2: Màn Chơi Mini — Nhảy, Ăn Sao, Về Đích ⭐</h2>
+      <div class="slide-body th-code">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="highlight-box orange" style="margin:0 0 6px;">
+              <strong>Yêu cầu:</strong> ≥ 3 bệ và 2 sao. Nhảy qua các bệ, chạm sao thì <strong>sao ẩn đi + cộng 1 điểm</strong>, chạm <strong>cờ đích</strong> thì báo thắng và dừng game.
+            </div>
+            <ol class="th-steps">
+              <li>Dùng lại 3 bệ và nhân vật của TH1, thêm <strong>khối nhảy</strong> và <strong>điều kiện <code>vy &lt; 1</code></strong> (xem kịch bản bên phải).</li>
+              <li>Thêm <code>sao1</code> (0, -10), <code>sao2</code> (130, 50) và <code>cờ đích</code> (185, 50). Mỗi sao: <code>khi bấm vào 🏳️</code> ➡️ <code>hiện</code>.</li>
+              <li>Tạo biến <code>điểm</code>, thêm khối sao và cờ vào trong <code>liên tục</code> (bên dưới).</li>
+              <li>Lưu project: <code>TH2-man-choi-mini</code>.</li>
+            </ol>
+            <p class="block-label">Thêm vào trong <code>liên tục</code> của nhân vật</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">sao1 ▾</span>?&gt; thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">điểm ▾</span> một lượng <span class="block-arg">1</span></div><div class="block event">phát tin <span class="block-arg">ăn sao 1 ▾</span></div></div></div><div class="muted-row">(sao2 làm tương tự; sprite sao: <code>khi nhận [ăn sao 1]</code> ➡️ <code>ẩn</code>)</div><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">cờ đích ▾</span>?&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">(kết hợp [Thắng màn! Điểm: ] (điểm))</span> trong <span class="block-arg">3</span> giây</div><div class="block control">dừng lại <span class="block-arg">tất cả ▾</span></div></div></div></div>
+          </div>
+          <div>
+            <p class="block-label">Kịch bản Sprite nhân vật (nâng cấp từ TH1)</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block motion">đi tới điểm x: <span class="block-arg">-150</span> y: <span class="block-arg">150</span></div><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div><div class="block variable">đặt <span class="block-arg">điểm ▾</span> thành <span class="block-arg">0</span></div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="muted-row">(đi trái / phải bằng mũi tên như TH1)</div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;&lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ3 ▾</span>?&gt;&gt;&gt; và &lt;<span class="block-arg">vy</span> &lt; <span class="block-arg">1</span>&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">0</span></div></div><span class="block-head">nếu không thì</span><div class="c-body"><div class="block variable">thay đổi <span class="block-arg">vy ▾</span> một lượng <span class="block-arg">-1</span></div></div></div><div class="block control c-block"><span class="block-head">nếu &lt;&lt;phím <span class="block-arg">phím trắng ▾</span> được bấm?&gt; và &lt;&lt;đang chạm <span class="block-arg">bệ1 ▾</span>?&gt; hoặc &lt;&lt;đang chạm <span class="block-arg">bệ2 ▾</span>?&gt; hoặc &lt;đang chạm <span class="block-arg">bệ3 ▾</span>?&gt;&gt;&gt;&gt; thì</span><div class="c-body"><div class="block variable">đặt <span class="block-arg">vy ▾</span> thành <span class="block-arg">12</span></div></div></div><div class="block motion">thay đổi y một lượng <span class="block-arg">vy</span></div><div class="muted-row">(khối sao và cờ đích ở cột bên trái)</div></div></div></div>
+            <div class="tip">
+              <span class="tip-icon">🛡️</span>
+              <div>Nhân vật <strong>lún nhẹ</strong> vào bệ khi tiếp đất là bình thường. Bệ nên <strong>dày ≥ 20</strong> để nhân vật không rơi xuyên qua.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="11" aria-label="Thử thách đôi và rà soát">
+    <div class="slide-main">
+
+      <span class="slide-tag yellow">🤝 Thử thách đôi &amp; Rà soát (10 phút)</span>
+      <h2>"Thiết Kế Màn Chơi Cho Bạn" Rồi Rà Soát Dự Án 💾</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="card orange">
+              <h3>🤝 Thử thách đôi</h3>
+              <ol class="mini-list">
+                <li>Ghép cặp. Mỗi bạn sửa <strong>vị trí bệ, sao, cờ đích</strong> trong TH2 để màn chơi <strong>khó hơn</strong>: bệ xa hơn, thêm bệ thứ 4, giấu sao ở chỗ khó.</li>
+                <li><strong>Đổi máy</strong> cho nhau và chơi màn của bạn.</li>
+                <li>Góp ý: chỗ nào khó quá không nhảy được? Chỗ nào dễ quá?</li>
+              </ol>
+            </div>
+            <div class="tip" style="margin-top:8px;">
+              <span class="tip-icon">💡</span>
+              <div><strong>Mẹo nhỏ:</strong> bệ là hình chữ nhật <strong>dẹt, đủ dài</strong> · luôn đặt bệ cố định ở cờ xanh · khoảng cách hai bệ <strong>nhỏ hơn quãng nhảy</strong> · thử nhảy thật trước khi đặt bệ quá xa · bệ đặt sát nhau dễ làm nhân vật giật hình.</div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label">Bấm tick từng mục để rà soát dự án của em:</p>
+            <ul class="checklist interactive" id="finalChecklist">
+              <li><span class="check-icon">✓</span><span>1. Có 3 bệ ở độ cao khác nhau, đã đặt cố định bằng <code>đi tới điểm x: … y: …</code> ở cờ xanh.</span></li>
+              <li><span class="check-icon">✓</span><span>2. Nhân vật đứng vững trên bệ đang chạm, đi trái/phải được bằng mũi tên.</span></li>
+              <li><span class="check-icon">✓</span><span>3. Bước ra khoảng trống thì nhân vật rơi tự do.</span></li>
+              <li><span class="check-icon">✓</span><span>4. Space chỉ nhảy khi đang chạm bệ và đã có <code>vy &lt; 1</code> (không dính trần, không bay giữa trời).</span></li>
+              <li><span class="check-icon">✓</span><span>5. Chạm sao thì sao ẩn đi và <code>điểm</code> tăng; chạm cờ đích thì báo thắng và <code>dừng lại tất cả</code>.</span></li>
+              <li><span class="check-icon">✓</span><span>6. Đã lưu 2 project: <code>TH1-dung-vung-tren-be</code> và <code>TH2-man-choi-mini</code>.</span></li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+            <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="12" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+
+      <span class="slide-tag purple">🏆 Đấu trường trắc nghiệm</span>
+      <h2>Đấu Trường Quiz: Trở Thành Kiến Trúc Sư Platformer! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết và trao huy hiệu">
+    <div class="slide-main">
+
+      <div class="title-emoji"><span>🏆</span><span>🧱</span><span>🌟</span></div>
+      <h2 style="font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:6px;">Chúc Mừng Em Đã Chinh Phục Bệ Đá Platformer!</h2>
+      <p class="subtitle" style="font-size:0.95rem; margin-bottom:10px;">Click vào các huy hiệu để trao tặng cho bản thân và bạn bè cùng bàn:</p>
+      <div class="award-grid">
+        <button class="award" id="aw1">
+          <span class="award-emoji">🧱</span>
+          <span class="award-name">Thợ Xây Bệ Đá</span>
+          <span class="award-desc">Đặt 3 bệ đúng chỗ, đúng độ cao</span>
+        </button>
+        <button class="award" id="aw2">
+          <span class="award-emoji">🧍</span>
+          <span class="award-name">Vua Đứng Vững</span>
+          <span class="award-desc">Đứng vững trên mọi bệ đang chạm</span>
+        </button>
+        <button class="award" id="aw3">
+          <span class="award-emoji">🦘</span>
+          <span class="award-name">Chuột Túi Qua Vực</span>
+          <span class="award-desc">Nhảy qua khoảng trống giữa hai bệ</span>
+        </button>
+        <button class="award" id="aw4">
+          <span class="award-emoji">🩺</span>
+          <span class="award-name">Bác Sĩ Platformer</span>
+          <span class="award-desc">Chữa khỏi lỗi dính trần &amp; rơi xuyên bệ</span>
+        </button>
+        <button class="award" id="aw5">
+          <span class="award-emoji">⭐</span>
+          <span class="award-name">Thợ Săn Sao</span>
+          <span class="award-desc">Ăn sao cộng điểm, sao biến mất</span>
+        </button>
+        <button class="award" id="aw6">
+          <span class="award-emoji">🗺️</span>
+          <span class="award-name">Kiến Trúc Sư Màn Chơi</span>
+          <span class="award-desc">Thiết kế màn chơi cho bạn thử</span>
+        </button>
+      </div>
+      <div class="highlight-box purple" style="margin-top:12px; max-width:760px; text-align:left;">
+        <strong>🔮 Bật mí Buổi 38 (Bài tập):</strong> Luyện Platformer với Luyện tập 1, 2 và các thử thách Mức A/B/C để làm màn chơi hay hơn! 🏃 <strong>💾 Nhớ lưu dự án trước khi ra về!</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+
+      <span class="slide-tag yellow">👩‍🏫 Dành cho giáo viên</span>
+      <h2>Cẩm Nang Giảng Dạy &amp; Điều Phối Lớp Học Buổi 37 📖</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa theo nhịp độ</h3>
+            <ul style="font-size:0.8rem; line-height:1.45; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> TH2 chỉ cần <strong>2 bệ + 1 sao</strong>, miễn hiểu đúng cơ chế <code>đang chạm bệ</code> + trọng lực.</li>
+              <li><strong>Học sinh nhanh:</strong> thêm bệ thứ 4, giấu sao ở chỗ khó, làm bệ di chuyển qua lại, hoặc ghép thêm mạng và điểm từ tuần 18.</li>
+              <li>Ôn nhanh <code>và</code>/<code>hoặc</code> (Tuần 9) 2–3 phút trước TH1 nếu lớp còn lúng túng.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.8rem; line-height:1.45; margin-top:4px;">
+              <li>Quên đặt lại vị trí bệ ở cờ xanh nên bệ lệch chỗ khi chạy lại.</li>
+              <li>Tọa độ trong slide chỉ là gợi ý: sprite to nhỏ khác nhau thì chỉnh <code>y</code> cho nhân vật đứng vừa chân.</li>
+              <li>Bệ đặt sát nhau làm nhân vật chạm cả hai bệ cùng lúc, giật hình.</li>
+              <li>Bệ quá mỏng hoặc quá hẹp nên nhân vật rơi xuyên hoặc khó chạm.</li>
+              <li>Ẩn sao trực tiếp từ nhân vật vẫn chạy được, nhưng nên khuyến khích dùng <code>phát</code> + <code>khi nhận</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>⚠️ Khác với giáo án (đã chỉnh trong slide)</h3>
+            <ul style="font-size:0.8rem; line-height:1.45; margin-top:4px;">
+              <li>Scratch <strong>không có khối "≤"</strong> nên dùng <code>vy &lt; 1</code> thay cho <code>vy &lt;= 0</code>.</li>
+              <li>Khối nhảy đặt <strong>sau</strong> khối kiểm tra chạm bệ. Thiếu <code>vy &lt; 1</code>, nhảy từ dưới lên bị dính trần đúng như giáo án.</li>
+              <li>Khối <code>đặt y bằng (y của bệ + khoảng cách an toàn)</code> chỉ là bước <strong>thử thêm</strong>. Lab trên slide không mô phỏng, và không có âm thanh.</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95; font-size:0.78rem;">
+              • 00–10p: Khởi động Đá qua sông (Slide 1–3)<br>
+              • 10–28p: Kiến thức, Demo 1–3, Bác sĩ (Slide 4–8)<br>
+              • 28–33p: Minigame Đúng/Sai (Slide 9)<br>
+              • 33–48p: TH1 · 48–53p: Giải lao "Bệ di động" (trải giấy trên sàn)<br>
+              • 53–68p: TH2 (Slide 11) · 68–78p: Thử thách đôi &amp; rà soát (Slide 12)<br>
+              • 78–86p: Quiz (Slide 13) · 86–90p: Vinh danh &amp; dặn Buổi 38 (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="Điều hướng slide">
+  <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
+  <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
+</nav>
+<p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
+<button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
+
+<script type="application/json" id="deckData">{"file":"tuan-19-buoi-37.html","title":"Tuần 19 — Buổi 37: Platformer, Chạy Nhảy Trên Bệ Đá","week":19,"session":37,"type":"hoc","arenas":{"main":{"items":[{"emoji":"🌍","text":"Game platformer chỉ cần kiểm tra \"tọa độ y < mặt đất\" giống bài tuần trước là đủ.","sub":"Đúng hay Sai?","answer":false,"explain":"Platformer có nhiều bệ ở các độ cao khác nhau, nên phải hỏi \"đang chạm [bệ]?\" thay vì so tọa độ y với một con số."},{"emoji":"🧱","text":"Khối \"đang chạm [bệ]?\" cho biết nhân vật có đang chạm sprite bệ đó hay không.","sub":"Đúng hay Sai?","answer":true,"explain":"Khối này trả về đúng khi hai sprite chạm nhau, nên dùng để biết nhân vật có đang đứng trên bệ không."},{"emoji":"🤕","text":"Không thêm điều kiện \"vy < 1\" thì nhân vật nhảy từ dưới lên vẫn đi xuyên qua bệ bình thường.","sub":"Đúng hay Sai?","answer":false,"explain":"Thiếu điều kiện này, đầu vừa chạm bệ là vy bị đặt về 0 và nhân vật bị \"dính trần\", lơ lửng dưới bệ."},{"emoji":"🍂","text":"Nếu nhân vật không chạm bệ nào, vy sẽ giảm dần mỗi khung hình và nhân vật rơi nhanh dần.","sub":"Đúng hay Sai?","answer":true,"explain":"Nhánh \"nếu không thì\" chạy khối thay đổi vy một lượng -1 nên nhân vật tiếp tục rơi, giống rơi qua khoảng trống giữa hai bệ."},{"emoji":"🔗","text":"Có 3 bệ thì ta ghép ba khối \"đang chạm\" bằng khối \"và\".","sub":"Đúng hay Sai?","answer":false,"explain":"Phải dùng \"hoặc\": chỉ cần chạm một trong ba bệ là đứng được. Dùng \"và\" thì phải chạm cả ba bệ cùng lúc mới đứng, điều này không thể xảy ra."},{"emoji":"📏","text":"Khoảng cách giữa hai bệ nên nhỏ hơn quãng đường nhân vật nhảy được.","sub":"Đúng hay Sai?","answer":true,"explain":"Nếu bệ xa hơn quãng nhảy thì không ai qua được. Em nên nhảy thử trước khi đặt bệ."},{"emoji":"🗺️","text":"Một màn chơi platformer cần có: bệ, vực, vật thu thập (sao) và đích (cờ).","sub":"Đúng hay Sai?","answer":true,"explain":"Bệ để đứng, vực làm khó, sao để cộng điểm, cờ đích để thắng màn. Đủ bốn thứ thì màn chơi mới hoàn chỉnh."}]}},"quizzes":{"main":{"name":"Buổi 37","questions":[{"q":"Vì sao game platformer không dùng \"tọa độ y < -120\" như bài tuần trước?","opts":["Vì khối đó bị lỗi","Vì tọa độ y của nhân vật luôn bằng 0","Vì có nhiều bệ ở các độ cao khác nhau, không chỉ một mặt đất","Vì nhân vật không có tọa độ y"],"ans":2,"explain":"Bệ nằm ở nhiều độ cao, nên máy tính phải hỏi \"đang chạm [bệ]?\" để biết nhân vật đứng trên bệ nào."},{"q":"Khối nào giúp kiểm tra nhân vật có đang đứng trên bệ hay không?","opts":["đang chạm [bệ]?","phím [phím trắng] được bấm?","thay đổi x một lượng 4","đợi 1 giây"],"ans":0,"explain":"Khối \"đang chạm [bệ]?\" đúng khi nhân vật chạm sprite bệ, nên dùng nó để quyết định đứng lại hay rơi tiếp."},{"q":"Vì sao cần thêm điều kiện \"vy < 1\" khi kiểm tra chạm bệ?","opts":["Để nhân vật chạy nhanh hơn","Để bệ đổi màu","Để điểm số tăng lên","Để nhân vật chỉ dừng khi đang rơi hoặc đứng yên, nhảy từ dưới lên không bị dính trần"],"ans":3,"explain":"Khi bay lên vy lớn hơn 0 nên chưa bị chặn, nhân vật đi xuyên qua bệ rồi mới đáp lên mặt bệ lúc vy = 0."},{"q":"Nhân vật đứng ở khoảng trống giữa hai bệ, không chạm bệ nào. Chuyện gì xảy ra?","opts":["Đứng yên lơ lửng trên không","vy giảm 1 mỗi khung hình nên nhân vật rơi nhanh dần","Nhân vật bay lên","Game tự dừng lại"],"ans":1,"explain":"Không chạm bệ thì nhánh \"nếu không thì\" chạy: thay đổi vy một lượng -1, nên nhân vật rơi nhanh dần."},{"q":"Em muốn nhân vật đứng được trên cả 3 bệ. Nên nối ba khối \"đang chạm\" bằng khối nào?","opts":["và","không phải","hoặc","đợi"],"ans":2,"explain":"Chỉ cần chạm một trong ba bệ là đứng được, nên dùng \"hoặc\". Dùng \"và\" thì phải chạm cả ba bệ cùng lúc."}],"titles":{"high":"KIẾN TRÚC SƯ MÀN CHƠI TÀI BA!","mid":"NGƯỜI LEO BỆ DŨNG CẢM!","low":"TÂN BINH NHẢY BẬC!"},"trophy":"🏆🧱","finale":"Em đã hoàn thành các thử thách và sẵn sàng sáng tạo tiếp!"}},"brandSub":"· Tuần 19 · Buổi 37"}</script>
+<script>
+/* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+
+/* ---------- Tiện ích dùng chung cho lab ---------- */
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function pickRandom(list) { return list[Math.floor(Math.random() * list.length)]; }
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function bumpEl(el, cls = 'bump') { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* Chống chồng lượt chạy của lab bất đồng bộ:
+   const run = createRunGuard();  const id = run.next();  await sleep(..);  if (!run.alive(id)) return; */
+function createRunGuard() {
+  let runId = 0;
+  return { next: () => ++runId, cancel: () => { runId++; }, alive: id => id === runId };
+}
+/* Gắn handler click luôn chặn lan lên listener điều hướng. */
+function onClick(target, handler) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) throw new Error('onClick: không tìm thấy phần tử ' + target);
+  el.addEventListener('click', e => { e.stopPropagation(); handler(e); });
+  return el;
+}
+
+const Deck = (() => {
+  const data = JSON.parse(document.getElementById('deckData').textContent);
+  /* Mọi vùng bấm được: click bên trong KHÔNG chuyển slide. Component mới → thêm selector vào đây
+     hoặc gắn thuộc tính data-interactive cho container của lab. */
+  const INTERACTIVE = [
+    'button', 'a', 'input', 'select', 'textarea', 'label', 'code',
+    '[data-interactive]', '.global-topbar', '.nav',
+    '.anim-lab', '.game-lab', '.quiz-arena', '.arena-wrap', '.story-gen',
+    '.clinic-card', '.k-card', '.award-grid', '.checklist.interactive'
+  ].join(', ');
+  const EDGE_RATIO = 0.2;
+  const SWIPE_PX = 50;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const progressBar = document.getElementById('progressBar');
+  const counter = document.getElementById('counter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const brandSub = document.getElementById('brandSub');
+  const dotsEl = document.getElementById('dots');
+  const listeners = [];
+  let current = 0, hasNavigated = false;
+
+  function render() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev', 'next');
+      s.classList.add(i === current ? 'active' : i < current ? 'prev' : 'next');
+      s.setAttribute('aria-hidden', String(i !== current));
+    });
+    progressBar.style.width = ((current + 1) / total) * 100 + '%';
+    progressBar.setAttribute('aria-valuenow', current + 1);
+    counter.textContent = (current + 1) + ' / ' + total;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    brandSub.textContent = current === 0 || current === total - 1 ? '· Scratch' : data.brandSub;
+    dotsEl.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.goto) === current));
+  }
+  function goTo(index) {
+    if (index < 0 || index >= total || index === current) return;
+    if (!hasNavigated) { hasNavigated = true; document.body.classList.add('presenting'); }
+    const from = current;
+    current = index;
+    render();
+    listeners.forEach(fn => fn(current, from));
+  }
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
+
+  dotsEl.innerHTML = slides.map((_, i) => `<button class="dot" data-goto="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  dotsEl.addEventListener('click', e => {
+    const dot = e.target.closest('.dot');
+    if (dot) { e.stopPropagation(); goTo(Number(dot.dataset.goto)); }
+  });
+  btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
+  btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
+  document.addEventListener('click', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    if (e.clientX < window.innerWidth * EDGE_RATIO) prev();
+    else if (e.clientX > window.innerWidth * (1 - EDGE_RATIO)) next();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+  });
+
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function enterFullscreen() { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el); }
+  function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document); }
+  function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
+  const onFsChange = () => document.body.classList.toggle('is-fullscreen', isFullscreen());
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.getElementById('btnFullscreen').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+  document.getElementById('btnExitFs').addEventListener('click', e => { e.stopPropagation(); exitFullscreen(); });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (e.target.closest(INTERACTIVE)) return;
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > SWIPE_PX) goTo(current + (diff < 0 ? 1 : -1));
+  }, { passive: true });
+
+  render();
+  return {
+    data, slides, total, goTo, next, prev,
+    get current() { return current; },
+    /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
+
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
+      const isOpen = btn.closest('.k-card').classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
+    });
+  });
+})();
+
+/* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
+(() => {
+  document.querySelectorAll('.clinic-card .btn-cure').forEach(btn => {
+    onClick(btn, () => btn.closest('.clinic-card').classList.add('cured'));
+  });
+})();
+
+/* arena.js — Minigame Đúng / Sai. Markup: <div class="arena-wrap" data-arena="KEY"></div>
+   Dữ liệu deck.json: "arenas": { "KEY": { "rule"?: "...", "items": [{ "emoji", "text", "sub", "answer": true|false, "explain" }] } }
+   Không tự chuyển câu: giáo viên bấm "Câu tiếp theo ➡️". */
+(() => {
+  const DEFAULT_RULE = 'Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>';
+  const WAIT_TEXT = 'Cả lớp đoán trước, rồi thầy/cô bấm để kiểm tra nhé!';
+  const POP_MS = 300;
+  document.querySelectorAll('[data-arena]').forEach(root => {
+    const cfg = Deck.data.arenas?.[root.dataset.arena];
+    if (!cfg) throw new Error('arena: thiếu dữ liệu deck.json arenas.' + root.dataset.arena);
+    const items = cfg.items;
+    root.classList.add('arena-wrap');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="arena-rule-bar"><span>${cfg.rule || DEFAULT_RULE}</span><span class="arena-streak-badge">🔥 Chuỗi đúng: 0</span></div>
+      <div class="arena-scenario">
+        <div class="arena-scenario-emoji"></div>
+        <div class="arena-scenario-text"></div>
+        <div class="arena-scenario-sub"></div>
+      </div>
+      <div class="arena-btns">
+        <button class="btn-arena win" data-choice="true">✅ ĐÚNG!</button>
+        <button class="btn-arena lose" data-choice="false">❌ SAI!</button>
+      </div>
+      <div class="arena-feedback-msg"></div>
+      <button class="btn-arena-next" style="display:none;">Câu tiếp theo ➡️</button>`);
+    const $ = sel => root.querySelector(sel);
+    const scenario = $('.arena-scenario'), streakEl = $('.arena-streak-badge'), feedback = $('.arena-feedback-msg');
+    const btnTrue = $('[data-choice="true"]'), btnFalse = $('[data-choice="false"]'), btnNext = $('.btn-arena-next');
+    let idx = 0, streak = 0, answered = false;
+    function load() {
+      answered = false;
+      [btnTrue, btnFalse].forEach(b => { b.disabled = false; b.classList.remove('correct-glow', 'wrong-glow'); });
+      scenario.classList.remove('right', 'wrongc');
+      const s = items[idx];
+      $('.arena-scenario-emoji').textContent = s.emoji || '🎮';
+      $('.arena-scenario-text').innerHTML = `Câu ${idx + 1}/${items.length}: ${s.text}`;
+      $('.arena-scenario-sub').innerHTML = s.sub || '';
+      feedback.textContent = WAIT_TEXT;
+      btnNext.style.display = 'none';
+      bumpEl(scenario, 'pop');
+      setTimeout(() => scenario.classList.remove('pop'), POP_MS);
+    }
+    function answer(chosen) {
+      if (answered) return;
+      answered = true;
+      const s = items[idx];
+      const correct = chosen === s.answer;
+      btnTrue.disabled = btnFalse.disabled = true;
+      (chosen ? btnTrue : btnFalse).classList.add(correct ? 'correct-glow' : 'wrong-glow');
+      scenario.classList.add(correct ? 'right' : 'wrongc');
+      streak = correct ? streak + 1 : 0;
+      feedback.innerHTML = correct
+        ? `<span style="color:#15803d;">🎉 CHÍNH XÁC! ${s.explain}</span>`
+        : `<span style="color:#dc2626;">💡 Chưa đúng — đáp án là ${s.answer ? 'ĐÚNG' : 'SAI'}. ${s.explain}</span>`;
+      streakEl.textContent = `🔥 Chuỗi đúng: ${streak}`;
+      bumpEl(streakEl);
+      btnNext.textContent = idx < items.length - 1 ? 'Câu tiếp theo ➡️' : 'Chơi lại từ đầu 🔄';
+      btnNext.style.display = 'block';
+    }
+    onClick(btnTrue, () => answer(true));
+    onClick(btnFalse, () => answer(false));
+    onClick(btnNext, () => {
+      idx = (idx + 1) % items.length;
+      if (idx === 0) { streak = 0; streakEl.textContent = '🔥 Chuỗi đúng: 0'; }
+      load();
+    });
+    load();
+  });
+})();
+
+/* quiz.js — Đấu trường Quiz A/B/C/D, 20 điểm/câu. Markup: <div class="quiz-arena" data-quiz="KEY"></div>
+   Dữ liệu deck.json: "quizzes": { "KEY": {
+     "name": "Buổi 31", "questions": [{ "q", "opts": [4 đáp án], "ans": 0..3, "explain" }],
+     "titles": { "high": "≥ 80 điểm", "mid": "≥ 40 điểm", "low": "còn lại" }, "trophy"?: "🏆", "finale"?: "html" } } */
+(() => {
+  const POINTS = 20, HIGH = 80, MID = 40;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('[data-quiz]').forEach(root => {
+    const cfg = Deck.data.quizzes?.[root.dataset.quiz];
+    if (!cfg) throw new Error('quiz: thiếu dữ liệu deck.json quizzes.' + root.dataset.quiz);
+    const qs = cfg.questions;
+    root.classList.add('quiz-arena');
+    root.insertAdjacentHTML('afterbegin', `
+      <div class="quiz-header"><span class="quiz-progress"></span><span class="quiz-score" style="color:var(--scratch-orange); font-weight:900;">⭐ Điểm: 0</span></div>
+      <div class="quiz-question-box"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explain"></div>
+      <div class="quiz-nav-row"><button class="btn-quiz-next">Câu tiếp theo ➡️</button></div>`);
+    const $ = sel => root.querySelector(sel);
+    const progress = $('.quiz-progress'), scoreEl = $('.quiz-score'), question = $('.quiz-question-box');
+    const options = $('.quiz-options'), explain = $('.quiz-explain'), btnNext = $('.btn-quiz-next');
+    let idx = 0, score = 0, answered = false;
+    function titleFor(points) {
+      if (points >= HIGH) return cfg.titles.high;
+      if (points >= MID) return cfg.titles.mid;
+      return cfg.titles.low;
+    }
+    function render() {
+      answered = false;
+      const q = qs[idx];
+      progress.textContent = `Câu hỏi ${idx + 1} / ${qs.length}`;
+      question.innerHTML = `${idx + 1}. ${q.q}`;
+      explain.className = 'quiz-explain'; explain.textContent = '';
+      btnNext.className = 'btn-quiz-next';
+      options.innerHTML = q.opts.map((opt, i) =>
+        `<button class="quiz-opt-btn" data-opt="${i}"><span class="quiz-opt-badge">${LETTERS[i]}</span><span>${opt}</span></button>`).join('');
+      options.querySelectorAll('.quiz-opt-btn').forEach(btn => onClick(btn, () => select(Number(btn.dataset.opt))));
+    }
+    function select(chosen) {
+      if (answered) return;
+      answered = true;
+      const q = qs[idx];
+      options.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+      });
+      if (chosen === q.ans) {
+        score += POINTS;
+        scoreEl.textContent = `⭐ Điểm: ${score}`;
+        explain.innerHTML = `🎉 <strong>Chính xác!</strong> ${q.explain}`;
+      } else {
+        explain.innerHTML = `💡 <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${LETTERS[q.ans]}</strong>. ${q.explain}`;
+      }
+      explain.classList.add('show');
+      btnNext.textContent = idx < qs.length - 1 ? 'Câu tiếp theo ➡️' : 'Xem kết quả chung cuộc 🏆';
+      btnNext.classList.add('show');
+    }
+    function finish() {
+      progress.textContent = 'Hoàn thành!';
+      question.innerHTML = `🎉 Hoàn thành Đấu trường Quiz ${cfg.name || ''}! Điểm của em: <strong>${score} / ${qs.length * POINTS}</strong>`;
+      options.innerHTML = `<div class="quiz-finale"><div class="trophy">${cfg.trophy || '🏆'}</div>
+        <h3>DANH HIỆU: ${titleFor(score)}</h3>${cfg.finale ? `<p>${cfg.finale}</p>` : ''}
+        <button class="btn-quiz-next show quiz-restart">Chơi lại 🔄</button></div>`;
+      onClick(options.querySelector('.quiz-restart'), () => { idx = 0; score = 0; scoreEl.textContent = '⭐ Điểm: 0'; render(); });
+      explain.className = 'quiz-explain'; btnNext.className = 'btn-quiz-next';
+    }
+    onClick(btnNext, () => { if (idx < qs.length - 1) { idx++; render(); } else finish(); });
+    render();
+  });
+})();
+
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
+/* deck.js */
+(() => {
+function setActive(buttons, activeBtn) { buttons.forEach(b => b.classList.toggle('active', b === activeBtn)); }
+/* LAB 1: ĐÁ QUA SÔNG (khởi động) */
+const RIVER_STONE_X = [10, 29, 48, 67, 86];   // tâm các hòn đá, % chiều rộng sân khấu
+const RIVER_GAP_HALF = 9.5;                   // nửa khoảng cách giữa hai hòn đá liền nhau
+const RIVER_OVERSHOOT = 8;                    // nhảy quá hòn cuối thì rơi ra phía ngoài
+const RIVER_HOP_MS = 450;
+const riverStage = document.getElementById('riverStage');
+const riverTouchEl = document.getElementById('riverTouch');
+const riverStepsEl = document.getElementById('riverSteps');
+const riverFeedback = document.getElementById('riverFeedback');
+const btnRiverNext = document.getElementById('btnRiverNext');
+const btnRiverMid = document.getElementById('btnRiverMid');
+const btnRiverFar = document.getElementById('btnRiverFar');
+const btnRiverReset = document.getElementById('btnRiverReset');
+const RIVER_LAST = RIVER_STONE_X.length - 1;
+const RIVER_IDLE_MSG = 'Bấm "Nhảy sang hòn kế" để qua sông, rồi thử hai cách còn lại xem chuyện gì xảy ra!';
+let riverIdx = 0, riverSteps = 0, riverOver = false, riverBusy = false, riverRunId = 0;
+const riverStones = RIVER_STONE_X.map((x, i) => {
+  const stone = document.createElement('div');
+  stone.className = 'river-stone';
+  stone.style.left = x + '%';
+  stone.textContent = String(i + 1);
+  riverStage.appendChild(stone);
+  return stone;
+});
+const riverWave = document.createElement('div');
+riverWave.className = 'river-water-wave';
+riverStage.appendChild(riverWave);
+const riverFlag = document.createElement('div');
+riverFlag.className = 'river-flag';
+riverFlag.style.left = RIVER_STONE_X[RIVER_LAST] + '%';
+riverFlag.textContent = '🏁';
+riverStage.appendChild(riverFlag);
+const riverChar = document.createElement('div');
+riverChar.className = 'river-char';
+riverChar.innerHTML = '<span>🧒</span>';
+riverStage.appendChild(riverChar);
+const riverSplash = document.createElement('div');
+riverSplash.className = 'river-splash';
+riverSplash.textContent = '💦';
+riverStage.appendChild(riverSplash);
+function setRiverTouch(text, isOk) { riverTouchEl.className = isOk ? 'ok' : 'no'; riverTouchEl.textContent = text; }
+function markRiverStone(idx) { riverStones.forEach((s, i) => s.classList.toggle('here', i === idx)); }
+function syncRiverButtons() { [btnRiverNext, btnRiverMid, btnRiverFar].forEach(b => { b.disabled = riverBusy || riverOver; }); }
+function resetRiver() {
+  riverRunId++;
+  riverIdx = 0; riverSteps = 0; riverOver = false; riverBusy = false;
+  riverChar.classList.remove('hop', 'sink');
+  riverChar.style.left = RIVER_STONE_X[0] + '%';
+  riverStepsEl.textContent = '0';
+  markRiverStone(0);
+  setRiverTouch('✅ hòn số 1', true);
+  riverFeedback.textContent = RIVER_IDLE_MSG;
+  syncRiverButtons();
+}
+async function riverJump(targetX, landedIdx, onLand, failMsg) {
+  const runId = ++riverRunId;
+  riverBusy = true; syncRiverButtons();
+  markRiverStone(-1);
+  setRiverTouch('🌀 đang bay, chưa chạm đá', false);
+  riverChar.classList.remove('hop'); void riverChar.offsetWidth; riverChar.classList.add('hop');
+  riverChar.style.left = targetX + '%';
+  await sleep(RIVER_HOP_MS);
+  if (runId !== riverRunId) return;
+  riverChar.classList.remove('hop');
+  riverBusy = false;
+  if (landedIdx !== null) {
+    riverIdx = landedIdx; riverSteps++;
+    riverStepsEl.textContent = String(riverSteps);
+    markRiverStone(landedIdx);
+    setRiverTouch('✅ hòn số ' + (landedIdx + 1), true);
+    riverOver = landedIdx === RIVER_LAST;
+    riverFeedback.innerHTML = onLand;
+  } else {
+    riverOver = true;
+    riverSplash.style.left = targetX + '%';
+    riverSplash.classList.remove('show'); void riverSplash.offsetWidth; riverSplash.classList.add('show');
+    riverChar.classList.add('sink');
+    setRiverTouch('❌ không chạm đá nào → rơi!', false);
+    riverFeedback.innerHTML = failMsg;
+  }
+  syncRiverButtons();
+}
+btnRiverNext.addEventListener('click', e => {
+  e.stopPropagation();
+  const nextIdx = riverIdx + 1;
+  const msg = nextIdx === RIVER_LAST
+    ? '<span style="color:#15803d;">🎉 Qua sông an toàn! Mỗi bước nhảy đều <b>chạm đúng một hòn đá</b>.</span>'
+    : '<span style="color:#15803d;">✅ Chạm hòn số ' + (nextIdx + 1) + ' → đứng vững. Cứ chạm đá thì đứng được!</span>';
+  riverJump(RIVER_STONE_X[nextIdx], nextIdx, msg, '');
+});
+btnRiverMid.addEventListener('click', e => {
+  e.stopPropagation();
+  riverJump(RIVER_STONE_X[riverIdx] + RIVER_GAP_HALF, null, '', '<span style="color:#b91c1c;">💦 Tõm! Đứng giữa hai hòn đá là <b>không chạm đá nào</b> → rơi xuống nước. Máy tính cũng phải biết "đang chạm đá nào?".</span>');
+});
+btnRiverFar.addEventListener('click', e => {
+  e.stopPropagation();
+  const nextIdx = riverIdx + 1;
+  const x = nextIdx >= RIVER_LAST ? RIVER_STONE_X[RIVER_LAST] + RIVER_OVERSHOOT : RIVER_STONE_X[nextIdx] + RIVER_GAP_HALF;
+  riverJump(x, null, '', '<span style="color:#b91c1c;">💦 Nhảy quá tay! Bay qua hòn kế mà lúc tiếp đất <b>không chạm hòn nào</b> → rơi. Muốn đứng thì phải chạm đá.</span>');
+});
+btnRiverReset.addEventListener('click', e => { e.stopPropagation(); resetRiver(); });
+resetRiver();
+/* ===== BỆ ĐÁ: bộ máy mô phỏng đúng thứ tự khối lệnh Scratch ===== */
+const PLAT = Object.freeze({
+  CHAR_SIZE: 30, PLATFORM_H: 20,
+  RUN_PX: 4, JUMP_VY: 12, GRAVITY: -1,
+  VIEW_W: 480, VIEW_H: 240, VIEW_BOTTOM: -180, FALL_Y: -200, EDGE_X: 225,
+  TICK_MS: 33, JUMP_PULSE_MS: 90, JUMP_RUN_MS: 700
+});
+const PLAT_KEYS = Object.freeze({ ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'jump', ' ': 'jump' });
+function boxesTouch(x, y, p) {
+  return Math.abs(x - p.x) < (PLAT.CHAR_SIZE + p.w) / 2 && Math.abs(y - p.y) < (PLAT.CHAR_SIZE + PLAT.PLATFORM_H) / 2;
+}
+/* Cách cũ (tuần trước): chỉ so tọa độ y với MỘT mặt đất. */
+function stepOldGround(state, x, cfg) {
+  const vyNext = state.vy + PLAT.GRAVITY;
+  const yNext = state.y + vyNext;
+  const onGround = yNext < cfg.oldGroundY;
+  const y = onGround ? cfg.oldGroundY : yNext;
+  const ghost = cfg.platforms.find(p => boxesTouch(x, y, p));
+  return { x, y, vy: onGround ? 0 : vyNext, touchId: null, ghostId: ghost ? ghost.id : null, grounded: onGround, fell: false };
+}
+/* Một khung hình của vòng lặp "liên tục": đi ngang → kiểm tra chạm bệ → nhảy → thay đổi y. */
+function platformStep(state, input, cfg) {
+  const dx = (input.right ? PLAT.RUN_PX : 0) - (input.left ? PLAT.RUN_PX : 0);
+  const x = Math.min(PLAT.EDGE_X, Math.max(-PLAT.EDGE_X, state.x + dx));
+  if (cfg.oldGroundY !== null) return stepOldGround(state, x, cfg);
+  const known = cfg.platforms.filter(p => cfg.knownIds.includes(p.id));
+  const unknown = cfg.platforms.filter(p => !cfg.knownIds.includes(p.id));
+  const hitAt = (list, y) => list.find(p => boxesTouch(x, y, p)) || null;
+  let y = state.y;
+  let vy = state.vy;
+  const hit = hitAt(known, y);
+  if (hit && (!cfg.guard || vy < 1)) vy = 0;
+  else vy += PLAT.GRAVITY;
+  if (input.jump && hitAt(known, y)) vy = PLAT.JUMP_VY;
+  y += vy;
+  const touching = hitAt(known, y);
+  const ghost = hitAt(unknown, y);
+  return {
+    x, y, vy,
+    touchId: touching ? touching.id : null,
+    ghostId: ghost ? ghost.id : null,
+    grounded: touching !== null && vy <= 0,
+    fell: y < PLAT.FALL_Y
+  };
+}
+function detectPlatEvents(prev, next, cfg) {
+  const events = [];
+  const arrived = next.grounded && !prev.grounded;
+  const stuck = arrived && cfg.oldGroundY === null && !cfg.guard && prev.vy > 0;
+  if (next.fell && !prev.fell) events.push('fell');
+  if (stuck) events.push('stuck');
+  else if (arrived) events.push('landed');
+  if (prev.grounded && !next.grounded) events.push(next.vy > 0 ? 'jumped' : 'walkedOff');
+  if (cfg.guard && next.touchId && next.vy > 0 && !(prev.touchId && prev.vy > 0)) events.push('passing');
+  if (next.ghostId && !prev.ghostId) events.push('ghost');
+  return events;
+}
+function createPlatformLab(opts) {
+  const stage = document.getElementById(opts.stageId);
+  const feedbackEl = document.getElementById(opts.feedbackId);
+  const input = { left: false, right: false, jump: false };
+  const pulseTokens = { left: 0, right: 0, jump: 0 };
+  const platformEls = new Map();
+  let cfg = { ...opts.config, platforms: opts.platforms };
+  let state = { ...opts.start, vy: 0, ghostId: null, fell: false };
+  let timer = null;
+
+  const toLeft = x => ((x + PLAT.VIEW_W / 2) / PLAT.VIEW_W) * 100;
+  const toBottom = y => ((y - PLAT.VIEW_BOTTOM) / PLAT.VIEW_H) * 100;
+  const platformName = id => (opts.platforms.find(p => p.id === id) || {}).name || '';
+
+  stage.innerHTML = '';
+  if (opts.pit) {
+    const pit = document.createElement('div');
+    pit.className = 'plat-pit';
+    pit.textContent = '🕳️ VỰC — rơi xuống đây là thua';
+    stage.appendChild(pit);
+  }
+  const oldGroundEl = document.createElement('div');
+  oldGroundEl.className = 'plat-old-ground';
+  oldGroundEl.innerHTML = '<span>mặt đất cũ: tọa độ y &lt; -150</span>';
+  stage.appendChild(oldGroundEl);
+  opts.platforms.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'plat' + (p.ground ? ' ground' : '');
+    el.style.left = toLeft(p.x) + '%';
+    el.style.bottom = toBottom(p.y) + '%';
+    el.style.width = (p.w / PLAT.VIEW_W) * 100 + '%';
+    el.style.height = (PLAT.PLATFORM_H / PLAT.VIEW_H) * 100 + '%';
+    el.textContent = p.name;
+    stage.appendChild(el);
+    platformEls.set(p.id, el);
+  });
+  const charEl = document.createElement('div');
+  charEl.className = 'plat-char';
+  charEl.style.width = (PLAT.CHAR_SIZE / PLAT.VIEW_W) * 100 + '%';
+  charEl.style.height = (PLAT.CHAR_SIZE / PLAT.VIEW_H) * 100 + '%';
+  charEl.textContent = opts.charEmoji || '🐱';
+  stage.appendChild(charEl);
+  const hudEl = document.createElement('div');
+  hudEl.className = 'plat-hud';
+  stage.appendChild(hudEl);
+
+  function say(html) { feedbackEl.innerHTML = html; }
+
+  function render() {
+    charEl.style.left = toLeft(state.x) + '%';
+    charEl.style.bottom = toBottom(state.y) + '%';
+    platformEls.forEach((el, id) => {
+      el.classList.toggle('touch', state.touchId === id);
+      el.classList.toggle('ghost', state.ghostId === id);
+    });
+    if (cfg.oldGroundY !== null) {
+      oldGroundEl.style.display = 'block';
+      oldGroundEl.style.bottom = toBottom(cfg.oldGroundY - PLAT.CHAR_SIZE / 2) + '%';
+    } else {
+      oldGroundEl.style.display = 'none';
+    }
+    const touchHtml = cfg.oldGroundY !== null
+      ? '<b class="no">không hỏi</b>'
+      : state.touchId ? '<b class="ok">✅ ' + platformName(state.touchId) + '</b>' : '<b class="no">❌ không</b>';
+    hudEl.innerHTML = 'y: <b>' + Math.round(state.y) + '</b> · vy: <b>' + state.vy + '</b> · đang chạm bệ? ' + touchHtml;
+  }
+
+  function isSettled() {
+    const idle = !input.left && !input.right && !input.jump;
+    return state.fell || (idle && state.grounded && state.vy === 0);
+  }
+  function stopLoop() { if (timer) { clearInterval(timer); timer = null; } }
+  function tick() {
+    const prev = state;
+    state = platformStep(prev, input, cfg);
+    render();
+    const events = detectPlatEvents(prev, state, cfg);
+    if (events.length) opts.onEvents(events, { state, prev, cfg, say });
+    if (isSettled()) stopLoop();
+  }
+  function kick() {
+    if (state.fell) return;
+    tick();
+    if (!timer && !isSettled()) timer = setInterval(tick, PLAT.TICK_MS);
+  }
+  function pulse(key, ms) {
+    const token = ++pulseTokens[key];
+    input[key] = true;
+    kick();
+    setTimeout(() => { if (token === pulseTokens[key]) input[key] = false; }, ms);
+  }
+  function releaseAll() { input.left = false; input.right = false; input.jump = false; Object.keys(pulseTokens).forEach(k => { pulseTokens[k]++; }); }
+
+  function reset() {
+    stopLoop();
+    releaseAll();
+    state = { ...opts.start, vy: 0, ghostId: null, fell: false };
+    if (opts.onReset) opts.onReset();
+    render();
+    say(opts.idleMessage);
+  }
+  function setConfig(patch) { cfg = { ...cfg, ...patch }; }
+
+  function bindControls(root) {
+    root.querySelectorAll('[data-hold]').forEach(btn => {
+      const key = btn.dataset.hold;
+      btn.addEventListener('pointerdown', e => { e.stopPropagation(); input[key] = true; kick(); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(type => btn.addEventListener(type, () => { input[key] = false; }));
+      btn.addEventListener('click', e => e.stopPropagation());
+    });
+    root.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => { e.stopPropagation(); pulse('jump', PLAT.JUMP_PULSE_MS); });
+      btn.addEventListener('click', e => e.stopPropagation());
+    });
+    root.querySelectorAll('[data-jump-run]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => {
+        e.stopPropagation();
+        pulse('jump', PLAT.JUMP_PULSE_MS);
+        pulse(btn.dataset.jumpRun, PLAT.JUMP_RUN_MS);
+      });
+      btn.addEventListener('click', e => e.stopPropagation());
+    });
+  }
+
+  stage.setAttribute('tabindex', '0');
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { stage.blur(); return; }
+    const key = PLAT_KEYS[e.key];
+    if (!key) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!input[key]) { input[key] = true; kick(); }
+  });
+  stage.addEventListener('keyup', e => {
+    const key = PLAT_KEYS[e.key];
+    if (!key) return;
+    e.stopPropagation();
+    input[key] = false;
+  });
+  stage.addEventListener('blur', releaseAll);
+
+  render();
+  say(opts.idleMessage);
+  return { reset, setConfig, kick, bindControls, getState: () => state, getConfig: () => cfg };
+}
+/* LAB 2 (Demo 1): đứng vững trên MỘT bệ — "đang chạm bệ?" vs "chỉ so y với mặt đất cũ" */
+const BEDROCK_IDLE = 'Chọn một cách, rồi xem nhân vật rơi xuống bệ. Thử thêm: bước ra khỏi mép bệ!';
+const labB = createPlatformLab({
+  stageId: 'platStageB', feedbackId: 'platFeedbackB', pit: true, charEmoji: '🐱',
+  platforms: [{ id: 'be', name: 'bệ', x: 0, y: -100, w: 200 }],
+  start: { x: 0, y: -10, touchId: null, grounded: false },
+  config: { knownIds: ['be'], guard: false, oldGroundY: null },
+  idleMessage: BEDROCK_IDLE,
+  onEvents(events, { say, cfg }) {
+    if (events.includes('ghost')) say('<span style="color:#b91c1c;">👻 Nhân vật đang chui xuyên qua bệ (viền đỏ) — máy tính đâu có hỏi "đang chạm bệ?".</span>');
+    else if (events.includes('landed')) say(cfg.oldGroundY !== null
+      ? '<span style="color:#b91c1c;">⚠️ Rơi xuyên bệ rồi nằm ở "mặt đất cũ"! Cách cũ chỉ so tọa độ y với MỘT con số nên không biết bệ ở đâu.</span>'
+      : '<span style="color:#15803d;">✅ Đứng vững trên bệ! <b>đang chạm bệ?</b> = ✅ nên <b>vy</b> được đặt về 0.</span>');
+    else if (events.includes('walkedOff')) say('🍂 Ra khỏi mép bệ: <b>đang chạm bệ?</b> = ❌ → vy giảm 1 mỗi khung hình → rơi nhanh dần!');
+    else if (events.includes('fell')) say('<span style="color:#b91c1c;">🕳️ Rơi xuống vực! Bấm 🔄 Thả lại để chơi tiếp.</span>');
+  }
+});
+const BEDROCK_MODES = Object.freeze({
+  touch: { knownIds: ['be'], oldGroundY: null },
+  old: { knownIds: [], oldGroundY: -150 }
+});
+const labBRoot = document.getElementById('labB');
+const btnBTouch = document.getElementById('btnBTouch');
+const btnBOld = document.getElementById('btnBOld');
+let labBMode = 'touch';
+function dropB(mode) {
+  labBMode = mode;
+  labB.setConfig(BEDROCK_MODES[mode]);
+  labB.reset();
+  setActive([btnBTouch, btnBOld], mode === 'touch' ? btnBTouch : btnBOld);
+  btnBOld.classList.toggle('bug-on', mode === 'old');
+  btnBOld.classList.remove('active');
+  labB.kick();
+}
+btnBTouch.addEventListener('click', e => { e.stopPropagation(); dropB('touch'); });
+btnBOld.addEventListener('click', e => { e.stopPropagation(); dropB('old'); });
+document.getElementById('btnBReset').addEventListener('click', e => { e.stopPropagation(); dropB(labBMode); });
+labB.bindControls(labBRoot);
+/* LAB 3 (Demo 2): nhảy giữa hai bệ — có "hoặc <đang chạm bệ2?>" vs quên bệ2 */
+let labCSawGhost = false;
+const labC = createPlatformLab({
+  stageId: 'platStageC', feedbackId: 'platFeedbackC', pit: true, charEmoji: '🐱',
+  platforms: [
+    { id: 'be1', name: 'bệ1', x: -135, y: -120, w: 130 },
+    { id: 'be2', name: 'bệ2', x: 70, y: -70, w: 140 }
+  ],
+  start: { x: -150, y: -96, touchId: 'be1', grounded: true },
+  config: { knownIds: ['be1', 'be2'], guard: true, oldGroundY: null },
+  idleMessage: 'Giữ ▶ để chạy tới mép bệ1, thả ra rồi bấm 🦘▶ để nhảy sang bệ2. Canh đúng mép nhé!',
+  onReset() { labCSawGhost = false; },
+  onEvents(events, { say, state }) {
+    if (events.includes('ghost')) { labCSawGhost = true; say('<span style="color:#b91c1c;">👻 Nhân vật đang chui qua bệ2 (viền đỏ)! Khối <code>nếu</code> chỉ hỏi bệ1, không hề biết bệ2 tồn tại.</span>'); }
+    else if (events.includes('landed')) say(state.touchId === 'be2'
+      ? '<span style="color:#15803d;">🎉 Đáp xuống bệ2! <b>đang chạm bệ2?</b> = ✅ → đứng vững. Qua được khoảng trống rồi!</span>'
+      : '<span style="color:#15803d;">✅ Đứng trên bệ1.</span>');
+    else if (events.includes('fell')) say(labCSawGhost
+      ? '<span style="color:#b91c1c;">🐞 Chui xuyên bệ2 rồi rơi mất! Thiếu <code>hoặc &lt;đang chạm bệ2?&gt;</code>. Bấm 🔄 Làm lại.</span>'
+      : '<span style="color:#b91c1c;">🕳️ Rơi xuống khoảng trống! Chưa tới mép hoặc nhảy hơi sớm — bấm 🔄 Làm lại.</span>');
+    else if (events.includes('jumped')) say('🦘 Bật nhảy! <b>vy</b> = 12 rồi giảm 1 mỗi khung hình.');
+    else if (events.includes('walkedOff')) say('🍂 Hết bệ: không chạm bệ nào → vy giảm dần → rơi!');
+  }
+});
+const btnCBoth = document.getElementById('btnCBoth');
+const btnCOnly1 = document.getElementById('btnCOnly1');
+function chooseC(knowsBe2) {
+  labC.setConfig({ knownIds: knowsBe2 ? ['be1', 'be2'] : ['be1'] });
+  labC.reset();
+  btnCBoth.classList.toggle('active', knowsBe2);
+  btnCOnly1.classList.toggle('bug-on', !knowsBe2);
+}
+btnCBoth.addEventListener('click', e => { e.stopPropagation(); chooseC(true); });
+btnCOnly1.addEventListener('click', e => { e.stopPropagation(); chooseC(false); });
+document.getElementById('btnCReset').addEventListener('click', e => { e.stopPropagation(); labC.reset(); });
+labC.bindControls(document.getElementById('labC'));
+btnCBoth.classList.add('active');
+/* LAB 4 (Demo 3): "dính trần" — có / không có điều kiện vy < 1 */
+const labD = createPlatformLab({
+  stageId: 'platStageD', feedbackId: 'platFeedbackD', pit: false, charEmoji: '🐱',
+  platforms: [
+    { id: 'dat', name: 'mặt đất', x: 0, y: -170, w: 480, ground: true },
+    { id: 'be', name: 'bệ', x: 0, y: -105, w: 170 }
+  ],
+  start: { x: 0, y: -146, touchId: 'dat', grounded: true },
+  config: { knownIds: ['dat', 'be'], guard: false, oldGroundY: null },
+  idleMessage: 'Bấm ⬆️ Nhảy từ dưới bệ lên (đang CHƯA có điều kiện vy &lt; 1) và xem chuyện gì xảy ra!',
+  onEvents(events, { say, state }) {
+    if (events.includes('stuck')) say('<span style="color:#b91c1c;">🐞 Dính trần! Đầu chạm bệ → <b>đang chạm bệ?</b> = ✅ → vy bị đặt về 0 → lơ lửng mãi. Bấm ◀ hoặc ▶ để thoát ra.</span>');
+    else if (events.includes('landed')) say(state.touchId === 'be'
+      ? '<span style="color:#15803d;">✅ Tới đỉnh nhảy (vy = 0) mới "dừng" → nhân vật đáp lên mặt bệ!</span>'
+      : '🛬 Đứng lại trên mặt đất.');
+    else if (events.includes('passing')) say('👻 Đang chui lên qua bệ: <b>vy &gt; 0</b> nên khối "đặt vy thành 0" chưa được chạy. Cứ bay tiếp!');
+    else if (events.includes('jumped')) say('🦘 Bật nhảy lên!');
+    else if (events.includes('walkedOff')) say('🍂 Thoát khỏi bệ → rơi tiếp xuống mặt đất.');
+  }
+});
+const btnDGuard = document.getElementById('btnDGuard');
+const btnDNoGuard = document.getElementById('btnDNoGuard');
+function chooseD(hasGuard) {
+  labD.setConfig({ guard: hasGuard });
+  labD.reset();
+  btnDGuard.classList.toggle('active', hasGuard);
+  btnDNoGuard.classList.toggle('bug-on', !hasGuard);
+}
+btnDGuard.addEventListener('click', e => { e.stopPropagation(); chooseD(true); });
+btnDNoGuard.addEventListener('click', e => { e.stopPropagation(); chooseD(false); });
+document.getElementById('btnDReset').addEventListener('click', e => { e.stopPropagation(); labD.reset(); });
+labD.bindControls(document.getElementById('labD'));
+btnDNoGuard.classList.add('bug-on');
+})();
+</script>
+</body>
+</html>

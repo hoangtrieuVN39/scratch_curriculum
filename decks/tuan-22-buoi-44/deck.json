@@ -1,0 +1,132 @@
+{
+  "file": "tuan-22-buoi-44.html",
+  "title": "Tuần 22 — Buổi 44: Luyện Điều Kiện Ghép Với Và · Hoặc · Không",
+  "week": 22,
+  "session": 44,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "rule": "Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>",
+      "items": [
+        {
+          "emoji": "🔑",
+          "text": "Có chìa khóa = đúng, có sao = sai. Vậy <có chìa khóa> và <có sao> cho kết quả đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "\"và\" cần CẢ HAI đều đúng. \"Có sao\" đang sai nên cả khối \"và\" là sai."
+        },
+        {
+          "emoji": "🔄",
+          "text": "không <sai> cho kết quả đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "\"không\" đảo ngược: sai thành đúng, đúng thành sai."
+        },
+        {
+          "emoji": "🙌",
+          "text": "<đúng> hoặc <sai> cho kết quả sai.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "\"hoặc\" chỉ cần ít nhất MỘT điều đúng là cả khối đúng."
+        },
+        {
+          "emoji": "📏",
+          "text": "\"Số từ 1 đến 100\" viết được là <(trả lời) > (0)> và <(trả lời) < (101)>.",
+          "sub": "Đúng hay sai? (Bật mí LT1!)",
+          "answer": true,
+          "explain": "Số vừa lớn hơn 0 vừa nhỏ hơn 101 là 1, 2, … 100 — có cả hai mốc 1 và 100."
+        },
+        {
+          "emoji": "🏖️",
+          "text": "Được nghỉ khi trả lời là \"bảy\" hoặc \"chủ nhật\" — em dùng khối \"và\".",
+          "sub": "Đúng hay sai? (Bật mí LT2!)",
+          "answer": false,
+          "explain": "Một câu trả lời không thể vừa là \"bảy\" vừa là \"chủ nhật\". Phải dùng \"hoặc\"."
+        },
+        {
+          "emoji": "🔤",
+          "text": "Gõ \"CHỦ NHẬT\" (chữ hoa) thì <(trả lời) = [chủ nhật]> vẫn đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Phép \"=\" của Scratch không phân biệt chữ hoa, chữ thường."
+        },
+        {
+          "emoji": "🚫",
+          "text": "Scratch có sẵn dấu ≠ để viết \"mật khẩu khác meo\".",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Scratch không có ≠. Em viết: không <(mật khẩu) = [meo]>."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 44",
+      "questions": [
+        {
+          "q": "Đèn sáng khi <<(trời tối) = (1)> và <(có người) = (1)>>. Lúc này trời tối = 1, có người = 0. Đèn thế nào?",
+          "opts": [
+            "Sáng",
+            "Tắt",
+            "Nhấp nháy",
+            "Scratch báo lỗi"
+          ],
+          "ans": 1,
+          "explain": "\"và\" cần cả hai đều đúng. \"có người = 1\" đang sai nên đèn tắt."
+        },
+        {
+          "q": "Điều kiện nào kiểm tra đúng \"số từ 1 đến 100\"?",
+          "opts": [
+            "<(trả lời) > (1)> và <(trả lời) < (100)>",
+            "<(trả lời) > (0)> hoặc <(trả lời) < (101)>",
+            "<(trả lời) > (0)> và <(trả lời) < (101)>",
+            "<(trả lời) = (100)>"
+          ],
+          "ans": 2,
+          "explain": "Cần \"và\" để cả hai mốc cùng đúng; \"> 0\" để nhận số 1, \"< 101\" để nhận số 100."
+        },
+        {
+          "q": "Bạn gõ \"chu nhat\" (không dấu). <(trả lời) = [chủ nhật]> cho kết quả gì?",
+          "opts": [
+            "Sai — thiếu dấu là chữ khác",
+            "Đúng — máy tự hiểu ý",
+            "Đúng — vì không phân biệt hoa thường",
+            "Scratch báo lỗi"
+          ],
+          "ans": 0,
+          "explain": "\"=\" chỉ bỏ qua chữ hoa / thường. Thiếu dấu thì \"chu nhat\" là chữ khác \"chủ nhật\"."
+        },
+        {
+          "q": "Két mở khi mật khẩu = \"meo\" VÀ mã số = 2024. Em gõ đúng mật khẩu nhưng sai mã số. Két…",
+          "opts": [
+            "Mở ra",
+            "Mở một nửa",
+            "Báo lỗi đỏ",
+            "Vẫn khóa"
+          ],
+          "ans": 3,
+          "explain": "Một trong hai điều kiện sai thì \"và\" cho kết quả sai — két không mở."
+        },
+        {
+          "q": "Sao chỉ rơi khi KHÔNG tạm dừng. Điều kiện nào đúng?",
+          "opts": [
+            "<(tạm dừng) = (1)>",
+            "không <(tạm dừng) = (1)>",
+            "không <(tạm dừng) = (0)>",
+            "<(tạm dừng) > (0)>"
+          ],
+          "ans": 1,
+          "explain": "\"tạm dừng = 1\" nghĩa là đang dừng; bọc \"không\" bên ngoài thành \"không tạm dừng\"."
+        }
+      ],
+      "titles": {
+        "high": "🏆 Bậc thầy logic",
+        "mid": "🥈 Thám tử logic",
+        "low": "🌱 Người luyện logic"
+      },
+      "trophy": "🏆🧠",
+      "finale": "Em đã luyện tư duy logic bằng các điều kiện và biến trạng thái. Tuyệt vời!"
+    }
+  }
+}

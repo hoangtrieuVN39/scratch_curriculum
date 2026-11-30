@@ -1,0 +1,504 @@
+  <section class="slide title-slide" data-index="0" aria-label="Tiêu đề">
+    <div class="slide-main">
+      <div class="title-emoji"><span>✨</span><span>🎨</span><span>🖌️</span></div>
+      <h1>Hiệu Ứng Đồ Họa &amp; Bút Vẽ!</h1>
+      <p class="subtitle">Trang điểm cho game: mờ dần, phóng to, đổi màu, và vẽ tranh bằng code</p>
+      <div class="title-meta">
+        <span class="badge highlight">📅 Tuần 20</span>
+        <span class="badge">🎮 Buổi 39 — Học kỹ thuật</span>
+        <span class="badge">🎯 Độ tuổi: 7–10</span>
+      </div>
+      <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu trang điểm cho game! 🚀</p>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ">
+    <div class="slide-main">
+      <span class="slide-tag orange">⏱️ Khung thời gian thực chiến</span>
+      <h2>Chiến Lược Buổi Học: 30 Phút Khám Phá ➡️ 45 Phút Tự Tay Làm! ⚡</h2>
+      <div class="slide-body">
+        <div class="time-banner">
+          <div>🎯 <strong>Mục tiêu hôm nay:</strong> Làm nhân vật <strong>xuất hiện và biến mất mượt mà</strong>, rồi dùng <strong>Bút vẽ</strong> để vẽ hình và vệt cầu vồng!</div>
+          <span class="time-tag">90 Phút</span>
+        </div>
+        <div class="cols-3" style="margin-top:10px;">
+          <div class="card orange">
+            <h3><span class="step-pill">1</span> 30 Phút Khám Phá</h3>
+            <p class="desc">Game Lab "Gia vị hiệu ứng", hiệu ứng <code>bóng ma</code>, phóng to dần, Bút vẽ hình sao, vệt sáng, Bác sĩ Scratch và minigame Đúng/Sai.</p>
+          </div>
+          <div class="card green">
+            <h3><span class="step-pill" style="background:#16a34a;">2</span> 45 Phút Thực Chiến</h3>
+            <p class="desc"><strong>TH1:</strong> Hiệu ứng xuất hiện và biến mất.<br><strong>TH2:</strong> Vệt sáng cầu vồng theo chuột.<br><strong>Nhóm:</strong> Triển lãm tranh Bút vẽ.</p>
+          </div>
+          <div class="card blue">
+            <h3><span class="step-pill" style="background:#0284c7;">3</span> 15 Phút Chinh Phục</h3>
+            <p class="desc">Rà soát dự án, Đấu trường Quiz và trao huy hiệu "Nghệ sĩ hiệu ứng".</p>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <div><strong>Bí quyết của cả buổi:</strong> hiệu ứng đẹp = <strong>nhiều bước nhỏ</strong> + <code>đợi</code> ngắn. Còn Bút vẽ thì nhớ thứ tự: <code>xóa tất cả</code> ➡️ <code>nhấc bút</code> ➡️ đi tới chỗ bắt đầu ➡️ <code>đặt bút</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2" aria-label="Khởi động Game Lab gia vị hiệu ứng">
+    <div class="slide-main">
+      <span class="slide-tag purple">🎬 Khởi động tương tác (10 phút)</span>
+      <h2>Cùng Một Game, Thêm "Gia Vị Hiệu Ứng" Thì Đẹp Hơn Bao Nhiêu? 🌶️</h2>
+      <div class="slide-body">
+        <div class="game-lab" id="gameLab">
+          <div class="fx-game" id="fxGame">
+            <div class="fx-stars-bg"></div>
+            <div class="fx-game-title">🚀 Phi Hành Gia Nhặt Sao</div>
+            <div class="fx-tag" id="fxTag">Bấm "▶️ Chạy cảnh" để xem</div>
+          </div>
+          <div class="game-controls">
+            <p class="section-label" style="margin:0;">Bật / tắt từng gia vị — cả lớp đoán trước rồi chạy cảnh!</p>
+            <button class="sw" data-feature="grow"><span class="sw-knob"></span>🌱 Phóng to dần khi xuất hiện</button>
+            <button class="sw" data-feature="trail"><span class="sw-knob"></span>🌈 Vệt sáng cầu vồng khi bay</button>
+            <button class="sw" data-feature="flash"><span class="sw-knob"></span>🎨 Đổi màu khi nhặt sao</button>
+            <button class="sw" data-feature="fade"><span class="sw-knob"></span>👻 Mờ dần khi va thiên thạch</button>
+            <button class="btn-play-scene" id="btnFxPlay">▶️ Chạy cảnh</button>
+            <div>
+              <div class="meter-label"><span>✨ Độ ấn tượng của game</span><span id="meterValue">10%</span></div>
+              <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+            </div>
+            <div class="anim-feedback" id="gameFeedback">Game đang "để mộc": hiện ra phụt một cái, biến mất cũng phụt một cái. Bật thử từng gia vị nhé!</div>
+          </div>
+        </div>
+        <div class="tip" style="margin-top:8px;">
+          <span class="tip-icon">🤔</span>
+          <div><strong>Hỏi cả lớp:</strong> Luật chơi có thay đổi không? (Không!) Vậy vì sao bản có gia vị trông "xịn" hơn? Hôm nay mình học đúng 4 gia vị này. <em>Lab không phát âm thanh.</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slKcards" data-index="3" aria-label="Kiến thức mới hiệu ứng và bút vẽ">
+    <div class="slide-main">
+      <span class="slide-tag cyan">💡 Kiến thức mới (bấm từng thẻ)</span>
+      <h2>Hai Hộp Đồ Nghề Mới: Hiệu Ứng Hiển Thị 🎨 &amp; Bút Vẽ 🖌️</h2>
+      <div class="slide-body">
+        <div class="k-grid">
+          <div class="k-card">
+            <div class="k-emoji">🎨</div>
+            <div class="k-title">1. Hiệu ứng hình ảnh (nhóm Hiển thị)</div>
+            <div class="k-desc">Chọn hiệu ứng trong ô thả xuống rồi <strong>đặt</strong> bằng một số, hoặc <strong>thay đổi</strong> từng chút một.</div>
+            <button class="btn-reveal" data-show="👀 Xem khối &amp; bảng hiệu ứng" data-hide="🙈 Ẩn bảng hiệu ứng">👀 Xem khối &amp; bảng hiệu ứng</button>
+            <div class="k-reveal">
+              <div class="block looks">đặt hiệu ứng <span class="block-arg">bóng ma ▾</span> bằng <span class="block-arg">50</span></div>
+              <div class="block looks">thay đổi hiệu ứng <span class="block-arg">màu ▾</span> một lượng <span class="block-arg">25</span></div>
+              <table class="fx-table">
+                <tr><td>bóng ma</td><td>trong suốt: 0 = rõ, 100 = vô hình</td></tr>
+                <tr><td>màu</td><td>đổi tông màu nhân vật</td></tr>
+                <tr><td>mắt cá · xoáy</td><td>phồng giữa · xoắn như lốc xoáy</td></tr>
+                <tr><td>độ sáng · điểm ảnh</td><td>sáng/tối · vỡ bằng ô vuông</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🧹</div>
+            <div class="k-title">2. Xóa hiệu ứng &amp; phóng to dần</div>
+            <div class="k-desc">Xóa hiệu ứng để nhân vật về bình thường. Phóng to dần bằng nhiều bước nhỏ.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block looks">bỏ các hiệu ứng đồ họa</div>
+              <div class="block looks">đặt kích thước thành <span class="block-arg">10</span> %</div>
+              <div class="block looks">đổi kích thước một lượng <span class="block-arg">5</span></div>
+              <div class="k-note">🏳️ Cờ xanh và nút dừng tự xóa hiệu ứng, nhưng <strong>không</strong> tự hiện lại nhân vật hay đặt lại kích thước.</div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🖊️</div>
+            <div class="k-title">3. Bút vẽ: hạ bút, nhấc bút</div>
+            <div class="k-desc">Bút vẽ là <strong>tiện ích</strong>: bấm nút ➕ góc dưới bên trái ➡️ chọn <strong>Bút vẽ</strong>. đặt bút thì nhân vật đi tới đâu vẽ tới đó.</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block pen">đặt bút</div>
+              <div class="block pen">nhấc bút</div>
+              <div class="block pen">chọn bút màu <span class="block-arg">🟥</span></div>
+              <div class="block pen">đặt kích thước bút vẽ bằng <span class="block-arg">3</span></div>
+              <div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">5</span></div>
+            </div>
+          </div>
+          <div class="k-card">
+            <div class="k-emoji">🖨️</div>
+            <div class="k-title">4. in hình &amp; xóa tất cả</div>
+            <div class="k-desc"><strong>in hình</strong> in hình nhân vật lên Sân khấu. <strong>Xóa tất cả</strong> lau sạch mọi nét vẽ và dấu in. Cờ xanh <strong>không</strong> tự lau giúp em!</div>
+            <button class="btn-reveal">👀 Xem khối lệnh</button>
+            <div class="k-reveal">
+              <div class="block pen">in hình</div>
+              <div class="block pen">xóa tất cả</div>
+              <div class="k-note">📐 Vẽ hình đều: góc xoay = 360 ÷ số cạnh (vuông 90°, tam giác 120°).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4" aria-label="Ví dụ mẫu 1 mờ dần và hồi sinh">
+    <div class="slide-main">
+      <span class="slide-tag blue">📘 Ví dụ mẫu 1 · Lab</span>
+      <h2>Biến Mất Mượt Mà Bằng <code>bóng ma</code> — Và Cái Bẫy Khi Hồi Sinh 👻</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Kịch bản "thua": mờ dần rồi ẩn</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">phím trắng ▾</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">20</span></span><div class="c-body"><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">5</span></div><div class="block control">đợi <span class="block-arg">0.05</span> giây</div></div></div><div class="block looks">ẩn</div></div>
+            <p class="block-label" style="margin-top:6px;">Kịch bản "chơi lại" bằng phím r (không bấm cờ xanh)</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">r ▾</span></div><div class="block looks">bỏ các hiệu ứng đồ họa</div><div class="block looks">hiện</div></div>
+            <div class="highlight-box purple" style="margin-top:6px;">
+              20 × 5 = <strong>100</strong> ➡️ vô hình sau đúng <strong>1 giây</strong> (20 × 0.05 giây). Nhiều bước nhỏ nên mắt thấy <strong>mờ dần</strong>, không bị "phụt".
+            </div>
+            <div class="tip">
+              <span class="tip-icon">🏳️</span>
+              <div>Bấm cờ xanh thì Scratch <strong>tự xóa</strong> hiệu ứng. Nhưng hồi sinh bằng phím hay tin nhắn thì <strong>bóng ma vẫn là 100</strong> — phải tự <code>bỏ các hiệu ứng đồ họa</code>!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="fadeLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm: biến mất &amp; hồi sinh</div>
+            <div class="fade-stage" id="fadeStage">
+              <div class="fade-hud"><span>bóng ma: <b id="fadeGhost">0</b></span><span>trạng thái: <b id="fadeShown" class="ok">hiện</b></span></div>
+              <div class="fade-outline" id="fadeOutline"><span>đang "hiện" mà không thấy!</span></div>
+              <div class="fade-sprite" id="fadeSprite">🐱</div>
+              <div class="ghost-bar"><div class="ghost-bar-fill" id="fadeBar"></div></div>
+            </div>
+            <div class="anim-btns">
+              <button class="btn-anim" id="btnFadeOk">✅ Mờ dần: lặp lại 20</button>
+              <button class="btn-anim danger" id="btnFadeBad">❌ Quên lặp lại</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim danger" id="btnReviveBad">🔁 Phím r: chỉ có "hiện"</button>
+              <button class="btn-anim" id="btnReviveOk">🔁 Phím r: xóa hiệu ứng + hiện</button>
+              <button class="btn-anim" id="btnFadeFlag">🏳️ Bấm cờ xanh</button>
+            </div>
+            <div class="anim-feedback" id="fadeFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5" aria-label="Ví dụ mẫu 2 vẽ hình bằng bút">
+    <div class="slide-main">
+      <span class="slide-tag green">📘 Ví dụ mẫu 2 · Lab</span>
+      <h2>Vẽ Ngôi Sao Bằng Bút: Đúng Thứ Tự Mới Có Tranh Đẹp ⭐</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">Kịch bản vẽ ngôi sao 5 cánh</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">xóa tất cả</div><div class="block pen">nhấc bút</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block motion">đặt hướng bằng <span class="block-arg">90</span></div><div class="block pen">đặt bút</div><div class="block pen">chọn bút màu <span class="block-arg">🟨</span></div><div class="block pen">đặt kích thước bút vẽ bằng <span class="block-arg">3</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">5</span></span><div class="c-body"><div class="block motion">di chuyển <span class="block-arg">150</span> bước</div><div class="block motion">xoay ↻ <span class="block-arg">144</span> độ</div></div></div><div class="block pen">nhấc bút</div></div>
+            <div class="highlight-box green" style="margin-top:6px;">
+              Hình vuông: <code>lặp lại 4</code> + <code>xoay 90</code>. Tam giác đều: <code>lặp lại 3</code> + <code>xoay 120</code>. Ngôi sao: 144 = 360 ÷ 5 × 2.
+            </div>
+            <div class="tip">
+              <span class="tip-icon">❓</span>
+              <div><strong>Em đoán xem:</strong> đổi bằng <code>lặp lại 6</code> + <code>xoay 60</code> thì ra hình gì? Đoán trước rồi bấm nút ❓ bên phải!</div>
+            </div>
+          </div>
+          <div class="anim-lab" id="penLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm Bút vẽ</div>
+            <div class="pen-wrap"><div class="pen-box" id="penBox"><div class="axis x"></div><div class="axis y"></div><div class="pen-hud">bút: <b id="penState" class="no">nhấc lên</b></div></div></div>
+            <div class="anim-btns four">
+              <button class="btn-anim pick" data-shape="square">🟥 Vuông (4 · 90°)</button>
+              <button class="btn-anim pick" data-shape="triangle">🔺 Tam giác (3 · 120°)</button>
+              <button class="btn-anim pick" data-shape="star">⭐ Sao (5 · 144°)</button>
+              <button class="btn-anim pick" data-shape="hex">❓ 6 · 60°</button>
+            </div>
+            <div class="anim-btns four">
+              <button class="btn-anim danger" id="btnPenNoDown">🐞 Quên đặt bút</button>
+              <button class="btn-anim danger" id="btnPenEarly">🐞 đặt bút quá sớm</button>
+              <button class="btn-anim danger" id="btnPenNoClear">🐞 Quên xóa tất cả</button>
+              <button class="btn-anim" id="btnPenReset">🔄 Làm lại</button>
+            </div>
+            <div class="anim-feedback" id="penFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6" aria-label="Ví dụ mẫu 3 vệt sáng và in hình">
+    <div class="slide-main">
+      <span class="slide-tag red">📘 Ví dụ mẫu 3 · Lab</span>
+      <h2>Vệt Sáng Cầu Vồng: Bút Đổi Màu Hay Đóng Dấu Đổi Màu? 🌈</h2>
+      <div class="slide-body">
+        <div class="cols-60-40" style="margin-top:0;">
+          <div>
+            <p class="block-label">✅ Vệt bút cầu vồng theo chuột</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">xóa tất cả</div><div class="block motion">đi tới <span class="block-arg">con trỏ chuột ▾</span></div><div class="block pen">đặt kích thước bút vẽ bằng <span class="block-arg">5</span></div><div class="block pen">đặt bút</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block motion">đi tới <span class="block-arg">con trỏ chuột ▾</span></div><div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">5</span></div></div></div></div>
+            <p class="block-label" style="margin-top:6px;">✅ "Đuôi lửa" bằng in hình: đổi <strong>hiệu ứng màu</strong> của nhân vật</p>
+            <div class="blocks-container compact"><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block motion">đi tới <span class="block-arg">con trỏ chuột ▾</span></div><div class="block looks">thay đổi hiệu ứng <span class="block-arg">màu ▾</span> một lượng <span class="block-arg">10</span></div><div class="block pen">in hình</div></div></div></div>
+            <div class="highlight-box red" style="margin-top:6px;">
+              ⚠️ <strong>Màu bút không tô được dấu in!</strong> Dấu in là hình nhân vật, nên muốn dấu đổi màu thì đổi <strong>hiệu ứng màu</strong>. Còn <code>chọn bút màu (lấy ngẫu nhiên 0 đến 200)</code> chỉ ra màu đen ➡️ xanh dương.
+            </div>
+          </div>
+          <div class="anim-lab" id="trailLab">
+            <div class="anim-lab-title">🧪 Phòng thí nghiệm vệt sáng — rê chuột lên Sân khấu</div>
+            <div class="pen-wrap"><div class="pen-box" id="trailBox"><div class="pen-hud">chế độ: <b id="trailMode">bút cầu vồng</b></div></div></div>
+            <div class="anim-btns">
+              <button class="btn-anim pick" data-trail="rainbow">✅ Bút: thay đổi màu của bút</button>
+              <button class="btn-anim pick danger" data-trail="randnum">❌ Bút: đặt màu bút = số ngẫu nhiên</button>
+              <button class="btn-anim pick" data-trail="stampfx">✅ in hình + hiệu ứng màu</button>
+              <button class="btn-anim pick danger" data-trail="stamppen">❌ in hình + đổi màu bút</button>
+            </div>
+            <div class="anim-btns three">
+              <button class="btn-anim" id="btnTrailAuto">▶️ Tự vẽ thử</button>
+              <button class="btn-anim danger" id="btnTrailNoLoop">🐞 Quên "liên tục"</button>
+              <button class="btn-anim" id="btnTrailClear">🧽 Phím c: xóa tất cả</button>
+            </div>
+            <div class="anim-feedback" id="trailFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7" aria-label="Bác sĩ Scratch 4 ca bệnh hiệu ứng">
+    <div class="slide-main">
+      <span class="slide-tag red">🩺 Bác sĩ Scratch · Debugging</span>
+      <h2>Phòng Khám Hiệu Ứng: 4 Ca Bệnh Hay Gặp Nhất! 🚑</h2>
+      <div class="slide-body">
+        <div class="clinic-grid">
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 1 · Biến mất "phụt"</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bấm phím trắng, nhân vật biến mất ngay lập tức, chẳng thấy mờ dần chút nào.</div>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">phím trắng ▾</span></div><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">100</span></div><div class="block looks">ẩn</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Chia nhỏ ra: <code>lặp lại 20</code> ➡️ <code>thay đổi hiệu ứng [bóng ma] một lượng 5</code> + <code>đợi 0.05 giây</code>, xong mới <code>ẩn</code>.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 2 · Hồi sinh vô hình</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Bấm r để chơi lại, nhân vật đã "hiện" mà vẫn chẳng thấy đâu, nhưng vẫn chạm được quái!</div>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">r ▾</span></div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block looks">hiện</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Bóng ma vẫn đang là 100. Thêm <code>bỏ các hiệu ứng đồ họa</code> trước <code>hiện</code>. (Bấm cờ xanh thì Scratch tự xóa, phím r thì không.)</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 3 · Nét vẽ thừa</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Ngôi sao rất đẹp, nhưng có một đường kẻ lạ chạy từ góc Sân khấu vào giữa.</div>
+            <div class="blocks-container compact"><div class="block pen">đặt bút</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block control">lặp lại 5</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Bút đang hạ nên đi tới (0, 0) cũng vẽ. Đổi thứ tự: <code>nhấc bút</code> ➡️ <code>đi tới điểm</code> ➡️ rồi mới <code>đặt bút</code>.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Ca 4 · Tranh chồng tranh</span>
+            <div class="clinic-symptom"><strong>Triệu chứng:</strong> Mỗi bấm cờ xanh, hình mới vẽ đè lên hình cũ, Sân khấu càng lúc càng rối.</div>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">nhấc bút</div><div class="block motion">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">0</span></div><div class="block pen">đặt bút</div></div>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">✅ <strong>Đơn thuốc:</strong> Cờ xanh không tự lau nét bút. Thêm <code>xóa tất cả</code> ngay dưới <code>khi bấm vào 🏳️</code>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="8" aria-label="Minigame Đúng hay Sai">
+    <div class="slide-main">
+      <span class="slide-tag purple">⚡ Minigame phản xạ nhanh</span>
+      <h2>Đấu Trường Nhanh: Đúng Hay Sai Về Hiệu Ứng &amp; Bút Vẽ? 🎯</h2>
+      <div class="slide-body">
+        <div class="arena-wrap" data-arena="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="9" aria-label="Thực hành 1 hiệu ứng xuất hiện và biến mất">
+    <div class="slide-main">
+      <span class="slide-tag green">🛠️ Thực hành 1 (15 phút)</span>
+      <h2>Dự Án TH1: Hiệu Ứng Xuất Hiện &amp; Biến Mất ✨</h2>
+      <div class="slide-body th-code">
+        <div class="cols-40-60" style="margin-top:0;">
+          <div>
+            <div class="highlight-box green" style="margin:0 0 6px;">
+              <strong>Nhiệm vụ:</strong> Bấm cờ xanh ➡️ nhân vật <strong>phóng to dần</strong> từ chấm nhỏ xíu. Bấm phím trắng ➡️ nhân vật <strong>mờ dần rồi biến mất</strong>.
+            </div>
+            <ol class="th-steps">
+              <li>Tạo project mới, chọn sprite em thích.</li>
+              <li>Lắp kịch bản <strong>xuất hiện</strong> (cờ xanh) ở bên phải.</li>
+              <li>Lắp kịch bản <strong>biến mất</strong> (phím trắng).</li>
+              <li>Bấm cờ xanh: nhân vật lớn dần từ 10 lên 100. Bấm phím trắng: mờ dần rồi biến mất.</li>
+              <li>Bấm cờ xanh nữa: nhân vật phải <strong>hiện lại rõ ràng</strong>.</li>
+              <li>Lưu project: <code>TH1-hieu-ung-xuat-hien</code>.</li>
+            </ol>
+            <div class="tip">
+              <span class="tip-icon">🧩</span>
+              <div><strong>Thử thêm:</strong> làm kịch bản phím <code>r</code> để hồi sinh mà <strong>không</strong> bấm cờ xanh. Nhớ <code>bỏ các hiệu ứng đồ họa</code> nhé!</div>
+            </div>
+          </div>
+          <div>
+            <p class="block-label">Kịch bản xuất hiện</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block looks">hiện</div><div class="block looks">bỏ các hiệu ứng đồ họa</div><div class="block looks">đặt kích thước thành <span class="block-arg">10</span> %</div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">18</span></span><div class="c-body"><div class="block looks">đổi kích thước một lượng <span class="block-arg">5</span></div><div class="block control">đợi <span class="block-arg">0.03</span> giây</div></div></div></div>
+            <p class="block-label" style="margin-top:6px;">Kịch bản biến mất</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">phím trắng ▾</span></div><div class="block control c-block"><span class="block-head">lặp lại <span class="block-arg">20</span></span><div class="c-body"><div class="block looks">thay đổi hiệu ứng <span class="block-arg">bóng ma ▾</span> một lượng <span class="block-arg">5</span></div><div class="block control">đợi <span class="block-arg">0.05</span> giây</div></div></div><div class="block looks">ẩn</div></div>
+            <div class="highlight-box purple" style="margin-top:6px;">
+              🧮 10 + 18 × 5 = <strong>100</strong> (kích thước thật) · 20 × 5 = <strong>100</strong> (vô hình). Khối <code>hiện</code> ở cờ xanh rất quan trọng: cờ xanh <strong>không tự hiện</strong> nhân vật đã <code>ẩn</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="10" aria-label="Thực hành 2 vệt sáng cầu vồng theo chuột">
+    <div class="slide-main">
+      <span class="slide-tag green">🛠️ Thực hành 2 (15 phút)</span>
+      <h2>Dự Án TH2: Vệt Sáng Cầu Vồng Theo Chuột 🌈</h2>
+      <div class="slide-body th-code">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="highlight-box orange" style="margin:0 0 6px;">
+              <strong>Yêu cầu:</strong> Nhân vật chạy theo chuột và để lại <strong>vệt màu đổi liên tục</strong>. Bấm phím <code>c</code> để lau sạch Sân khấu.
+            </div>
+            <ol class="th-steps">
+              <li>Tạo project mới, bấm nút ➕ góc dưới bên trái ➡️ thêm tiện ích <strong>Bút vẽ</strong>.</li>
+              <li>Lắp kịch bản cờ xanh bên phải.</li>
+              <li>Bấm cờ xanh, rê chuột khắp Sân khấu và ngắm vệt cầu vồng.</li>
+              <li>Thêm kịch bản phím <code>c</code> để xóa vệt vẽ.</li>
+              <li>(Tùy chọn) đổi kích thước bút bằng số lớn hơn cho vệt dày hơn.</li>
+              <li>Lưu project: <code>TH2-vet-sang-cau-vong</code>.</li>
+            </ol>
+            <div class="tip">
+              <span class="tip-icon">🛡️</span>
+              <div><code>đi tới con trỏ chuột</code> <strong>trước</strong> <code>đặt bút</code> để không có nét thừa từ chỗ cũ. Muốn màu ngẫu nhiên thì dùng <code>đặt [màu] của bút bằng (lấy ngẫu nhiên 0 đến 100)</code>.</div>
+            </div>
+          </div>
+          <div>
+            <p class="block-label">Kịch bản nhân vật</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block pen">xóa tất cả</div><div class="block motion">đi tới <span class="block-arg">con trỏ chuột ▾</span></div><div class="block pen">đặt kích thước bút vẽ bằng <span class="block-arg">5</span></div><div class="block pen">đặt bút</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block motion">đi tới <span class="block-arg">con trỏ chuột ▾</span></div><div class="block pen">thay đổi <span class="block-arg">màu ▾</span> bút một lượng <span class="block-arg">5</span></div></div></div></div>
+            <p class="block-label" style="margin-top:6px;">Kịch bản xóa vệt</p>
+            <div class="blocks-container compact"><div class="block event">khi bấm phím <span class="block-arg">c ▾</span></div><div class="block pen">xóa tất cả</div></div>
+            <p class="section-label" style="margin-top:8px;">Checklist tự kiểm</p>
+            <ul class="checklist" style="margin-top:2px;">
+              <li><span class="check-icon">✓</span>Nhân vật chạy theo chuột</li>
+              <li><span class="check-icon">✓</span>Vệt vẽ đổi màu liên tục, không đứt quãng</li>
+              <li><span class="check-icon">✓</span>Phím <code>c</code> lau sạch vệt vẽ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="11" aria-label="Triển lãm tranh bút vẽ và rà soát">
+    <div class="slide-main">
+      <span class="slide-tag yellow">🤝 Thử thách nhóm &amp; Rà soát (10–15 phút)</span>
+      <h2>"Triển Lãm Tranh Bút Vẽ" Rồi Rà Soát Dự Án 🖼️</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div>
+            <div class="card orange">
+              <h3>🌸 Công thức "hoa xoay"</h3>
+              <p class="desc"><code>lặp lại 36</code>: { <code>lặp lại 4</code>: <code>di chuyển 50</code>, <code>xoay ↻ 90</code> } rồi <code>xoay ↻ 10</code> và <code>thay đổi [màu] của bút một lượng 3</code>. Ghép cặp, thử đổi số rồi giữ lại tác phẩm đẹp nhất!</p>
+            </div>
+            <div class="anim-lab" id="flowerLab" style="margin-top:8px;">
+              <div class="anim-lab-title">🌸 Xem trước: đổi góc xoay vòng ngoài</div>
+              <div class="pen-wrap small"><div class="pen-box" id="flowerBox"></div></div>
+              <div class="anim-btns three">
+                <button class="btn-anim pick" data-flower="10">36 · xoay 10°</button>
+                <button class="btn-anim pick" data-flower="20">18 · xoay 20°</button>
+                <button class="btn-anim pick" data-flower="45">8 · xoay 45°</button>
+              </div>
+              <div class="anim-feedback" id="flowerFeedback" style="min-height:32px;"></div>
+            </div>
+          </div>
+          <div>
+            <p class="section-label">Bấm tick từng mục để rà soát dự án của em:</p>
+            <ul class="checklist interactive" id="finalChecklist">
+              <li><span class="check-icon">✓</span><span>1. Cờ xanh: nhân vật hiện ra và <strong>phóng to dần</strong> mượt mà.</span></li>
+              <li><span class="check-icon">✓</span><span>2. Phím trắng: nhân vật <strong>mờ dần</strong> rồi biến mất.</span></li>
+              <li><span class="check-icon">✓</span><span>3. Bấm cờ xanh lại: nhân vật hiện rõ, không còn mờ.</span></li>
+              <li><span class="check-icon">✓</span><span>4. Vệt bút đổi màu theo chuột, phím <code>c</code> lau sạch.</span></li>
+              <li><span class="check-icon">✓</span><span>5. Có <code>xóa tất cả</code> ở đầu cờ xanh và <code>nhấc bút</code> trước khi đi tới chỗ bắt đầu.</span></li>
+              <li><span class="check-icon">✓</span><span>6. Đã lưu 2 project: <code>TH1-hieu-ung-xuat-hien</code> và <code>TH2-vet-sang-cau-vong</code>.</span></li>
+            </ul>
+            <div class="check-progress"><div class="check-progress-fill" id="checkFill"></div></div>
+            <div class="check-status" id="checkStatus">0 / 6 mục hoàn thành</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="12" aria-label="Đấu trường Quiz">
+    <div class="slide-main">
+      <span class="slide-tag purple">🏆 Đấu trường trắc nghiệm</span>
+      <h2>Đấu Trường Quiz: Trở Thành Nghệ Sĩ Hiệu Ứng! 🧠</h2>
+      <div class="slide-body">
+        <div class="quiz-arena" data-quiz="main"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide title-slide" data-index="13" aria-label="Tổng kết và trao huy hiệu">
+    <div class="slide-main">
+      <div class="title-emoji"><span>🏆</span><span>🎨</span><span>🌈</span></div>
+      <h2 style="font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:6px;">Chúc Mừng Em Đã Biết Trang Điểm Cho Game!</h2>
+      <p class="subtitle" style="font-size:0.95rem; margin-bottom:10px;">Click vào các huy hiệu để trao tặng cho bản thân và bạn bè cùng bàn:</p>
+      <div class="award-grid">
+        <button class="award" id="aw1"><span class="award-emoji">👻</span><span class="award-name">Phù Thủy Bóng Ma</span><span class="award-desc">Làm nhân vật mờ dần thật mượt</span></button>
+        <button class="award" id="aw2"><span class="award-emoji">🌱</span><span class="award-name">Bậc Thầy Phóng To</span><span class="award-desc">Nhân vật lớn dần từ chấm nhỏ xíu</span></button>
+        <button class="award" id="aw3"><span class="award-emoji">🖊️</span><span class="award-name">Họa Sĩ Bút Vẽ</span><span class="award-desc">Vẽ hình vuông, tam giác bằng code</span></button>
+        <button class="award" id="aw4"><span class="award-emoji">⭐</span><span class="award-name">Thợ Vẽ Ngôi Sao</span><span class="award-desc">Biết bí mật góc xoay 144 độ</span></button>
+        <button class="award" id="aw5"><span class="award-emoji">🌈</span><span class="award-name">Nghệ Sĩ Cầu Vồng</span><span class="award-desc">Vệt sáng đổi màu theo chuột</span></button>
+        <button class="award" id="aw6"><span class="award-emoji">🩺</span><span class="award-name">Bác Sĩ Hiệu Ứng</span><span class="award-desc">Chữa lỗi vô hình &amp; nét vẽ thừa</span></button>
+      </div>
+      <div class="highlight-box purple" style="margin-top:12px; max-width:760px; text-align:left;">
+        <strong>🔮 Bật mí Buổi 40 (Bài tập):</strong> Luyện Hiệu ứng &amp; Bút vẽ với Luyện tập 1, 2 và các thử thách Mức A/B/C, gắn hiệu ứng vào game của chính em! ✨ <strong>💾 Nhớ lưu dự án trước khi ra về!</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+    <div class="slide-main">
+      <span class="slide-tag yellow">👩‍🏫 Dành cho giáo viên</span>
+      <h2>Cẩm Nang Giảng Dạy &amp; Điều Phối Lớp Học Buổi 39 📖</h2>
+      <div class="slide-body">
+        <div class="cols" style="margin-top:0;">
+          <div class="card">
+            <h3>⚡ Phân hóa &amp; demo</h3>
+            <ul style="font-size:0.78rem; line-height:1.42; margin-top:4px;">
+              <li><strong>Học sinh chậm:</strong> TH1 chỉ cần phần mờ dần; TH2 chỉ cần vệt một màu rồi mới thêm đổi màu.</li>
+              <li><strong>Học sinh nhanh:</strong> thêm phím <code>r</code> hồi sinh, hiệu ứng <code>xoáy</code>/<code>mắt cá</code> khi thua, hoa xoay nhiều lớp.</li>
+              <li><strong>Demo:</strong> chạy chậm Ví dụ 2 trên máy chiếu cho hình sao hiện dần; demo "quên xóa hiệu ứng" bằng <strong>phím r</strong>, đừng bấm cờ xanh.</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🩺 Lỗi thường gặp</h3>
+            <ul style="font-size:0.78rem; line-height:1.42; margin-top:4px;">
+              <li>Không thấy khối bút vẽ ➡️ chưa thêm tiện ích <strong>Bút vẽ</strong>.</li>
+              <li>Quên <code>đặt bút</code> nên đi mà không vẽ gì.</li>
+              <li>Thiếu <code>lặp lại</code> nên bóng ma "phụt" chứ không mờ dần.</li>
+              <li>TH2 quên <code>liên tục</code> nên chỉ vẽ một chấm rồi dừng.</li>
+              <li>Quên <code>hiện</code> ở cờ xanh: nhân vật đã <code>ẩn</code> không tự hiện lại.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols" style="margin-top:8px;">
+          <div class="card orange">
+            <h3>⚠️ Khác với giáo án (đã chỉnh trong slide)</h3>
+            <ul style="font-size:0.76rem; line-height:1.4; margin-top:4px;">
+              <li>Scratch 3 <strong>tự xóa hiệu ứng</strong> khi bấm cờ xanh / nút dừng, nên quên <code>bỏ các hiệu ứng đồ họa</code> chỉ lộ ra khi hồi sinh bằng phím hoặc tin nhắn.</li>
+              <li><code>chọn bút màu (lấy ngẫu nhiên 0 đến 200)</code> ra màu đen ➡️ xanh dương, không phải cầu vồng. Dùng <code>đặt/thay đổi [màu] của bút</code>.</li>
+              <li><code>in hình</code> không theo màu bút: "đuôi lửa" đổi màu phải dùng <code>thay đổi hiệu ứng [màu]</code>.</li>
+              <li>Trò "Hiệu ứng cơ thể" được thay bằng Game Lab bấm công tắc. Lab không phát âm thanh.</li>
+            </ul>
+          </div>
+          <div class="card purple">
+            <h3>⏱️ Phân bổ thời gian (90 phút)</h3>
+            <p class="desc" style="color:#4c1d95; font-size:0.77rem;">
+              • 00–10p: Khởi động Game Lab (Slide 1–3)<br>
+              • 10–30p: Kiến thức, Ví dụ 1–3, Bác sĩ (Slide 4–8)<br>
+              • 30–35p: Minigame Đúng/Sai (Slide 9)<br>
+              • 35–50p: TH1 (Slide 10) · 50–55p: Giải lao "Vẽ hình bằng cơ thể"<br>
+              • 55–70p: TH2 (Slide 11) · 70–80p: Triển lãm &amp; rà soát (Slide 12)<br>
+              • 80–87p: Quiz (Slide 13) · 87–90p: Vinh danh &amp; dặn Buổi 40 (Slide 14–15)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

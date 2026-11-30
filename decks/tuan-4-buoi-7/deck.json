@@ -1,0 +1,22 @@
+{
+  "file": "tuan-4-buoi-7.html",
+  "title": "Tuần 4 — Buổi 7: Sự kiện &amp; Điều khiển",
+  "week": 4,
+  "session": 7,
+  "type": "hoc",
+  "arenas": { "main": { "items": [
+    {"emoji":"⌨️","text":"Nhấn ↑ rồi thay đổi y một lượng 10 để đi lên.","sub":"Đúng hay sai?","answer":true,"explain":"y tăng làm sprite đi lên."},
+    {"emoji":"🧩","text":"Gộp bốn phím vào một khối khi bấm phím.","sub":"Đúng hay sai?","answer":false,"explain":"Mỗi phím cần một khối sự kiện riêng."},
+    {"emoji":"🖱️","text":"Click vào nhân vật có thể khởi động một chuỗi lệnh.","sub":"Đúng hay sai?","answer":true,"explain":"Đó là sự kiện khi bấm vào nhân vật này."},
+    {"emoji":"↔️","text":"Thay đổi x một lượng 10 làm sprite đi lên.","sub":"Đúng hay sai?","answer":false,"explain":"x là trục ngang; y mới là trục dọc."},
+    {"emoji":"🎯","text":"Click Sân khấu trước khi bấm phím giúp Scratch nhận phím.","sub":"Đúng hay sai?","answer":true,"explain":"Sân khấu cần được focus để nhận phím."},
+    {"emoji":"🏳️","text":"Cờ xanh chạy lại mỗi lần em nhấn phím.","sub":"Đúng hay sai?","answer":false,"explain":"Cờ xanh chạy khi bắt đầu; sự kiện phím chạy theo phím."}
+  ]}},
+  "quizzes": { "main": { "name":"Buổi 7", "questions": [
+    {"q":"Sự kiện nào chạy mỗi lần nhấn đúng phím?","opts":["khi bấm vào 🏳️","khi bấm phím [mũi tên lên]","khi bấm vào nhân vật này","khi nhận [tin]"],"ans":1,"explain":"Khối khi bấm phím lắng nghe phím được chọn."},
+    {"q":"Muốn sprite đi lên, trục nào tăng?","opts":["x","âm thanh","y","trang phục"],"ans":2,"explain":"y tăng làm sprite đi lên."},
+    {"q":"Muốn bốn phím điều khiển bốn hướng, cần gì?","opts":["một khối duy nhất","không cần sự kiện","chỉ cờ xanh","bốn khối sự kiện phím"],"ans":3,"explain":"Mỗi phím có một chuỗi lệnh riêng."},
+    {"q":"Sự kiện click nhân vật dùng để làm gì?","opts":["chạy khi click nhân vật","chạy khi mở máy","đổi phông nền tự động","xóa sprite"],"ans":0,"explain":"Nó khởi động khi em bấm vào nhân vật."},
+    {"q":"x tăng 10 làm sprite đi hướng nào?","opts":["sang phải","sang trái","đi lên","đi xuống"],"ans":0,"explain":"x là trục ngang, tăng nghĩa là sang phải."}
+  ], "titles":{"high":"GAME THỦ ĐIỀU KHIỂN TÀI BA!","mid":"TÂN BINH BÀN PHÍM!","low":"NHÀ THÁM HIỂM DŨNG CẢM!"},"trophy":"🏆🕹️","finale":"Em đã nắm được các sự kiện và điều khiển bằng x, y." } }
+}

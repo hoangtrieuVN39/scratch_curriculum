@@ -1,0 +1,131 @@
+{
+  "file": "tuan-20-buoi-39.html",
+  "title": "Tuần 20 — Buổi 39: Hiệu Ứng Đồ Họa & Bút Vẽ",
+  "week": 20,
+  "session": 39,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "items": [
+        {
+          "emoji": "👻",
+          "text": "Khi hiệu ứng \"bóng ma\" bằng 100, nhân vật trở nên hoàn toàn trong suốt (không nhìn thấy).",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Hiệu ứng bóng ma đi từ 0 (rõ hoàn toàn) đến 100 (trong suốt hoàn toàn)."
+        },
+        {
+          "emoji": "🖊️",
+          "text": "Khối \"nhấc bút\" làm nhân vật đi tới đâu thì vẽ nét bút tới đó.",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Ngược lại! \"Đặt bút xuống\" mới vẽ, còn \"nhấc bút\" giúp nhân vật di chuyển mà không để lại nét vẽ."
+        },
+        {
+          "emoji": "🟥",
+          "text": "Để vẽ hình vuông bằng Bút vẽ, trong vòng lặp 4 lần em cho nhân vật xoay 90 độ mỗi lần.",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Hình vuông có 4 cạnh đều nhau, góc xoay mỗi lần là 360 ÷ 4 = 90 độ."
+        },
+        {
+          "emoji": "🏳️",
+          "text": "Mỗi lần bấm cờ xanh, Scratch tự động xóa sạch mọi nét bút vẽ từ lần chạy trước.",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Cờ xanh KHÔNG tự xóa nét bút! Em phải đặt khối \"xóa tất cả\" ở đầu kịch bản cờ xanh."
+        },
+        {
+          "emoji": "⚡",
+          "text": "Đặt hiệu ứng bóng ma thành 100 ngay lập tức sẽ làm nhân vật mờ dần từ từ.",
+          "sub": "Đúng hay Sai?",
+          "answer": false,
+          "explain": "Đặt thẳng thành 100 làm nhân vật biến mất \"phụt\" ngay lập tức. Muốn mờ dần phải dùng vòng lặp thay đổi từng chút kèm khối đợi."
+        },
+        {
+          "emoji": "🖨️",
+          "text": "Khối \"in hình\" in một hình nhân vật tại vị trí hiện tại, còn \"đặt bút\" vẽ nét liền theo đường nhân vật đi.",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "in hình giống con dấu in hình nhân vật lên Sân khấu, còn đặt bút vẽ đường nét như cây bút."
+        },
+        {
+          "emoji": "🧹",
+          "text": "Nếu hồi sinh nhân vật bằng phím bấm (không bấm cờ xanh) sau khi làm mờ bằng bóng ma, em cần khối \"bỏ các hiệu ứng đồ họa đồ họa\".",
+          "sub": "Đúng hay Sai?",
+          "answer": true,
+          "explain": "Khối \"hiện\" không tự đưa hiệu ứng bóng ma về 0, nên phải bỏ các hiệu ứng đồ họa thì nhân vật mới hiện rõ."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 39",
+      "questions": [
+        {
+          "q": "Hiệu ứng nào trong nhóm Hiển thị làm nhân vật trong suốt dần?",
+          "opts": [
+            "màu",
+            "mắt cá",
+            "bóng ma",
+            "xoáy"
+          ],
+          "ans": 2,
+          "explain": "Hiệu ứng \"bóng ma\" điều chỉnh độ trong suốt: 0 là rõ hoàn toàn, 100 là vô hình."
+        },
+        {
+          "q": "Trước khi đưa nhân vật tới vị trí bắt đầu vẽ (để không bị dính nét vẽ thừa), em nên dùng khối nào?",
+          "opts": [
+            "nhấc bút",
+            "đặt bút",
+            "in hình",
+            "thay đổi kích thước một lượng 10"
+          ],
+          "ans": 0,
+          "explain": "Phải \"nhấc bút\" rồi mới di chuyển tới điểm xuất phát, sau đó mới \"đặt bút\" để bắt đầu vẽ."
+        },
+        {
+          "q": "Muốn vẽ một hình tam giác đều (3 cạnh bằng nhau) bằng Bút vẽ, mỗi lần lặp nhân vật xoay bao nhiêu độ?",
+          "opts": [
+            "60 độ",
+            "90 độ",
+            "144 độ",
+            "120 độ"
+          ],
+          "ans": 3,
+          "explain": "Công thức góc xoay cho hình đa giác đều là 360 ÷ số cạnh = 360 ÷ 3 = 120 độ."
+        },
+        {
+          "q": "Vì sao nên đặt khối \"xóa tất cả\" ngay dưới \"khi bấm vào 🏳️\" trong bài Bút vẽ?",
+          "opts": [
+            "Để nhân vật chạy nhanh hơn",
+            "Để lau sạch các nét vẽ cũ trên Sân khấu từ lần chạy trước",
+            "Để tự động thêm tiện ích Bút vẽ",
+            "Để đổi màu phông nền"
+          ],
+          "ans": 1,
+          "explain": "Cờ xanh không tự lau nét bút, nên cần \"xóa tất cả\" ở đầu cờ xanh để Sân khấu sạch sẽ."
+        },
+        {
+          "q": "Khối \"bỏ các hiệu ứng đồ họa đồ họa\" giúp em làm gì?",
+          "opts": [
+            "Xóa các nét vẽ của bút",
+            "Xóa nhân vật khỏi dự án",
+            "Đưa mọi hiệu ứng hình ảnh (bóng ma, màu, xoáy...) về 0 như bình thường",
+            "Đưa kích thước nhân vật về 100%"
+          ],
+          "ans": 2,
+          "explain": "Khối này đưa các hiệu ứng đồ họa (bóng ma, màu, mắt cá, xoáy, điểm ảnh, khảm, độ sáng) về 0."
+        }
+      ],
+      "titles": {
+        "high": "NGHỆ SĨ HIỆU ỨNG TÀI BA!",
+        "mid": "HỌA SĨ HIỆU ỨNG ĐẦY TIỀM NĂNG!",
+        "low": "TẬP SỰ HIỆU ỨNG!"
+      },
+      "trophy": "🏆🎨",
+      "finale": "Em đã hoàn thành các thử thách và sẵn sàng sáng tạo tiếp!"
+    }
+  }
+}

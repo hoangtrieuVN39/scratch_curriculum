@@ -1,0 +1,132 @@
+{
+  "file": "tuan-22-buoi-43.html",
+  "title": "Tuần 22 — Buổi 43: Ghép Điều Kiện Với Và · Hoặc · Không",
+  "week": 22,
+  "session": 43,
+  "type": "hoc",
+  "arenas": {
+    "main": {
+      "rule": "Đọc to tình huống → cả lớp đoán → bấm <strong>✅ ĐÚNG</strong> hoặc <strong>❌ SAI</strong>",
+      "items": [
+        {
+          "emoji": "🤝",
+          "text": "Khối \"và\" chỉ đúng khi CẢ HAI điều kiện đều đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Chỉ cần một điều kiện sai là cả khối \"và\" sai."
+        },
+        {
+          "emoji": "🙌",
+          "text": "Khối \"hoặc\" cần cả hai điều kiện đều đúng thì mới đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "\"hoặc\" chỉ cần ít nhất MỘT điều kiện đúng là đủ."
+        },
+        {
+          "emoji": "🔄",
+          "text": "Khối \"không\" đặt quanh một điều đúng sẽ cho ra kết quả sai.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "\"không\" đảo ngược: đúng thành sai, sai thành đúng."
+        },
+        {
+          "emoji": "🕳️",
+          "text": "Khối \"và\" còn một ô trống vẫn có thể cho kết quả đúng.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Ô trống luôn bị tính là sai, nên khối \"và\" đó luôn sai. Nhớ lấp đủ 2 ô!"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "\"Tuổi từ 7 đến 10\" viết được là <(tuổi) > (6)> và <(tuổi) < (11)>.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Số nguyên vừa lớn hơn 6 vừa nhỏ hơn 11 là 7, 8, 9, 10."
+        },
+        {
+          "emoji": "🎮",
+          "text": "Muốn bấm mũi tên phải hoặc phím d đều đi được, em dùng khối \"và\".",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Dùng \"và\" thì phải bấm cùng lúc cả hai phím. Cần dùng \"hoặc\"."
+        },
+        {
+          "emoji": "🪜",
+          "text": "không <(điểm) < (10)> nghĩa là điểm từ 10 trở lên.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Không nhỏ hơn 10 tức là bằng 10 hoặc lớn hơn 10."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 43",
+      "questions": [
+        {
+          "q": "Biến điểm = 5, mạng = 0. Điều kiện <(điểm) > (3)> và <(mạng) > (0)> cho kết quả gì?",
+          "opts": [
+            "Đúng",
+            "Sai",
+            "Scratch báo lỗi",
+            "Lúc đúng lúc sai"
+          ],
+          "ans": 1,
+          "explain": "điểm > 3 đúng nhưng mạng > 0 sai. \"và\" cần cả hai đúng nên kết quả là sai."
+        },
+        {
+          "q": "Viết điều kiện \"tuổi từ 7 đến 10\" bằng khối nào?",
+          "opts": [
+            "<(tuổi) > (6)> hoặc <(tuổi) < (11)>",
+            "<(tuổi) > (7)> và <(tuổi) < (10)>",
+            "<(tuổi) = (7)> và <(tuổi) = (10)>",
+            "<(tuổi) > (6)> và <(tuổi) < (11)>"
+          ],
+          "ans": 3,
+          "explain": "Lớn hơn 6 và nhỏ hơn 11 là 7, 8, 9, 10. Phương án B bỏ sót 7 và 10; phương án A luôn đúng."
+        },
+        {
+          "q": "Scratch không có dấu ≠. Viết \"điểm khác 0\" thế nào?",
+          "opts": [
+            "không <(điểm) = (0)>",
+            "<(điểm) < (0)>",
+            "không <(điểm) > (0)>",
+            "<(điểm) = (0)>"
+          ],
+          "ans": 0,
+          "explain": "\"không\" đảo \"điểm = 0\" thành \"điểm khác 0\". Phương án C lại nghĩa là điểm từ 0 trở xuống."
+        },
+        {
+          "q": "Bấm mũi tên phải hoặc phím d đều làm nhân vật đi sang phải. Cần khối nào?",
+          "opts": [
+            "và",
+            "không",
+            "hoặc",
+            "="
+          ],
+          "ans": 2,
+          "explain": "\"hoặc\" chỉ cần một phím được bấm. \"và\" bắt bấm cùng lúc cả hai phím."
+        },
+        {
+          "q": "không <không <đang chạm [Tuong]?>> giống với điều kiện nào?",
+          "opts": [
+            "không <đang chạm [Tuong]?>",
+            "<đang chạm [Tuong]?>",
+            "Luôn đúng",
+            "Luôn sai"
+          ],
+          "ans": 1,
+          "explain": "Đảo hai lần thì về như cũ: đúng → sai → đúng."
+        }
+      ],
+      "titles": {
+        "high": "🏆 Bậc thầy logic",
+        "mid": "🥈 Thám tử logic",
+        "low": "🌱 Người luyện logic"
+      },
+      "trophy": "🏆🧠",
+      "finale": "Em đã luyện tư duy logic bằng các điều kiện và biến trạng thái. Tuyệt vời!"
+    }
+  }
+}

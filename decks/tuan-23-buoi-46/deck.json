@@ -1,0 +1,18 @@
+{
+ "file":"tuan-23-buoi-46.html","title":"Tuần 23 — Buổi 46: Luyện nhiều nhánh & Cây quyết định","week":23,"session":46,"type":"bai-tap",
+ "arenas":{"main":{"rule":"Bấm ĐÚNG hoặc SAI, nghe giải thích rồi bấm Câu tiếp theo.","items":[
+ {"emoji":"🌡️","text":"Nhiệt độ từ 30 trở lên phải được kiểm tra trước từ 18 trở lên.","sub":"Nếu không, 35 sẽ bị xếp là Mát.","answer":true,"explain":"Đúng. Luôn kiểm tra ngưỡng cao trước."},
+ {"emoji":"🦜","text":"Câu hỏi thứ hai của cây con vật luôn giống nhau.","sub":"Nó phụ thuộc câu trả lời ở tầng trên.","answer":false,"explain":"Sai. Có bay thì hỏi Biết nói; không bay thì hỏi Sống dưới nước."},
+ {"emoji":"🚦","text":"Đèn giao thông có thể so sánh bằng chữ đỏ, vàng, xanh.","sub":"Biến đèn lưu một trong ba chữ.","answer":true,"explain":"Đúng. Dùng các điều kiện so sánh chữ."},
+ {"emoji":"🏃","text":"Huy hiệu 10 vòng nên kiểm tra sau nhánh 1 vòng.","sub":"Cùng là điều kiện lớn hơn.","answer":false,"explain":"Sai. Phải kiểm tra từ 10, rồi 5, rồi 1."},
+{"emoji":"🧪","text":"Bấm phím [phím trắng] có thể tạo nhiệt độ ngẫu nhiên 0–40.","sub":"Sau đó chuỗi nhánh phân loại nhiệt độ.","answer":true,"explain":"Đúng. Đây là yêu cầu của LT1."},
+ {"emoji":"🔁","text":"Mỗi lần chạy cây quyết định sẽ đi qua tất cả các lá.","sub":"Cây có nhiều đường đi.","answer":false,"explain":"Sai. Mỗi lần chỉ đi một đường đến một lá."}
+ ]}},
+ "quizzes":{"main":{"name":"Buổi 46","questions":[
+ {"q":"LT1 cần bao nhiêu mức nhiệt?","opts":["2","3","4","5"],"ans":1,"explain":"Nóng, Mát và Lạnh là 3 mức."},
+ {"q":"Nhiệt độ 30 thuộc nhánh nào?","opts":["Lạnh","Mát","Nóng","Không hợp lệ"],"ans":2,"explain":"30 từ 30 trở lên nên là Nóng."},
+ {"q":"Trong LT2, hỏi gì đầu tiên?","opts":["Có sống dưới nước không?","Có biết bay không?","Có biết nói không?","Có mấy chân?"],"ans":1,"explain":"Câu hỏi gốc là Biết bay?."},
+ {"q":"Khi trả lời không biết bay, câu sau hỏi gì?","opts":["Biết nói?","Sống dưới nước?","Màu lông?","Điểm số?"],"ans":1,"explain":"Nhánh Không hỏi Sống dưới nước?."},
+ {"q":"Cây quyết định tốt cần làm gì trước?","opts":["Vẽ các nhánh","Bật nhạc","Xóa sprite","Đổi phông nền"],"ans":0,"explain":"Vẽ cây giúp nhìn đủ mọi kết quả."}
+ ],"titles":{"high":"🏆 Nhà thám hiểm cây quyết định","mid":"🌿 Người luyện nhiều nhánh","low":"🌱 Người học logic"},"trophy":"🧭🏆","finale":"Em đã luyện máy đo nhiệt độ và cây đoán con vật bằng nhiều nhánh!"}}
+}

@@ -1,0 +1,35 @@
+{
+  "file": "tuan-13-buoi-26.html",
+  "title": "Tuần 13 — Buổi 26: Storyboard Game",
+  "week": 13,
+  "session": 26,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "rule": "Chọn ĐÚNG nếu storyboard có đủ bắt đầu, chơi và kết thúc.",
+      "items": [
+        {"emoji":"🎬","text":"Khung 1 có tên game và nút bắt đầu.","sub":"Storyboard cần mở đầu rõ ràng.","answer":true,"explain":"Đúng — khung đầu giới thiệu game và cách bắt đầu."},
+        {"emoji":"🧩","text":"Storyboard chỉ cần vẽ khung thắng, không cần khung chơi.","sub":"Có bỏ qua diễn biến được không?","answer":false,"explain":"Sai — cần thấy diễn biến chơi để biết nhân vật làm gì."},
+        {"emoji":"🏆","text":"Khung cuối có thể là thắng hoặc thua.","sub":"Kết quả phải rõ ràng.","answer":true,"explain":"Đúng — game cần một kết quả cuối để người chơi hiểu."},
+        {"emoji":"📝","text":"Mỗi khung nên có một câu chú thích ngắn.","sub":"Chữ giúp bạn khác hiểu hình vẽ.","answer":true,"explain":"Đúng — chú thích nối hình vẽ với hành động trong game."},
+        {"emoji":"🎨","text":"Storyboard phải vẽ thật đẹp như tranh triển lãm.","sub":"Người que có được không?","answer":false,"explain":"Sai — người que và ký hiệu đơn giản là đủ để kể chuyện."},
+        {"emoji":"🔢","text":"Luật thắng và thua nên có con số cụ thể.","sub":"Ví dụ: 15 điểm hoặc 3 mạng.","answer":true,"explain":"Đúng — con số giúp Scratch kiểm tra điều kiện chính xác."}
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name":"Buổi 26",
+      "questions":[
+        {"q":"Storyboard dùng để làm gì?","opts":["Kể game bằng hình","Đổi màu máy tính","Tăng âm lượng","Xóa nhân vật"],"ans":0,"explain":"Storyboard kể diễn biến game bằng các khung hình."},
+        {"q":"Khung đầu thường thể hiện điều gì?","opts":["Màn hình bắt đầu","Game Over","Bảng điểm cuối","Màn hình cài đặt"],"ans":0,"explain":"Khung đầu giới thiệu tên game và nút bắt đầu."},
+        {"q":"Một storyboard tốt cần có chú thích vì sao?","opts":["Để hình dễ hiểu hơn","Để game chạy nhanh","Để đổi phông nền","Để tạo âm thanh"],"ans":0,"explain":"Chú thích nói rõ hành động trong từng khung."},
+        {"q":"Luật thắng nên viết thế nào?","opts":["Khi chơi giỏi","Khi có nhiều điểm","Khi Điểm = 15","Khi thích"],"ans":2,"explain":"Con số cụ thể giúp lập trình điều kiện."},
+        {"q":"Nếu game có thể kết thúc bằng hai cách, khung cuối nên có gì?","opts":["Chỉ nhân vật chính","Thắng hoặc thua","Chỉ phông nền","Một câu hỏi"],"ans":1,"explain":"Kết quả thắng hoặc thua phải được nhìn thấy rõ."}
+      ],
+      "titles":{"high":"🏆 Đạo diễn Storyboard","mid":"⭐ Nhà kể chuyện Game","low":"🌱 Người bắt đầu sáng tạo"},
+      "trophy":"🏆🎨",
+      "finale":"Em đã biết biến ý tưởng game thành storyboard rõ ràng để sẵn sàng code!"
+    }
+  }
+}

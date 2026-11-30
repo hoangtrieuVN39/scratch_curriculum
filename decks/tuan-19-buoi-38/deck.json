@@ -1,0 +1,124 @@
+{
+  "file": "tuan-19-buoi-38.html",
+  "title": "Tuần 19 — Buổi 38: Luyện Platformer",
+  "week": 19,
+  "session": 38,
+  "type": "bai-tap",
+  "arenas": {
+    "main": {
+      "items": [
+        {
+          "emoji": "🌍",
+          "text": "Game platformer chỉ cần kiểm tra \"tọa độ y < mặt đất\" giống bài tuần trước là đủ.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Platformer có nhiều bệ ở các độ cao khác nhau, nên phải hỏi \"đang chạm [bệ]?\" thay vì so tọa độ y với một con số."
+        },
+        {
+          "emoji": "🧱",
+          "text": "Khối \"đang chạm [bệ]?\" cho biết nhân vật có đang chạm sprite bệ đó hay không.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Khối này đúng khi hai sprite chạm nhau, nên dùng nó để biết nhân vật có đang đứng trên bệ không."
+        },
+        {
+          "emoji": "🎈",
+          "text": "Nếu nhân vật không chạm bệ nào thì nó vẫn đứng yên lơ lửng trên không.",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Không chạm bệ thì nhánh \"nếu không thì\" chạy: vy giảm 1 mỗi khung hình, nhân vật rơi nhanh dần."
+        },
+        {
+          "emoji": "🤕",
+          "text": "Thiếu điều kiện \"vy < 1\", nhân vật nhảy từ dưới bệ lên sẽ bị kẹt lơ lửng dưới bệ.",
+          "sub": "Đúng hay sai?",
+          "answer": true,
+          "explain": "Đầu vừa chạm bệ là vy bị đặt về 0 nên nhân vật \"dính trần\". Có \"vy < 1\" thì đang bay lên (vy dương) chưa bị chặn."
+        },
+        {
+          "emoji": "🔗",
+          "text": "Có 4 bệ thì nối bốn khối \"đang chạm\" bằng khối \"và\".",
+          "sub": "Đúng hay sai?",
+          "answer": false,
+          "explain": "Phải dùng \"hoặc\": chỉ cần chạm một trong bốn bệ là đứng được. Dùng \"và\" thì phải chạm cả bốn bệ cùng lúc, điều đó không thể xảy ra."
+        },
+        {
+          "emoji": "📍",
+          "text": "Nên đặt vị trí các bệ bằng \"đi tới\" ở khối \"khi bấm vào cờ xanh\" để mỗi lần chạy màn chơi giống hệt nhau.",
+          "sub": "Đúng hay sai? (Câu hỏi bật mí bài hôm nay!)",
+          "answer": true,
+          "explain": "Nếu lỡ kéo bệ đi chỗ khác lúc thiết kế, bấm cờ xanh sẽ đưa mọi bệ về đúng vị trí đã định."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Buổi 38",
+      "questions": [
+        {
+          "q": "Em muốn nhân vật nhảy sang bệ kế bên. Khoảng cách giữa hai bệ nên như thế nào?",
+          "opts": [
+            "Lớn hơn quãng nhảy xa nhất của nhân vật",
+            "Nhỏ hơn quãng nhảy xa nhất của nhân vật",
+            "Bằng đúng 0 (hai bệ dính liền nhau)",
+            "Không quan trọng, bệ xa bao nhiêu cũng nhảy tới"
+          ],
+          "ans": 1,
+          "explain": "Nếu bệ xa hơn quãng nhảy thì nhân vật nhảy hụt và rơi. Em nên nhảy thử trước khi đặt bệ."
+        },
+        {
+          "q": "Cờ đích chỉ cho thắng khi ăn đủ 3 sao. Em đặt khối \"nói Thắng màn!\" vào đâu?",
+          "opts": [
+            "Ngay dưới khối \"khi bấm vào cờ xanh\"",
+            "Trong \"nếu <đang chạm Nhân vật>\" mà không cần kiểm tra gì thêm",
+            "Trong khối \"khi nhận [ăn sao]\"",
+            "Trong \"nếu <số sao = 3>\", bên trong \"nếu <đang chạm Nhân vật>\""
+          ],
+          "ans": 3,
+          "explain": "Cần cả hai điều kiện: nhân vật chạm cờ VÀ số sao = 3. Thiếu kiểm tra số sao thì chạm cờ là thắng luôn."
+        },
+        {
+          "q": "Giữ phím [phím trắng] là nhân vật bay mãi không rơi. Cách chữa nào đúng?",
+          "opts": [
+            "Ghép thêm <đang chạm bệ?> vào điều kiện nhảy bằng khối \"và\"",
+            "Tăng vy lên thật lớn",
+            "Xóa khối \"thay đổi y một lượng vy\"",
+            "Thêm \"đợi 1 giây\" trước khối nhảy"
+          ],
+          "ans": 0,
+          "explain": "Điều kiện nhảy phải hỏi \"đang chạm bệ?\" để chỉ nhảy được khi đang đứng trên bệ, không nhảy giữa trời."
+        },
+        {
+          "q": "Nhân vật rơi xuống vực và em muốn trừ ĐÚNG 1 mạng. Trong khối \"nếu <tọa độ y < -170>\", ngoài việc trừ mạng, em cần làm gì?",
+          "opts": [
+            "Không cần làm gì thêm",
+            "đặt mạng thành 0",
+            "đi tới điểm xuất phát và đặt vy thành 0",
+            "ẩn nhân vật đi"
+          ],
+          "ans": 2,
+          "explain": "Phải đưa nhân vật về chỗ cũ. Nếu không, nhân vật vẫn nằm dưới vực nên điều kiện đúng ở mọi khung hình và mất sạch mạng."
+        },
+        {
+          "q": "Chơi xong lần 1 (đã ăn hết sao), bấm cờ xanh chơi lại thì các sao vẫn tàng hình. Em quên khối nào ở cờ xanh của sprite Sao?",
+          "opts": [
+            "ẩn",
+            "hiện",
+            "dừng lại [tất cả]",
+            "đợi (1) giây"
+          ],
+          "ans": 1,
+          "explain": "Sao đã \"ẩn\" từ lần trước sẽ vẫn ẩn. Ở cờ xanh phải có \"hiện\" để các sao xuất hiện lại."
+        }
+      ],
+      "titles": {
+        "high": "KIẾN TRÚC SƯ MÀN CHƠI TÀI BA!",
+        "mid": "NGƯỜI LEO BỆ DŨNG CẢM!",
+        "low": "TÂN BINH NHẢY BẬC!"
+      },
+      "trophy": "🏆🧱",
+      "finale": "Em đã hoàn thành các thử thách và sẵn sàng sáng tạo tiếp!"
+    }
+  }
+}

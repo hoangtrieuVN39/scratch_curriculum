@@ -1,0 +1,54 @@
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+.card.cyan   h3 { color: #0e7490; }
+.table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.86rem;
+    }
+.table-custom th, .table-custom td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+.table-custom th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #1e293b;
+    }
+.table-custom tr:nth-child(even) td { background: #f8fafc; }
+.clinic-card + .clinic-card { margin-top: 8px; }
+.clinic-badge.cure { background: #dcfce7; color: #15803d; }
+.warmup-box {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+.warmup-q { font-size: 1.05rem; font-weight: 900; color: #0f172a; text-align: center; }
+.warmup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.warmup-btn {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
+      padding: 12px 10px; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: all 0.16s; color: #1e293b;
+    }
+.warmup-btn:hover:not(:disabled) { border-color: var(--scratch-blue); background: #f0f7ff; transform: translateY(-2px); }
+.warmup-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+.warmup-btn.wrong   { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+.warmup-feedback { text-align: center; font-size: 0.9rem; font-weight: 800; min-height: 22px; }
+.checklist li.checked .check-icon { background: var(--scratch-green); color: #ffffff; }
+.clone-stage, .collision-stage { position: relative; height: 125px; overflow: hidden; border: 2px solid #bfdbfe; border-radius: 12px; background: linear-gradient(#e0f2fe 72%, #bbf7d0 72%); }
+.clone-stage span, .collision-stage span { position: absolute; font-size: 2.1rem; transition: all .35s ease; }
+#cloneItem { left: 48%; top: 10px; }
+#cloneItem.gone { opacity: 0; transform: translateY(78px); }
+#clonePlayer { left: 46%; bottom: 7px; }
+#cloneStatus { position: absolute; left: 8px; top: 8px; font-size: .75rem; color: #1e3a8a; }
+#collisionStar { left: 15%; top: 20px; }
+#collisionHero { right: 15%; bottom: 7px; }
+#collisionStar.hit { left: 72%; opacity: 0; }
+#collisionStar.miss { left: 82%; }
+.clinic-symptom { font-size: .82rem; color: #475569; line-height: 1.4; }
+.slide[data-index="4"] .clone-stage { height: 96px; }
+.slide[data-index="4"] .cols > div:last-child > ul { font-size: 0.82rem; line-height: 1.45; }
+.slide[data-index="4"] .blocks-container { padding: 9px 12px; gap: 3px; font-size: 0.78rem; }
+.slide[data-index="4"] #cloneLab { padding: 8px 10px; gap: 6px; }
+.slide[data-index="4"] #cloneLab .btn-anim { padding: 5px 8px; font-size: 0.78rem; }
