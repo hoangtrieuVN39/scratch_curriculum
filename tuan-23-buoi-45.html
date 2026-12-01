@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GENERATED bởi tools/build.mjs từ decks/tuan-23-buoi-45/ — KHÔNG sửa trực tiếp file này. hash:980e6a575e -->
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-23-buoi-45/ — KHÔNG sửa trực tiếp file này. hash:509c9303ea -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -192,6 +192,19 @@
     /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
     .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
 
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
+
     /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
     .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
@@ -289,70 +302,101 @@
     .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
 
     /* deck.css */
-    .game-lab { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
-    .game-stage { position: relative; height: 270px; border-radius: 14px; border: 2px solid #cbd5e1; overflow: hidden; background: linear-gradient(180deg, #1e3a8a 0%, #312e81 60%, #0f172a 100%); }
-    .gs-title { position: absolute; top: 8px; left: 12px; color: #fde68a; font-weight: 900; font-size: 0.86rem; }
-    .gs-player { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; }
-    .gs-apple { position: absolute; top: -30px; left: 54%; font-size: 1.9rem; opacity: 0; }
-    .game-stage.running .gs-apple { animation: gsFall 2s linear infinite; }
-    @keyframes gsFall { 0% { top: -30px; opacity: 1; } 78% { top: 186px; opacity: 1; } 79%, 100% { top: 186px; opacity: 0; } }
-    .gs-ting { position: absolute; left: 47%; bottom: 76px; opacity: 0; background: #ffbf00; color: #5c3b00; font-size: 0.78rem; font-weight: 900; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
-    .game-stage.running.has-ting .gs-ting { animation: gsTing 2s linear infinite; }
-    @keyframes gsTing { 0%, 76% { opacity: 0; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
-    .gs-notes span { position: absolute; bottom: 10px; opacity: 0; font-size: 1.3rem; }
-    .gs-notes span:nth-child(1) { left: 12%; }
-    .gs-notes span:nth-child(2) { left: 26%; animation-delay: 0.8s !important; }
-    .gs-notes span:nth-child(3) { right: 12%; animation-delay: 1.6s !important; }
-    .game-stage.running.has-music .gs-notes span { animation: gsNote 2.6s ease-in infinite; }
-    @keyframes gsNote { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px); } }
-    .gs-play { position: absolute; inset: 0; margin: auto; width: 180px; height: 58px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: 3px solid #fff; border-radius: 16px; font-family: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); display: none; animation: pulse 1.6s ease-in-out infinite; }
-    .game-stage.wait-play .gs-play { display: block; }
-    .game-controls { display: flex; flex-direction: column; gap: 8px; }
-    .sw { display: flex; align-items: center; gap: 9px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 11px; font-family: inherit; font-size: 0.86rem; font-weight: 800; color: #334155; cursor: pointer; text-align: left; transition: all 0.16s; }
-    .sw:hover { border-color: var(--scratch-orange); transform: translateX(3px); }
-    .sw-knob { width: 34px; height: 20px; border-radius: 12px; background: #cbd5e1; position: relative; flex-shrink: 0; transition: background 0.2s; }
-    .sw-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-    .sw.on { border-color: #22c55e; background: #f0fdf4; color: #166534; }
-    .sw.on .sw-knob { background: #22c55e; }
-    .sw.on .sw-knob::after { transform: translateX(14px); }
-    .meter { background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden; }
-    .meter-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #94a3b8, var(--scratch-orange), var(--scratch-yellow)); transition: width 0.4s ease; }
-    .meter-label { font-size: 0.84rem; font-weight: 900; color: #0f172a; display: flex; justify-content: space-between; }
-    .bc-stage { background: linear-gradient(180deg, #f0f9ff, #faf5ff); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .bc-sender { background: #fff7ed; border: 2px solid var(--scratch-orange); border-radius: 12px; padding: 6px 14px; font-size: 0.82rem; font-weight: 900; color: #9a3412; }
-    .bc-wave { min-height: 26px; background: #ffbf00; color: #5c3b00; border-radius: 10px; padding: 3px 12px; font-weight: 900; font-size: 0.78rem; box-shadow: 0 2px 0 rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.2s; }
-    .bc-wave.show { opacity: 1; animation: bounce 0.45s ease; }
-    .bc-receivers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
-    .bc-node { background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800; color: #475569; line-height: 1.3; }
-    .bc-node b { display: block; font-size: 1.3rem; }
-    .bc-node.awake { border-color: #22c55e; background: #f0fdf4; color: #15803d; animation: bounce 0.45s ease; }
-    .bc-node.deaf  { border-color: #ef4444; background: #fef2f2; color: #b91c1c; animation: shake 0.4s ease; }
-    .snd-track { position: relative; height: 176px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
-    .snd-apple { position: absolute; left: 44%; top: 4px; font-size: 2rem; line-height: 1; transition: top 0.25s linear, opacity 0.2s; }
-    .snd-apple.frozen { filter: grayscale(1); }
-    .snd-apple.gone { opacity: 0; }
-    .snd-player { position: absolute; left: 44%; top: 98px; font-size: 2rem; line-height: 1; }
-    .snd-score { position: absolute; top: 8px; left: 10px; background: #1e293b; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; }
-    .snd-score.bump { animation: bounce 0.45s ease; background: #16a34a; }
-    .snd-badge { position: absolute; top: 8px; right: 10px; background: #d65cd6; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 2px 9px; border-radius: 8px; opacity: 0; transition: opacity 0.2s; }
-    .snd-badge.show { opacity: 1; }
-    .snd-note { position: absolute; bottom: 8px; left: 10px; right: 10px; text-align: center; font-size: 0.74rem; font-weight: 800; color: #475569; }
-    .end-stage { position: relative; background: linear-gradient(180deg, #eff6ff, #f8fafc); border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
-    .end-stats { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 900; color: #0f172a; }
-    .end-stats span.bump { display: inline-block; animation: bounce 0.4s ease; }
-    .end-screen { display: none; align-items: center; justify-content: center; text-align: center; border-radius: 12px; padding: 10px; font-size: 1rem; font-weight: 900; min-height: 64px; }
-    .end-screen.show { display: flex; animation: popIn 0.3s ease; }
-    .end-screen.win  { background: #fef9c3; border: 3px solid #eab308; color: #854d0e; }
-    .end-screen.lose { background: #fee2e2; border: 3px solid #ef4444; color: #991b1b; }
-    .end-screen.shake { animation: shake 0.4s ease 3; }
-    .end-idle { text-align: center; font-size: 0.82rem; font-weight: 700; color: #64748b; min-height: 64px; display: flex; align-items: center; justify-content: center; }
-    .end-log { background: #fff; border-left: 4px solid var(--scratch-yellow); border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; color: #713f12; line-height: 1.4; }
+    /* Khối boolean / reporter lồng trong khối lệnh */
+    .bool { display: inline; padding: 2px 7px; border-radius: 999px; color: #fff; font-weight: 800; border: 1.5px solid rgba(0,0,0,0.18); line-height: 2.05; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .bool.op { background: #59c059; white-space: nowrap; }
+    .rep { display: inline; background: #ff8c1a; color: #fff; border-radius: 999px; padding: 1px 6px; font-weight: 800; border: 1.5px solid rgba(0,0,0,0.15); white-space: nowrap; }
+    .rep.sense { background: #5cb1d6; }
+    .rep.op { background: #59c059; }
+    .blocks-container.tight { gap: 2px; padding: 7px 10px; font-size: 0.74rem; }
+    .blocks-container.tight .block { padding: 3px 9px; }
+    .blocks-container.tight .c-body { margin: 2px 0; gap: 2px; }
+    .blocks-container.tight .bool { line-height: 1.9; }
+
+    /* Đánh dấu đường đi trong code khi lab chạy */
+    .block-head, .blocks-container .block:not(.c-block) { transition: box-shadow 0.18s, opacity 0.18s; border-radius: 6px; }
+    .blk-probe { box-shadow: 0 0 0 3px #facc15, 0 0 12px rgba(250,204,21,0.8); }
+    .blk-yes { box-shadow: 0 0 0 3px #22c55e, 0 0 10px rgba(34,197,94,0.7); }
+    .blk-no { box-shadow: 0 0 0 3px #ef4444; opacity: 0.75; }
+    .blk-run { box-shadow: 0 0 0 3px #22c55e, 0 0 14px rgba(34,197,94,0.9); animation: bounce 0.4s ease; }
+    .code-swap > .blocks-container { display: none; }
+    .code-swap > .blocks-container.show { display: flex; animation: popIn 0.25s ease; }
+
+    /* Nút chọn số */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .chip { background: #fff; border: 2px solid #cbd5e1; border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 900; color: #1e293b; cursor: pointer; transition: all 0.15s; }
+    .chip:hover:not(:disabled) { border-color: var(--scratch-blue); transform: translateY(-2px); }
+    .chip.sel { background: var(--scratch-blue); border-color: var(--scratch-blue); color: #fff; }
+    .chip:disabled { opacity: 0.5; cursor: default; }
+    .mode-btn.sel { border-color: var(--scratch-purple); background: #f3e8ff; color: #581c87; }
+    .mode-btn.danger.sel { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+
+    /* Trạm kiểm tra (trace) */
+    .trace { display: flex; flex-direction: column; gap: 4px; }
+    .trace-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 4px 10px; font-size: 0.78rem; font-weight: 800; color: #334155; transition: all 0.18s; }
+    .trace-row .chipres { min-width: 74px; text-align: center; border-radius: 8px; padding: 1px 6px; font-size: 0.72rem; background: #f1f5f9; color: #64748b; }
+    .trace-row.probe { border-color: #facc15; background: #fefce8; }
+    .trace-row.yes { border-color: #22c55e; background: #f0fdf4; }
+    .trace-row.yes .chipres { background: #22c55e; color: #fff; }
+    .trace-row.no .chipres { background: #fecaca; color: #991b1b; }
+    .trace-row.skip { opacity: 0.4; border-style: dashed; }
+
+    /* Sân khấu nói */
+    .say-stage { position: relative; height: 112px; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 68%, #bbf7d0 68%, #86efac 100%); border: 2px solid #cbd5e1; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+    .say-sprite { font-size: 2.8rem; line-height: 1; margin-bottom: 8px; transition: transform 0.15s; }
+    .say-sprite.hop { transform: translateY(-10px); }
+    .say-bubble { position: absolute; top: 10px; left: 50%; transform: translateX(10px); background: #fff; border: 2px solid #94a3b8; border-radius: 14px; padding: 4px 12px; font-size: 0.86rem; font-weight: 900; color: #0f172a; opacity: 0; white-space: nowrap; }
+    .say-bubble.show { opacity: 1; animation: popIn 0.25s ease; }
+    .say-count { position: absolute; top: 8px; left: 10px; background: #1e293b; color: #fff; font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
+    .say-count.bad { background: #dc2626; animation: shake 0.4s ease; }
+    .say-count.good { background: #16a34a; }
+
+    /* Cây quyết định */
+    .dtree { position: relative; height: 210px; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; }
+    .dtree svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .dtree line { stroke: #cbd5e1; stroke-width: 3; vector-effect: non-scaling-stroke; transition: stroke 0.2s; }
+    .dtree line.on { stroke: #22c55e; stroke-width: 5; }
+    .dt-node { position: absolute; transform: translate(-50%, -50%); background: #eff6ff; border: 2px solid #93c5fd; color: #1e3a8a; border-radius: 10px; padding: 3px 8px; font-size: 0.74rem; font-weight: 900; white-space: nowrap; transition: all 0.2s; font-family: inherit; }
+    .dt-node.leaf { background: #f0fdf4; border-color: #86efac; color: #14532d; border-radius: 999px; cursor: pointer; }
+    .dt-node.leaf:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .dt-node.hidden { opacity: 0.25; filter: grayscale(1); }
+    .dt-node.on { background: #22c55e; border-color: #15803d; color: #fff; box-shadow: 0 0 0 3px rgba(34,197,94,0.25); }
+    .dt-node.ask { background: #fef9c3; border-color: #eab308; color: #713f12; animation: pulse 1.4s ease-in-out infinite; }
+    .dt-edge { position: absolute; transform: translate(-50%, -50%); font-size: 0.64rem; font-weight: 900; color: #64748b; background: #fff; padding: 0 3px; border-radius: 4px; }
+    .dt-edge.on { color: #15803d; }
+    .ask-card { background: #fff; border: 2px solid #e9d5ff; border-radius: 12px; padding: 6px 12px; text-align: center; font-size: 0.98rem; font-weight: 900; color: #581c87; min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .ask-card .big { font-size: 1.6rem; }
+    .q-counter { display: inline-block; background: #9966ff; color: #fff; border-radius: 8px; padding: 1px 8px; font-size: 0.78rem; font-weight: 900; }
+
+    /* Máy bán nước */
+    .vm { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 8px; align-items: stretch; }
+    .vm-box { background: linear-gradient(180deg, #1e3a8a, #1e40af); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .vm-slot { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.12); border: 2px solid transparent; border-radius: 8px; padding: 3px 8px; color: #e0e7ff; font-size: 0.74rem; font-weight: 800; transition: all 0.2s; }
+    .vm-slot.on { border-color: #facc15; background: rgba(250,204,21,0.25); color: #fff; animation: bounce 0.45s ease; }
+    .vm-out { background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px; text-align: center; }
+    .vm-out .big { font-size: 2.2rem; line-height: 1; }
+    .vm-out strong { font-size: 0.84rem; color: #0f172a; }
+    .vm-out small { font-size: 0.74rem; font-weight: 800; color: #475569; }
+    .vm-out.bad { border-color: #ef4444; background: #fef2f2; animation: shake 0.4s ease; }
+    .vm-out.good { border-color: #22c55e; background: #f0fdf4; }
+
+    /* Thẻ k-card 2×2 */
+    .k-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    .k-grid .k-card { padding: 10px 12px; gap: 4px; }
+    .k-grid .k-emoji { font-size: 1.5rem; }
+    .k-card .blocks-container { margin-top: 2px; }
+    .k-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 900; }
+    .k-steps .bool { line-height: 1.6; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .mini-table td, .mini-table th { border: 1px solid #e2e8f0; padding: 4px 8px; text-align: center; font-weight: 800; }
+    .mini-table th { background: #f1f5f9; color: #1e293b; }
+    .spec-box { background: #eef2ff; border: 2px solid #c7d2fe; border-radius: 10px; padding: 6px 10px; font-size: 0.78rem; font-weight: 800; color: #3730a3; margin-bottom: 6px; }
 
 </style>
 </head>
 <body>
 
-<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1"></div>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
 
 <header class="global-topbar">
   <div class="brand">
@@ -366,31 +410,631 @@
 </header>
 
 <div class="deck" id="deck">
-<section class="slide title-slide active" data-index="0" aria-label="Tiêu đề"><div class="slide-main"><div class="title-emoji"><span>🌳</span><span>🔢</span><span>🧠</span></div><h1>Điều kiện lồng nhau &amp; Cây quyết định</h1><p class="subtitle">Buổi 45 — Học cách chia nhiều nhánh trong Scratch</p><div class="title-meta"><span class="badge highlight">📅 Tuần 23</span><span class="badge">🎮 Buổi 45 — Học</span><span class="badge">🎯 Độ tuổi: 7–10</span></div><p class="start-hint">Nhấn → để bắt đầu khám phá! 🚀</p></div></section>
-<section class="slide" data-index="1" aria-label="Mục tiêu"><div class="slide-main"><span class="slide-tag orange">🎯 Mục tiêu hôm nay</span><h2>Một câu hỏi, nhiều kết quả!</h2><div class="slide-body"><div class="cols-3"><div class="card orange"><h3>🪆 Lồng khối</h3><p class="desc">Đặt <code>nếu</code> thứ hai vào ô <strong>nếu không thì</strong>.</p></div><div class="card blue"><h3>⬇️ Đúng thứ tự</h3><p class="desc">Ngưỡng số luôn được kiểm tra từ cao xuống thấp.</p></div><div class="card green"><h3>🌳 Vẽ cây</h3><p class="desc">Vẽ cây quyết định trước khi code để không sót lá.</p></div></div><div class="tip"><span class="tip-icon">💡</span><div>Hôm nay mô phỏng và khối lệnh đều <strong>không phát âm thanh</strong>.</div></div></div></div></section>
-<section class="slide" data-index="2" aria-label="Khởi động đoán con vật"><div class="slide-main"><span class="slide-tag purple">🎬 Khởi động tương tác</span><h2>Máy đoán con vật 🐾</h2><div class="slide-body"><div class="anim-lab" id="animalLab"><div class="anim-lab-title">🌿 Hãy trả lời từng câu hỏi</div><div class="anim-stage"><div id="animalQuestion">Có biết bay không?</div><div class="anim-sprite" id="animalResult">❓</div></div><div class="anim-btns"><button class="btn-anim" id="animalYes">✅ Có</button><button class="btn-anim" id="animalNo">❌ Không</button><button class="btn-anim danger" id="animalReset">🔄 Làm lại</button></div><div class="anim-feedback" id="animalFeedback">Câu thứ hai phụ thuộc câu trả lời thứ nhất.</div></div><div class="tip"><span class="tip-icon">🌳</span><div>Máy đi theo một đường từ gốc đến đúng một chiếc lá.</div></div></div></div></section>
-<section class="slide" data-index="3" aria-label="Kiến thức nhiều nhánh"><div class="slide-main"><span class="slide-tag cyan">🌌 Kiến thức mới</span><h2>Chuỗi nhiều nhánh bằng cách lồng <code>nếu</code></h2><div class="slide-body"><div class="cols-60-40"><div class="blocks-container compact"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">8</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Xuất sắc!</span></div></div><div class="else-slot"><div class="block control c-block"><span class="block-head">nếu không thì</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">6</span>&gt; thì</span><div class="c-body"><div class="block looks">nói <span class="block-arg">Giỏi!</span></div></div></div><div class="block control note">(lồng tiếp vào ô nếu không thì để đủ 4 mức)</div></div></div></div></div></div><div class="card blue"><h3>🔍 Máy làm từ trên xuống</h3><p class="desc">Gặp nhánh đúng đầu tiên thì nói <strong>một</strong> câu và bỏ qua phần còn lại.</p><p class="desc">10 → Xuất sắc · 7 → Giỏi · 5 → Khá · 4 → Cố lên.</p></div></div></div></div></section>
-<section class="slide" data-index="4" aria-label="Phòng thí nghiệm chấm điểm"><div class="slide-main"><span class="slide-tag blue">🧪 Phòng thí nghiệm 1</span><h2>Máy chấm điểm 4 mức</h2><div class="slide-body"><div class="anim-lab" id="scoreLab"><div class="anim-lab-title">🔢 Thử các điểm khác nhau</div><div class="anim-stage"><div class="anim-sprite" id="scoreFace">🙂</div><strong id="scoreResult">Chọn một mức điểm</strong></div><div class="anim-btns"><button class="btn-anim" data-score="10">10</button><button class="btn-anim" data-score="7">7</button><button class="btn-anim" data-score="5">5</button><button class="btn-anim" data-score="4">4</button><button class="btn-anim danger" id="scoreReset">🔄 Làm lại</button></div><div class="anim-feedback" id="scoreFeedback">Đúng 1 câu được chọn mỗi lần chạy.</div></div><div class="tip"><span class="tip-icon">⚠️</span><div>Mốc 8, 6, 4 là nơi dễ sai nhất. “Từ 8 trở lên” không phải là <code>&gt; 8</code>.</div></div></div></div></section>
-<section class="slide" data-index="5" aria-label="Phòng thí nghiệm máy bán nước"><div class="slide-main"><span class="slide-tag orange">🧪 Phòng thí nghiệm 2</span><h2>Máy bán nước 🥤</h2><div class="slide-body"><div class="anim-lab" id="drinkLab"><div class="anim-lab-title">💰 Chọn số tiền bỏ vào</div><div class="anim-stage"><div class="anim-sprite" id="drinkIcon">🥤</div><strong id="drinkResult">Chưa chọn</strong></div><div class="anim-btns"><button class="btn-anim" data-money="25">25 nghìn</button><button class="btn-anim" data-money="20">20 nghìn</button><button class="btn-anim" data-money="15">15 nghìn</button><button class="btn-anim" data-money="12">12 nghìn</button><button class="btn-anim" data-money="5">5 nghìn</button></div><div class="anim-feedback" id="drinkFeedback">Kiểm tra từ 20 xuống 15, 10 rồi mới đến còn lại.</div></div><div class="tip"><span class="tip-icon">🧮</span><div>“Từ 20 trở lên” với số nguyên có thể viết <code>tiền &gt; 19</code>.</div></div></div></div></section>
-<section class="slide" data-index="6" aria-label="Cây quyết định"><div class="slide-main"><span class="slide-tag green">🌳 Trực quan hóa</span><h2>Vẽ cây trước, code sau</h2><div class="slide-body"><div class="card" style="text-align:center;font-size:1.05rem;line-height:1.8"><strong>Biết bay?</strong><br>↙ Có　　　　　　　　 Không ↘<br><strong>Biết nói?</strong>　　　　　　<strong>Sống dưới nước?</strong><br>↙ Vẹt　 Đại bàng ↘　　　↙ Cá　 Mèo ↘</div><div class="cols-3"><div class="card blue"><h3>Gốc</h3><p class="desc">Câu hỏi đầu tiên.</p></div><div class="card orange"><h3>Nhánh</h3><p class="desc">Câu hỏi phụ thuộc câu trả lời trước.</p></div><div class="card green"><h3>Lá</h3><p class="desc">Kết quả cuối cùng.</p></div></div></div></div></section>
-<section class="slide" data-index="7" aria-label="Bác sĩ Scratch"><div class="slide-main"><span class="slide-tag red">🩺 Bác sĩ Scratch</span><h2>Chữa bệnh cho cây quyết định 🚑</h2><div class="slide-body"><div class="cols-40-60"><div><p class="block-label">🤒 Bệnh nhân</p><div class="blocks-container compact"><div class="block event">Khi bấm vào 🏳️</div><div class="block control">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">4</span>&gt; thì</div><div class="block looks">nói <span class="block-arg">Khá!</span></div><div class="block control">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">8</span>&gt; thì</div></div><div class="highlight-box red">🔎 Triệu chứng: điểm 10 lại nói cả Khá và Xuất sắc.</div></div><div class="clinic-grid"><div class="clinic-card"><span class="clinic-badge sick">Bệnh: sai thứ tự</span><span class="clinic-symptom">Điểm cao rơi vào nhánh thấp trước.</span><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Đổi thứ tự: kiểm tra <code>&gt; 8</code>, rồi <code>&gt; 6</code>, rồi <code>&gt; 4</code>.</div></div><div class="clinic-card"><span class="clinic-badge sick">Bệnh: nếu rời</span><span class="clinic-symptom">Nhiều câu cùng được nói.</span><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Lồng khối thứ hai vào đúng ô <code>nếu không thì</code>.</div></div><div class="clinic-card"><span class="clinic-badge sick">Bệnh: sai mốc</span><span class="clinic-symptom">Điểm 8 bị xếp nhầm.</span><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Đọc kỹ dấu so sánh và thử đúng các mốc 8, 6, 4.</div></div></div></div></div></div></section>
-<section class="slide" data-index="8" aria-label="Đúng hay Sai"><div class="slide-main"><span class="slide-tag green">⚡ Minigame tương tác</span><h2>Đúng Hay Sai? 🌿</h2><div class="slide-body"><div class="arena-wrap" data-arena="main"></div></div></div></section>
-<section class="slide" data-index="9" aria-label="Thực hành"><div class="slide-main"><span class="slide-tag yellow">🛠️ Thực hành 1 &amp; 2</span><h2>Máy chấm điểm và máy bán nước</h2><div class="slide-body"><div class="cols-2"><div class="card orange"><h3>TH1 — Chấm điểm</h3><ul><li>Hỏi điểm 0–10.</li><li>4 nhánh lồng, mỗi lần nói 1 câu.</li><li>Thử 10, 7, 5, 2 và mốc 8, 6, 4.</li></ul></div><div class="card blue"><h3>TH2 — Bán nước</h3><ul><li>20 trở lên: Trà sữa.</li><li>15 trở lên: Nước cam.</li><li>10 trở lên: Nước suối; còn lại báo thiếu tiền.</li></ul></div></div><div class="tip"><span class="tip-icon">✏️</span><div>Nhớ lưu tên dự án: <code>TH2-may-ban-nuoc</code>.</div></div></div></div></section>
-<section class="slide" data-index="10" aria-label="Quiz"><div class="slide-main"><span class="slide-tag purple">🏆 Đấu trường Quiz</span><h2>Thử tài kiến trúc sư logic!</h2><div class="slide-body"><div class="quiz-arena" data-quiz="main"></div></div></div></section>
-<section class="slide" data-index="11" aria-label="Rà soát"><div class="slide-main"><span class="slide-tag yellow">✅ Rà soát</span><h2>Checklist cây quyết định</h2><div class="slide-body"><div class="cols-60-40"><div><ul class="checklist interactive" id="finalChecklist" data-checklist data-done="🎉 Cây của em đã sẵn sàng!"><li><span class="check-icon">✓</span> Vẽ cây trước khi code</li><li><span class="check-icon">✓</span> Lồng khối vào ô nếu không thì</li><li><span class="check-icon">✓</span> Kiểm tra ngưỡng từ cao xuống</li><li><span class="check-icon">✓</span> Thử đúng các mốc</li><li><span class="check-icon">✓</span> Lưu dự án</li></ul></div><div><div class="check-progress"><div class="check-progress-fill" data-check-fill="finalChecklist"></div></div><div class="check-status" data-check-status="finalChecklist">0 / 5 mục hoàn thành</div></div></div></div></div></section>
-<section class="slide title-slide" data-index="12" aria-label="Tổng kết"><div class="slide-main"><div class="title-emoji"><span>🌳</span><span>🏆</span></div><h2>Hoàn thành Buổi 45!</h2><div class="highlight-box green"><strong>Em đã biết:</strong><br>✅ Lồng nhiều khối <code>nếu</code> vào <code>nếu không thì</code>.<br>✅ Kiểm tra ngưỡng từ cao xuống thấp.<br>✅ Vẽ cây quyết định trước khi code.</div><p class="section-label">🏅 Bấm để nhận danh hiệu</p><div class="award-grid"><button class="award"><span class="award-emoji">🌳</span><span class="award-name">Kiến trúc sư cây</span><span class="award-desc">Vẽ đủ các nhánh</span></button><button class="award"><span class="award-emoji">🔢</span><span class="award-name">Thợ săn mốc</span><span class="award-desc">Thử đúng biên</span></button></div></div></section>
-<section class="slide" data-index="13" aria-label="Ghi chú giáo viên"><div class="slide-main"><span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span><h2>Gợi ý dạy Buổi 45</h2><div class="slide-body"><div class="cols"><div class="card"><h3>Phân hóa</h3><ul><li>Em chậm làm 3 mức thay vì 4.</li><li>Em nhanh thêm nhánh điểm không hợp lệ.</li><li>Cho học sinh đọc to đường đi của điểm 10, 7, 5, 4.</li></ul></div><div class="card green"><h3>Lỗi hay gặp</h3><ul><li>Thả khối lồng ra ngoài ô nếu không thì.</li><li>Kiểm tra ngưỡng thấp trước.</li><li>Dùng &gt; 8 cho “từ 8 trở lên”.</li></ul></div></div><div class="card orange"><h3>⏱️ Thời gian &amp; âm thanh</h3><p class="desc">Khởi động 10p · kiến thức/lab 25p · thực hành 35p · quiz/tổng kết 20p. Lab, minigame và quiz trên slide <strong>không phát âm thanh</strong>.</p></div></div></div></section>
+<!-- Slide 1: Tiêu đề -->
+<section class="slide title-slide active" data-index="0" aria-label="Tiêu đề">
+  <div class="slide-main">
+    <div class="title-emoji"><span>🌳</span><span>🔢</span><span>🧠</span></div>
+    <h1>Một Câu Hỏi, Nhiều Kết Quả — Điều Kiện Lồng Nhau!</h1>
+    <p class="subtitle">Lồng <strong>nếu</strong> vào ô <strong>nếu không thì</strong>, kiểm tra mốc từ cao xuống thấp và vẽ cây quyết định</p>
+    <div class="title-meta">
+      <span class="badge highlight">📅 Tuần 23</span>
+      <span class="badge">🎮 Buổi 45 — Học</span>
+      <span class="badge">🎯 Độ tuổi: 7–10</span>
+    </div>
+    <p class="start-hint">Nhấn → hoặc Phím cách để bắt đầu trồng cây logic! 🚀</p>
+  </div>
+</section>
+
+<!-- Slide 2: Mục tiêu & khung giờ -->
+<section class="slide" data-index="1" aria-label="Mục tiêu và khung giờ">
+  <div class="slide-main">
+    <span class="slide-tag orange">⏱️ Kế hoạch buổi học</span>
+    <h2>2 nhánh là chưa đủ — hôm nay mình chia 4 nhánh! 🌿</h2>
+    <div class="slide-body">
+      <div class="time-banner">
+        <div>🎯 <strong>Mục tiêu:</strong> Viết máy chấm điểm 4 mức và máy bán nước, mỗi lần chạy nói <strong>đúng 1</strong> kết quả.</div>
+        <span class="time-tag">~95 Phút</span>
+      </div>
+      <div class="cols-3" style="margin-top:12px;">
+        <div class="card orange">
+          <h3><span class="step-pill">1</span> Khám phá (30 phút)</h3>
+          <p class="desc">Chơi <strong>Máy đoán con vật</strong>, bấm thử 3 phòng thí nghiệm: đường đi của con số, 3 cách viết, từ cây sang code.</p>
+        </div>
+        <div class="card green">
+          <h3><span class="step-pill" style="background:#16a34a;">2</span> Thực hành (40 phút)</h3>
+          <p class="desc"><strong>TH1:</strong> Máy chấm điểm 4 mức.<br><strong>TH2:</strong> Máy bán nước 🥤 có tiền thừa.<br><strong>Nhóm:</strong> Cây “Hôm nay mặc gì?”.</p>
+        </div>
+        <div class="card blue">
+          <h3><span class="step-pill" style="background:#0284c7;">3</span> Tổng kết (20 phút)</h3>
+          <p class="desc">Bác sĩ Scratch, Đúng hay Sai, Đấu trường Quiz rồi rà soát và lưu dự án.</p>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:14px;">
+        <span class="tip-icon">🔑</span>
+        <div><strong>Câu thần chú hôm nay:</strong> “Vẽ cây trước — lồng vào ô <em>nếu không thì</em> — kiểm tra từ cao xuống thấp — thử đúng các mốc.”</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3: Khởi động — Máy đoán con vật -->
+<section class="slide" data-index="2" aria-label="Khởi động máy đoán con vật">
+  <div class="slide-main">
+    <span class="slide-tag purple">🎬 Khởi động tương tác</span>
+    <h2>Máy Đoán Con Vật 🐾 — Nghĩ thầm một con, máy sẽ đoán!</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div class="anim-lab" id="guessLab">
+          <div class="anim-lab-title">🤖 Cả lớp nghĩ thầm: Vẹt, Đại bàng, Cá hay Mèo?</div>
+          <div class="ask-card" id="guessAsk"><span class="big">🤔</span><span id="guessText">Con vật đó có biết bay không?</span></div>
+          <div class="anim-btns three">
+            <button class="btn-anim" id="guessYes">✅ Có</button>
+            <button class="btn-anim" id="guessNo">❌ Không</button>
+            <button class="btn-anim danger" id="guessReset">🔄 Chơi lại</button>
+          </div>
+          <div class="dtree" data-tree="animal" id="guessTree"></div>
+          <div class="anim-feedback" id="guessFeedback">Máy đã hỏi <span class="q-counter" id="guessCount">0</span> câu. Bấm Có / Không để trả lời.</div>
+        </div>
+        <div>
+          <div class="card purple">
+            <h3>🗣️ Cả lớp cùng nghĩ</h3>
+            <ul>
+              <li>Máy đã hỏi <strong>mấy câu</strong> để đoán ra con vật?</li>
+              <li>Câu hỏi thứ hai có <strong>giống nhau</strong> cho mọi bạn không?</li>
+              <li>Vì sao trả lời “Có” thì máy hỏi “Biết nói?”, còn “Không” thì hỏi “Sống dưới nước?”</li>
+            </ul>
+          </div>
+          <div class="highlight-box green">🌳 Câu hỏi sau <strong>phụ thuộc</strong> câu trả lời trước. Sơ đồ như vậy gọi là <strong>cây quyết định</strong>: gốc → nhánh → lá.</div>
+          <button class="btn-anim" id="guessShowAll" style="width:100%;">👀 Xem cả cây</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: Kiến thức mới -->
+<section class="slide" data-index="3" aria-label="Kiến thức mới">
+  <div class="slide-main">
+    <span class="slide-tag cyan">💡 Kiến thức mới</span>
+    <h2>4 bí kíp chia nhiều nhánh 🗝️</h2>
+    <div class="slide-body">
+      <div class="k-grid">
+        <div class="k-card">
+          <div class="k-emoji">🪆</div>
+          <div class="k-title">1. Lồng vào ô “nếu không thì”</div>
+          <div class="k-desc">Một khối <strong>nếu … thì … nếu không thì</strong> chỉ có 2 nhánh. Thả thêm khối nếu vào ô <strong>nếu không thì</strong> → 3 nhánh, 4 nhánh…</div>
+          <button class="btn-reveal">👀 Xem khối lệnh</button>
+          <div class="k-reveal">
+            <div class="blocks-container tight">
+              <div class="block control c-block">
+                <span class="block-head">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+                <div class="c-body"><div class="block looks">nói <span class="block-arg">Xuất sắc!</span></div></div>
+                <span class="block-head">nếu không thì</span>
+                <div class="c-body"><div class="block control note">(thả khối nếu … nếu không thì tiếp theo vào đây)</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="k-card">
+          <div class="k-emoji">⬇️</div>
+          <div class="k-title">2. Kiểm tra từ CAO xuống THẤP</div>
+          <div class="k-desc">Máy đọc từ trên xuống, gặp nhánh đúng <strong>đầu tiên</strong> thì làm nhánh đó và <strong>bỏ qua</strong> phần còn lại.</div>
+          <button class="btn-reveal">👀 Xem thứ tự</button>
+          <div class="k-reveal">
+            <div class="k-steps"><span class="bool op">điểm &gt; 8</span> → <span class="bool op">điểm &gt; 6</span> → <span class="bool op">điểm &gt; 4</span> → còn lại</div>
+            <div class="k-desc">❌ Đảo ngược: kiểm tra <span class="bool op">điểm &gt; 4</span> trước thì điểm 10 đúng ngay → máy nói “Khá!”.</div>
+          </div>
+        </div>
+        <div class="k-card">
+          <div class="k-emoji">🚫</div>
+          <div class="k-title">3. Bẫy “nhiều nếu rời”</div>
+          <div class="k-desc">3 khối nếu xếp chồng lên nhau mà <strong>không lồng</strong> thì khối nào cũng được kiểm tra.</div>
+          <button class="btn-reveal">👀 Xem chuyện gì xảy ra</button>
+          <div class="k-reveal">
+            <div class="k-desc">Điểm 10: <span class="bool op">10 &gt; 8</span> ✔ <span class="bool op">10 &gt; 6</span> ✔ <span class="bool op">10 &gt; 4</span> ✔ → máy nói <strong>cả 3 câu</strong> 🗣️🗣️🗣️</div>
+          </div>
+        </div>
+        <div class="k-card">
+          <div class="k-emoji">🌳</div>
+          <div class="k-title">4. Vẽ cây trước, code sau</div>
+          <div class="k-desc">Mỗi câu hỏi Có/Không là <strong>một khối nếu … nếu không thì</strong>. Câu hỏi tầng dưới nằm <strong>bên trong</strong> nhánh tầng trên.</div>
+          <button class="btn-reveal">👀 Xem cách đếm lá</button>
+          <div class="k-reveal">
+            <div class="k-desc">🍃 Số lá = số kết quả phải code.<br>1 câu hỏi → 2 lá · 2 câu → 4 lá · 3 câu → 8 lá.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: Lab 1 — Đường đi của con số -->
+<section class="slide" data-index="4" aria-label="Phòng thí nghiệm đường đi của con số">
+  <div class="slide-main">
+    <span class="slide-tag blue">🧪 Phòng thí nghiệm 1</span>
+    <h2>Đường đi của con số 🔢 — máy dừng ở nhánh đúng đầu tiên</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div>
+          <p class="block-label">📜 Máy chấm điểm 4 mức</p>
+          <div class="blocks-container tight" id="pathCode">
+            <div class="block control c-block">
+              <span class="block-head" data-k="c8">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s8">nói <span class="block-arg">Xuất sắc!</span></div></div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body">
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c6">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">6</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="s6">nói <span class="block-arg">Giỏi!</span></div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body">
+                    <div class="block control c-block">
+                      <span class="block-head" data-k="c4">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">4</span></span> thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s4">nói <span class="block-arg">Khá!</span></div></div>
+                      <span class="block-head">nếu không thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s0">nói <span class="block-arg">Cố lên nhé!</span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tip"><span class="tip-icon">🗣️</span><div>Cả lớp <strong>đọc to</strong>: “10 có lớn hơn 8 không? Có → Xuất sắc, dừng!”</div></div>
+        </div>
+        <div class="anim-lab" id="pathLab">
+          <div class="anim-lab-title">🎯 Chọn điểm rồi xem máy đi đường nào</div>
+          <div class="chip-row" id="pathChips">
+            <button class="chip" data-score="10">10</button><button class="chip" data-score="8">8</button><button class="chip" data-score="7">7</button><button class="chip" data-score="5">5</button><button class="chip" data-score="4">4</button><button class="chip" data-score="2">2</button>
+          </div>
+          <div class="trace" id="pathTrace">
+            <div class="trace-row" data-t="c8"><span>① điểm &gt; 8 ?</span><span class="chipres">…</span></div>
+            <div class="trace-row" data-t="c6"><span>② điểm &gt; 6 ?</span><span class="chipres">…</span></div>
+            <div class="trace-row" data-t="c4"><span>③ điểm &gt; 4 ?</span><span class="chipres">…</span></div>
+            <div class="trace-row" data-t="s0"><span>④ còn lại</span><span class="chipres">…</span></div>
+          </div>
+          <div class="say-stage"><span class="say-count" id="pathCount">Số câu đã nói: 0</span><div class="say-sprite" id="pathSprite">🐱</div><div class="say-bubble" id="pathBubble"></div></div>
+          <div class="anim-feedback" id="pathFeedback">Gợi ý: thử đúng các mốc 8 và 4 — đó là chỗ dễ đoán sai nhất!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6: Lab 2 — 3 cách viết -->
+<section class="slide" data-index="5" aria-label="Phòng thí nghiệm ba cách viết">
+  <div class="slide-main">
+    <span class="slide-tag green">🧪 Phòng thí nghiệm 2</span>
+    <h2>3 cách viết — cách nào nói đúng? 🕵️</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div class="code-swap" id="waysCode">
+          <div class="blocks-container tight show" data-way="ok">
+            <div class="block control c-block">
+              <span class="block-head" data-k="c8">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s8">nói <span class="block-arg">Xuất sắc!</span> trong <span class="block-arg">1</span> giây</div></div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body">
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c6">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">6</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="s6">nói <span class="block-arg">Giỏi!</span> trong <span class="block-arg">1</span> giây</div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body">
+                    <div class="block control c-block">
+                      <span class="block-head" data-k="c4">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">4</span></span> thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s4">nói <span class="block-arg">Khá!</span> trong <span class="block-arg">1</span> giây</div></div>
+                      <span class="block-head">nếu không thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s0">nói <span class="block-arg">Cố lên nhé!</span> trong <span class="block-arg">1</span> giây</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="blocks-container tight" data-way="low">
+            <div class="block control c-block">
+              <span class="block-head" data-k="c4">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">4</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s4">nói <span class="block-arg">Khá!</span> trong <span class="block-arg">1</span> giây</div></div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body">
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c6">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">6</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="s6">nói <span class="block-arg">Giỏi!</span> trong <span class="block-arg">1</span> giây</div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body">
+                    <div class="block control c-block">
+                      <span class="block-head" data-k="c8">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s8">nói <span class="block-arg">Xuất sắc!</span> trong <span class="block-arg">1</span> giây</div></div>
+                      <span class="block-head">nếu không thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s0">nói <span class="block-arg">Cố lên nhé!</span> trong <span class="block-arg">1</span> giây</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="blocks-container tight" data-way="loose">
+            <div class="block control c-block">
+              <span class="block-head" data-k="c8">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s8">nói <span class="block-arg">Xuất sắc!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+            <div class="block control c-block">
+              <span class="block-head" data-k="c6">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">6</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s6">nói <span class="block-arg">Giỏi!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+            <div class="block control c-block">
+              <span class="block-head" data-k="c4">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">4</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s4">nói <span class="block-arg">Khá!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+            <div class="block control note">(3 khối nếu xếp chồng, không lồng vào nhau)</div>
+          </div>
+          <div class="tip" id="waysTip"><span class="tip-icon">✅</span><div><strong>Cách 1:</strong> lồng vào ô nếu không thì, mốc cao trước.</div></div>
+        </div>
+        <div class="anim-lab" id="waysLab">
+          <div class="anim-lab-title">① Chọn cách viết · ② Chọn điểm để chạy</div>
+          <div class="anim-btns three">
+            <button class="btn-anim mode-btn sel" data-way="ok">✅ Lồng, cao → thấp</button>
+            <button class="btn-anim mode-btn danger" data-way="low">❌ Lồng, thấp → cao</button>
+            <button class="btn-anim mode-btn danger" data-way="loose">❌ 3 nếu rời</button>
+          </div>
+          <div class="chip-row" id="waysChips">
+            <button class="chip" data-score="10">Điểm 10</button><button class="chip" data-score="7">Điểm 7</button><button class="chip" data-score="5">Điểm 5</button><button class="chip" data-score="2">Điểm 2</button>
+          </div>
+          <div class="say-stage"><span class="say-count" id="waysCount">Số câu đã nói: 0</span><div class="say-sprite" id="waysSprite">🐱</div><div class="say-bubble" id="waysBubble"></div></div>
+          <div class="anim-feedback" id="waysFeedback">Thử Điểm 10 với cả 3 cách. Cách nào nói đúng 1 câu “Xuất sắc!”?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: Lab 3 — Từ cây sang code -->
+<section class="slide" data-index="6" aria-label="Phòng thí nghiệm từ cây sang code">
+  <div class="slide-main">
+    <span class="slide-tag green">🧪 Phòng thí nghiệm 3</span>
+    <h2>Từ cây quyết định sang code 🌳➡️🧩</h2>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="anim-lab" id="mapLab">
+          <div class="anim-lab-title">🍃 Bấm vào một chiếc lá để xem đường đi</div>
+          <div class="dtree" data-tree="animal" id="mapTree"></div>
+          <div class="anim-feedback" id="mapFeedback">Mỗi câu hỏi trên cây = một khối nếu … nếu không thì bên phải.</div>
+          <div class="tip" style="margin-top:0;"><span class="tip-icon">🔢</span><div>2 tầng câu hỏi → <strong>4 lá</strong> → code phải có đủ <strong>4 khối nói</strong>.</div></div>
+        </div>
+        <div>
+          <div class="blocks-container tight" id="mapCode">
+            <div class="block event">Khi bấm vào 🏳️</div>
+            <div class="block sensing" data-k="q1">hỏi <span class="block-arg">Biết bay không?</span> và đợi</div>
+            <div class="block control c-block">
+              <span class="block-head" data-k="c1">nếu <span class="bool op"><span class="rep sense">trả lời</span> = <span class="block-arg">có</span></span> thì</span>
+              <div class="c-body">
+                <div class="block sensing" data-k="q2">hỏi <span class="block-arg">Biết nói không?</span> và đợi</div>
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c2">nếu <span class="bool op"><span class="rep sense">trả lời</span> = <span class="block-arg">có</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="yy">nói <span class="block-arg">Vẹt!</span></div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body"><div class="block looks" data-k="yn">nói <span class="block-arg">Đại bàng!</span></div></div>
+                </div>
+              </div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body">
+                <div class="block sensing" data-k="q3">hỏi <span class="block-arg">Sống dưới nước không?</span> và đợi</div>
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c3">nếu <span class="bool op"><span class="rep sense">trả lời</span> = <span class="block-arg">có</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="ny">nói <span class="block-arg">Cá!</span></div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body"><div class="block looks" data-k="nn">nói <span class="block-arg">Mèo!</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 8: Bác sĩ Scratch -->
+<section class="slide" data-index="7" aria-label="Bác sĩ Scratch">
+  <div class="slide-main">
+    <span class="slide-tag red">🩺 Bác sĩ Scratch</span>
+    <h2>Phòng khám nhiều nhánh 🚑 — Cả lớp tìm xem có mấy bệnh?</h2>
+    <div class="slide-body">
+      <div class="cols-40-60">
+        <div>
+          <p class="block-label">🤒 Bệnh nhân 1 — Máy chấm điểm</p>
+          <div class="blocks-container tight">
+            <div class="block event">Khi bấm vào 🏳️</div>
+            <div class="block control c-block">
+              <span class="block-head">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">4</span></span> thì</span>
+              <div class="c-body"><div class="block looks">nói <span class="block-arg">Khá!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+            <div class="block control c-block">
+              <span class="block-head">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">6</span></span> thì</span>
+              <div class="c-body"><div class="block looks">nói <span class="block-arg">Giỏi!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+            <div class="block control c-block">
+              <span class="block-head">nếu <span class="bool op"><span class="rep">điểm</span> &gt; <span class="block-arg">8</span></span> thì</span>
+              <div class="c-body"><div class="block looks">nói <span class="block-arg">Xuất sắc!</span> trong <span class="block-arg">1</span> giây</div></div>
+            </div>
+          </div>
+          <p class="block-label">🤒 Bệnh nhân 2 — Máy bán nước (từ 20 nghìn → Trà sữa)</p>
+          <div class="blocks-container tight">
+            <div class="block control c-block">
+              <span class="block-head">nếu <span class="bool op"><span class="rep sense">trả lời</span> &gt; <span class="block-arg">20</span></span> thì</span>
+              <div class="c-body"><div class="block looks">nói <span class="block-arg">Trà sữa!</span></div></div>
+            </div>
+          </div>
+          <div class="highlight-box red">🔎 Nhập 10 → mèo nói liền 3 câu. Nhập 2 → mèo im lặng. Bỏ 20 nghìn → không có trà sữa.</div>
+        </div>
+        <div class="clinic-grid">
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Bệnh 1: Nói liền 3 câu 🗣️</span>
+            <span class="clinic-symptom">Điểm 10 nói “Khá!”, rồi “Giỏi!”, rồi “Xuất sắc!”.</span>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">Ba khối nếu đang <strong>rời nhau</strong>. Dùng <strong>nếu … thì … nếu không thì</strong> và kéo khối nếu sau vào ô <strong>nếu không thì</strong> của khối trước.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Bệnh 2: Điểm 10 thành Khá 😵</span>
+            <span class="clinic-symptom">Lồng xong rồi mà điểm 10 vẫn chỉ được “Khá!”.</span>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">Đang kiểm tra <strong>&gt; 4 trước</strong>. Đổi thứ tự từ cao xuống thấp: &gt; 8 → &gt; 6 → &gt; 4.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Bệnh 3: Điểm 2 im lặng 🤐</span>
+            <span class="clinic-symptom">Nhập 2 thì mèo không nói gì cả.</span>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">Thiếu chiếc lá cuối! Thêm nhánh <strong>nếu không thì → nói “Cố lên nhé!”</strong>. 4 kết quả cần đủ 4 khối nói.</div>
+          </div>
+          <div class="clinic-card">
+            <span class="clinic-badge sick">Bệnh 4: Hụt trà sữa 🧋</span>
+            <span class="clinic-symptom">Bỏ đúng 20 nghìn mà máy không đưa trà sữa.</span>
+            <button class="btn-cure">💊 Xem phương thuốc</button>
+            <div class="clinic-cure">20 &gt; 20 là <strong>sai</strong>. Tiền là số nguyên nên viết <strong>trả lời &gt; 19</strong>. Luôn thử đúng mốc 20.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 9: Đúng hay Sai -->
+<section class="slide" data-index="8" aria-label="Đúng hay Sai">
+  <div class="slide-main">
+    <span class="slide-tag green">⚡ Minigame tương tác</span>
+    <h2>Đúng Hay Sai? 🌿 Thử phản xạ nhiều nhánh</h2>
+    <div class="slide-body"><div class="arena-wrap" data-arena="main"></div></div>
+  </div>
+</section>
+
+<!-- Slide 10: TH1 -->
+<section class="slide" data-index="9" aria-label="Thực hành 1">
+  <div class="slide-main">
+    <span class="slide-tag red"><span class="th-badge">TH1</span> Thực hành 15 phút</span>
+    <h2>Máy chấm điểm 4 mức 🔢</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div>
+          <p class="block-label">🧩 Bắt đầu như sau, rồi lồng tiếp</p>
+          <div class="blocks-container tight">
+            <div class="block event">Khi bấm vào 🏳️</div>
+            <div class="block sensing">hỏi <span class="block-arg">Em được mấy điểm (0–10)?</span> và đợi</div>
+            <div class="block control c-block">
+              <span class="block-head">nếu <span class="bool op"><span class="rep sense">trả lời</span> &gt; <span class="block-arg">8</span></span> thì</span>
+              <div class="c-body">
+                <div class="block looks">chuyển sang trang phục <span class="block-arg">vui to ▾</span></div>
+                <div class="block looks">nói <span class="block-arg">Xuất sắc!</span></div>
+              </div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body"><div class="block control note">(lồng tiếp &gt; 6 Giỏi, &gt; 4 Khá, còn lại Cố lên)</div></div>
+            </div>
+          </div>
+          <ul class="checklist">
+            <li><span class="check-icon">✓</span> 4 trang phục: vui to / vui / bình thường / cổ vũ</li>
+            <li><span class="check-icon">✓</span> Thử 10, 7, 5, 2 → 4 câu khác nhau</li>
+            <li><span class="check-icon">✓</span> Mỗi lần chỉ nói <strong>1</strong> câu</li>
+            <li><span class="check-icon">✓</span> Thử đúng các mốc 8, 6, 4 và giải thích kết quả</li>
+          </ul>
+        </div>
+        <div>
+          <div class="k-card">
+            <div class="k-emoji">🎯</div>
+            <div class="k-title">Đoán trước khi thử!</div>
+            <div class="k-desc">Viết ra giấy máy sẽ nói gì với các mốc, rồi mới bấm cờ xanh để kiểm tra.</div>
+            <button class="btn-reveal">👀 Xem đáp án</button>
+            <div class="k-reveal">
+              <table class="mini-table">
+                <tr><th>Điểm</th><th>Máy nói</th></tr>
+                <tr><td>9</td><td>Xuất sắc!</td></tr>
+                <tr><td>8</td><td>Giỏi! (8 không &gt; 8)</td></tr>
+                <tr><td>6</td><td>Khá! (6 không &gt; 6)</td></tr>
+                <tr><td>4</td><td>Cố lên nhé!</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="tip"><span class="tip-icon">🚀</span><div><strong>Em nhanh:</strong> thêm nhánh “Điểm không hợp lệ” ở <strong>đầu chuỗi</strong>: nếu điểm &lt; 0 <strong>hoặc</strong> điểm &gt; 10.<br><strong>Em chậm:</strong> làm 3 mức trước.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: TH2 + Lab 4 máy bán nước -->
+<section class="slide" data-index="10" aria-label="Thực hành 2 máy bán nước">
+  <div class="slide-main">
+    <span class="slide-tag red"><span class="th-badge">TH2</span> Thực hành 15 phút</span>
+    <h2>Máy bán nước 🥤 — chọn đồ uống đắt nhất mua được</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div>
+          <div class="blocks-container tight" id="vmCode">
+            <div class="block sensing">hỏi <span class="block-arg">Em bỏ vào bao nhiêu nghìn đồng?</span> và đợi</div>
+            <div class="block control c-block">
+              <span class="block-head" data-k="c20">nếu <span class="bool op"><span class="rep sense">trả lời</span> &gt; <span class="block-arg" id="vmMark">19</span></span> thì</span>
+              <div class="c-body"><div class="block looks" data-k="s20">nói <span class="rep op">kết hợp <span class="block-arg">Trà sữa! Tiền thừa: </span> <span class="rep op"><span class="rep sense">trả lời</span> - <span class="block-arg">20</span></span></span></div></div>
+              <span class="block-head">nếu không thì</span>
+              <div class="c-body">
+                <div class="block control c-block">
+                  <span class="block-head" data-k="c15">nếu <span class="bool op"><span class="rep sense">trả lời</span> &gt; <span class="block-arg">14</span></span> thì</span>
+                  <div class="c-body"><div class="block looks" data-k="s15">nói <span class="rep op">kết hợp <span class="block-arg">Nước cam! Tiền thừa: </span> <span class="rep op"><span class="rep sense">trả lời</span> - <span class="block-arg">15</span></span></span></div></div>
+                  <span class="block-head">nếu không thì</span>
+                  <div class="c-body">
+                    <div class="block control c-block">
+                      <span class="block-head" data-k="c10">nếu <span class="bool op"><span class="rep sense">trả lời</span> &gt; <span class="block-arg">9</span></span> thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s10">nói <span class="rep op">kết hợp <span class="block-arg">Nước suối! Tiền thừa: </span> <span class="rep op"><span class="rep sense">trả lời</span> - <span class="block-arg">10</span></span></span></div></div>
+                      <span class="block-head">nếu không thì</span>
+                      <div class="c-body"><div class="block looks" data-k="s0">nói <span class="block-arg">Chưa đủ tiền!</span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tip"><span class="tip-icon">🧮</span><div>“Từ 20 trở lên” = <strong>&gt; 19</strong> · “từ 15” = <strong>&gt; 14</strong> · “từ 10” = <strong>&gt; 9</strong>. Thử 25, 20, 15, 12, 5 rồi lưu <strong>TH2-may-ban-nuoc</strong>.</div></div>
+        </div>
+        <div class="anim-lab" id="vmLab">
+          <div class="anim-lab-title">💰 Bỏ tiền vào máy (nghìn đồng)</div>
+          <div class="chip-row" id="vmChips">
+            <button class="chip" data-money="25">25</button><button class="chip" data-money="20">20</button><button class="chip" data-money="19">19</button><button class="chip" data-money="15">15</button><button class="chip" data-money="12">12</button><button class="chip" data-money="5">5</button>
+          </div>
+          <div class="vm">
+            <div class="vm-box">
+              <div class="vm-slot" data-t="s20"><span>🧋 Trà sữa</span><span>20</span></div>
+              <div class="vm-slot" data-t="s15"><span>🍊 Nước cam</span><span>15</span></div>
+              <div class="vm-slot" data-t="s10"><span>💧 Nước suối</span><span>10</span></div>
+              <div class="vm-slot" data-t="s0"><span>🚫 Chưa đủ</span><span>&lt; 10</span></div>
+            </div>
+            <div class="vm-out" id="vmOut"><span class="big" id="vmIcon">🥤</span><strong id="vmText">Chờ bỏ tiền…</strong><small id="vmChange">&nbsp;</small></div>
+          </div>
+          <button class="btn-anim danger" id="vmBug">🐞 Viết nhầm &gt; 20 thay cho &gt; 19</button>
+          <div class="anim-feedback" id="vmFeedback">Máy kiểm tra từ nhánh đắt nhất xuống. Thử 20 nghìn, rồi bật 🐞 và thử lại!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: Thử thách nhóm -->
+<section class="slide" data-index="11" aria-label="Thử thách nhóm hôm nay mặc gì">
+  <div class="slide-main">
+    <span class="slide-tag yellow">🤝 Thử thách nhóm</span>
+    <h2>“Hôm nay mặc gì?” 👕 — vẽ cây trên giấy, đổi cho nhóm bạn</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div class="anim-lab" id="wearLab">
+          <div class="anim-lab-title">🌦️ Bấm để đổi thời tiết — cây chỉ ra đúng 1 bộ đồ</div>
+          <div class="anim-btns">
+            <button class="btn-anim" id="wearRain">🌧️ Trời mưa: CÓ</button>
+            <button class="btn-anim" id="wearCold">🥶 Trời lạnh: CÓ</button>
+          </div>
+          <div class="dtree" data-tree="outfit" id="wearTree"></div>
+          <div class="anim-feedback" id="wearFeedback">Mưa: Có → Lạnh: Có → ☂️🧥 Áo mưa + áo khoác.</div>
+        </div>
+        <div>
+          <div class="card yellow">
+            <h3>📝 Nhiệm vụ nhóm (10 phút)</h3>
+            <ul>
+              <li><span class="step-pill">1</span> Chọn 2 câu hỏi Có/Không (mưa? lạnh? … hoặc tự nghĩ).</li>
+              <li><span class="step-pill">2</span> Vẽ cây ra giấy, ghi đủ <strong>4 lá</strong>.</li>
+              <li><span class="step-pill">3</span> Đổi cây với nhóm bên cạnh.</li>
+              <li><span class="step-pill">4</span> Nhóm bạn đọc từng đường đi: có sót trường hợp nào không?</li>
+            </ul>
+          </div>
+          <div class="tip"><span class="tip-icon">🧩</span><div>Ở nhà thử biến cây của nhóm thành code: mỗi câu hỏi là một <strong>nếu … thì … nếu không thì</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 13: Quiz -->
+<section class="slide" data-index="12" aria-label="Đấu trường Quiz">
+  <div class="slide-main">
+    <span class="slide-tag purple">🏆 Đấu trường Quiz</span>
+    <h2>Thử tài Kiến trúc sư cây quyết định! 🌳</h2>
+    <div class="slide-body"><div class="quiz-arena" data-quiz="main"></div></div>
+  </div>
+</section>
+
+<!-- Slide 14: Rà soát & Tổng kết -->
+<section class="slide" data-index="13" aria-label="Rà soát và tổng kết">
+  <div class="slide-main">
+    <span class="slide-tag yellow">✅ Rà soát &amp; Tổng kết</span>
+    <h2>Hoàn thành Buổi 45! 🎉</h2>
+    <div class="slide-body">
+      <div class="cols-60-40">
+        <div>
+          <p class="section-label">🖱️ Bấm để tick từng mục</p>
+          <ul class="checklist interactive" id="finalChecklist" data-checklist data-done="🎉 Cây của em đã sẵn sàng — nhớ lưu dự án nhé!">
+            <li><span class="check-icon">✓</span> Đã vẽ cây / đếm lá trước khi code</li>
+            <li><span class="check-icon">✓</span> Khối nếu sau nằm trong ô <strong>nếu không thì</strong></li>
+            <li><span class="check-icon">✓</span> Mốc số kiểm tra từ cao xuống thấp</li>
+            <li><span class="check-icon">✓</span> Đã thử đúng các mốc (8, 6, 4 · 20, 15, 10)</li>
+            <li><span class="check-icon">✓</span> Mỗi lần chạy chỉ nói 1 câu</li>
+            <li><span class="check-icon">✓</span> Đã lưu TH1 và <strong>TH2-may-ban-nuoc</strong></li>
+          </ul>
+          <div class="check-progress"><div class="check-progress-fill" data-check-fill="finalChecklist"></div></div>
+          <div class="check-status" data-check-status="finalChecklist">0 / 6 mục hoàn thành</div>
+        </div>
+        <div>
+          <p class="section-label">🏅 Bấm để nhận danh hiệu</p>
+          <div class="award-grid">
+            <button class="award"><span class="award-emoji">🌳</span><span class="award-name">Kiến trúc sư cây</span><span class="award-desc">Vẽ cây đủ lá</span></button>
+            <button class="award"><span class="award-emoji">🪆</span><span class="award-name">Thợ lồng khối</span><span class="award-desc">Lồng đúng ô</span></button>
+            <button class="award"><span class="award-emoji">🔢</span><span class="award-name">Thợ săn mốc</span><span class="award-desc">Thử đúng biên</span></button>
+            <button class="award"><span class="award-emoji">🥤</span><span class="award-name">Chủ máy bán nước</span><span class="award-desc">Tiền thừa chuẩn</span></button>
+          </div>
+          <div class="highlight-box green">🔮 <strong>Bật mí Buổi 46:</strong> kéo – búa – bao, máy tính tiền vé và truyện phiêu lưu nhiều kết thúc!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 15: Ghi chú giáo viên -->
+<section class="slide" data-index="14" aria-label="Ghi chú giáo viên">
+  <div class="slide-main">
+    <span class="slide-tag red">👩‍🏫 Dành cho Giáo viên</span>
+    <h2>Gợi ý dạy Buổi 45</h2>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card">
+          <h3>🎯 Phân hóa</h3>
+          <ul>
+            <li>Em chậm: làm 3 mức trước, dùng lab slide 5 để đọc to đường đi.</li>
+            <li>Em nhanh: thêm nhánh “điểm không hợp lệ” bằng <strong>hoặc</strong> ở đầu chuỗi; TH2 thêm đồ uống 25 nghìn.</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>🐞 Lỗi hay gặp</h3>
+          <ul>
+            <li>Thả khối lồng ra ngoài ô nếu không thì (thành nếu rời).</li>
+            <li>Kiểm tra mốc thấp trước; dùng &gt; 20 cho “từ 20 trở lên”.</li>
+            <li>Dùng khối <strong>nói</strong> (không có giây) với nếu rời: các câu ghi đè nhau rất nhanh, em chỉ thấy câu cuối nên tưởng chương trình đúng.</li>
+          </ul>
+        </div>
+        <div class="card orange">
+          <h3>⏱️ Phân bổ thời gian (~95 phút)</h3>
+          <p class="desc">Slide 1–3 khởi động 10p · 4–7 kiến thức + lab 20p · 8–9 Bác sĩ + Đúng/Sai 10p · 10 TH1 15p · giải lao “Cây quyết định người thật” 5p · 11 TH2 15p · 12 nhóm 10p · 13–14 quiz + tổng kết 10p.</p>
+        </div>
+        <div class="card blue">
+          <h3>🔇 Lưu ý</h3>
+          <p class="desc">Lab, minigame và quiz trên slide <strong>không phát âm thanh</strong>. Scratch không có khối ≥: “từ 20 trở lên” với số nguyên viết <strong>&gt; 19</strong> (hoặc <strong>không &lt; 20</strong>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
   <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
-  <span class="slide-counter" id="counter" aria-live="polite">1 / 14</span>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
   <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
 </nav>
 <p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
-<script type="application/json" id="deckData">{"file":"tuan-23-buoi-45.html","title":"Tuần 23 — Buổi 45: Điều kiện lồng nhau & nhiều nhánh","week":23,"session":45,"type":"hoc","arenas":{"main":{"rule":"Đọc tình huống, bấm ✅ ĐÚNG hoặc ❌ SAI rồi bấm Câu tiếp theo.","items":[{"emoji":"🔢","text":"Với nhiều ngưỡng số, nên kiểm tra từ cao xuống thấp.","sub":"Ví dụ: 10 > 8 được xếp trước 10 > 6.","answer":true,"explain":"Đúng. Nhánh đúng đầu tiên được chọn và các nhánh sau bị bỏ qua."},{"emoji":"🧩","text":"Đặt khối nếu thứ hai bên ngoài khối nếu không thì vẫn là chuỗi lồng nhau.","sub":"Vị trí thả khối quyết định cây.","answer":false,"explain":"Sai. Khối thứ hai phải nằm bên trong ô nếu không thì."},{"emoji":"🌿","text":"Mỗi lần chạy chuỗi nếu lồng nhau chỉ nói đúng một kết quả.","sub":"Máy dừng ở nhánh đúng đầu tiên.","answer":true,"explain":"Đúng. Đây là điểm khác với nhiều khối nếu rời."},{"emoji":"⚠️","text":"Điểm bằng 4 sẽ vào nhánh điểm > 4.","sub":"Hãy chú ý dấu lớn hơn.","answer":false,"explain":"Sai. 4 không lớn hơn 4 nên đi vào nhánh còn lại."},{"emoji":"🐾","text":"Câu hỏi tầng dưới của cây quyết định nằm trong nhánh của câu hỏi tầng trên.","sub":"Ví dụ: hỏi Biết nói? sau khi biết Biết bay?.","answer":true,"explain":"Đúng. Câu hỏi sau phụ thuộc câu trả lời trước."},{"emoji":"🥤","text":"Từ 20 trở lên có thể viết là điểm > 20.","sub":"Tiền là số nguyên.","answer":false,"explain":"Sai. Với số nguyên, từ 20 trở lên là điểm > 19 hoặc điểm ≥ 20."},{"emoji":"🌳","text":"Ba câu hỏi có/không có thể tạo nhiều nhất 8 kết quả.","sub":"Mỗi tầng chia đôi số đường đi.","answer":true,"explain":"Đúng. 2 × 2 × 2 = 8 lá nếu mọi nhánh đều có đủ câu hỏi."}]}},"quizzes":{"main":{"name":"Buổi 45","questions":[{"q":"Điểm = 9 trong chuỗi 4 mức sẽ nói gì?","opts":["Xuất sắc!","Giỏi!","Khá!","Cố lên nhé!"],"ans":0,"explain":"9 > 8 nên vào nhánh đầu tiên."},{"q":"Khối nếu thứ hai cần đặt ở đâu?","opts":["Trong ô nếu không thì","Bên ngoài mọi khối","Trong ô nếu thì","Trên sân khấu"],"ans":0,"explain":"Đặt trong ô nếu không thì để tạo nhánh lồng."},{"q":"Điều kiện nào kiểm tra ‘từ 20 trở lên’ với tiền nguyên?","opts":["tiền > 20","tiền > 19","tiền < 20","tiền = 19"],"ans":1,"explain":"Tiền = 20 phải được nhận, nên dùng > 19."},{"q":"Nhiều khối nếu rời với điểm 10 có thể làm gì?","opts":["Không nói gì","Chỉ nói Khá","Nói nhiều câu","Tự vẽ cây"],"ans":2,"explain":"Cả ba điều kiện > 8, > 6, > 4 đều đúng nên có thể nói cả ba câu."},{"q":"Cây quyết định giúp em làm gì trước khi code?","opts":["Chọn phông nền","Vẽ đường đi và đếm số lá","Bật âm thanh","Xóa biến"],"ans":1,"explain":"Vẽ cây trước giúp không bỏ sót trường hợp."}],"titles":{"high":"🏆 Kiến trúc sư cây quyết định","mid":"🌿 Người trồng cây logic","low":"🌱 Mầm non nhiều nhánh"},"trophy":"🌳🏆","finale":"Em đã biết lồng nếu, kiểm tra ngưỡng từ cao xuống thấp và vẽ cây quyết định!"}},"brandSub":"· Tuần 23 · Buổi 45"}</script>
+<script type="application/json" id="deckData">{"file":"tuan-23-buoi-45.html","title":"Tuần 23 — Buổi 45: Điều kiện lồng nhau & nhiều nhánh","week":23,"session":45,"type":"hoc","arenas":{"main":{"rule":"Đọc tình huống, bấm ✅ ĐÚNG hoặc ❌ SAI. Thầy/Cô giải thích xong mới bấm Câu tiếp theo.","items":[{"emoji":"🔢","text":"Với các mốc số, máy chấm điểm nên kiểm tra từ CAO xuống THẤP.","sub":"Thứ tự: điểm > 8, rồi > 6, rồi > 4.","answer":true,"explain":"Máy dừng ở nhánh đúng đầu tiên. Kiểm tra mốc cao trước thì điểm cao không bị “bắt” nhầm ở mốc thấp."},{"emoji":"🧩","text":"Thả khối nếu thứ hai NGAY BÊN DƯỚI khối nếu … nếu không thì (bên ngoài) vẫn là chuỗi lồng nhau.","sub":"Vị trí thả khối quyết định đường đi.","answer":false,"explain":"Thả bên ngoài là hai khối rời, cả hai đều được kiểm tra. Muốn lồng phải thả vào trong ô nếu không thì."},{"emoji":"🌿","text":"Mỗi lần chạy, chuỗi nếu lồng nhau chỉ đi vào đúng MỘT nhánh.","sub":"Giống đi từ gốc cây đến một chiếc lá.","answer":true,"explain":"Gặp nhánh đúng đầu tiên thì làm nhánh đó, các nhánh còn lại bị bỏ qua."},{"emoji":"⚠️","text":"Điểm = 4 thì máy chấm điểm (điểm > 4 → Khá!) sẽ nói “Khá!”.","sub":"Nhìn kỹ dấu lớn hơn.","answer":false,"explain":"4 không lớn hơn 4, nên điều kiện điểm > 4 sai. Máy đi xuống nhánh cuối và nói “Cố lên nhé!”."},{"emoji":"🥤","text":"“Từ 20 nghìn trở lên” (tiền là số nguyên) có thể viết là trả lời > 19.","sub":"Scratch không có khối ≥.","answer":true,"explain":"Số nguyên lớn hơn 19 là 20, 21, 22… nên trả lời > 19 nhận cả 20."},{"emoji":"🌳","text":"Cây quyết định có 2 câu hỏi Có/Không thì có nhiều nhất 8 kết quả.","sub":"Mỗi câu hỏi chia đôi số đường đi.","answer":false,"explain":"2 câu hỏi: 2 × 2 = 4 kết quả. Phải 3 câu hỏi mới được 2 × 2 × 2 = 8."},{"emoji":"🐾","text":"Câu hỏi tầng dưới của cây được đặt BÊN TRONG nhánh của câu hỏi tầng trên.","sub":"Ví dụ: chỉ hỏi “Biết nói?” khi đã biết con vật biết bay.","answer":true,"explain":"Câu hỏi sau phụ thuộc câu trả lời trước, nên khối nếu của nó nằm trong ô của khối nếu bên ngoài."}]}},"quizzes":{"main":{"name":"Buổi 45","questions":[{"q":"Trong máy chấm điểm (> 8 Xuất sắc, > 6 Giỏi, > 4 Khá, còn lại Cố lên), điểm = 7 thì máy nói gì?","opts":["Xuất sắc!","Giỏi!","Khá!","Cố lên nhé!"],"ans":1,"explain":"7 > 8? Sai → 7 > 6? Đúng → nói “Giỏi!” và dừng."},{"q":"Bạn Tí lồng đúng nhưng kiểm tra điểm > 4 TRƯỚC TIÊN. Nhập điểm 10, máy nói gì?","opts":["Xuất sắc!","Giỏi!","Khá!","Không nói gì"],"ans":2,"explain":"10 > 4 đúng ngay ở nhánh đầu nên máy nói “Khá!” và bỏ qua các nhánh còn lại. Phải kiểm tra từ cao xuống thấp."},{"q":"Cây quyết định có 3 câu hỏi Có/Không (mỗi câu chia đôi) thì có nhiều nhất bao nhiêu kết quả?","opts":["3","6","9","8"],"ans":3,"explain":"2 × 2 × 2 = 8 chiếc lá."},{"q":"Máy bán nước: “từ 20 nghìn trở lên → Trà sữa”. Viết điều kiện thế nào?","opts":["trả lời > 19","trả lời > 20","trả lời < 20","trả lời = 20"],"ans":0,"explain":"Tiền là số nguyên nên > 19 nhận cả 20. Viết > 20 thì bỏ sót đúng 20 nghìn."},{"q":"Muốn có chuỗi nhiều nhánh, khối nếu thứ hai phải đặt ở đâu?","opts":["Bên dưới, ngoài khối nếu thứ nhất","Trong ô nếu không thì của khối thứ nhất","Trong khối liên tục","Ở một kịch bản khác"],"ans":1,"explain":"Đặt trong ô nếu không thì: chỉ khi điều kiện đầu sai máy mới kiểm tra điều kiện thứ hai."}],"titles":{"high":"🏆 Kiến trúc sư cây quyết định","mid":"🌿 Người trồng cây logic","low":"🌱 Mầm non nhiều nhánh"},"trophy":"🌳🏆","finale":"Em đã biết lồng nếu vào nếu không thì, kiểm tra mốc từ cao xuống thấp và vẽ cây quyết định!"}},"brandSub":"· Tuần 23 · Buổi 45"}</script>
 <script>
 /* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
 
@@ -515,6 +1159,17 @@ const Deck = (() => {
     /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
     onChange(fn) { listeners.push(fn); }
   };
+})();
+
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
+      const isOpen = btn.closest('.k-card').classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
+    });
+  });
 })();
 
 /* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
@@ -691,68 +1346,434 @@ const Deck = (() => {
 
 /* deck.js */
 (() => {
-(() => {
-  const q = id => document.getElementById(id);
-  const ANIMAL_LEAVES = {
-    bay: { yes: '🦜 Vẹt', no: '🦅 Đại bàng' },
-    khongBay: { yes: '🐟 Cá', no: '🐱 Mèo' }
-  };
-  let animalStage = 0;
-  let animalBranch = '';
+const q = id => document.getElementById(id);
 
-  function animalAnswer(yes) {
-    if (animalStage === 0) {
-      animalBranch = yes ? 'bay' : 'khongBay';
-      animalStage = 1;
-      q('animalQuestion').textContent = yes ? 'Có biết nói không?' : 'Có sống dưới nước không?';
-      q('animalResult').textContent = '🌿';
-      q('animalFeedback').textContent = 'Câu hỏi thứ hai đổi theo câu trả lời đầu tiên.';
-      return;
+const PROBE_MS = 520;      // thời gian "đang kiểm tra" một điều kiện
+const RESULT_MS = 260;     // dừng lại sau khi biết Đúng/Sai
+const SAY_MS = 900;        // mô phỏng "nói … trong 1 giây" (rút ngắn cho lớp học)
+const DO_MS = 360;         // khối hỏi / khối thường trong lab cây → code
+const HOP_MS = 160;
+
+function pop(el) {
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = 'bounce 0.45s ease';
+}
+
+/* ---------- Đánh dấu khối lệnh ---------- */
+const MARKS = ['blk-probe', 'blk-yes', 'blk-no', 'blk-run'];
+function clearMarks(root) {
+  root.querySelectorAll('[data-k]').forEach(el => el.classList.remove(...MARKS));
+}
+function mark(root, key, cls) {
+  const el = root.querySelector(`[data-k="${key}"]`);
+  if (el) { el.classList.remove(...MARKS); el.classList.add(cls); }
+}
+
+/* Chạy lần lượt các bước: test (kiểm tra điều kiện), say (nói), do (khối thường). */
+async function playSteps({ root, steps, guard, onTest, onSay }) {
+  const id = guard.next();
+  clearMarks(root);
+  for (const st of steps) {
+    if (st.type === 'test') {
+      mark(root, st.k, 'blk-probe');
+      if (onTest) onTest(st, 'probe');
+      await sleep(PROBE_MS);
+      if (!guard.alive(id)) return false;
+      mark(root, st.k, st.ok ? 'blk-yes' : 'blk-no');
+      if (onTest) onTest(st, 'done');
+      await sleep(RESULT_MS);
+    } else {
+      mark(root, st.k, 'blk-run');
+      if (st.type === 'say' && onSay) onSay(st);
+      await sleep(st.type === 'say' ? SAY_MS : DO_MS);
     }
-    if (animalStage === 1) {
-      animalStage = 2;
-      q('animalResult').textContent = ANIMAL_LEAVES[animalBranch][yes ? 'yes' : 'no'];
-      q('animalQuestion').textContent = 'Máy đã đến một chiếc lá của cây.';
-      q('animalFeedback').textContent = 'Mỗi lần chạy chỉ đi một đường từ gốc đến lá.';
-    }
+    if (!guard.alive(id)) return false;
+  }
+  return true;
+}
+
+/* ---------- Máy chấm điểm: sinh các bước như Scratch thật ---------- */
+const SCORE_LIMIT = { c8: 8, c6: 6, c4: 4 };
+const SCORE_SAY = { s8: 'Xuất sắc!', s6: 'Giỏi!', s4: 'Khá!', s0: 'Cố lên nhé!' };
+const SCORE_FACE = { s8: '🤩', s6: '😄', s4: '🙂', s0: '💪' };
+const HIGH_TO_LOW = ['c8', 'c6', 'c4'];
+const LOW_TO_HIGH = ['c4', 'c6', 'c8'];
+const sayKeyOf = condKey => 's' + condKey.slice(1);
+
+function nestedSteps(order, score) {
+  const steps = [];
+  for (const k of order) {
+    const ok = score > SCORE_LIMIT[k];
+    steps.push({ type: 'test', k, ok });
+    if (ok) { steps.push({ type: 'say', k: sayKeyOf(k) }); return steps; }
+  }
+  steps.push({ type: 'say', k: 's0' });
+  return steps;
+}
+function looseSteps(score) {
+  const steps = [];
+  for (const k of HIGH_TO_LOW) {
+    const ok = score > SCORE_LIMIT[k];
+    steps.push({ type: 'test', k, ok });
+    if (ok) steps.push({ type: 'say', k: sayKeyOf(k) });
+  }
+  return steps;
+}
+const correctSayKey = score => nestedSteps(HIGH_TO_LOW, score).slice(-1)[0].k;
+
+function makeStage(prefix) {
+  const count = q(prefix + 'Count'), bubble = q(prefix + 'Bubble'), sprite = q(prefix + 'Sprite');
+  let n = 0;
+  return {
+    reset() { n = 0; count.textContent = 'Số câu đã nói: 0'; count.classList.remove('bad', 'good'); bubble.classList.remove('show'); sprite.textContent = '🐱'; },
+    say(text, face) {
+      n++;
+      count.textContent = 'Số câu đã nói: ' + n;
+      bubble.textContent = text;
+      bumpEl(bubble, 'show');
+      sprite.textContent = face || '🐱';
+      sprite.classList.add('hop');
+      setTimeout(() => sprite.classList.remove('hop'), HOP_MS);
+    },
+    finish(isGood) { count.classList.add(isGood ? 'good' : 'bad'); }
+  };
+}
+function selectChip(container, chip) {
+  container.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', c === chip));
+}
+
+/* ---------- Lab 1: Đường đi của con số ---------- */
+(() => {
+  const root = q('pathCode');
+  const rows = [...q('pathTrace').querySelectorAll('.trace-row')];
+  const stage = makeStage('path');
+  const guard = createRunGuard();
+  const rowOf = k => rows.find(r => r.dataset.t === k);
+  const setRow = (row, cls, text) => { row.classList.remove('probe', 'yes', 'no', 'skip'); if (cls) row.classList.add(cls); row.querySelector('.chipres').textContent = text; };
+
+  function explain(score, steps) {
+    const parts = steps.filter(s => s.type === 'test').map(s => `${score} &gt; ${SCORE_LIMIT[s.k]}? <b>${s.ok ? 'Đúng' : 'Sai'}</b>`);
+    const said = SCORE_SAY[steps.slice(-1)[0].k];
+    const edge = SCORE_LIMIT['c' + score] !== undefined ? `<br>(${score} không lớn hơn ${score}!)` : '';
+    return `${parts.join(' → ')} → nói “${said}”, bỏ qua phần còn lại.${edge}`;
   }
 
-  q('animalYes').addEventListener('click', e => { e.stopPropagation(); animalAnswer(true); });
-  q('animalNo').addEventListener('click', e => { e.stopPropagation(); animalAnswer(false); });
-  q('animalReset').addEventListener('click', e => {
-    e.stopPropagation();
-    animalStage = 0;
-    animalBranch = '';
-    q('animalQuestion').textContent = 'Có biết bay không?';
-    q('animalResult').textContent = '❓';
-    q('animalFeedback').textContent = 'Câu thứ hai phụ thuộc câu trả lời thứ nhất.';
+  q('pathChips').querySelectorAll('.chip').forEach(chip => onClick(chip, async () => {
+    selectChip(q('pathChips'), chip);
+    const score = Number(chip.dataset.score);
+    const steps = nestedSteps(HIGH_TO_LOW, score);
+    rows.forEach(r => setRow(r, '', '…'));
+    stage.reset();
+    q('pathFeedback').textContent = `Máy đang kiểm tra điểm ${score}…`;
+    const done = await playSteps({
+      root, steps, guard,
+      onTest(st, phase) {
+        const row = rowOf(st.k);
+        if (phase === 'probe') setRow(row, 'probe', 'đang xét…');
+        else setRow(row, st.ok ? 'yes' : 'no', st.ok ? '✔ Đúng' : '✘ Sai');
+      },
+      onSay(st) {
+        if (st.k === 's0') setRow(rowOf('s0'), 'yes', '✔ vào đây');
+        stage.say(SCORE_SAY[st.k], SCORE_FACE[st.k]);
+      }
+    });
+    if (!done) return;
+    rows.filter(r => !r.classList.contains('yes') && !r.classList.contains('no')).forEach(r => setRow(r, 'skip', 'bỏ qua'));
+    stage.finish(true);
+    q('pathFeedback').innerHTML = `<span style="color:#15803d;">✅ ${explain(score, steps)}</span>`;
+  }));
+})();
+
+/* ---------- Lab 2: 3 cách viết ---------- */
+(() => {
+  const codeWrap = q('waysCode');
+  const stage = makeStage('ways');
+  const guard = createRunGuard();
+  const TIPS = {
+    ok: ['✅', '<strong>Cách 1:</strong> lồng vào ô nếu không thì, mốc cao trước.'],
+    low: ['⚠️', '<strong>Cách 2:</strong> có lồng, nhưng kiểm tra mốc <strong>thấp</strong> trước.'],
+    loose: ['⚠️', '<strong>Cách 3:</strong> 3 khối nếu <strong>rời</strong> nhau, không có nhánh “còn lại”.']
+  };
+  let way = 'ok';
+  const codeOf = w => codeWrap.querySelector(`.blocks-container[data-way="${w}"]`);
+
+  function setWay(w) {
+    guard.cancel();
+    way = w;
+    codeWrap.querySelectorAll('.blocks-container').forEach(c => { c.classList.toggle('show', c.dataset.way === w); clearMarks(c); });
+    q('waysLab').querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('sel', b.dataset.way === w));
+    const [icon, html] = TIPS[w];
+    q('waysTip').innerHTML = `<span class="tip-icon">${icon}</span><div>${html}</div>`;
+    stage.reset();
+    selectChip(q('waysChips'), null);
+    q('waysFeedback').textContent = 'Chọn một điểm để chạy cách viết này.';
+  }
+
+  function verdict(score, said) {
+    const expected = SCORE_SAY[correctSayKey(score)];
+    const ok = said.length === 1 && said[0] === expected;
+    if (ok && way === 'ok') return [true, `🎉 Đúng 1 câu “${expected}”. Lồng + cao → thấp là cách chuẩn!`];
+    if (ok) return [true, `Lần này tình cờ ra đúng “${expected}”. Thử <b>Điểm 10</b> để thấy lỗi!`];
+    if (said.length === 0) return [false, `⚠️ Mèo im lặng! Đúng ra phải nói “${expected}”. 3 nếu rời không có nhánh “còn lại”.`];
+    if (said.length > 1) return [false, `⚠️ Nói liền ${said.length} câu! Đúng ra chỉ nói “${expected}”. Khối nếu rời nào đúng cũng chạy.`];
+    return [false, `⚠️ Máy nói “${said[0]}”, đúng ra phải là “${expected}”. ${score} &gt; 4 đúng ngay ở nhánh đầu nên mốc cao không được xét.`];
+  }
+
+  q('waysLab').querySelectorAll('.mode-btn').forEach(b => onClick(b, () => setWay(b.dataset.way)));
+  q('waysChips').querySelectorAll('.chip').forEach(chip => onClick(chip, async () => {
+    selectChip(q('waysChips'), chip);
+    const score = Number(chip.dataset.score);
+    const steps = way === 'loose' ? looseSteps(score) : nestedSteps(way === 'ok' ? HIGH_TO_LOW : LOW_TO_HIGH, score);
+    const said = [];
+    stage.reset();
+    q('waysFeedback').textContent = `Đang chạy với điểm ${score}…`;
+    const done = await playSteps({
+      root: codeOf(way), steps, guard,
+      onSay(st) { said.push(SCORE_SAY[st.k]); stage.say(SCORE_SAY[st.k], SCORE_FACE[st.k]); }
+    });
+    if (!done) return;
+    const [good, msg] = verdict(score, said);
+    stage.finish(good);
+    q('waysFeedback').innerHTML = `<span style="color:${good ? '#15803d' : '#dc2626'};">${msg}</span>`;
+  }));
+})();
+
+/* ---------- Cây quyết định (dùng chung cho 3 slide) ---------- */
+const TREES = {
+  animal: { root: 'Biết bay?', y: 'Biết nói?', n: 'Sống dưới nước?', yy: '🦜 Vẹt', yn: '🦅 Đại bàng', ny: '🐟 Cá', nn: '🐱 Mèo' },
+  outfit: { root: '🌧️ Trời mưa?', y: '🥶 Trời lạnh?', n: '🥶 Trời lạnh?', yy: '☂️🧥 Áo mưa + khoác', yn: '☂️ Áo mưa', ny: '🧥 Áo khoác', nn: '👕 Áo cộc' }
+};
+const TREE_POS = { root: [50, 13], y: [25, 47], n: [75, 47], yy: [12.5, 84], yn: [37.5, 84], ny: [62.5, 84], nn: [87.5, 84] };
+const TREE_CHILDREN = ['y', 'n', 'yy', 'yn', 'ny', 'nn'];
+const parentOf = k => (k.length === 1 ? 'root' : k[0]);
+const isLeafKey = k => k.length === 2;
+
+function buildTree(el, data) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const lines = {}, labels = {}, nodes = {};
+  TREE_CHILDREN.forEach(k => {
+    const [x1, y1] = TREE_POS[parentOf(k)], [x2, y2] = TREE_POS[k];
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1); line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    svg.appendChild(line);
+    lines[k] = line;
+  });
+  el.appendChild(svg);
+  TREE_CHILDREN.forEach(k => {
+    const [x1, y1] = TREE_POS[parentOf(k)], [x2, y2] = TREE_POS[k];
+    const lab = document.createElement('span');
+    lab.className = 'dt-edge';
+    lab.textContent = k.endsWith('y') ? 'Có' : 'Không';
+    lab.style.left = (x1 + x2) / 2 + '%';
+    lab.style.top = (y1 + y2) / 2 + '%';
+    el.appendChild(lab);
+    labels[k] = lab;
+  });
+  Object.keys(TREE_POS).forEach(k => {
+    const node = document.createElement(isLeafKey(k) ? 'button' : 'div');
+    node.className = 'dt-node' + (isLeafKey(k) ? ' leaf' : '');
+    node.textContent = data[k];
+    node.style.left = TREE_POS[k][0] + '%';
+    node.style.top = TREE_POS[k][1] + '%';
+    el.appendChild(node);
+    nodes[k] = node;
+  });
+  const api = {
+    nodes,
+    reset() {
+      Object.values(nodes).forEach(n => n.classList.remove('on', 'ask'));
+      Object.values(lines).forEach(l => l.classList.remove('on'));
+      Object.values(labels).forEach(l => l.classList.remove('on'));
+    },
+    light(path) {
+      api.reset();
+      nodes.root.classList.add('on');
+      for (let i = 1; i <= path.length; i++) {
+        const k = path.slice(0, i);
+        nodes[k].classList.add('on');
+        lines[k].classList.add('on');
+        labels[k].classList.add('on');
+      }
+    },
+    hideAll(hidden) {
+      Object.keys(nodes).forEach(k => nodes[k].classList.toggle('hidden', hidden && k !== 'root'));
+    },
+    reveal(k) { nodes[k].classList.remove('hidden'); }
+  };
+  return api;
+}
+
+/* ---------- Khởi động: Máy đoán con vật ---------- */
+(() => {
+  const data = TREES.animal;
+  const tree = buildTree(q('guessTree'), data);
+  const QUESTION = { '': 'Con vật đó có biết bay không?', y: 'Con vật đó có biết nói không?', n: 'Con vật đó có sống dưới nước không?' };
+  const MAX_DEPTH = 2;
+  let path = '';
+
+  function setFeedback(html) { q('guessFeedback').innerHTML = html; }
+  function render() {
+    tree.light(path);
+    if (path.length < MAX_DEPTH) {
+      const cur = tree.nodes[path || 'root'];
+      cur.classList.remove('on');
+      cur.classList.add('ask');
+      q('guessText').textContent = QUESTION[path];
+      q('guessAsk').querySelector('.big').textContent = '🤔';
+      setFeedback(`Máy đã hỏi <span class="q-counter">${path.length}</span> câu. Bấm Có / Không để trả lời.`);
+      return;
+    }
+    q('guessAsk').querySelector('.big').textContent = '🎉';
+    q('guessText').textContent = `Máy đoán: ${data[path]}!`;
+    pop(q('guessAsk'));
+    setFeedback(`Máy đã hỏi <span class="q-counter">${MAX_DEPTH}</span> câu. Câu thứ hai <strong>phụ thuộc</strong> câu trả lời thứ nhất!`);
+  }
+  function answer(yes) {
+    if (path.length >= MAX_DEPTH) return;
+    path += yes ? 'y' : 'n';
+    tree.reveal(path);
+    render();
+  }
+  function restart() {
+    path = '';
+    tree.hideAll(true);
+    render();
+  }
+  onClick('guessYes', () => answer(true));
+  onClick('guessNo', () => answer(false));
+  onClick('guessReset', restart);
+  onClick('guessShowAll', () => tree.hideAll(false));
+  restart();
+})();
+
+/* ---------- Lab 3: Từ cây sang code ---------- */
+(() => {
+  const data = TREES.animal;
+  const tree = buildTree(q('mapTree'), data);
+  const root = q('mapCode');
+  const guard = createRunGuard();
+  const ASK_KEY = { '': 'q1', y: 'q2', n: 'q3' };
+  const COND_KEY = { '': 'c1', y: 'c2', n: 'c3' };
+
+  function stepsFor(leaf) {
+    const steps = [];
+    let prefix = '';
+    for (const ch of leaf) {
+      steps.push({ type: 'do', k: ASK_KEY[prefix] });
+      steps.push({ type: 'test', k: COND_KEY[prefix], ok: ch === 'y', prefix: prefix + ch });
+      prefix += ch;
+    }
+    steps.push({ type: 'say', k: leaf });
+    return steps;
+  }
+
+  Object.keys(tree.nodes).filter(isLeafKey).forEach(leaf => onClick(tree.nodes[leaf], async () => {
+    tree.light('');
+    q('mapFeedback').textContent = `Đi tìm đường đến ${data[leaf]}…`;
+    const done = await playSteps({
+      root, steps: stepsFor(leaf), guard,
+      onTest(st, phase) { if (phase === 'done') tree.light(st.prefix); }
+    });
+    if (!done) return;
+    const a1 = leaf[0] === 'y' ? 'Có' : 'Không', a2 = leaf[1] === 'y' ? 'Có' : 'Không';
+    const q2 = leaf[0] === 'y' ? data.y : data.n;
+    q('mapFeedback').innerHTML = `<span style="color:#15803d;">✅ ${data.root} <b>${a1}</b> → ${q2} <b>${a2}</b> → ${data[leaf]}. Chỉ <b>1</b> khối nói được chạy!</span>`;
+  }));
+})();
+
+/* ---------- Lab 4: Máy bán nước ---------- */
+(() => {
+  const root = q('vmCode');
+  const guard = createRunGuard();
+  const slots = [...q('vmLab').querySelectorAll('.vm-slot')];
+  const ITEMS = { s20: ['🧋', 'Trà sữa!', 20], s15: ['🍊', 'Nước cam!', 15], s10: ['💧', 'Nước suối!', 10], s0: ['🚫', 'Chưa đủ tiền!', 0] };
+  const CORRECT_TOP = 19, BUG_TOP = 20, MID_LIMIT = 14, LOW_LIMIT = 9;
+  let bug = false;
+
+  function vmSteps(money) {
+    const tests = [['c20', bug ? BUG_TOP : CORRECT_TOP], ['c15', MID_LIMIT], ['c10', LOW_LIMIT]];
+    const steps = [];
+    for (const [k, limit] of tests) {
+      const ok = money > limit;
+      steps.push({ type: 'test', k, ok });
+      if (ok) { steps.push({ type: 'say', k: 's' + k.slice(1) }); return steps; }
+    }
+    steps.push({ type: 'say', k: 's0' });
+    return steps;
+  }
+  const correctKey = money => (money >= 20 ? 's20' : money >= 15 ? 's15' : money >= 10 ? 's10' : 's0');
+
+  function resetOut(text) {
+    slots.forEach(s => s.classList.remove('on'));
+    q('vmOut').classList.remove('good', 'bad');
+    q('vmIcon').textContent = '🥤';
+    q('vmText').textContent = text;
+    q('vmChange').innerHTML = '&nbsp;';
+  }
+
+  onClick('vmBug', () => {
+    guard.cancel();
+    bug = !bug;
+    q('vmBug').classList.toggle('on', bug);
+    q('vmMark').textContent = bug ? BUG_TOP : CORRECT_TOP;
+    clearMarks(root);
+    selectChip(q('vmChips'), null);
+    resetOut('Chờ bỏ tiền…');
+    q('vmFeedback').textContent = bug ? '🐞 Đã đổi thành > 20. Thử bỏ đúng 20 nghìn!' : '✅ Đã sửa lại > 19. Thử lại 20 nghìn!';
   });
 
-  document.querySelectorAll('#scoreLab [data-score]').forEach(btn => btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const s = Number(btn.dataset.score);
-    const [text, face] = s > 8 ? ['Xuất sắc!', '🤩'] : s > 6 ? ['Giỏi!', '😄'] : s > 4 ? ['Khá!', '🙂'] : ['Cố lên nhé!', '💪'];
-    q('scoreResult').textContent = `${s} điểm → ${text}`;
-    q('scoreFace').textContent = face;
-    q('scoreFeedback').textContent = 'Máy dừng ở nhánh đúng đầu tiên, nên chỉ nói một câu.';
+  q('vmChips').querySelectorAll('.chip').forEach(chip => onClick(chip, async () => {
+    selectChip(q('vmChips'), chip);
+    const money = Number(chip.dataset.money);
+    resetOut('Máy đang kiểm tra…');
+    q('vmFeedback').textContent = `Bỏ vào ${money} nghìn…`;
+    let got = 's0';
+    const done = await playSteps({
+      root, steps: vmSteps(money), guard,
+      onSay(st) {
+        got = st.k;
+        const [icon, name, price] = ITEMS[st.k];
+        slots.find(s => s.dataset.t === st.k).classList.add('on');
+        q('vmIcon').textContent = icon;
+        q('vmText').textContent = name;
+        q('vmChange').textContent = price ? `Tiền thừa: ${money - price} nghìn` : 'Bỏ thêm tiền nhé!';
+      }
+    });
+    if (!done) return;
+    const ok = got === correctKey(money);
+    q('vmOut').classList.add(ok ? 'good' : 'bad');
+    q('vmFeedback').innerHTML = ok
+      ? `<span style="color:#15803d;">✅ ${money} nghìn → ${ITEMS[got][1]} Máy chọn đồ uống đắt nhất mua được.</span>`
+      : `<span style="color:#dc2626;">⚠️ Bỏ ${money} nghìn mà chỉ được ${ITEMS[got][1]} Vì ${money} &gt; ${BUG_TOP} là <b>sai</b>. Sửa thành &gt; 19!</span>`;
   }));
-  q('scoreReset').addEventListener('click', e => {
-    e.stopPropagation();
-    q('scoreResult').textContent = 'Chọn một mức điểm';
-    q('scoreFace').textContent = '🙂';
-    q('scoreFeedback').textContent = 'Đúng 1 câu được chọn mỗi lần chạy.';
-  });
+})();
 
-  document.querySelectorAll('#drinkLab [data-money]').forEach(btn => btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const m = Number(btn.dataset.money);
-    const out = m >= 20 ? 'Trà sữa 🧋' : m >= 15 ? 'Nước cam 🍊' : m >= 10 ? 'Nước suối 💧' : 'Chưa đủ tiền!';
-    q('drinkResult').textContent = `${m} nghìn → ${out}`;
-    q('drinkFeedback').textContent = m >= 20 ? 'Đã kiểm tra nhánh cao nhất trước.'
-      : m >= 15 ? 'Không đủ 20, thử nhánh 15.'
-      : m >= 10 ? 'Không đủ 15, thử nhánh 10.'
-      : 'Rơi vào nhánh còn lại.';
+/* ---------- Thử thách nhóm: Hôm nay mặc gì? ---------- */
+(() => {
+  const data = TREES.outfit;
+  const tree = buildTree(q('wearTree'), data);
+  let rain = true, cold = true;
+  const yn = v => (v ? 'CÓ' : 'KHÔNG');
+
+  function render() {
+    const path = (rain ? 'y' : 'n') + (cold ? 'y' : 'n');
+    tree.light(path);
+    q('wearRain').textContent = `🌧️ Trời mưa: ${yn(rain)}`;
+    q('wearCold').textContent = `🥶 Trời lạnh: ${yn(cold)}`;
+    q('wearFeedback').innerHTML = `Mưa: <b>${yn(rain)}</b> → Lạnh: <b>${yn(cold)}</b> → ${data[path]}. Luôn ra đúng <b>1</b> bộ đồ!`;
+  }
+  onClick('wearRain', () => { rain = !rain; render(); });
+  onClick('wearCold', () => { cold = !cold; render(); });
+  Object.keys(tree.nodes).filter(isLeafKey).forEach(leaf => onClick(tree.nodes[leaf], () => {
+    rain = leaf[0] === 'y';
+    cold = leaf[1] === 'y';
+    render();
   }));
+  render();
 })();
 })();
 </script>

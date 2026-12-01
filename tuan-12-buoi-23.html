@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- GENERATED bởi tools/build.mjs từ decks/tuan-12-buoi-23/ — KHÔNG sửa trực tiếp file này. hash:b31d9f3908 -->
+<!-- GENERATED bởi tools/build.mjs từ decks/tuan-12-buoi-23/ — KHÔNG sửa trực tiếp file này. hash:d763ef6822 -->
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1a2744">
-  <title>Tuần 12 — Buổi 23: Định nghĩa Khối của tôi</title>
+  <title>Tuần 12 — Buổi 23: Khối của tôi &amp; tìm, sửa lỗi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -192,6 +192,19 @@
     /* Khối chú thích "(kịch bản của em đặt ở đây)" — không phải khối Scratch thật. */
     .block.note { background: #f1f5f9; color: #475569; border: 2px dashed #94a3b8; font-style: italic; font-weight: 700; }
 
+    /* k-card.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .k-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .k-card.open { border-color: var(--scratch-orange); box-shadow: 0 0 0 3px rgba(255,140,26,0.18); }
+    .k-emoji { font-size: 2rem; line-height: 1; }
+    .k-title { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
+    .k-desc { font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.5; }
+    .btn-reveal { align-self: flex-start; background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .btn-reveal:hover { background: #ffedd5; transform: translateY(-1px); }
+    .k-reveal { display: none; flex-direction: column; gap: 4px; }
+    .k-card.open .k-reveal { display: flex; animation: popIn 0.3s ease; }
+    .k-reveal .block { font-size: 0.78rem; padding: 4px 10px; color: #fff; }
+    .k-reveal .block.event, .k-reveal .block.control { color: #402300; }
+
     /* anim-lab.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
     .anim-lab { background: linear-gradient(135deg, #faf5ff, #eff6ff); border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
     .anim-lab-title { font-size: 0.86rem; font-weight: 900; color: #581c87; text-align: center; }
@@ -279,103 +292,90 @@
     .check-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--scratch-green), var(--scratch-cyan)); transition: width 0.35s ease; }
     .check-status { margin-top: 6px; font-size: 0.9rem; font-weight: 900; color: #475569; text-align: center; }
 
+    /* award.css — framework InnoMind Scratch. Sửa ở đây rồi chạy `node tools/build.mjs`. */
+    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; width: 100%; max-width: 740px; }
+    .award { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+    .award:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .award.lit { border-color: #facc15; background: #fefce8; box-shadow: 0 0 0 4px rgba(250,204,21,0.35); animation: bounce 0.45s ease; }
+    .award-emoji { font-size: 1.6rem; display: block; }
+    .award-name { font-size: 0.8rem; font-weight: 900; color: #0f172a; display: block; margin-top: 2px; }
+    .award-desc { font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; }
+
     /* deck.css */
-    .blocks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: 10px 0; font-size: 0.88rem; font-weight: 700; }
-    .block::before {
-          content: ''; position: absolute; top: -3px; left: 10px;
-          width: 12px; height: 6px; background: inherit;
-          border-radius: 3px 3px 0 0; filter: brightness(0.92);
-        }
-    .block:first-child::before, .block.event::before, .block.define::before, .block.c-block::before { display: none; }
-    .block.myblock { background: #ff6680; color: #fff; font-weight: 800; }
-    .blocks.compact { gap: 1px; margin: 6px 0; }
-    .blocks.compact .block { padding: 4px 10px 4px 8px; line-height: 1.2; }
-    .blocks.compact .c-body { margin: 2px 0 1px 6px; padding-left: 6px; gap: 1px; }
-    @media (max-width: 720px) {
-          .cols, .cols-60-40 { grid-template-columns: 1fr; }
-          .slide-main { padding: 18px 22px 14px; }
-          .global-topbar { padding: 8px 12px; top: 8px; }
-          .slide-dots { display: none; }
-          .brand-sub { display: none; }
-        }
-    .knowledge-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-    .k-card > strong:first-child { display: block; font-size: 0.95rem; font-weight: 800; margin-bottom: 5px; }
-    .k-card.span-2 { grid-column: span 2; }
-    .k-card.span-3 { grid-column: span 3; }
-    .k-card.blue { background: var(--scratch-blue); }
-    .k-card.orange { background: var(--scratch-orange); color: #422c00; }
-    .k-card.purple { background: var(--scratch-purple); }
-    .k-card.green { background: var(--scratch-green); }
-    .k-card.red { background: var(--scratch-red); }
-    @media (max-width: 720px) {
-          .knowledge-grid { grid-template-columns: 1fr; }
-          .k-card.span-2, .k-card.span-3 { grid-column: span 1; }
-        }
-    .steps-list { display: flex; flex-direction: column; gap: 8px; }
-    .step-item {
-          display: flex; align-items: flex-start; gap: 12px;
-          background: var(--scratch-bg); padding: 10px 14px; border-radius: 10px;
-          font-weight: 700; font-size: 0.92rem; line-height: 1.4;
-        }
-    .step-badge {
-          background: var(--scratch-blue); color: #fff;
-          font-weight: 800; font-size: 0.78rem;
-          width: 24px; height: 24px; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-        }
-    .step-badge.red { background: var(--scratch-red); }
-    .step-badge.orange { background: var(--scratch-orange); }
-    .quiz-item {
-          background: var(--scratch-bg); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px;
-          font-weight: 700; font-size: 0.96rem;
-          display: flex; gap: 12px; align-items: flex-start;
-          cursor: pointer; transition: background 0.15s;
-        }
-    .quiz-item:hover { background: #e4eaf2; }
-    .quiz-num {
-          background: var(--scratch-purple); color: #fff;
-          width: 28px; height: 28px; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-          font-weight: 800; font-size: 0.82rem; flex-shrink: 0;
-        }
-    .quiz-answer { display: none; margin-top: 8px; padding: 8px 12px; background: #e8f4e8; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: #2d6a3a; }
-    .quiz-item.revealed .quiz-answer { display: block; }
-    .quiz-item.revealed { background: #eef6ee; }
-    .th-label {
-          display: inline-block; background: var(--scratch-green); color: #fff;
-          font-weight: 800; font-size: 0.72rem; padding: 3px 9px; border-radius: 6px;
-          margin-right: 4px; vertical-align: middle; letter-spacing: 0.03em;
-        }
-    .emoji-row { font-size: 1.6rem; letter-spacing: 6px; margin: 10px 0; }
-    .table-custom {
-          width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.88rem;
-        }
-    .table-custom th, .table-custom td {
-          border: 1px solid #dbe3ed; padding: 8px 12px; text-align: left;
-        }
-    .table-custom th {
-          background: #eef4fc; font-weight: 800; color: var(--scratch-dark);
-        }
-    .table-custom tr:nth-child(even) td { background: #fafbfc; }
-    @media print {
-          body { background: #fff; overflow: visible; }
-          .nav, .hint, .progress-bar, .global-topbar { display: none !important; }
-          .deck { width: 100%; height: auto; }
-          .slide {
-            position: relative; opacity: 1 !important; transform: none !important;
-            page-break-after: always; box-shadow: none; border: 1px solid #ccc;
-            margin-bottom: 20px; min-height: 90vh;
-          }
-        }
-    .lab-stage { position: relative; min-height: 96px; border-radius: 12px; background: #eff6ff; border: 2px solid #bfdbfe; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.9rem; font-weight: 800; color: #1e3a8a; margin: 8px 0; }
-    .lab-sprite { font-size: 2rem; display: inline-block; transition: transform 0.25s, opacity 0.25s; }
-    .lab-sprite.gone { opacity: 0; }
+
+    /* Styles riêng của buổi 23; khung, khối lệnh và component dùng framework. */
+    .lesson-kicker { font-size: .78rem; letter-spacing: .16em; font-weight: 900; color: #be345b; margin: 14px 0; }
+    .s23-note { font-size: .78rem; line-height: 1.5; color: #64748b; margin-top: 9px; font-weight: 700; }
+    .s23-small { font-size: .82rem; padding: 9px 12px; line-height: 1.5; }
+    .s23-file { margin-top: 12px; font-size: .85rem; font-weight: 800; }
+    .s23-check-status { margin: 8px 0; font-size: .86rem; font-weight: 800; color: #15803d; }
+    .cols-60-40 > *, .cols-40-60 > *, .cols-3 > * { min-width: 0; }
+    .step-strip { display: flex; gap: 8px; margin-top: 16px; }
+    .step-strip span { background: #f1f5f9; padding: 10px 18px; border-radius: 12px; font-size: .9rem; font-weight: 800; }
+    .s23-k { background: #fff7f9; border: 2px solid #fecdd3; border-radius: 16px; padding: 16px; color: #334155; }
+    .s23-k h3 { color: #be345b; font-size: 1.05rem; margin-bottom: 8px; }
+    .s23-k > p { font-size: .9rem; min-height: 88px; line-height: 1.6; font-weight: 700; }
+    .s23-k .k-reveal { font-size: .82rem; }
+    .s23-k .k-reveal p { margin-top: 8px; line-height: 1.5; }
+    .s23-k .block { margin-top: 5px; color: #fff; font-size: .78rem; }
+    .s23-k .block.event { color: #5c3b00; }
+    .anim-lab { align-self: start; }
+    .anim-lab .anim-btns { margin-top: 10px; }
+    .anim-lab .btn-anim { font-size: .76rem; padding: 9px 5px; min-height: 44px; }
+    .anim-lab .anim-feedback { font-size: .81rem; line-height: 1.5; min-height: 92px; }
+    .s23-reset { width: 100%; margin-top: 7px; }
+    .s23-stage { position: relative; height: 192px; overflow: hidden; margin: 10px 0; border: 2px solid #cbd5e1; border-radius: 14px; background: radial-gradient(ellipse at 50% 100%, #dcfce7, #f0f9ff 65%); }
+    .stage-top { position: absolute; top: 9px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; z-index: 3; }
+    .stage-top span { background: #fff; border: 1px solid #e2e8f0; padding: 4px 7px; border-radius: 8px; font-size: .72rem; font-weight: 900; }
+    .stage-bottom { position: absolute; bottom: 8px; left: 8px; right: 8px; font-size: .72rem; font-weight: 800; color: #475569; background: #ffffffdc; border-radius: 8px; padding: 5px; text-align: center; z-index: 3; }
+    .actor { display: block; position: absolute; font-size: 3rem; line-height: 1.1; z-index: 2; transition: left .32s ease, top .32s ease, filter .32s ease; }
+    .warm-cat { top: 106px; left: 32%; }
+    .stage-ground { position: absolute; left: 0; right: 0; bottom: 30px; height: 2px; background: #a7cdb9; }
+    .speech { position: absolute; left: 40%; top: 57px; padding: 8px 13px; border: 2px solid #cbd5e1; background: #fff; border-radius: 14px 14px 14px 2px; font-size: .85rem; font-weight: 800; z-index: 4; white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .reset-cat { left: 69%; top: 57px; opacity: 0; }
+    .home-mark { position: absolute; top: 140px; left: 30%; font-size: .7rem; color: #64748b; border-bottom: 2px dashed #94a3b8; padding: 3px; }
+    .reward-item { top: 70px; left: 41%; font-size: 3.8rem; }
+    .reward-item.colored { filter: hue-rotate(45deg); }
+    .silent-note { position: absolute; left: 20%; right: 20%; top: 140px; text-align: center; color: #9333ea; background: #faf5ff; border-radius: 10px; font-size: .76rem; font-weight: 900; }
+    .debug-cat { left: 6%; top: 104px; }
+    .debug-star { left: 46%; top: 100px; }
+    .debug-gem { left: 80%; top: 100px; font-size: 2.1rem; }
+    .debug-speech { top: 54px; left: 37%; }
+    .debug-star.relocated { left: 18%; top: 58px; }
+    .block.tracing { outline: 3px solid #facc15; outline-offset: 1px; box-shadow: 0 0 14px #facc1580; }
+    .anim-lab.s23-good .s23-stage { border-color: #22c55e; box-shadow: 0 0 0 3px #22c55e18; }
+    .anim-lab.s23-bad .s23-stage { border-color: #ef4444; }
+    .anim-lab.s23-good .anim-feedback { color: #166534; background: #f0fdf4; border-color: #86efac; }
+    .anim-lab.s23-bad .anim-feedback { color: #9f1239; background: #fff1f2; border-color: #fda4af; }
+    .s23-good .s23-stage { animation: bounce .45s; }
+    .s23-bad .s23-stage { animation: shake .35s; }
+    .s23-clinic { gap: 10px; }
+    .s23-clinic .clinic-card { padding: 12px; }
+    .s23-clinic .clinic-symptom { font-size: .82rem; line-height: 1.45; min-height: 36px; margin: 6px 0; }
+    .s23-clinic .clinic-cure { font-size: .78rem; line-height: 1.45; }
+    .s23-clinic .btn-cure { min-height: 38px; font-size: .8rem; }
+    .s23-teacher .card { padding: 12px 15px; }
+    .s23-teacher .desc { font-size: .81rem; line-height: 1.5; }
+    .award-grid { margin-top: 20px; width: 100%; max-width: 850px; }
+    .award { font-family: inherit; cursor: pointer; }
+    .award > strong, .award > span { display: block; }
+    .award > span:last-child { font-size: .8rem; margin-top: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      .actor, .s23-stage, .title-emoji span { transition: none; animation: none; }
+    }
+    .anim-lab { gap: 6px; padding: 10px 12px; }
+    .s23-stage { height: 174px; margin: 6px 0; flex-shrink: 0; }
+    .anim-lab .anim-btns { margin-top: 3px; }
+    .anim-lab .anim-feedback { min-height: 74px; }
+    .anim-lab .s23-reset { margin-top: 0; min-height: 32px; padding: 4px; }
+    .home-mark { top: 138px; }
 
 </style>
 </head>
 <body>
 
-<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"></div>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"></div>
 
 <header class="global-topbar">
   <div class="brand">
@@ -389,48 +389,254 @@
 </header>
 
 <div class="deck" id="deck">
-<section class="slide title-slide" data-index="0" aria-label="Tiêu đề"><div class="slide-main"><div class="title-emoji">🧩🐞</div><h1>My Blocks &amp; Debug</h1><p class="subtitle">Buổi 23 · Gom code thành khối tự đặt tên và tìm lỗi có phương pháp</p><div class="title-meta"><span class="badge highlight">📅 Tuần 12</span><span class="badge">🎓 Học</span><span class="badge">🎯 7–10 tuổi</span></div><p class="start-hint">Nhấn → để bắt đầu!</p></div></section>
 
-<section class="slide" data-index="1" aria-label="Khởi động"><div class="slide-main"><span class="slide-tag purple">🎬 Khởi động (10 phút)</span><h2>Gói gọn hành động: “Chào cô!”</h2><div class="slide-body"><div class="anim-lab" id="warmLab"><div class="anim-lab-title">🧩 Gọi một tên có đủ ba bước không?</div><div class="lab-stage"><span class="lab-sprite" id="warmSprite">🐱</span></div><div class="anim-btns"><button class="btn-anim" id="btnWarmCall">▶️ Gọi “Chào cô!”</button><button class="btn-anim danger" id="btnWarmSkip">❌ Không gọi</button><button class="btn-anim" id="btnWarmReset">🔄 Làm lại</button></div><div class="anim-feedback" id="warmFeedback">Bấm để xem chuyện gì xảy ra.</div></div></div></div></section>
+<section class="slide title-slide" aria-label="Tiêu đề">
+  <div class="slide-main">
+    <div class="title-emoji"><span>🧩</span><span>🔍</span><span>🐱</span></div>
+    <div class="lesson-kicker">XƯỞNG KHỐI LỆNH · BUỔI 23</div>
+    <h1>Gói lệnh gọn gàng<br>Săn lỗi thật tài!</h1>
+    <p class="subtitle">Khối của tôi &amp; tìm, sửa lỗi</p>
+    <div class="title-meta"><span class="badge highlight">📅 Tuần 12 · Buổi 23</span><span class="badge">🧩 Buổi Học</span><span class="badge">🎯 7–10 tuổi</span></div>
+    <p class="start-hint">Nhấn → hoặc Phím cách để mở xưởng!</p>
+  </div>
+</section>
 
-<section class="slide" data-index="2" aria-label="Kiến thức mới My Blocks"><div class="slide-main"><span class="slide-tag pink">🧩 Kiến thức mới · My Blocks</span><h2>Định nghĩa và khối gọi</h2><div class="slide-body"><div class="cols cols-60-40"><div class="blocks-container compact"><div class="block define">định nghĩa đặt lại điểm</div><div class="block control">đặt <span class="block-arg">điểm</span> thành <span class="block-arg">0</span></div><div class="block myblock">đặt lại điểm</div></div><div><table class="table-custom"><tr><th>Khối</th><th>Em dùng để làm gì?</th></tr><tr><td><code>định nghĩa …</code></td><td>Viết code bên trong My Block</td></tr><tr><td>Khối tên riêng</td><td>Gọi My Block để chạy code</td></tr></table></div></div></div></div></section>
+<section class="slide" aria-label="Mục tiêu và khung giờ">
+  <div class="slide-main"><span class="slide-tag orange">⏱️ Hành trình hôm nay</span><h2>Viết một lần, gọi lại nhiều lần</h2>
+    <div class="slide-body">
+      <div class="time-banner"><span>🎯 Tạo 2 khối tự đặt tên · tìm lỗi bằng dấu mốc · chạy lại để kiểm tra</span><span class="time-tag">90 phút</span></div>
+      <div class="cols-3">
+        <div class="card orange"><h3>🧩 Gói hành động</h3><p class="desc">10 phút khởi động + 20 phút khám phá: tạo khối, gọi khối và thử các phòng thí nghiệm.</p></div>
+        <div class="card green"><h3>🛠️ Tự tay làm</h3><p class="desc">TH1: 15 phút khởi tạo game.<br>TH2: 15 phút xử lý thưởng.<br>15 phút tìm lỗi, đoán tên khối cùng bạn.</p></div>
+        <div class="card purple"><h3>🏆 Kiểm tra &amp; lưu</h3><p class="desc">10 phút Quiz và chia sẻ sản phẩm.<br>5 phút rà soát, lưu bài và trao huy hiệu.</p></div>
+      </div>
+      <div class="highlight-box purple">Một <strong>khối gọi</strong> giống tên một món ăn. Phần <strong>định nghĩa</strong> giống công thức: bên trong có các bước cần làm.</div>
+      <div class="tip"><span class="tip-icon">💬</span><div>Đặt tên để bạn đọc là hiểu: <strong>khởi tạo game</strong>, <strong>xử lý thưởng</strong>.</div></div>
+    </div>
+  </div>
+</section>
 
-<section class="slide" data-index="3" aria-label="Cách tạo My Block"><div class="slide-main"><span class="slide-tag green">🛠️ Cách tạo My Block</span><h2>Sáu bước tạo khối</h2><div class="slide-body"><ol><li>Vào nhóm <strong>Khối của tôi</strong> (màu hồng).</li><li>Bấm <strong>Tạo một khối</strong>.</li><li>Gõ tên gợi nhớ, ví dụ <code>đặt lại điểm</code>.</li><li>(Tùy chọn) thêm tham số.</li><li>Viết code bên trong khối <code>định nghĩa …</code>.</li><li>Kéo khối tên riêng vào nơi cần chạy.</li></ol><div class="highlight-box green">Tên khối nên có khoảng trắng và rõ nghĩa: <code>đặt lại điểm</code> dễ đọc hơn <code>abc</code>.</div></div></div></section>
+<section class="slide" aria-label="Khởi động gói lời chào">
+  <div class="slide-main"><span class="slide-tag purple">🎬 Khởi động · 10 phút</span><h2>Một tên gọi, ba hành động!</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div>
+        <p class="section-label">Nhân vật Mèo · công thức đã gói</p>
+        <div class="blocks-container compact">
+          <div class="block define">định nghĩa chào cô</div>
+          <div class="block looks" data-warm-line="0">nói <span class="block-arg">Chào cô!</span> trong <span class="block-arg">1</span> giây</div>
+          <div class="block motion" data-warm-line="1">di chuyển <span class="block-arg">10</span> bước</div>
+          <div class="block looks" data-warm-line="2">trang phục kế tiếp</div>
+        </div>
+        <div class="highlight-box orange">Mèo đang hướng sang phải. Đoán xem <strong>không gọi</strong> thì có bước nào chạy không?</div>
+        <div class="step-strip"><span>💬 Chào</span><span>→ Đi</span><span>🎭 Đổi dáng</span></div>
+      </div>
+      <div class="anim-lab" id="warmLab">
+        <div class="anim-lab-title">🧪 Bấm để gọi công thức</div>
+        <div class="s23-stage warm-stage"><div class="stage-top"><span id="warmX">x: 0</span><span id="warmCostume">Trang phục: 1</span></div><span class="speech" id="warmSpeech" hidden>Chào cô!</span><span class="actor warm-cat" id="warmSprite">🐱</span><div class="stage-ground"></div></div>
+        <div class="anim-btns three"><button class="btn-anim" id="btnWarmCall">▶ Gọi “chào cô”</button><button class="btn-anim danger" id="btnWarmSkip">🐞 Không gọi</button><button class="btn-anim" id="btnWarmReset">🔄 Làm lại</button></div>
+        <div class="anim-feedback" id="warmFeedback" role="status" aria-live="polite">Dự đoán rồi bấm thử. Mỗi lượt bắt đầu từ x = 0, trang phục 1.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="4" aria-label="Phòng thí nghiệm 1 Gọi khối"><div class="slide-main"><span class="slide-tag blue">🧪 Phòng thí nghiệm 1</span><h2>Gọi một lần hay gọi nhiều lần?</h2><div class="slide-body"><div class="anim-lab" id="callLab"><div class="anim-lab-title">📣 Bấm gọi để chạy phần định nghĩa</div><div class="lab-stage"><span class="lab-sprite" id="callSprite">⭐</span><b id="callCount">0 lần gọi</b></div><div class="anim-btns"><button class="btn-anim" id="btnCallOnce">▶️ Gọi 1 lần</button><button class="btn-anim" id="btnCallMany">🔁 Gọi 3 lần</button><button class="btn-anim" id="btnCallReset">🔄 Làm lại</button></div><div class="anim-feedback" id="callFeedback">Một định nghĩa có thể được gọi nhiều lần.</div></div></div></div></section>
+<section class="slide" aria-label="Tạo khối của tôi">
+  <div class="slide-main"><span class="slide-tag red">🧩 Kiến thức mới</span><h2>Hai mảnh ghép: định nghĩa và khối gọi</h2>
+    <div class="slide-body">
+      <div class="cols-3">
+        <div class="k-card s23-k"><h3>① Tạo một khối</h3><p>Chọn đúng nhân vật → nhóm <strong>Khối của tôi</strong> → <strong>Tạo một khối</strong> → đặt tên → Đồng ý.</p><button class="btn-reveal">👀 Xem khối lệnh</button><div class="k-reveal"><div class="block define">định nghĩa đặt lại điểm</div><p>Scratch tạo phần đầu này. Em gắn các lệnh bên dưới.</p></div></div>
+        <div class="k-card s23-k"><h3>② Viết công thức</h3><p>Gắn lệnh vào phần <strong>định nghĩa</strong>. Chọn tên mô tả một việc rõ ràng.</p><button class="btn-reveal">👀 Xem khối lệnh</button><div class="k-reveal"><div class="block define">định nghĩa đặt lại điểm</div><div class="block variable">đặt <span class="block-arg">điểm</span> thành <span class="block-arg">0</span></div></div></div>
+        <div class="k-card s23-k"><h3>③ Gọi đúng chỗ</h3><p>Kéo khối mang tên vừa đặt vào kịch bản cần dùng, ví dụ dưới cờ xanh.</p><button class="btn-reveal">👀 Xem khối lệnh</button><div class="k-reveal"><div class="block event">khi bấm vào 🏳️</div><div class="block myblock">đặt lại điểm</div><p>Cờ xanh → gọi công thức → điểm về 0.</p></div></div>
+      </div>
+      <div class="highlight-box red">📌 Khối tự tạo thuộc <strong>nhân vật đang chọn</strong>. Đừng tìm khối của Mèo trong nhóm lệnh của Sao!</div>
+      <div class="tip"><span class="tip-icon">💡</span><div>Hôm nay làm khối <strong>chưa có tham số</strong>. Hãy để tùy chọn “Chạy không làm mới màn hình” ở trạng thái bỏ chọn.</div></div>
+    </div>
+  </div>
+</section>
 
-<section class="slide" data-index="5" aria-label="Ví dụ mẫu reset điểm"><div class="slide-main"><span class="slide-tag orange">📘 Ví dụ mẫu 1</span><h2>Tạo khối <code>reset điểm</code></h2><div class="slide-body"><div class="cols cols-60-40"><div class="blocks-container compact"><div class="block define">định nghĩa reset điểm</div><div class="block control">đặt <span class="block-arg">điểm</span> thành <span class="block-arg">0</span></div><div class="block event">khi bấm vào 🏳️</div><div class="block myblock">reset điểm</div></div><div><p class="section-label" style="margin-top:0;">Thay vì lặp lại <code>đặt điểm thành 0</code> ở nhiều nơi, chỉ sửa một lần trong <code>định nghĩa</code>.</p></div></div></div></div></section>
+<section class="slide" aria-label="Phòng thí nghiệm khởi tạo game">
+  <div class="slide-main"><span class="slide-tag blue">🧪 Thí nghiệm 1 · gọi khối</span><h2>Ván mới cần dọn sạch những gì?</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div>
+        <div class="blocks-container compact">
+          <div class="block-label">Trong nhân vật Mèo · phần định nghĩa</div>
+          <div class="block define">định nghĩa khởi tạo game</div>
+          <div class="block variable" data-reset-line="0">đặt <span class="block-arg">điểm</span> thành <span class="block-arg">0</span></div>
+          <div class="block variable" data-reset-line="1">đặt <span class="block-arg">thời gian</span> thành <span class="block-arg">30</span></div>
+          <div class="block motion" data-reset-line="2">đi tới điểm x: <span class="block-arg">0</span> y: <span class="block-arg">-100</span></div>
+          <div class="block looks" data-reset-line="3">chuyển sang trang phục <span class="block-arg">trang phục 1</span></div>
+          <div class="block looks" data-reset-line="4">hiện</div>
+        </div>
+        <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block myblock" id="resetCallBlock">khởi tạo game</div></div>
+        <p class="s23-note">Lab tô sáng từng lệnh cho dễ theo dõi; không cần thêm các khối đợi này vào bài thật.</p>
+      </div>
+      <div class="anim-lab" id="resetLab">
+        <div class="anim-lab-title">🔄 So sánh có gọi / quên gọi</div>
+        <div class="s23-stage reset-stage"><div class="stage-top"><span id="resetScore">Điểm: 8</span><span id="resetTime">Thời gian: 7</span></div><span class="actor reset-cat" id="resetSprite">🐱</span><span class="home-mark">⌖ Vị trí xuất phát</span><div class="stage-bottom" id="resetState">x: 120 · y: 40 · trang phục 2 · đang ẩn</div></div>
+        <div class="anim-btns three"><button class="btn-anim" id="btnResetGood">🏳️ Có khối gọi</button><button class="btn-anim danger" id="btnResetMissing">🐞 Quên gọi</button><button class="btn-anim" id="btnResetAgain">🔄 Làm lại</button></div>
+        <div class="anim-feedback" id="resetFeedback" role="status" aria-live="polite">Ván cũ còn điểm 8, thời gian 7. Bấm để bắt đầu một ván mới.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="6" aria-label="Debug theo 6 bước"><div class="slide-main"><span class="slide-tag orange">🔧 Debug</span><h2>Sáu bước tìm và sửa lỗi</h2><div class="slide-body"><table class="table-custom"><tr><th>Bước</th><th>Em làm gì?</th></tr><tr><td>1. Đọc lỗi</td><td>Scratch có báo đỏ không?</td></tr><tr><td>2. Chạy từng phần</td><td>Thử từng sự kiện riêng.</td></tr><tr><td>3. Kiểm tra tên</td><td>Biến, tin, sprite có giống hệt không?</td></tr><tr><td>4. Kiểm tra thứ tự</td><td><code>đặt</code> trước <code>thay đổi</code>?</td></tr><tr><td>5. Thêm <code>nói</code> test</td><td>Code có chạy đến đây không?</td></tr><tr><td>6. Hỏi bạn / cô</td><td>Nếu vẫn bí.</td></tr></table></div></div></section>
+<section class="slide" aria-label="Phòng thí nghiệm xử lý thưởng và phạm vi">
+  <div class="slide-main"><span class="slide-tag green">🧪 Thí nghiệm 2 · dùng lại khối</span><h2>Cộng điểm trước, kiểm tra mốc sau</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div>
+        <div class="blocks-container compact">
+          <div class="block-label">Sao có phần định nghĩa này</div>
+          <div class="block define">định nghĩa xử lý thưởng</div>
+          <div class="block variable">thay đổi <span class="block-arg">điểm</span> một lượng <span class="block-arg">1</span></div>
+          <div class="block sound">bắt đầu âm thanh <span class="block-arg">Thu thập</span></div>
+          <div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">4</span>&gt; thì</span><div class="c-body"><div class="block looks">đặt hiệu ứng <span class="block-arg">màu</span> bằng <span class="block-arg">25</span></div></div></div>
+        </div>
+        <div class="blocks-container compact"><div class="block event">khi bấm vào nhân vật này</div><div class="block myblock">xử lý thưởng</div></div>
+        <div class="highlight-box orange s23-small">💎 Kim cương muốn dùng? Sao chép <strong>cả phần định nghĩa</strong> sang Kim cương, kiểm tra biến và âm thanh, rồi gắn khối gọi.</div>
+      </div>
+      <div class="anim-lab" id="rewardLab">
+        <div class="anim-lab-title">🏆 Cùng công thức, khác điểm đầu</div>
+        <div class="s23-stage reward-stage"><div class="stage-top"><span id="rewardScore">Điểm: 0</span><span id="rewardOwner">Sao: có định nghĩa</span></div><span class="actor reward-item" id="rewardSprite">⭐</span><span class="silent-note" id="rewardSound" hidden>♫ Thu thập · mô phỏng</span><div class="stage-bottom" id="rewardEffect">Hiệu ứng màu: 0</div></div>
+        <div class="anim-btns three"><button class="btn-anim" id="btnRewardOne">⭐ Điểm đầu: 0</button><button class="btn-anim" id="btnRewardFive">⭐ Điểm đầu: 4</button><button class="btn-anim danger" id="btnRewardMissing">💎 Thiếu định nghĩa</button></div>
+        <button class="btn-anim s23-reset" id="btnRewardReset">🔄 Làm lại</button>
+        <div class="anim-feedback" id="rewardFeedback" role="status" aria-live="polite">Mỗi nút chạy một lượt mới. Nhãn nốt nhạc thay cho âm thanh thật.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="7" aria-label="Phòng thí nghiệm 2 Debug"><div class="slide-main"><span class="slide-tag orange">🧪 Phòng thí nghiệm 2</span><h2>Điểm không tăng: tìm nguyên nhân</h2><div class="slide-body"><div class="anim-lab" id="debugLab"><div class="anim-lab-title">🐞 Chạm sao nhưng điểm không tăng</div><div class="lab-stage"><span class="lab-sprite">🐱</span><b id="debugStatus">Điểm: 0</b></div><div class="anim-btns"><button class="btn-anim danger" id="btnDebugWrong">🐞 Chạy code lỗi</button><button class="btn-anim" id="btnDebugFix">💊 Sửa rồi chạy</button><button class="btn-anim" id="btnDebugReset">🔄 Làm lại</button></div><div class="anim-feedback" id="debugFeedback">Tái hiện → tìm nguyên nhân → sửa → thử lại.</div></div></div></div></section>
+<section class="slide" aria-label="Phòng thí nghiệm tìm lỗi bằng khối nói">
+  <div class="slide-main"><span class="slide-tag cyan">🧪 Thí nghiệm 3 · tìm lỗi</span><h2>Bong bóng thoại là một dấu mốc</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div>
+        <div class="blocks-container compact">
+          <div class="block-label">Kịch bản của Sao · lab thử một lượt kiểm tra</div>
+          <div class="block event">khi bấm vào 🏳️</div>
+          <div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body">
+            <div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg" id="debugTarget">Mèo</span>?&gt; thì</span><div class="c-body">
+              <div class="block looks" id="debugSayBlock">nói <span class="block-arg">Đã chạm!</span> trong <span class="block-arg">1</span> giây</div>
+              <div class="block variable" id="debugChangeBlock">thay đổi <span class="block-arg" id="debugVariable">điểm</span> một lượng <span class="block-arg">1</span></div>
+              <div class="block motion">đi tới <span class="block-arg">vị trí ngẫu nhiên</span></div>
+            </div></div>
+          </div></div>
+        </div>
+        <div class="highlight-box purple s23-small"><strong>Không có bong bóng?</strong> Kiểm tra điều kiện, đúng nhân vật và sự kiện.<br><strong>Có bong bóng, điểm sai?</strong> Kiểm tra biến ở lệnh phía sau.</div>
+        <p class="s23-note">Quan sát → thử từng phần → kiểm tra tên, thứ tự → sửa một chỗ → thử lại → bỏ lệnh nói dò lỗi.</p>
+      </div>
+      <div class="anim-lab" id="debugLab">
+        <div class="anim-lab-title">🔍 Vì sao điểm vẫn bằng 0?</div>
+        <div class="s23-stage debug-stage"><div class="stage-top"><span id="debugScore">Điểm: 0</span><span id="debugOther">Số sao: 0</span></div><span class="actor debug-cat" id="debugCat">🐱</span><span class="actor debug-star" id="debugStar">⭐</span><span class="actor debug-gem">💎</span><span class="speech debug-speech" id="debugSpeech" hidden>Đã chạm!</span><div class="stage-bottom" id="debugTrace">Chưa chạy tới điều kiện.</div></div>
+        <div class="anim-btns three"><button class="btn-anim danger" id="btnDebugSensor">🐞 Sai đối tượng</button><button class="btn-anim danger" id="btnDebugVariable">🐞 Sai biến</button><button class="btn-anim" id="btnDebugFixed">✅ Sửa rồi thử</button></div>
+        <button class="btn-anim s23-reset" id="btnDebugReset">🔄 Làm lại</button>
+        <div class="anim-feedback" id="debugFeedback" role="status" aria-live="polite">Bấm từng ca, nhìn bong bóng và cả hai biến. Mỗi ca bắt đầu từ 0.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="8" aria-label="Bác sĩ Scratch"><div class="slide-main"><span class="slide-tag red">🩺 Bác sĩ Scratch</span><h2>Ca bệnh: gọi khối nhưng điểm không đổi</h2><div class="slide-body"><div class="clinic-card"><span class="clinic-badge sick">🤒 Triệu chứng</span><p class="clinic-symptom">Chạm sao, điểm vẫn 0.</p><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Có thể em quên gọi khối <code>tăng điểm</code> ở chỗ chạm sao, hoặc sai tên biến. Thêm khối <code>nói</code> test để chia đôi đoạn code.</div></div></div></div></section>
+<section class="slide" aria-label="Bác sĩ Scratch">
+  <div class="slide-main"><span class="slide-tag red">🩺 Bác sĩ Scratch</span><h2>Khám triệu chứng rồi mới kê thuốc</h2>
+    <div class="slide-body"><div class="cols-40-60">
+      <div>
+        <div class="blocks-container compact"><div class="block-label">Bệnh nhân Mèo</div><div class="block event">khi bấm vào 🏳️</div><div class="block variable">thay đổi <span class="block-arg">điểm</span> một lượng <span class="block-arg">1</span></div></div>
+        <div class="blocks-container compact"><div class="block-label">Công thức đang nằm riêng</div><div class="block define">định nghĩa khởi tạo game</div><div class="block variable">đặt <span class="block-arg">điểm</span> thành <span class="block-arg">0</span></div></div>
+        <div class="highlight-box red s23-small">Mỗi lần bấm cờ, điểm lại tăng từ ván cũ. Em nhìn thấy vấn đề ở đâu?</div>
+      </div>
+      <div class="clinic-grid s23-clinic">
+        <div class="clinic-card"><span class="clinic-badge sick">🤒 Ván mới giữ điểm cũ</span><p class="clinic-symptom">Cờ xanh không đưa điểm về 0.</p><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Thay lệnh tăng điểm dưới cờ bằng khối gọi <strong>khởi tạo game</strong>. Thử lại từ điểm 8: kết quả cần là 0.</div></div>
+        <div class="clinic-card"><span class="clinic-badge sick">🤒 Gọi mà không thấy đổi</span><p class="clinic-symptom">Khối tự tạo đã gắn nhưng nhân vật vẫn đứng yên.</p><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Mở phần định nghĩa của đúng nhân vật. Kiểm tra các lệnh đã gắn bên dưới chưa; phần định nghĩa rỗng thì không làm gì.</div></div>
+        <div class="clinic-card"><span class="clinic-badge sick">🤒 Kim cương không thưởng</span><p class="clinic-symptom">Sao cộng điểm được, Kim cương thì không.</p><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Kiểm tra Kim cương đã có <strong>cả định nghĩa và khối gọi</strong> chưa. Sau khi sao chép, chọn đúng biến điểm dùng cho tất cả nhân vật.</div></div>
+        <div class="clinic-card"><span class="clinic-badge sick">🤒 Bong bóng có, điểm không</span><p class="clinic-symptom">Sao nói “Đã chạm!” nhưng điểm vẫn là 0.</p><button class="btn-cure">💊 Xem phương thuốc</button><div class="clinic-cure">Dò lệnh phía sau khối nói: có tăng đúng biến <strong>điểm</strong> không? Sửa một chỗ rồi thử lại, sau đó bỏ khối nói dò lỗi.</div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="9" aria-label="TH1 khoi_tao_game"><div class="slide-main"><span class="slide-tag green">✍️ Thực hành 1 (15 phút)</span><h2>My Block <code>khoi_tao_game</code></h2><div class="slide-body"><ul><li>Bên trong có ít nhất 4–5 khối: đặt <code>điểm</code> thành 0, đặt <code>thời gian</code> thành 30, <code>đi tới điểm x: y:</code>, <code>chuyển sang trang phục</code>, <code>hiện</code>.</li><li>Cờ xanh gọi <code>khoi_tao_game</code>.</li><li>Lưu project <code>TH1-my-block-reset</code>.</li></ul></div></div></section>
+<section class="slide" aria-label="Minigame Đúng hay Sai">
+  <div class="slide-main"><span class="slide-tag green">⚡ Đúng hay Sai?</span><h2>Thợ săn lỗi phản xạ nhanh</h2><div class="slide-body"><div data-arena="main"></div></div></div>
+</section>
 
-<section class="slide" data-index="10" aria-label="TH2 xu_ly_thuong"><div class="slide-main"><span class="slide-tag green">✍️ Thực hành 2 (15 phút)</span><h2>My Block <code>xu_ly_thuong</code></h2><div class="slide-body"><div class="blocks-container compact"><div class="block define">định nghĩa xu_ly_thuong</div><div class="block control">thay đổi <span class="block-arg">điểm</span> một lượng <span class="block-arg">1</span></div><div class="block control c-block"><span class="block-head">nếu &lt;<span class="block-arg">điểm</span> &gt; <span class="block-arg">4</span>&gt; thì</span><div class="c-body"><div class="block looks">đặt hiệu ứng [màu] bằng <span class="block-arg">25</span></div></div></div></div><ul style="margin-top:8px;"><li>Gọi <code>xu_ly_thuong</code> ở ít nhất 2 sprite vật phẩm.</li><li>Sau khi bị bắt, vật phẩm đi tới vị trí ngẫu nhiên bằng <code>pick random</code>.</li></ul></div></div></section>
+<section class="slide" aria-label="Thực hành 1 khởi tạo game">
+  <div class="slide-main"><span class="slide-tag red">✍️ TH1 · 15 phút</span><h2>Gói việc chuẩn bị vào “khởi tạo game”</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div class="card orange"><h3>🎯 Làm trong nhân vật chính</h3><ol><li>Tạo 2 biến <strong>điểm</strong> và <strong>thời gian</strong>, dùng cho tất cả nhân vật.</li><li>Tạo khối <strong>khởi tạo game</strong> với 5 lệnh như thí nghiệm 1.</li><li>Đặt điểm = 0; thời gian = 30; vị trí x = 0, y = -100.</li><li>Đổi về trang phục 1 rồi hiện nhân vật.</li><li>Gắn khối gọi dưới cờ xanh và thử lại 2 lần.</li></ol><p class="s23-file">💾 Lưu: <code>TH1-my-block-reset</code></p></div>
+      <div>
+        <div class="blocks-container compact"><div class="block event">khi bấm vào 🏳️</div><div class="block myblock">khởi tạo game</div></div>
+        <div class="highlight-box green"><strong>Phép thử:</strong> cố ý đổi điểm thành 8, thời gian thành 7, kéo Mèo đi chỗ khác và ẩn Mèo. Bấm cờ: tất cả về đúng trạng thái chưa?</div>
+        <div class="tip"><span class="tip-icon">🧩</span><div>Khối này chỉ đặt lại <strong>nhân vật đang chạy nó</strong> và các biến đã chọn. Sao, Kim cương cần kịch bản khởi tạo riêng.</div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="11" aria-label="Đúng hay Sai"><div class="slide-main"><span class="slide-tag yellow">⚡ Đúng hay Sai?</span><h2>Kiểm tra hiểu bài</h2><div class="slide-body"><div class="arena-wrap" data-arena="main"></div></div></div></section>
+<section class="slide" aria-label="Thực hành 2 xử lý thưởng">
+  <div class="slide-main"><span class="slide-tag red">✍️ TH2 · 15 phút</span><h2>Một khối thưởng, dùng cho hai vật phẩm</h2>
+    <div class="slide-body"><div class="cols-60-40">
+      <div>
+        <div class="blocks-container compact"><div class="block-label">Trên Sao · gắn dưới sự kiện cờ xanh</div><div class="block event">khi bấm vào 🏳️</div><div class="block control c-block"><span class="block-head">liên tục</span><div class="c-body"><div class="block control c-block"><span class="block-head">nếu &lt;đang chạm <span class="block-arg">Mèo</span>?&gt; thì</span><div class="c-body"><div class="block myblock">xử lý thưởng</div><div class="block motion">đi tới điểm x: <span class="block-arg">lấy ngẫu nhiên từ -200 đến 200</span> y: <span class="block-arg">lấy ngẫu nhiên từ -140 đến 140</span></div><div class="block control">đợi đến khi <span class="block-arg">không &lt;đang chạm Mèo?&gt;</span></div></div></div></div></div></div>
+        <p class="s23-note">Sau khi chuyển chỗ, đợi tách khỏi Mèo giúp tránh cộng dồn nếu vị trí mới vẫn chạm Mèo.</p>
+        <p class="s23-file">💾 Lưu: <code>TH2-my-block-nang-cao</code></p>
+      </div>
+      <div class="card green"><h3>🏆 Ghép với khối thưởng ở thí nghiệm 2</h3><ol><li>Trên Sao, tạo <strong>xử lý thưởng</strong>: cộng 1 điểm → âm thanh → nếu điểm &gt; 4 thì đổi hiệu ứng màu.</li><li>Sao chép <strong>toàn bộ định nghĩa</strong> sang Kim cương và gắn khối gọi trong kịch bản va chạm của Kim cương.</li><li>Cả hai dùng biến điểm cho tất cả nhân vật và đều có âm thanh Thu thập.</li><li>Thử điểm 4 → nhặt một vật phẩm → điểm 5, có hiệu ứng.</li></ol><div class="highlight-box orange s23-small">Khi cờ xanh: mỗi vật phẩm tự <strong>bỏ các hiệu ứng đồ họa</strong> và đi về vị trí đầu ván.</div></div>
+    </div></div>
+  </div>
+</section>
 
-<section class="slide" data-index="12" aria-label="Đấu trường Quiz"><div class="slide-main"><span class="slide-tag purple">🏆 Đấu trường Quiz</span><h2>Thử tài My Block</h2><div class="slide-body"><div class="quiz-arena" data-quiz="main"></div></div></div></section>
+<section class="slide" aria-label="Đấu trường Quiz">
+  <div class="slide-main"><span class="slide-tag purple">🏆 Đấu trường Quiz · 5 câu</span><h2>Ai là kiến trúc sư khối lệnh?</h2><div class="slide-body"><div data-quiz="main"></div></div></div>
+</section>
 
-<section class="slide" data-index="13" aria-label="Rà soát"><div class="slide-main"><span class="slide-tag cyan">✅ Rà soát</span><h2>Checklist trước khi tổng kết</h2><div class="slide-body"><ul class="checklist interactive" id="finalChecklist" data-checklist data-done="Tuyệt vời! Em đã biết gom code và debug."><li><span class="check-icon">✓</span> Có ít nhất một My Block với <code>định nghĩa</code></li><li><span class="check-icon">✓</span> Có khối gọi My Block</li><li><span class="check-icon">✓</span> Tên khối gợi nhớ</li><li><span class="check-icon">✓</span> Đã thử debug theo 6 bước</li></ul><div class="check-progress"><div class="check-fill" data-check-fill="finalChecklist"></div></div><p data-check-status="finalChecklist"></p></div></div></section>
+<section class="slide" aria-label="Rà soát và lưu bài">
+  <div class="slide-main"><span class="slide-tag yellow">✅ Rà soát · 5 phút</span><h2>Chạy thử đủ rồi mới đóng xưởng</h2>
+    <div class="slide-body">
+      <ul class="checklist interactive" id="finalChecklist" data-checklist data-done="🎉 Đủ hành trang! Nhớ lưu phiên bản đã chạy thử.">
+        <li><span class="check-icon">✓</span> Có khối khởi tạo game với 5 lệnh và có lời gọi dưới cờ xanh.</li>
+        <li><span class="check-icon">✓</span> Điểm về 0, thời gian về 30, nhân vật về vị trí và trang phục đầu.</li>
+        <li><span class="check-icon">✓</span> Sao và Kim cương đều có định nghĩa xử lý thưởng của riêng mình.</li>
+        <li><span class="check-icon">✓</span> Đã thử điểm 4 → 5 và chỉ cộng một lần cho một lượt chạm.</li>
+        <li><span class="check-icon">✓</span> Đã tìm một lỗi, sửa một chỗ, thử lại và bỏ khối nói dò lỗi.</li>
+        <li><span class="check-icon">✓</span> Đã lưu TH1-my-block-reset và TH2-my-block-nang-cao.</li>
+      </ul>
+      <div class="check-progress"><div class="check-fill" data-check-fill="finalChecklist"></div></div><p class="s23-check-status" data-check-status="finalChecklist"></p>
+      <div class="tip"><span class="tip-icon">🤝</span><div><strong>Đố bạn hiểu tên khối:</strong> che phần định nghĩa, cho bạn đoán việc khối làm, rồi mở ra kiểm tra. Đổi vai và góp ý tên cho rõ hơn!</div></div>
+    </div>
+  </div>
+</section>
 
-<section class="slide title-slide" data-index="14" aria-label="Tổng kết"><div class="slide-main"><div class="title-emoji">🏆🧩</div><h1>Code gọn, sửa lỗi nhanh!</h1><p class="subtitle">Định nghĩa · Gọi khối · Debug có phương pháp</p></div></section>
+<section class="slide title-slide" aria-label="Tổng kết và huy hiệu">
+  <div class="slide-main">
+    <div class="title-emoji"><span>🧩</span><span>🏆</span><span>🔧</span></div>
+    <h1>Gọn khối lệnh, giỏi tìm lỗi!</h1><p class="subtitle">Định nghĩa → Gọi đúng chỗ → Quan sát → Sửa → Thử lại</p>
+    <div class="award-grid"><button class="award"><span class="award-icon">🧩</span><strong>Thợ gói khối</strong><span>Em gọi đúng công thức</span></button><button class="award"><span class="award-icon">🔍</span><strong>Thợ săn lỗi</strong><span>Em biết dùng dấu mốc</span></button><button class="award"><span class="award-icon">🤝</span><strong>Đồng đội tận tâm</strong><span>Em góp ý tên khối rõ ràng</span></button></div>
+    <p class="s23-note">Bấm từng huy hiệu để trao cho cả lớp hoặc người bạn xứng đáng.</p>
+    <div class="highlight-box purple">🚀 Buổi 24: Gom khối, sửa lỗi và hoàn thiện một game mini!</div>
+  </div>
+</section>
 
-<section class="slide" data-index="15" aria-label="Ghi chú giáo viên"><div class="slide-main"><span class="slide-tag yellow">👩‍🏫 Ghi chú giáo viên</span><h2>Gợi ý tổ chức</h2><div class="slide-body"><ul><li>Demo Ví dụ mẫu 1 chậm rãi, chỉ rõ nút <strong>Tạo một khối</strong>.</li><li>Cố ý tạo một lỗi nhỏ (sai tên biến) rồi cùng lớp tìm bằng bảng 6 bước.</li><li>Lỗi thường gặp: quên kéo code vào <code>định nghĩa</code>; tên khối quá giống nhau; sửa nhiều chỗ cùng lúc.</li><li>Lab và quiz không phát âm thanh; giáo viên giải thích trước khi bấm Câu tiếp theo.</li></ul></div></div></section>
+<section class="slide" aria-label="Ghi chú giáo viên">
+  <div class="slide-main"><span class="slide-tag red">👩‍🏫 Ghi chú giáo viên</span><h2>Dẫn dắt chậm ở khối gọi, rõ ở phép thử</h2>
+    <div class="slide-body">
+      <div class="cols s23-teacher">
+        <div class="card orange"><h3>⏱️ Phân bổ 90 phút</h3><p class="desc">Slide 1–3: 10 phút khởi động.<br>4–7: 20 phút tạo khối và demo lab.<br>10: TH1 15 phút · 11: TH2 15 phút.<br>8–9 và đoán tên khối: 15 phút, dùng xen giữa lúc thực hành.<br>12 + 14: 10 phút Quiz, chia sẻ.<br>13: 5 phút rà soát và lưu.</p></div>
+        <div class="card green"><h3>🌱 Phân hóa</h3><p class="desc">Cần hỗ trợ: làm khối đặt lại điểm trước, rồi thêm từng lệnh vào khởi tạo game.<br>Đạt chuẩn: 2 khối, 2 biến và 2 vật phẩm.<br>Nhanh: gọi khối từ hai sự kiện của cùng nhân vật; nhờ bạn kiểm tra tên khối có dễ hiểu không.</p></div>
+        <div class="card red"><h3>🐞 Những điểm cần sửa trong giáo án</h3><p class="desc">Khối tự tạo thuộc từng nhân vật; sao chép cả định nghĩa khi dùng ở nhân vật khác.<br>Sai logic có thể không có báo đỏ: bắt đầu bằng quan sát và tái hiện lỗi.<br>Dò bằng khối nói có thời lượng sẽ làm kịch bản đó chờ; xóa sau khi kiểm tra. Không kết luận nguyên nhân chỉ từ một triệu chứng.</p></div>
+        <div class="card purple"><h3>🔇 Tổ chức lớp &amp; kiểm tra</h3><p class="desc">Lab, minigame, Quiz trên slide <strong>không phát âm thanh</strong>. Muốn nghe âm thanh, mở bài Scratch mẫu.<br>Chờ học sinh giải thích rồi bấm Câu tiếp theo.<br>Đảm bảo âm thanh Thu thập và trang phục đúng tên; dùng chung biến điểm, thời gian. Lab làm chậm từng bước để quan sát.</p></div>
+      </div>
+      <p class="s23-note">Đối chiếu hành vi: tài liệu Khối của tôi của Scratch Foundation và mã nguồn Scratch VM (thủ tục, khối nói). Không cần internet để trình chiếu deck này.</p>
+    </div>
+  </div>
+</section>
 </div>
 
 <nav class="nav" aria-label="Điều hướng slide">
   <button id="btnPrev" title="Slide trước (←)" aria-label="Slide trước">&#8592;</button>
-  <span class="slide-counter" id="counter" aria-live="polite">1 / 16</span>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 15</span>
   <button id="btnNext" title="Slide sau (→)" aria-label="Slide sau">&#8594;</button>
 </nav>
 <p class="hint" id="hint">← → hoặc Phím cách · F toàn màn hình · Esc thoát · click hai bên màn hình</p>
 <button class="fs-exit" id="btnExitFs" title="Thoát toàn màn hình (Esc)">✕</button>
 
-<script type="application/json" id="deckData">{"file":"tuan-12-buoi-23.html","title":"Tuần 12 — Buổi 23: Định nghĩa Khối của tôi","week":12,"session":23,"type":"hoc","arenas":{"main":{"rule":"Đọc tình huống → chọn ĐÚNG hoặc SAI → bấm Câu tiếp theo.","items":[{"emoji":"🧩","text":"định nghĩa là nơi viết các lệnh bên trong khối tự tạo.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Khối định nghĩa chứa phần thân sẽ chạy khi được gọi."},{"emoji":"▶️","text":"Chỉ cần tạo định nghĩa là Scratch tự chạy ngay.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Phải kéo khối mang tên riêng vào kịch bản để gọi."},{"emoji":"🧹","text":"Sửa code trong định nghĩa giúp mọi lần gọi dùng bản sửa.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Đây là lợi ích gom code một chỗ."},{"emoji":"🐞","text":"Debug nghĩa là đoán bừa rồi xóa hết code.","sub":"Đúng hay sai?","answer":false,"explain":"Sai. Debug là tái hiện lỗi, tìm nguyên nhân, sửa và thử lại."},{"emoji":"📦","text":"Một My Block có thể được gọi nhiều lần.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Một khối tự tạo có thể tái sử dụng."},{"emoji":"🔍","text":"Tên khối tự tạo nên gợi nhớ nhiệm vụ.","sub":"Đúng hay sai?","answer":true,"explain":"Đúng. Tên rõ ràng giúp đọc chương trình dễ hơn."}]}},"quizzes":{"main":{"name":"Buổi 23","questions":[{"q":"Khối nào chứa phần thân của My Block?","opts":["định nghĩa …","đợi 1 giây","xóa bản sao này","ẩn"],"ans":0,"explain":"định nghĩa … là nơi đặt các lệnh của khối tự tạo."},{"q":"Muốn chạy My Block, em làm gì?","opts":["Xóa định nghĩa","Kéo khối mang tên riêng vào kịch bản","Đổi phông nền","Tắt Scratch"],"ans":1,"explain":"Khối mang tên riêng là lời gọi thực thi phần định nghĩa."},{"q":"Bước đầu của debug là gì?","opts":["Đoán lỗi","Tái hiện lỗi","Đổi màu","Lưu ảnh"],"ans":1,"explain":"Tái hiện lỗi giúp quan sát chính xác điều đang xảy ra."},{"q":"Lợi ích chính của My Block là gì?","opts":["Gom code để tái sử dụng","Làm máy chạy không cần lệnh","Xóa biến","Thay thế sân khấu"],"ans":0,"explain":"My Block gom chuỗi lệnh và gọi lại nhiều lần."},{"q":"Tên khối nào rõ ràng hơn?","opts":["abc","làm_mọi_thứ","đặt lại điểm","khối1"],"ans":2,"explain":"Tên đặt lại điểm mô tả đúng nhiệm vụ."}],"titles":{"high":"🏆 Kiến trúc sư khối","mid":"🥈 Thợ săn lỗi","low":"🌱 Nhà khám phá My Block"},"trophy":"🧩🐞","finale":"Em biết định nghĩa, gọi My Block và debug có phương pháp!"}},"brandSub":"· Tuần 12 · Buổi 23"}</script>
+<script type="application/json" id="deckData">{"file":"tuan-12-buoi-23.html","title":"Tuần 12 — Buổi 23: Khối của tôi & tìm, sửa lỗi","week":12,"session":23,"type":"hoc","arenas":{"main":{"rule":"Đoán trước → bấm ĐÚNG hoặc SAI → giải thích rồi mới bấm Câu tiếp theo.","items":[{"emoji":"🧩","text":"Một khối tự tạo có thể gói nhiều lệnh thành một việc có tên.","sub":"Ví dụ: khởi tạo game.","answer":true,"explain":"Khối gọi sẽ chạy các lệnh gắn dưới phần định nghĩa tương ứng."},{"emoji":"🏳️","text":"Chỉ tạo phần định nghĩa là mỗi lần bấm cờ xanh, khối tự tạo sẽ tự chạy.","sub":"Chưa gắn khối gọi vào sự kiện nào.","answer":false,"explain":"Cần gắn khối gọi dưới sự kiện cờ xanh. Phần định nghĩa không tự chạy theo cờ xanh."},{"emoji":"🔁","text":"Trong cùng nhân vật, em có thể gọi một khối tự tạo ở nhiều kịch bản.","sub":"Viết một lần, dùng lại nhiều lần.","answer":true,"explain":"Các lời gọi đều dùng phần định nghĩa của nhân vật đó. Sửa tại một chỗ sẽ áp dụng cho các lần gọi sau."},{"emoji":"💎","text":"Tạo khối ở Sao xong, Kim cương dùng được ngay mà không cần sao chép gì.","sub":"Hai nhân vật khác nhau.","answer":false,"explain":"Khối tự tạo thuộc nhân vật đã định nghĩa nó. Muốn Kim cương dùng, hãy sao chép cả phần định nghĩa và kiểm tra lại biến, âm thanh."},{"emoji":"🔍","text":"Bong bóng “Đã chạm!” xuất hiện giúp biết kịch bản đã chạy tới khối nói.","sub":"Đặt khối nói bên trong điều kiện va chạm.","answer":true,"explain":"Đó là dấu mốc để dò lỗi. Nếu điểm vẫn sai, hãy kiểm tra phần tăng điểm phía sau."},{"emoji":"🐞","text":"Khi điểm sai, nên sửa cùng lúc mọi kịch bản rồi mới thử lại.","sub":"Cách nào giúp biết điều gì vừa có tác dụng?","answer":false,"explain":"Chỉ sửa một chỗ rồi chạy lại cùng tình huống. Sau khi hết lỗi, bỏ khối nói dùng để dò lỗi."}]}},"quizzes":{"main":{"name":"Buổi 23","questions":[{"q":"Đâu là nơi gắn các lệnh bên trong khối tự tạo?","opts":["Dưới khối định nghĩa","Trong ô tên nhân vật","Trong tên phông nền","Ở bảng điểm"],"ans":0,"explain":"Gắn chuỗi lệnh dưới khối định nghĩa. Khối gọi sẽ chạy chuỗi lệnh đó."},{"q":"Có phần định nghĩa khởi tạo game rồi. Cờ xanh cần thêm gì để chạy nó?","opts":["Đổi tên nhân vật","Ẩn bảng điểm","Khối gọi khởi tạo game","Xóa phần định nghĩa"],"ans":2,"explain":"Sự kiện cờ xanh nối với khối gọi thì mới thực hiện phần khởi tạo."},{"q":"Sao có khối xử lý thưởng. Muốn Kim cương cũng dùng, em làm gì?","opts":["Chỉ đặt cùng tên nhân vật","Chỉ đổi màu Kim cương","Không cần làm gì","Sao chép cả định nghĩa và kiểm tra lại"],"ans":3,"explain":"Khối tự tạo thuộc từng nhân vật. Sao chép định nghĩa sang Kim cương, kiểm tra biến và âm thanh rồi gắn khối gọi."},{"q":"Thấy bong bóng “Đã chạm!”, biến số sao tăng nhưng điểm vẫn 0. Nên kiểm tra gì?","opts":["Màu phông nền","Biến được chọn trong khối tăng điểm","Tên bài lưu","Kích thước cửa sổ"],"ans":1,"explain":"Điều kiện đã chạy tới khối nói. Có thể khối thay đổi đang chọn số sao thay vì điểm."},{"q":"Điểm đang là 4. Khối thưởng cộng 1 rồi kiểm tra điểm > 4. Chuyện gì xảy ra?","opts":["Điểm vẫn 4","Điểm thành 0","Điểm thành 5 và bật hiệu ứng","Không bao giờ bật hiệu ứng"],"ans":2,"explain":"Lệnh tăng điểm chạy trước: 4 + 1 = 5. Vì 5 lớn hơn 4 nên nhánh hiệu ứng được thực hiện."}],"titles":{"high":"🏆 Kiến trúc sư khối lệnh","mid":"🔧 Thợ săn lỗi tiến bộ","low":"🌱 Nhà khám phá kiên trì"},"trophy":"🧩🔍🏆","finale":"Đặt tên rõ · Gọi đúng chỗ · Sửa một lỗi rồi thử lại!"}},"brandSub":"· Tuần 12 · Buổi 23"}</script>
 <script>
 /* engine.js — điều hướng slide dùng chung. Sửa ở đây rồi chạy `node tools/build.mjs`. */
 
@@ -555,6 +761,17 @@ const Deck = (() => {
     /* fn(index, fromIndex) chạy mỗi khi đổi slide — dùng để dừng/làm lại lab khi rời slide. */
     onChange(fn) { listeners.push(fn); }
   };
+})();
+
+/* k-card.js — thẻ kiến thức: nút .btn-reveal bật/tắt khối lệnh trong .k-reveal. */
+(() => {
+  document.querySelectorAll('.k-card .btn-reveal').forEach(btn => {
+    const closedText = btn.textContent;
+    onClick(btn, () => {
+      const isOpen = btn.closest('.k-card').classList.toggle('open');
+      btn.textContent = isOpen ? '🙈 Ẩn khối lệnh' : closedText;
+    });
+  });
 })();
 
 /* clinic.js — Bác sĩ Scratch: thẻ chỉ hiện triệu chứng; bấm .btn-cure mới hiện .clinic-cure. */
@@ -724,18 +941,225 @@ const Deck = (() => {
   });
 })();
 
+/* award.js — huy hiệu bấm để trao (bật/tắt .lit). */
+(() => {
+  document.querySelectorAll('.award').forEach(btn => onClick(btn, () => btn.classList.toggle('lit')));
+})();
+
 /* deck.js */
 (() => {
-onClick('btnWarmCall', () => { document.getElementById('warmFeedback').textContent = 'Đúng: khối mang tên riêng gọi phần định nghĩa.'; bumpEl(document.getElementById('warmFeedback'),'bounce'); });
-onClick('btnWarmSkip', () => { document.getElementById('warmFeedback').textContent = 'Chưa đúng: định nghĩa không tự chạy nếu chưa được gọi.'; bumpEl(document.getElementById('warmFeedback'),'shake'); });
-onClick('btnWarmReset', () => { document.getElementById('warmFeedback').textContent = 'Bấm để xem khối tự tạo có chạy không.'; });
-let calls = 0; const callCount = document.getElementById('callCount');
-function showCalls(n) { calls += n; callCount.textContent = `${calls} lần gọi`; document.getElementById('callFeedback').textContent = `Khối đã chạy ${calls} lần; một định nghĩa có thể tái sử dụng.`; }
-onClick('btnCallOnce', () => showCalls(1)); onClick('btnCallMany', () => showCalls(3)); onClick('btnCallReset', () => { calls = 0; callCount.textContent = '0 lần gọi'; });
-const debugStatus = document.getElementById('debugStatus'); const debugFeedback = document.getElementById('debugFeedback');
-onClick('btnDebugWrong', () => { debugStatus.textContent = 'Điểm: 0'; debugFeedback.textContent = 'Đã tái hiện: khối gọi chưa đặt điểm.'; bumpEl(debugFeedback,'shake'); });
-onClick('btnDebugFix', () => { debugStatus.textContent = 'Điểm: 0'; debugFeedback.textContent = 'Đã sửa: gọi đúng định nghĩa đặt lại điểm.'; bumpEl(debugFeedback,'bounce'); });
-onClick('btnDebugReset', () => { debugStatus.textContent = 'Điểm: 0'; debugFeedback.textContent = 'Tái hiện → tìm nguyên nhân → sửa → thử lại.'; });
+
+/* Lab buổi 23: một guard cho mỗi lab; reset/rời slide hủy các bước đang đợi. */
+const S23 = {
+  STEP_MS: 260, SPEECH_MS: 1000, CONTACT_MS: 450, NOTE_MS: 380,
+  OLD_SCORE: 8, OLD_TIME: 7, NEW_TIME: 30, HOME_X: 0, HOME_Y: -100,
+  THRESHOLD: 4, COLOR: 25, ONE_POINT: 1, HELLO_STEPS: 10
+};
+const el = id => document.getElementById(id);
+function feedback(root, target, text, good = null) {
+  root.classList.remove('s23-good', 's23-bad');
+  target.textContent = text;
+  if (good !== null) {
+    void root.offsetWidth;
+    root.classList.add(good ? 's23-good' : 's23-bad');
+  }
+}
+function trace(selector, index) {
+  document.querySelectorAll(selector).forEach((node, i) => node.classList.toggle('tracing', i === index));
+}
+
+/* Khởi động: nói trong một giây rồi mới di chuyển, đổi trang phục. */
+const warmGuard = createRunGuard(), warmRoot = el('warmLab');
+function resetWarm() {
+  warmGuard.cancel();
+  el('warmSpeech').hidden = true;
+  el('warmSprite').textContent = '🐱';
+  el('warmSprite').style.left = '32%';
+  el('warmX').textContent = 'x: 0';
+  el('warmCostume').textContent = 'Trang phục: 1';
+  trace('[data-warm-line]', -1);
+  feedback(warmRoot, el('warmFeedback'), 'Dự đoán rồi bấm thử. Mỗi lượt bắt đầu từ x = 0, trang phục 1.');
+}
+async function runWarm(called) {
+  resetWarm();
+  const runId = warmGuard.next();
+  if (!called) {
+    feedback(warmRoot, el('warmFeedback'), 'Không gọi → không có hành động nào chạy theo sự kiện. Phần định nghĩa vẫn nằm đó, chờ được gọi.', false);
+    return;
+  }
+  feedback(warmRoot, el('warmFeedback'), 'Đang thực hiện công thức: nói trước, rồi đi và đổi dáng.');
+  trace('[data-warm-line]', 0);
+  el('warmSpeech').hidden = false;
+  await sleep(S23.SPEECH_MS);
+  if (!warmGuard.alive(runId)) return;
+  el('warmSpeech').hidden = true;
+  trace('[data-warm-line]', 1);
+  el('warmSprite').style.left = '40%';
+  el('warmX').textContent = 'x: ' + S23.HELLO_STEPS;
+  await sleep(S23.STEP_MS);
+  if (!warmGuard.alive(runId)) return;
+  trace('[data-warm-line]', 2);
+  el('warmSprite').textContent = '😸';
+  el('warmCostume').textContent = 'Trang phục: 2';
+  feedback(warmRoot, el('warmFeedback'), 'Gọi “chào cô” một lần → cả ba bước chạy theo thứ tự! Khối nói trong 1 giây chờ xong mới chạy bước tiếp.', true);
+}
+onClick('btnWarmCall', () => runWarm(true));
+onClick('btnWarmSkip', () => runWarm(false));
+onClick('btnWarmReset', resetWarm);
+
+/* Đặt lại trạng thái: thiếu lời gọi thì không chạy lệnh nào trong định nghĩa. */
+const resetGuard = createRunGuard(), resetRoot = el('resetLab');
+let resetState;
+function renderReset() {
+  el('resetScore').textContent = 'Điểm: ' + resetState.score;
+  el('resetTime').textContent = 'Thời gian: ' + resetState.time;
+  el('resetSprite').style.left = resetState.home ? '43%' : '69%';
+  el('resetSprite').style.top = resetState.home ? '91px' : '57px';
+  el('resetSprite').style.opacity = resetState.visible ? '1' : '0';
+  el('resetSprite').textContent = resetState.costume === 1 ? '🐱' : '😸';
+  el('resetState').textContent = 'x: ' + (resetState.home ? S23.HOME_X : 120) + ' · y: ' + (resetState.home ? S23.HOME_Y : 40) + ' · trang phục ' + resetState.costume + ' · ' + (resetState.visible ? 'đang hiện' : 'đang ẩn');
+}
+function resetInit() {
+  resetGuard.cancel();
+  resetState = {score: S23.OLD_SCORE, time: S23.OLD_TIME, home: false, costume: 2, visible: false};
+  renderReset();
+  trace('[data-reset-line]', -1);
+  el('resetCallBlock').classList.remove('tracing');
+  feedback(resetRoot, el('resetFeedback'), 'Ván cũ còn điểm 8, thời gian 7. Bấm để bắt đầu một ván mới.');
+}
+async function runInit(called) {
+  resetInit();
+  const runId = resetGuard.next();
+  if (!called) {
+    feedback(resetRoot, el('resetFeedback'), 'Quên gọi: điểm vẫn 8, thời gian vẫn 7, Mèo vẫn ẩn. Hãy nối khối khởi tạo game dưới cờ xanh.', false);
+    return;
+  }
+  el('resetCallBlock').classList.add('tracing');
+  feedback(resetRoot, el('resetFeedback'), 'Khối gọi đang chạy phần định nghĩa. Lab tô sáng từng lệnh để em quan sát.');
+  const steps = [
+    () => { resetState.score = 0; },
+    () => { resetState.time = S23.NEW_TIME; },
+    () => { resetState.home = true; },
+    () => { resetState.costume = 1; },
+    () => { resetState.visible = true; }
+  ];
+  for (let i = 0; i < steps.length; i++) {
+    trace('[data-reset-line]', i);
+    steps[i]();
+    renderReset();
+    await sleep(S23.STEP_MS);
+    if (!resetGuard.alive(runId)) return;
+  }
+  trace('[data-reset-line]', -1);
+  feedback(resetRoot, el('resetFeedback'), 'Ván mới sẵn sàng: điểm 0, thời gian 30, Mèo hiện ở (0, -100), trang phục 1. Một lời gọi chạy đủ 5 lệnh!', true);
+}
+onClick('btnResetGood', () => runInit(true));
+onClick('btnResetMissing', () => runInit(false));
+onClick('btnResetAgain', resetInit);
+
+/* Điều kiện sau khi tăng điểm; lời gọi thiếu định nghĩa không chạy phần thưởng. */
+const rewardGuard = createRunGuard(), rewardRoot = el('rewardLab');
+function resetReward() {
+  rewardGuard.cancel();
+  el('rewardScore').textContent = 'Điểm: 0';
+  el('rewardOwner').textContent = 'Sao: có định nghĩa';
+  el('rewardSprite').textContent = '⭐';
+  el('rewardSprite').classList.remove('colored');
+  el('rewardSound').hidden = true;
+  el('rewardEffect').textContent = 'Hiệu ứng màu: 0';
+  feedback(rewardRoot, el('rewardFeedback'), 'Mỗi nút chạy một lượt mới. Nhãn nốt nhạc thay cho âm thanh thật.');
+}
+async function runReward(startScore, hasDefinition) {
+  resetReward();
+  const runId = rewardGuard.next();
+  el('rewardScore').textContent = 'Điểm: ' + startScore;
+  if (!hasDefinition) {
+    el('rewardOwner').textContent = 'Kim cương: thiếu định nghĩa';
+    el('rewardSprite').textContent = '💎';
+    feedback(rewardRoot, el('rewardFeedback'), 'Kim cương chỉ có lời gọi, chưa có định nghĩa: điểm vẫn 0, không có hiệu ứng. Sao chép cả công thức sang Kim cương rồi thử lại.', false);
+    return;
+  }
+  feedback(rewardRoot, el('rewardFeedback'), 'Đang gọi xử lý thưởng trên Sao…');
+  await sleep(S23.STEP_MS);
+  if (!rewardGuard.alive(runId)) return;
+  const score = startScore + S23.ONE_POINT;
+  el('rewardScore').textContent = 'Điểm: ' + score;
+  el('rewardSound').hidden = false;
+  const bonus = score > S23.THRESHOLD;
+  el('rewardSprite').classList.toggle('colored', bonus);
+  el('rewardEffect').textContent = 'Hiệu ứng màu: ' + (bonus ? S23.COLOR : 0);
+  feedback(rewardRoot, el('rewardFeedback'), bonus
+    ? '4 + 1 = 5; 5 > 4 nên Sao đổi hiệu ứng màu 25. Thứ tự là cộng điểm rồi kiểm tra!'
+    : '0 + 1 = 1; 1 chưa lớn hơn 4 nên chưa bật hiệu ứng màu. Khối vẫn cộng điểm và bắt đầu âm thanh.', true);
+  await sleep(S23.NOTE_MS);
+  if (!rewardGuard.alive(runId)) return;
+  el('rewardSound').hidden = true;
+}
+onClick('btnRewardOne', () => runReward(0, true));
+onClick('btnRewardFive', () => runReward(S23.THRESHOLD, true));
+onClick('btnRewardMissing', () => runReward(0, false));
+onClick('btnRewardReset', resetReward);
+
+/* Dò lỗi: Sao kiểm tra va chạm với Mèo hoặc nhầm Kim cương, rồi chọn biến. */
+const debugGuard = createRunGuard(), debugRoot = el('debugLab');
+function resetDebug() {
+  debugGuard.cancel();
+  el('debugScore').textContent = 'Điểm: 0';
+  el('debugOther').textContent = 'Số sao: 0';
+  el('debugTarget').textContent = 'Mèo';
+  el('debugVariable').textContent = 'điểm';
+  el('debugSpeech').hidden = true;
+  el('debugCat').style.left = '6%';
+  el('debugStar').classList.remove('relocated');
+  el('debugTrace').textContent = 'Chưa chạy tới điều kiện.';
+  el('debugSayBlock').classList.remove('tracing');
+  el('debugChangeBlock').classList.remove('tracing');
+  feedback(debugRoot, el('debugFeedback'), 'Bấm từng ca, nhìn bong bóng và cả hai biến. Mỗi ca bắt đầu từ 0.');
+}
+async function runDebug(mode) {
+  resetDebug();
+  const runId = debugGuard.next();
+  const wrongTarget = mode === 'sensor', wrongVariable = mode === 'variable';
+  el('debugTarget').textContent = wrongTarget ? 'Kim cương' : 'Mèo';
+  el('debugVariable').textContent = wrongVariable ? 'số sao' : 'điểm';
+  feedback(debugRoot, el('debugFeedback'), 'Mèo tiến tới Sao. Hãy nhìn đối tượng trong khối điều kiện.');
+  el('debugCat').style.left = '40%';
+  await sleep(S23.CONTACT_MS);
+  if (!debugGuard.alive(runId)) return;
+  if (wrongTarget) {
+    el('debugTrace').textContent = 'Điều kiện sai → không chạy khối nói.';
+    feedback(debugRoot, el('debugFeedback'), 'Mèo đã chạm Sao, nhưng Sao lại kiểm tra Kim cương. Không có bong bóng. Chọn Mèo trong khối đang chạm rồi thử lại.', false);
+    return;
+  }
+  el('debugTrace').textContent = 'Đã tới khối nói · đang đợi 1 giây.';
+  el('debugSayBlock').classList.add('tracing');
+  el('debugSpeech').hidden = false;
+  feedback(debugRoot, el('debugFeedback'), 'Có bong bóng: điều kiện đã đúng. Kịch bản đang chờ khối nói kết thúc rồi mới cộng điểm.');
+  await sleep(S23.SPEECH_MS);
+  if (!debugGuard.alive(runId)) return;
+  el('debugSpeech').hidden = true;
+  el('debugSayBlock').classList.remove('tracing');
+  el('debugChangeBlock').classList.add('tracing');
+  el(wrongVariable ? 'debugOther' : 'debugScore').textContent = wrongVariable ? 'Số sao: 1' : 'Điểm: 1';
+  el('debugTrace').textContent = 'Đã qua khối nói → đã thay đổi biến.';
+  el('debugStar').classList.add('relocated');
+  feedback(debugRoot, el('debugFeedback'), wrongVariable
+    ? 'Bong bóng có xuất hiện, nhưng số sao tăng thành 1 còn điểm vẫn 0. Lệnh thay đổi đang chọn sai biến: hãy chọn điểm.'
+    : 'Đúng đối tượng + đúng biến → điểm tăng thành 1, Sao đổi chỗ. Sửa xong hãy bỏ khối nói dò lỗi rồi thử lại.', !wrongVariable);
+}
+onClick('btnDebugSensor', () => runDebug('sensor'));
+onClick('btnDebugVariable', () => runDebug('variable'));
+onClick('btnDebugFixed', () => runDebug('fixed'));
+onClick('btnDebugReset', resetDebug);
+
+resetWarm(); resetInit(); resetReward(); resetDebug();
+const labs = [
+  {root: warmRoot, reset: resetWarm}, {root: resetRoot, reset: resetInit},
+  {root: rewardRoot, reset: resetReward}, {root: debugRoot, reset: resetDebug}
+];
+Deck.onChange((index, from) => {
+  labs.filter(lab => lab.root.closest('.slide') === Deck.slides[from]).forEach(lab => lab.reset());
+});
 })();
 </script>
 </body>

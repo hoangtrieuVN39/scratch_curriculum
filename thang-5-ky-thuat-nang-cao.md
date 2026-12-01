@@ -11,7 +11,7 @@
 | 19 | 37–38 | Platformer — chạy nhảy trên bệ, màn chơi |
 | 20 | 39–40 | Hiệu ứng đồ họa & Pen — game đẹp mắt |
 
-[← Về lộ trình tổng](curriculum.md) | Trước đó: [Tháng 4 — Dự án game](thang-4-du-an-game.md) | Tiếp theo: [Tháng 6 — Dự án lớn & Xuất bản](thang-6-du-an-lon-xuat-ban.md)
+[← Về lộ trình tổng](curriculum.md) | Trước đó: [Tháng 4 — Dự án game](thang-4-du-an-game.md) | Tiếp theo: [Tháng 6 — Tư duy logic & Thuật toán](thang-6-tu-duy-logic.md)
 
 ---
 
@@ -1979,6 +1979,6 @@ Em chọn **1 mức** A, B hoặc C, rồi chọn **1 trong 2 bài** của mức
 
 ### ✅ Tổng kết (5 phút)
 
-Nhắc lại: hôm nay em đã luyện hiệu ứng Looks (mờ dần, nhấp nháy, phóng to) và Pen (vẽ hình, vệt màu, pháo hoa) để làm game đẹp mắt hơn. Đây cũng là buổi cuối cùng của **Tháng 5**! Tháng sau em sẽ dùng **tất cả** những gì đã học suốt 5 tháng để làm **dự án game lớn cuối khóa**, rồi xuất bản và chia sẻ trên cộng đồng Scratch. Tiếp tục trong file [thang-6-du-an-lon-xuat-ban.md](thang-6-du-an-lon-xuat-ban.md) nhé! 🚀
+Nhắc lại: hôm nay em đã luyện hiệu ứng Looks (mờ dần, nhấp nháy, phóng to) và Pen (vẽ hình, vệt màu, pháo hoa) để làm game đẹp mắt hơn. Đây cũng là buổi cuối cùng của **Tháng 5**! Tháng sau em mở đầu bằng ý tưởng game nhiều màn, rồi tập trung **rèn tư duy logic**: so sánh, `và / hoặc / không`, nhiều nhánh và thuật toán. Tiếp tục trong file [thang-6-tu-duy-logic.md](thang-6-tu-duy-logic.md) nhé! 🚀
 
 ---

@@ -1138,7 +1138,7 @@ Hôm nay lớp học biến thành một **Phòng Thử Nghiệm Game (Game Test
 - Tuần 15: Code game ~50%
 - Tuần 16: Polish + **Showcase**
 
-Em đã là **nhà làm game nhỏ**! Nhưng hành trình chưa dừng lại — tháng 5 em sẽ học thêm danh sách, trọng lực, platformer và hiệu ứng để làm game hay hơn nữa, rồi tháng 6 tự làm **một game nhiều màn hoàn chỉnh** và xuất bản lên cộng đồng Scratch. Tiếp tục trong file [thang-5-ky-thuat-nang-cao.md](thang-5-ky-thuat-nang-cao.md) nhé! 🚀
+Em đã là **nhà làm game nhỏ**! Nhưng hành trình chưa dừng lại — tháng 5 em sẽ học thêm danh sách, trọng lực, platformer và hiệu ứng để làm game hay hơn nữa, rồi tháng 6 rèn **tư duy logic và thuật toán**. Tiếp tục trong file [thang-5-ky-thuat-nang-cao.md](thang-5-ky-thuat-nang-cao.md) nhé! 🚀
 
 ---
 

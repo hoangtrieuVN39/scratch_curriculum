@@ -1,6 +1,6 @@
 # Lập trình Scratch — Khóa 6 tháng (7–10 tuổi)
 
-> Chào em! Đây là lộ trình học Scratch trong **6 tháng** (24 tuần, 48 buổi). Em sẽ từng bước làm quen lập trình, tạo hoạt hình, game nhỏ, tự thiết kế **game 1 màn** ở tháng 4, rồi nâng cấp lên danh sách, trọng lực, platformer và hiệu ứng để cuối khóa tự làm **game nhiều màn hoàn chỉnh**, tối ưu và xuất bản lên cộng đồng Scratch.
+> Chào em! Đây là lộ trình học Scratch trong **6 tháng** (24 tuần, 48 buổi). Em sẽ từng bước làm quen lập trình, tạo hoạt hình, game nhỏ, tự thiết kế **game 1 màn** ở tháng 4, rồi nâng cấp lên danh sách, trọng lực, platformer và hiệu ứng. Tháng cuối em **rèn tư duy logic**: so sánh, `và / hoặc / không`, nhiều nhánh, thuật toán với danh sách — và kết thúc bằng **Thử thách logic cuối khóa**.
 
 **Công cụ:** [Scratch 3.0](https://scratch.mit.edu) — miễn phí, cần tài khoản để lưu project online.
 
@@ -16,7 +16,7 @@
 6. Tự lên kế hoạch, làm và hoàn thiện **một game 1 màn** theo ý thích, thuyết trình trước lớp 2–3 phút.
 7. Dùng danh sách (list) để lưu nhiều dữ liệu, trọng lực để làm nhân vật rơi/nhảy giống thật, và platformer để chạy nhảy qua nhiều bệ đá.
 8. Dùng hiệu ứng đồ họa và bút vẽ (Pen) để game đẹp mắt và chuyên nghiệp hơn.
-9. Tự thiết kế, code, tối ưu và **xuất bản một game nhiều màn hoàn chỉnh** lên cộng đồng Scratch, thuyết trình tổng kết 3 phút trước lớp.
+9. Viết điều kiện chính xác bằng **so sánh, `và / hoặc / không`, nhiều nhánh lồng nhau**, vẽ cây quyết định, và tự viết **thuật toán** đếm, tính tổng, tìm lớn nhất, tìm kiếm trong danh sách.
 
 ---
 
@@ -42,7 +42,7 @@
 | **Logic nâng cao** | 9–12 | Biến phức tạp, broadcast, clone, My Blocks |
 | **Dự án game (1 màn)** | 13–17 | Lên kế hoạch → code thực chiến → sửa lỗi kỹ lưỡng → Showcase (Buổi 34) |
 | **Kỹ thuật nâng cao** | 17–20 | Danh sách & Bảng điểm cao, trọng lực & platformer, hiệu ứng & Pen |
-| **Dự án lớn & Xuất bản** | 21–24 | Game nhiều màn → tối ưu/debug → xuất bản → thuyết trình cuối khóa |
+| **Tư duy logic & Thuật toán** | 21–24 | Ý tưởng game nhiều màn (Buổi 41) → so sánh → và / hoặc / không → nhiều nhánh → thuật toán → Thử thách logic cuối khóa |
 
 ---
 
@@ -144,13 +144,13 @@ Mỗi buổi Học còn có mục "Ghi chú cho giáo viên" (kịch bản demo,
 | 20 | 39 | H | Hiệu ứng đồ họa & Pen | TH: Hiệu ứng xuất hiện/biến mất, vệt sáng cầu vồng — LT: (tiếp tục ở buổi 40) |
 | 20 | 40 | BT | Luyện Hiệu ứng & Pen | A1/A2: Đèn lồng phát sáng / Bong bóng xà phòng — B1/B2: Pháo hoa / Vệt khói xe đua — C1/C2: Vạn hoa xoay / Game né đạn |
 | 21 | 41 | H | Ý tưởng game nhiều màn | TH: Chọn ý tưởng + kỹ thuật, thiết kế 3 màn độ khó tăng dần |
-| 21 | 42 | BT | Storyboard & Kế hoạch kỹ thuật | A1/A2: Storyboard 2 màn — B1/B2: Storyboard 3 màn + độ khó — C1/C2: Storyboard 3 màn + sơ đồ chuyển màn |
-| 22 | 43 | H | Code màn chơi chính & chuyển màn | TH: Code màn 1, kỹ thuật chuyển màn bằng broadcast |
-| 22 | 44 | BT | Làm game nhiều màn (60–70%) | A1/A2: Màn 1 + chuyển màn — B1/B2: Màn 2 + điểm/mạng xuyên suốt — C1/C2: Bắt đầu màn 3 / Kỹ thuật nâng cao đầy đủ |
-| 23 | 45 | H | Hoàn thiện & Tối ưu hiệu năng | TH: Hoàn thiện màn cuối, tối ưu & dọn code |
-| 23 | 46 | BT | Debug toàn diện & Test kỹ | A1/A2: Sửa lỗi ưu tiên cao — B1/B2: Polish âm thanh/giao diện — C1/C2: Chơi lại hoàn chỉnh / Kiểm thử nhiều bạn |
-| 24 | 47 | H | Chuẩn bị xuất bản & Luyện thuyết trình | TH: Viết Instructions, luyện thuyết trình 3 phút |
-| 24 | 48 | Showcase | Xuất bản & Thuyết trình cuối khóa | Em xuất bản game và trình bày 3 phút trước lớp |
+| 21 | 42 | BT | Luyện So sánh & Biến trạng thái | LT: Cổng soát vé, Lên cấp khi đủ sao — A1/A2: Đèn giao thông / Nhiệt kế — B1/B2: Đoán số có gợi ý / Tâm trạng nhân vật — C1/C2: Lên cấp không nhảy cóc / Ai thắng? |
+| 22 | 43 | H | Ghép điều kiện: và / hoặc / không | TH: Cánh cổng hai điều kiện, Robot né tường |
+| 22 | 44 | BT | Luyện điều kiện ghép | LT: Số hợp lệ, Ngày nghỉ — A1/A2: Đèn thông minh / Bắt quả đúng màu — B1/B2: Két sắt hai lớp / Nút tạm dừng — C1/C2: Robot hút bụi / Thẻ vào khu vui chơi |
+| 23 | 45 | H | Điều kiện lồng nhau & nhiều nhánh | TH: Máy chấm điểm 4 mức, Máy bán nước |
+| 23 | 46 | BT | Luyện nhiều nhánh & Cây quyết định | LT: Nhiệt kế 3 mức, Đoán con vật — A1/A2: Huy hiệu chạy bộ / Đèn giao thông thông minh — B1/B2: Kéo–Búa–Bao / Tính tiền vé — C1/C2: Truyện nhiều kết thúc / Bảng xếp loại |
+| 24 | 47 | H | Thuật toán với biến & danh sách | TH: Tổng & đếm điểm lớp, Tìm điểm cao nhất & tìm bạn |
+| 24 | 48 | Thử thách | Thử thách logic cuối khóa & Tổng kết | 4 vòng thi đội: So sánh, Và/Hoặc/Không, Nhiều nhánh, Thuật toán + trao danh hiệu |
 
 ---
 
@@ -163,7 +163,7 @@ Mỗi buổi Học còn có mục "Ghi chú cho giáo viên" (kịch bản demo,
 | [thang-3-logic-nang-cao.md](thang-3-logic-nang-cao.md) | Tuần 9–12 — Broadcast, clone, My Blocks |
 | [thang-4-du-an-game.md](thang-4-du-an-game.md) | Tuần 13–16 — Dự án game 1 màn & thuyết trình |
 | [thang-5-ky-thuat-nang-cao.md](thang-5-ky-thuat-nang-cao.md) | Tuần 17–20 — Danh sách, trọng lực & platformer, hiệu ứng & Pen |
-| [thang-6-du-an-lon-xuat-ban.md](thang-6-du-an-lon-xuat-ban.md) | Tuần 21–24 — Dự án lớn nhiều màn, tối ưu, xuất bản & thuyết trình cuối khóa |
+| [thang-6-tu-duy-logic.md](thang-6-tu-duy-logic.md) | Tuần 21–24 — Tư duy logic: so sánh, và / hoặc / không, nhiều nhánh, thuật toán & Thử thách cuối khóa |
 
 ---
 
