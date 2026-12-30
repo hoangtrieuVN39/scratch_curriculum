@@ -30,12 +30,7 @@ export function buildDeck(name) {
   const deck = loadDeck(name);
   const source = deck.slides + '\n' + deck.js;
   const used = Object.keys(COMPONENTS).filter(c => COMPONENTS[c][0].test(source));
-  // Keep collection decks portable by embedding their local WebP illustrations.
-  const deckCss = deck.css.replace(/url\("\.\/assets\/([a-z0-9_-]+\.webp)"\)/g, (_, filename) => {
-    const asset = readFileSync(join(deck.dir, 'assets', filename));
-    return `url("data:image/webp;base64,${asset.toString('base64')}")`;
-  });
-  const style = [read('base.css'), ...used.map(c => read(`components/${c}.css`)), deckCss && `/* deck.css */\n${deckCss}`]
+  const style = [read('base.css'), ...used.map(c => read(`components/${c}.css`)), deck.css && `/* deck.css */\n${deck.css}`]
     .filter(Boolean).join('\n');
   const withJs = used.filter(c => COMPONENTS[c][1]?.test(deck.slides));
   const script = [read('engine.js'), ...withJs.map(c => read(`components/${c}.js`)),

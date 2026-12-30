@@ -18,9 +18,10 @@ function updateReadouts(root, values) {
 }
 
 function stageView(root, state) {
-  const scene = root.querySelector('.lab-scene');
-  scene.classList.toggle('mountain', !state.cave);
-  scene.classList.toggle('cave', Boolean(state.cave));
+  const scene = root.querySelector('.lab-stage');
+  scene.classList.toggle('good', state.result === 'good');
+  scene.classList.toggle('bad', state.result === 'bad');
+  scene.querySelector('[data-landscape]').textContent = state.cave ? '💎' : '⛰️';
   scene.querySelector('[data-scene-name]').textContent = state.cave ? CAVE : MOUNTAIN;
   scene.querySelector('[data-star]').hidden = !state.star;
   scene.querySelector('[data-gate]').hidden = !state.gate;
@@ -71,21 +72,21 @@ function attachSequence(root, initial, sequences) {
 }
 
 const warm = document.querySelector('[data-warm]');
-const warmFeedback = warm.querySelector('.anim-feedback');
 const warmCollect = warm.querySelector('[data-action="star"]');
 let warmScore = OPEN_SCORE - 1;
 function renderWarm(gate = 'Chưa thử', text = 'Cổng kiểm tra điểm tại lúc em bấm.', result = '', blocks = []) {
-  updateReadouts(warm, { score: warmScore, gate });
+  stageView(warm, {
+    blocks: [], gate: true, star: warmScore < OPEN_SCORE, feedback: text, result,
+    readouts: { score: warmScore, gate }
+  });
   warmCollect.disabled = warmScore >= OPEN_SCORE;
-  warm.querySelector('.star-token').hidden = warmScore >= OPEN_SCORE;
-  warmFeedback.textContent = text;
-  warmFeedback.dataset.result = result;
-  markBlocks(warm.closest('.lesson-split'), blocks);
+  markBlocks(warm.closest('.cols'), blocks);
 }
 onClick(warmCollect, () => {
   warmScore++;
   renderWarm('Chưa thử', '1 + 1 = 2 điểm. Bấm Cổng để kiểm tra lại.', 'good', ['warm-add']);
 });
+renderWarm();
 onClick(warm.querySelector('[data-action="gate"]'), () => {
   if (warmScore >= OPEN_SCORE) {
     renderWarm('Đủ điểm', '2 lớn hơn 1. Cổng cho qua khi em bấm.', 'good');
@@ -243,12 +244,18 @@ onClick(game.querySelector('[data-action="reset"]'), () => {
 });
 renderGame();
 
-// Giữ handler của framework và đưa nút con vào cùng trạng thái cho bàn phím, màn hình đọc.
-document.querySelectorAll('.check-toggle').forEach(button => {
-  const item = button.closest('li');
-  onClick(button, () => {
-    item.click();
-    button.setAttribute('aria-pressed', String(item.classList.contains('checked')));
+// Giữ checklist của mẫu cũ và hỗ trợ tick bằng bàn phím.
+document.querySelectorAll('#tests li').forEach(item => {
+  item.tabIndex = 0;
+  item.setAttribute('role', 'checkbox');
+  item.setAttribute('aria-checked', 'false');
+  onClick(item, () => item.setAttribute('aria-checked', String(item.classList.contains('checked'))));
+  item.addEventListener('keydown', event => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      event.stopPropagation();
+      item.click();
+    }
   });
 });
 document.querySelectorAll('.award').forEach(button => {
