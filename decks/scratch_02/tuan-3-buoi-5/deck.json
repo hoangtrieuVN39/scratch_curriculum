@@ -1,0 +1,126 @@
+{
+  "file": "scratch_02/tuan-3-buoi-5.html",
+  "title": "Scratch 02 · Tuần 3 — Buổi 5: Tín hiệu sang màn mới",
+  "week": 3,
+  "session": 5,
+  "type": "hoc",
+  "brandSub": "· Scratch 02 · Lớp 6 · Buổi 5",
+  "curriculum": "scratch-roadmap-6-months.md — tuần 3, buổi A, 90 phút",
+  "arenas": {
+    "main": {
+      "rule": "Đoán kết quả trước, rồi bấm Đúng hoặc Sai.",
+      "items": [
+        {
+          "emoji": "📨",
+          "text": "Một tin có thể được nhiều nhân vật nhận.",
+          "sub": "Cả Cổng và Sao cùng có khối nhận đúng tin.",
+          "answer": true,
+          "explain": "Mọi kịch bản có khối nhận đúng tin đều được kích hoạt."
+        },
+        {
+          "emoji": "🚪",
+          "text": "Phát tin Đổi màn sẽ chạy khối khi nhận Mở cổng.",
+          "sub": "Hai tên tin đang được chọn khác nhau.",
+          "answer": false,
+          "explain": "Hãy chọn đúng cùng một tin trong hai khối."
+        },
+        {
+          "emoji": "⏳",
+          "text": "Phát tin và đợi sẽ đợi các kịch bản nhận tin chạy xong.",
+          "sub": "Hãy nhìn khối tiếp theo của bên gửi.",
+          "answer": true,
+          "explain": "Bên gửi chỉ chạy tiếp khi tất cả kịch bản do tin đó kích hoạt đã kết thúc."
+        },
+        {
+          "emoji": "🌄",
+          "text": "Đổi phông nền sẽ tự ẩn mọi nhân vật ở màn cũ.",
+          "sub": "Tưởng tượng Sao cũ vẫn đang hiện.",
+          "answer": false,
+          "explain": "Đổi phông nền giữ nguyên trạng thái hiện hoặc ẩn của nhân vật. Hãy gắn khối ẩn cho Sao cũ."
+        },
+        {
+          "emoji": "🎬",
+          "text": "Sân khấu cũng có thể nhận tin để đổi phông nền.",
+          "sub": "Hãy tìm nhóm Sự kiện khi chọn Sân khấu.",
+          "answer": true,
+          "explain": "Sân khấu có thể chạy kịch bản bắt đầu bằng khối khi nhận."
+        },
+        {
+          "emoji": "🚦",
+          "text": "Đang có 1 điểm, điều kiện điểm lớn hơn 1 đã đúng.",
+          "sub": "Cổng yêu cầu có ít nhất 2 điểm.",
+          "answer": false,
+          "explain": "1 bằng 1. Điều kiện chỉ đúng từ 2 điểm trở lên vì điểm là số nguyên."
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "main": {
+      "name": "Tín hiệu sang màn mới",
+      "questions": [
+        {
+          "q": "Bấm Cổng để báo Sân khấu đổi màn. Cổng cần khối nào?",
+          "opts": [
+            "khi nhận Đổi màn",
+            "phát tin Đổi màn",
+            "đặt màn thành 1",
+            "đợi 1 giây"
+          ],
+          "ans": 1,
+          "explain": "Cổng là bên gửi, cần phát tin để kích hoạt kịch bản nhận."
+        },
+        {
+          "q": "Cổng phát Đổi màn, Sân khấu nhận Mở cổng. Vì sao cảnh đứng yên?",
+          "opts": [
+            "Sân khấu chỉ nhận khi bấm cờ",
+            "Tin cần đi qua Sao",
+            "Phải đổi phông nền trước khi gửi",
+            "Hai bên đã chọn hai tin khác nhau"
+          ],
+          "ans": 3,
+          "explain": "Chọn cùng tin Đổi màn cho cả bên gửi lẫn bên nhận."
+        },
+        {
+          "q": "Muốn Cổng chạy tiếp sau khi mọi kịch bản nhận tin kết thúc, em chọn gì?",
+          "opts": [
+            "phát tin Đổi màn và đợi",
+            "phát tin Đổi màn",
+            "hiện",
+            "đổi phông nền thành Hang sao"
+          ],
+          "ans": 0,
+          "explain": "Khối phát tin và đợi chờ các kịch bản do tin kích hoạt kết thúc."
+        },
+        {
+          "q": "Phông nền đã đổi, Sao cũ vẫn hiện. Em sửa ở đâu?",
+          "opts": [
+            "Đổi tên Sao cũ",
+            "Tăng điểm của Sao hang",
+            "Thêm khối ẩn vào kịch bản đổi cảnh của Sao cũ",
+            "Thêm một phông nền giống hệt"
+          ],
+          "ans": 2,
+          "explain": "Sao cũ tự xử lý việc ẩn khi phông nền chuyển sang Hang sao."
+        },
+        {
+          "q": "Vừa qua Hang sao, em bấm lại cờ xanh. Kết quả đúng là gì?",
+          "opts": [
+            "Màn 2, 0 điểm, thấy Sao hang",
+            "Màn 1, 0 điểm, thấy Sao ngoài",
+            "Màn 1, giữ điểm cũ, ẩn cả hai sao",
+            "Màn 2, giữ điểm cũ, thấy hai sao"
+          ],
+          "ans": 1,
+          "explain": "Cờ xanh khởi tạo lại cảnh, điểm, số màn và trạng thái hiện/ẩn của từng nhân vật."
+        }
+      ],
+      "titles": {
+        "high": "Người điều phối hai màn",
+        "mid": "Người đưa tin",
+        "low": "Nhà thám hiểm tập sự"
+      },
+      "finale": "Mỗi câu sai là một ca thử để em chạy lại trong Scratch."
+    }
+  }
+}

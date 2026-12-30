@@ -2,9 +2,9 @@
 // Dùng: node tools/build.mjs            (build tất cả)
 //       node tools/build.mjs tuan-16-buoi-31 tuan-3-buoi-6
 //       node tools/build.mjs --check     (không ghi; báo lỗi nếu file .html lệch với nguồn)
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { ROOT, DECKS_DIR, loadDeck } from './lib/deck.mjs';
 
 const FW = join(ROOT, 'framework');
@@ -30,7 +30,12 @@ export function buildDeck(name) {
   const deck = loadDeck(name);
   const source = deck.slides + '\n' + deck.js;
   const used = Object.keys(COMPONENTS).filter(c => COMPONENTS[c][0].test(source));
-  const style = [read('base.css'), ...used.map(c => read(`components/${c}.css`)), deck.css && `/* deck.css */\n${deck.css}`]
+  // Keep collection decks portable by embedding their local WebP illustrations.
+  const deckCss = deck.css.replace(/url\("\.\/assets\/([a-z0-9_-]+\.webp)"\)/g, (_, filename) => {
+    const asset = readFileSync(join(deck.dir, 'assets', filename));
+    return `url("data:image/webp;base64,${asset.toString('base64')}")`;
+  });
+  const style = [read('base.css'), ...used.map(c => read(`components/${c}.css`)), deckCss && `/* deck.css */\n${deckCss}`]
     .filter(Boolean).join('\n');
   const withJs = used.filter(c => COMPONENTS[c][1]?.test(deck.slides));
   const script = [read('engine.js'), ...withJs.map(c => read(`components/${c}.js`)),
@@ -54,12 +59,15 @@ if (process.argv[1] && process.argv[1].endsWith('build.mjs')) {
   for (const name of all) {
     const { file, html, total, used } = buildDeck(name);
     const out = join(ROOT, file);
-    const old = existsSync(out) ? readFileSync(out, 'utf8') : '';
+    const old = existsSync(out) ? readFileSync(out, 'utf8').replace(/\r\n/g, '\n') : '';
     if (check) {
       if (old !== html) { stale++; console.log(`LỆCH  ${file} — chạy node tools/build.mjs ${name}`); }
       continue;
     }
-    if (old !== html) writeFileSync(out, html);
+    if (old !== html) {
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, html);
+    }
     console.log(`${old === html ? 'giữ ' : 'ghi '} ${file}  ${total} slide  [${used.join(', ')}]`);
   }
   if (stale) process.exit(1);
